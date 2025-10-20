@@ -35,6 +35,8 @@ class MapEnemy {
   final String type;
   final bool isAlive;
   final DateTime? lastRespawnTime;
+  final double currentHealth;
+  final double maxHealth;
 
   const MapEnemy({
     required this.id,
@@ -44,6 +46,8 @@ class MapEnemy {
     required this.type,
     this.isAlive = true,
     this.lastRespawnTime,
+    required this.currentHealth,
+    required this.maxHealth,
   });
 
   factory MapEnemy.fromJson(Map<String, dynamic> json) => _$MapEnemyFromJson(json);
@@ -57,6 +61,8 @@ class MapEnemy {
     String? type,
     bool? isAlive,
     DateTime? lastRespawnTime,
+    double? currentHealth,
+    double? maxHealth,
   }) {
     return MapEnemy(
       id: id ?? this.id,
@@ -66,6 +72,8 @@ class MapEnemy {
       type: type ?? this.type,
       isAlive: isAlive ?? this.isAlive,
       lastRespawnTime: lastRespawnTime ?? this.lastRespawnTime,
+      currentHealth: currentHealth ?? this.currentHealth,
+      maxHealth: maxHealth ?? this.maxHealth,
     );
   }
 }

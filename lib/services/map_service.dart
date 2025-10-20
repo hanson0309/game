@@ -28,10 +28,29 @@ class MapService extends ChangeNotifier {
   Timer? _enemySmoothMoveTimer;
   Map<String, MapPosition> _enemyTargets = {}; // 存储每个敌人的目标位置
 
+  // 战斗状态管理
+  bool _isInBattle = false;
+  List<MapEnemy> _battleEnemies = [];
+  Timer? _battleTimer;
+  double _escapeRange = 150.0;
+  Function(double)? onPlayerTakeDamage;
+
   MapService(this._battleService);
+
+  // 计算动态攻击距离（根据玩家和敌人大小）
+  double _calculateBattleRange(int playerLevel, int enemyLevel) {
+    // 玩家大小：80 + (等级 × 8)，最大200
+    final playerSize = (80 + (playerLevel * 8)).clamp(80, 200);
+    // 敌人大小：60 + (等级 × 5)，最大120  
+    final enemySize = (60 + (enemyLevel * 5)).clamp(60, 120);
+    // 攻击距离 = 两者大小的一半之和 + 基础距离
+    return (playerSize + enemySize) / 2 + 20;
+  }
 
   MapState? get currentMapState => _currentMapState;
   bool get isAutoExploring => _isAutoExploring;
+  bool get isInBattle => _isInBattle;
+  List<MapEnemy> get battleEnemies => _battleEnemies;
 
   // 进入地图区域
   void enterArea(String areaId, {MapPosition? startPosition}) {
@@ -83,7 +102,7 @@ class MapService extends ChangeNotifier {
   }
 
   // 移动玩家位置
-  void movePlayer(MapPosition newPosition, {bool isManual = false}) {
+  void movePlayer(MapPosition newPosition, {bool isManual = false, int playerLevel = 1}) {
     if (_currentMapState == null) return;
 
     final area = _getCurrentArea();
@@ -107,7 +126,7 @@ class MapService extends ChangeNotifier {
     );
 
     // 检查是否触发战斗
-    _checkForBattleTrigger(area);
+    _checkForBattleTrigger(area, playerLevel: playerLevel);
 
     notifyListeners();
   }
@@ -180,25 +199,85 @@ class MapService extends ChangeNotifier {
 
 
   // 检查战斗触发
-  void _checkForBattleTrigger(MapArea area) {
+  void _checkForBattleTrigger(MapArea area, {int playerLevel = 1}) {
     if (_currentMapState == null) return;
+
+    // 如果已经在战斗中，检查逃跑条件
+    if (_isInBattle) {
+      _checkBattleEnd();
+      return;
+    }
 
     final nearbyEnemies = _currentMapState!.enemies.where((enemy) {
       if (!enemy.isAlive) return false;
       final distance = _currentMapState!.playerPosition.distanceTo(enemy.position);
-      return distance <= area.enemyDetectionRange;
+      final battleRange = _calculateBattleRange(playerLevel, enemy.level);
+      return distance <= battleRange;
     }).toList();
 
     if (nearbyEnemies.isNotEmpty) {
-      // 触发战斗
-      final enemyIds = nearbyEnemies.map((e) => e.enemyId).toList();
-      
-      // 将触发战斗的敌人标记为死亡
+      // 开始战斗
+      _startBattle(nearbyEnemies);
+    }
+  }
+
+  // 开始战斗
+  void _startBattle(List<MapEnemy> enemies) {
+    _isInBattle = true;
+    _battleEnemies = enemies;
+    
+    // 停止自动探索
+    stopAutoExplore();
+    
+    // 开始战斗定时器
+    _battleTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      _processBattleTurn();
+    });
+    
+    notifyListeners();
+    debugPrint('⚔️ 开始战斗，敌人数量: ${enemies.length}');
+  }
+
+  // 检查战斗结束条件
+  void _checkBattleEnd() {
+    if (!_isInBattle || _currentMapState == null) return;
+
+    // 检查所有战斗敌人是否死亡
+    final aliveEnemies = _battleEnemies.where((e) => e.currentHealth > 0).toList();
+    
+    if (aliveEnemies.isEmpty) {
+      // 胜利
+      _endBattle(true);
+      return;
+    }
+
+    // 检查逃跑条件 - 玩家距离所有敌人都超过逃跑范围
+    final playerPos = _currentMapState!.playerPosition;
+    final canEscape = _battleEnemies.every((enemy) {
+      final distance = playerPos.distanceTo(enemy.position);
+      return distance > _escapeRange;
+    });
+
+    if (canEscape) {
+      // 逃跑成功
+      _endBattle(false);
+    }
+  }
+
+  // 结束战斗
+  void _endBattle(bool victory) {
+    _isInBattle = false;
+    _battleTimer?.cancel();
+    _battleTimer = null;
+    
+    if (victory) {
+      // 将战斗敌人标记为死亡
       final updatedEnemies = _currentMapState!.enemies.map((enemy) {
-        if (nearbyEnemies.any((ne) => ne.id == enemy.id)) {
+        if (_battleEnemies.any((be) => be.id == enemy.id)) {
           return enemy.copyWith(
             isAlive: false,
             lastRespawnTime: DateTime.now(),
+            currentHealth: 0,
           );
         }
         return enemy;
@@ -208,11 +287,86 @@ class MapService extends ChangeNotifier {
         enemies: updatedEnemies,
         lastUpdate: DateTime.now(),
       );
-
-      // 触发战斗回调
-      onAutoBattleTriggered?.call(enemyIds);
       
-      debugPrint('⚔️ 触发战斗，敌人数量: ${nearbyEnemies.length}');
+      debugPrint('🎉 战斗胜利！');
+    } else {
+      debugPrint('🏃 逃跑成功！');
+    }
+    
+    _battleEnemies.clear();
+    notifyListeners();
+  }
+
+  // 处理战斗回合
+  void _processBattleTurn() {
+    if (!_isInBattle || _currentMapState == null) return;
+
+    // 玩家攻击
+    _playerAttack();
+    
+    // 敌人攻击
+    _enemiesAttackPlayer();
+    
+    // 检查战斗结束
+    _checkBattleEnd();
+  }
+
+  // 玩家攻击
+  void _playerAttack() {
+    if (_battleEnemies.isEmpty) return;
+
+    // 找到最近的活着的敌人
+    final playerPos = _currentMapState!.playerPosition;
+    MapEnemy? closestEnemy;
+    double closestDistance = double.infinity;
+
+    for (final enemy in _battleEnemies) {
+      if (enemy.currentHealth <= 0) continue;
+      final distance = playerPos.distanceTo(enemy.position);
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestEnemy = enemy;
+      }
+    }
+
+    if (closestEnemy != null) {
+      // 造成伤害 10-20
+      final damage = 10.0 + _random.nextDouble() * 10.0;
+      final newHealth = (closestEnemy.currentHealth - damage).clamp(0.0, closestEnemy.maxHealth);
+      
+      // 更新敌人血量
+      final enemyIndex = _battleEnemies.indexWhere((e) => e.id == closestEnemy!.id);
+      if (enemyIndex != -1) {
+        _battleEnemies[enemyIndex] = closestEnemy.copyWith(currentHealth: newHealth);
+      }
+      
+      // 同时更新地图状态中的敌人
+      final updatedEnemies = _currentMapState!.enemies.map((enemy) {
+        if (enemy.id == closestEnemy!.id) {
+          return enemy.copyWith(currentHealth: newHealth);
+        }
+        return enemy;
+      }).toList();
+
+      _currentMapState = _currentMapState!.copyWith(
+        enemies: updatedEnemies,
+        lastUpdate: DateTime.now(),
+      );
+      
+      debugPrint('⚔️ 玩家攻击 ${closestEnemy.type}，造成 ${damage.toStringAsFixed(1)} 伤害');
+    }
+  }
+
+  // 敌人攻击玩家
+  void _enemiesAttackPlayer() {
+    for (final enemy in _battleEnemies) {
+      if (enemy.currentHealth <= 0) continue;
+      
+      // 敌人造成伤害 5-15
+      final damage = 5.0 + _random.nextDouble() * 10.0;
+      onPlayerTakeDamage?.call(damage);
+      
+      debugPrint('💥 ${enemy.type} 攻击玩家，造成 ${damage.toStringAsFixed(1)} 伤害');
     }
   }
 
@@ -257,6 +411,9 @@ class MapService extends ChangeNotifier {
         ? battleEnemies[_random.nextInt(battleEnemies.length)]
         : null;
 
+    // 根据等级计算血量：基础50 + 等级*20
+    final maxHealth = 50.0 + level * 20.0;
+    
     return MapEnemy(
       id: 'map_enemy_${area.id}_$index',
       enemyId: battleEnemy?.id ?? 'default_enemy',
@@ -264,6 +421,8 @@ class MapService extends ChangeNotifier {
       level: level,
       type: enemyType,
       isAlive: true,
+      currentHealth: maxHealth,
+      maxHealth: maxHealth,
     );
   }
 
@@ -324,6 +483,7 @@ class MapService extends ChangeNotifier {
           isAlive: true,
           position: newPosition,
           lastRespawnTime: null,
+          currentHealth: enemy.maxHealth, // 复活时恢复满血
         );
       }
       return enemy;
@@ -512,14 +672,18 @@ class MapService extends ChangeNotifier {
     _autoExploreTimer?.cancel();
     _enemyMoveTimer?.cancel();
     _enemySmoothMoveTimer?.cancel();
+    _battleTimer?.cancel();
     _stopSmoothMove();
     _enemySpawnTimer = null;
     _enemyRespawnTimer = null;
     _autoExploreTimer = null;
     _enemyMoveTimer = null;
     _enemySmoothMoveTimer = null;
+    _battleTimer = null;
     _enemyTargets.clear();
     _isAutoExploring = false;
+    _isInBattle = false;
+    _battleEnemies.clear();
   }
 
   @override

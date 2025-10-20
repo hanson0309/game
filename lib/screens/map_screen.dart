@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/map_area.dart';
 import '../services/map_service.dart';
+import '../providers/game_provider.dart';
 import '../widgets/swipe_back_wrapper.dart';
-import 'battle_screen.dart';
 
 class MapScreen extends StatefulWidget {
   const MapScreen({super.key});
@@ -46,10 +46,11 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
       CurvedAnimation(parent: _playerAnimationController, curve: Curves.easeInOut),
     );
 
-    // 设置自动战斗触发回调
+    // 设置玩家受伤回调
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final mapService = Provider.of<MapService>(context, listen: false);
-      mapService.onAutoBattleTriggered = _onAutoBattleTriggered;
+      final gameProvider = Provider.of<GameProvider>(context, listen: false);
+      mapService.onPlayerTakeDamage = gameProvider.playerTakeDamage;
       
       // 自动进入默认地图区域（新手森林）
       if (mapService.currentMapState == null) {
@@ -88,59 +89,6 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
     super.dispose();
   }
 
-  // 自动战斗触发回调
-  void _onAutoBattleTriggered(List<String> enemyIds) {
-    if (!mounted) return;
-    
-    // 停止自动探索
-    final mapService = Provider.of<MapService>(context, listen: false);
-    mapService.stopAutoExplore();
-    
-    // 启动战斗
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (context) => BattleScreen(enemyIds: enemyIds),
-      ),
-    ).then((_) {
-      // 战斗结束后可以选择重新开始自动探索
-      if (mounted) {
-        _showAutoExploreDialog();
-      }
-    });
-  }
-
-  // 显示自动探索对话框
-  void _showAutoExploreDialog() {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: const Color(0xFF1a1a1a),
-        title: const Text('继续探索？', style: TextStyle(color: Colors.white)),
-        content: const Text(
-          '是否继续自动探索寻找敌人？',
-          style: TextStyle(color: Colors.grey),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text('手动探索', style: TextStyle(color: Colors.grey)),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              Navigator.of(context).pop();
-              final mapService = Provider.of<MapService>(context, listen: false);
-              mapService.startAutoExplore();
-            },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.green,
-              foregroundColor: Colors.white,
-            ),
-            child: const Text('继续自动探索'),
-          ),
-        ],
-      ),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -336,11 +284,10 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
           child: Container(
             width: mapWidth,
             height: mapHeight,
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: _getAreaGradientColors(area.id),
+            decoration: const BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage('assets/images/map/map.jpeg'),
+                fit: BoxFit.cover,
               ),
             ),
             child: Stack(
@@ -423,38 +370,84 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
     final x = (position.x / area.width) * mapWidth;
     final y = (position.y / area.height) * mapHeight;
 
-    return Positioned(
-      left: x - 25,
-      top: y - 25,
-      child: AnimatedBuilder(
-        animation: _playerPulseAnimation,
-        builder: (context, child) {
-          return Transform.scale(
-            scale: _playerPulseAnimation.value,
-            child: Container(
-              width: 50,
-              height: 50,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: Colors.blue,
-                border: Border.all(color: Colors.white, width: 3),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.blue.withOpacity(0.5),
-                    blurRadius: 15,
-                    spreadRadius: 3,
-                  ),
-                ],
-              ),
-              child: const Icon(
-                Icons.person,
-                color: Colors.white,
-                size: 32,
-              ),
-            ),
-          );
-        },
-      ),
+    return Consumer<GameProvider>(
+      builder: (context, gameProvider, child) {
+        final player = gameProvider.player;
+        final healthPercent = player != null ? player.currentHealth / player.actualMaxHealth : 1.0;
+        
+        // 根据玩家等级计算大小（基础80，每级增加8，最大200）
+        final playerLevel = player?.level ?? 1;
+        final levelSizeMultiplier = (playerLevel * 8).clamp(0, 120);
+        final playerContainerSize = (80 + levelSizeMultiplier).toDouble();
+        final playerBloodBarWidth = playerContainerSize;
+        final playerIconSize = (playerContainerSize * 0.7).toDouble(); // 图标大小为容器的70%
+        final playerOffsetX = playerContainerSize / 2;
+        final playerOffsetY = playerContainerSize + 20; // 血条高度预留
+        
+        return Positioned(
+          left: x - playerOffsetX,
+          top: y - playerOffsetY, // 向上移动以留出血条空间
+          child: AnimatedBuilder(
+            animation: _playerPulseAnimation,
+            builder: (context, child) {
+              // 获取当前地图缩放比例
+              final currentScale = _transformationController.value.getMaxScaleOnAxis();
+              // 计算补偿后的缩放值，让图标保持固定大小
+              final compensatedScale = _playerPulseAnimation.value / currentScale;
+              
+              return Transform.scale(
+                scale: compensatedScale,
+                child: Column(
+                  children: [
+                    // 血条
+                    Container(
+                      width: playerBloodBarWidth,
+                      height: 20,
+                      decoration: BoxDecoration(
+                        color: Colors.black.withOpacity(0.3),
+                        borderRadius: BorderRadius.circular(3),
+                      ),
+                      child: FractionallySizedBox(
+                        alignment: Alignment.centerLeft,
+                        widthFactor: healthPercent,
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: Colors.green,
+                            borderRadius: BorderRadius.circular(3),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    // 玩家图标
+                    Container(
+                      width: playerContainerSize,
+                      height: playerContainerSize,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: Colors.blue,
+                        border: Border.all(color: Colors.white, width: 3),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.blue.withOpacity(0.5),
+                            blurRadius: 15,
+                            spreadRadius: 3,
+                          ),
+                        ],
+                      ),
+                      child: Icon(
+                        Icons.person,
+                        color: Colors.white,
+                        size: playerIconSize,
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
+        );
+      },
     );
   }
 
@@ -462,35 +455,76 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
   Widget _buildEnemyMarker(MapEnemy enemy, MapArea area, double mapWidth, double mapHeight) {
     final x = (enemy.position.x / area.width) * mapWidth;
     final y = (enemy.position.y / area.height) * mapHeight;
+    final healthPercent = enemy.maxHealth > 0 ? enemy.currentHealth / enemy.maxHealth : 1.0;
+    
+    // 根据敌人等级计算大小（基础60，每级增加5，最大120）
+    final levelSizeMultiplier = (enemy.level * 5).clamp(0, 60);
+    final containerSize = (60 + levelSizeMultiplier).toDouble();
+    final bloodBarWidth = containerSize;
+    final iconSize = (containerSize * 0.67).toDouble(); // 图标大小为容器的2/3
+    final offsetX = containerSize / 2;
+    final offsetY = containerSize + 10; // 血条高度预留
 
     return Positioned(
-      left: x - 20,
-      top: y - 20,
+      left: x - offsetX,
+      top: y - offsetY, // 向上移动以留出血条空间
       child: AnimatedBuilder(
         animation: _enemyAnimationController,
         builder: (context, child) {
+          // 获取当前地图缩放比例
+          final currentScale = _transformationController.value.getMaxScaleOnAxis();
+          // 计算基础缩放值
+          final baseScale = 0.8 + _enemyAnimationController.value * 0.2;
+          // 计算补偿后的缩放值，让图标保持固定大小
+          final compensatedScale = baseScale / currentScale;
+          
           return Transform.scale(
-            scale: 0.8 + _enemyAnimationController.value * 0.2,
-            child: Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: _getEnemyTypeColor(enemy.type),
-                border: Border.all(color: Colors.white, width: 2),
-                boxShadow: [
-                  BoxShadow(
-                    color: _getEnemyTypeColor(enemy.type).withOpacity(0.4),
-                    blurRadius: 10,
-                    spreadRadius: 2,
+            scale: compensatedScale,
+            child: Column(
+              children: [
+                // 血条
+                Container(
+                  width: bloodBarWidth,
+                  height: 8,
+                  decoration: BoxDecoration(
+                    color: Colors.black.withOpacity(0.3),
+                    borderRadius: BorderRadius.circular(2),
                   ),
-                ],
-              ),
-              child: Icon(
-                _getEnemyTypeIcon(enemy.type),
-                color: Colors.white,
-                size: 24,
-              ),
+                  child: FractionallySizedBox(
+                    alignment: Alignment.centerLeft,
+                    widthFactor: healthPercent,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Colors.red,
+                        borderRadius: BorderRadius.circular(2),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 4),
+                // 敌人图标
+                Container(
+                  width: containerSize,
+                  height: containerSize,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: _getEnemyTypeColor(enemy.type),
+                    border: Border.all(color: Colors.white, width: 2),
+                    boxShadow: [
+                      BoxShadow(
+                        color: _getEnemyTypeColor(enemy.type).withOpacity(0.4),
+                        blurRadius: 10,
+                        spreadRadius: 2,
+                      ),
+                    ],
+                  ),
+                  child: Icon(
+                    _getEnemyTypeIcon(enemy.type),
+                    color: Colors.white,
+                    size: iconSize,
+                  ),
+                ),
+              ],
             ),
           );
         },
@@ -541,7 +575,9 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
     mapService.stopAutoExplore();
     
     // 直接移动玩家（标记为手动控制）
-    mapService.movePlayer(newPosition, isManual: true);
+    final gameProvider = Provider.of<GameProvider>(context, listen: false);
+    final playerLevel = gameProvider.player?.level ?? 1;
+    mapService.movePlayer(newPosition, isManual: true, playerLevel: playerLevel);
     
     // 重新启动自动恢复定时器
     _startAutoResumeTimer(mapService);
@@ -560,7 +596,9 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
     
     // 停止自动探索，手动控制
     mapService.stopAutoExplore();
-    mapService.movePlayer(newPosition, isManual: true);
+    final gameProvider = Provider.of<GameProvider>(context, listen: false);
+    final playerLevel = gameProvider.player?.level ?? 1;
+    mapService.movePlayer(newPosition, isManual: true, playerLevel: playerLevel);
     
     // 启动自动恢复定时器
     _startAutoResumeTimer(mapService);
@@ -593,18 +631,6 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
     }
   }
 
-  List<Color> _getAreaGradientColors(String areaId) {
-    switch (areaId) {
-      case 'newbie_forest':
-        return [const Color(0xFF1B5E20), const Color(0xFF2E7D32), const Color(0xFF4CAF50)];
-      case 'dark_valley':
-        return [const Color(0xFF4A148C), const Color(0xFF6A1B9A), const Color(0xFF8E24AA)];
-      case 'ancient_ruins':
-        return [const Color(0xFFE65100), const Color(0xFFFF9800), const Color(0xFFFFC107)];
-      default:
-        return [Colors.grey.shade800, Colors.grey.shade600, Colors.grey.shade400];
-    }
-  }
 
   Color _getEnemyTypeColor(String type) {
     switch (type) {

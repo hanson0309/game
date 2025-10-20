@@ -24,6 +24,8 @@ MapEnemy _$MapEnemyFromJson(Map<String, dynamic> json) => MapEnemy(
   lastRespawnTime: json['lastRespawnTime'] == null
       ? null
       : DateTime.parse(json['lastRespawnTime'] as String),
+  currentHealth: (json['currentHealth'] as num).toDouble(),
+  maxHealth: (json['maxHealth'] as num).toDouble(),
 );
 
 Map<String, dynamic> _$MapEnemyToJson(MapEnemy instance) => <String, dynamic>{
@@ -34,6 +36,8 @@ Map<String, dynamic> _$MapEnemyToJson(MapEnemy instance) => <String, dynamic>{
   'type': instance.type,
   'isAlive': instance.isAlive,
   'lastRespawnTime': instance.lastRespawnTime?.toIso8601String(),
+  'currentHealth': instance.currentHealth,
+  'maxHealth': instance.maxHealth,
 };
 
 MapArea _$MapAreaFromJson(Map<String, dynamic> json) => MapArea(

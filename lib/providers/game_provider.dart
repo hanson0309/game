@@ -446,6 +446,9 @@ class GameProvider extends ChangeNotifier {
         
         _calculateOfflineRewards();
         
+        // 清理异常装备数据
+        cleanupEquipmentData();
+        
         // 如果之前开启了自动修炼，重新开始
         if (_player!.isAutoTraining) {
           _startAutoTraining();
@@ -495,8 +498,8 @@ class GameProvider extends ChangeNotifier {
   }
 
   // 从商店购买装备
-  void purchaseEquipmentFromShop(String itemName, String description, int itemId) {
-    final equipment = EquipmentItem.fromShopItem(itemName, description, itemId);
+  void purchaseEquipmentFromShop(String itemName, String description, int itemId, Map<String, dynamic>? shopData) {
+    final equipment = EquipmentItem.fromShopData(itemName, description, itemId, shopData);
     addEquipmentToInventory(equipment);
     debugPrint('🎒 装备已添加到背包: ${equipment.name}, 攻击+${equipment.attackBonus}, 防御+${equipment.defenseBonus}');
     debugPrint('🎒 当前背包装备数量: ${_globalInventory.length}');
@@ -575,16 +578,44 @@ class GameProvider extends ChangeNotifier {
 
   // 计算装备攻击加成
   double get equipmentAttackBonus {
-    return _equippedItems
+    final bonus = _equippedItems
         .where((item) => item != null)
         .fold(0.0, (sum, item) => sum + item!.attackBonus);
+    
+    // 添加调试日志
+    if (bonus > 1000) {
+      debugPrint('⚠️ 装备攻击加成异常: $bonus');
+      for (int i = 0; i < _equippedItems.length; i++) {
+        final item = _equippedItems[i];
+        if (item != null) {
+          debugPrint('  槽位$i: ${item.name} - 攻击加成: ${item.attackBonus}');
+        }
+      }
+    }
+    
+    // 限制装备加成范围，防止异常值
+    return bonus.clamp(0, 10000);
   }
 
   // 计算装备防御加成
   double get equipmentDefenseBonus {
-    return _equippedItems
+    final bonus = _equippedItems
         .where((item) => item != null)
         .fold(0.0, (sum, item) => sum + item!.defenseBonus);
+    
+    // 添加调试日志
+    if (bonus > 1000) {
+      debugPrint('⚠️ 装备防御加成异常: $bonus');
+      for (int i = 0; i < _equippedItems.length; i++) {
+        final item = _equippedItems[i];
+        if (item != null) {
+          debugPrint('  槽位$i: ${item.name} - 防御加成: ${item.defenseBonus}');
+        }
+      }
+    }
+    
+    // 限制装备加成范围，防止异常值
+    return bonus.clamp(0, 10000);
   }
 
   // 计算装备生命加成
@@ -603,6 +634,59 @@ class GameProvider extends ChangeNotifier {
         .fold(0.0, (sum, item) => sum + item!.manaBonus);
     // 限制装备加成范围，防止异常值
     return bonus.clamp(0, 50000);
+  }
+
+  // 玩家受伤处理
+  void playerTakeDamage(double damage) {
+    if (_player == null) return;
+    
+    final actualDamage = damage.clamp(1.0, damage);
+    _player!.currentHealth = (_player!.currentHealth - actualDamage)
+        .clamp(0.0, _player!.actualMaxHealth + equipmentHealthBonus);
+    
+    debugPrint('💔 玩家受到 ${actualDamage.toStringAsFixed(1)} 点伤害，剩余血量: ${_player!.currentHealth.toStringAsFixed(1)}');
+    
+    // 检查死亡
+    if (_player!.currentHealth <= 0) {
+      debugPrint('💀 玩家死亡！');
+      // 这里可以添加死亡处理逻辑
+    }
+    
+    notifyListeners();
+  }
+
+  // 清理异常装备数据
+  void cleanupEquipmentData() {
+    bool hasChanges = false;
+    
+    // 清理装备栏中的异常数据
+    for (int i = 0; i < _equippedItems.length; i++) {
+      final item = _equippedItems[i];
+      if (item != null) {
+        if (item.attackBonus > 10000 || item.defenseBonus > 10000 || 
+            item.healthBonus > 100000 || item.manaBonus > 100000) {
+          debugPrint('🧹 清理异常装备: ${item.name} - 攻击:${item.attackBonus}, 防御:${item.defenseBonus}');
+          _equippedItems[i] = null;
+          hasChanges = true;
+        }
+      }
+    }
+    
+    // 清理背包中的异常数据
+    _globalInventory.removeWhere((item) {
+      if (item.attackBonus > 10000 || item.defenseBonus > 10000 || 
+          item.healthBonus > 100000 || item.manaBonus > 100000) {
+        debugPrint('🧹 清理异常装备: ${item.name} - 攻击:${item.attackBonus}, 防御:${item.defenseBonus}');
+        return true;
+      }
+      return false;
+    });
+    
+    if (hasChanges) {
+      _saveGameData();
+      notifyListeners();
+      debugPrint('🧹 装备数据清理完成');
+    }
   }
 
   // 安全的notifyListeners包装方法

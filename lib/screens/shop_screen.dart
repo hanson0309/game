@@ -538,6 +538,26 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
     }
   }
 
+  // 将商店ID映射为合理的装备ID
+  int _getEquipmentIdFromShopId(String shopId) {
+    // 创建一个固定的ID映射，避免使用hashCode
+    final idMap = {
+      'wooden_sword': 1,
+      'iron_sword': 2,
+      'steel_armor': 3,
+      'bronze_ring': 4,
+      'jade_necklace': 5,
+      'cloth_boots': 6,
+      'leather_belt': 7,
+      'cloth_gloves': 8,
+      'cloth_hat': 9,
+      'power_rune': 10,
+      'ruby_gem': 11,
+    };
+    
+    return idMap[shopId] ?? 1; // 默认返回1，避免0或负数
+  }
+
   void _purchaseItem(ShopItem item, ShopService shopService, GameProvider gameProvider) {
     AudioService().playClickSound();
     
@@ -546,9 +566,10 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
     if (result.success) {
       // 如果是装备类物品，添加到全局背包
       if (item.type == ShopItemType.equipment) {
-        // 使用hashCode作为ID，因为商店ID是字符串格式
-        final equipmentId = item.id.hashCode.abs();
-        gameProvider.purchaseEquipmentFromShop(item.name, item.description, equipmentId);
+        // 使用合理的ID映射，避免hashCode产生的巨大数值
+        final equipmentId = _getEquipmentIdFromShopId(item.id);
+        // 传递商店中的实际属性数据
+        gameProvider.purchaseEquipmentFromShop(item.name, item.description, equipmentId, item.itemData);
         debugPrint('🛒 购买装备: ${item.name}, ID: $equipmentId');
       }
       _showPurchaseSuccessDialog(item, result);
