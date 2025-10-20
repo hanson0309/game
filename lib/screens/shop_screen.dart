@@ -263,7 +263,15 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
               const Spacer(),
               ElevatedButton(
                 onPressed: canAfford 
-                    ? () => _purchaseItem(item, shopService, gameProvider)
+                    ? () {
+                        if (item.type == ShopItemType.consumable) {
+                          // 道具类型显示批量购买对话框
+                          _showBatchPurchaseDialog(item, shopService, gameProvider);
+                        } else {
+                          // 装备类型直接购买
+                          _purchaseItem(item, shopService, gameProvider);
+                        }
+                      }
                     : null,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: canAfford 
@@ -571,6 +579,11 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
         // 传递商店中的实际属性数据
         gameProvider.purchaseEquipmentFromShop(item.name, item.description, equipmentId, item.itemData);
         debugPrint('🛒 购买装备: ${item.name}, ID: $equipmentId');
+      } else {
+        // 其他类型的物品（道具）添加到道具背包
+        final quantity = result.itemData?['quantity'] ?? 1;
+        gameProvider.purchaseItemFromShop(item.name, quantity);
+        debugPrint('🛒 购买道具: ${item.name} x$quantity');
       }
       _showPurchaseSuccessDialog(item, result);
     } else {
@@ -651,5 +664,324 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
         ],
       ),
     );
+  }
+
+  // 显示批量购买对话框
+  void _showBatchPurchaseDialog(ShopItem item, ShopService shopService, GameProvider gameProvider) {
+    final price = item.cheapestPrice;
+    if (price == null) return;
+
+    int selectedCount = 1;
+    final maxAffordable = (gameProvider.player!.spiritStones / price.actualPrice).floor();
+    final maxCount = maxAffordable > 10 ? 10 : maxAffordable; // 限制最多一次购买10个
+    
+    if (maxCount <= 0) {
+      _showPurchaseFailDialog('灵石不足');
+      return;
+    }
+    
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return StatefulBuilder(
+          builder: (context, setState) {
+            final totalCost = price.actualPrice * selectedCount;
+            final canAfford = gameProvider.player!.spiritStones >= totalCost;
+            
+            return Dialog(
+              backgroundColor: Colors.transparent,
+              child: Container(
+                width: 320,
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [
+                      Color(0xFF2a2a3a),
+                      Color(0xFF1a1a2a),
+                    ],
+                  ),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(
+                    color: const Color(0xFFe94560).withOpacity(0.3),
+                    width: 2,
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: const Color(0xFFe94560).withOpacity(0.2),
+                      blurRadius: 20,
+                      spreadRadius: 2,
+                    ),
+                  ],
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      // 标题区域
+                      Container(
+                        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 20),
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [const Color(0xFFe94560).withOpacity(0.2), Colors.purple.withOpacity(0.2)],
+                          ),
+                          borderRadius: BorderRadius.circular(15),
+                          border: Border.all(color: const Color(0xFFe94560).withOpacity(0.3)),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            _buildItemTypeIcon(item.type),
+                            const SizedBox(width: 8),
+                            Text(
+                              '购买 ${item.name}',
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 20),
+                      
+                      // 当前灵石显示
+                      Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: Colors.black.withOpacity(0.3),
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(color: Colors.white.withOpacity(0.1)),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const Icon(Icons.diamond, color: Colors.amber, size: 20),
+                            const SizedBox(width: 8),
+                            Text(
+                              '当前灵石: ${gameProvider.player!.spiritStones}',
+                              style: const TextStyle(
+                                color: Colors.white70,
+                                fontSize: 16,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 20),
+                      
+                      // 购买数量选择
+                      Container(
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [
+                              const Color(0xFFe94560).withOpacity(0.1),
+                              Colors.purple.withOpacity(0.1),
+                            ],
+                          ),
+                          borderRadius: BorderRadius.circular(15),
+                          border: Border.all(color: const Color(0xFFe94560).withOpacity(0.2)),
+                        ),
+                        child: Column(
+                          children: [
+                            Text(
+                              '购买数量: $selectedCount',
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            const SizedBox(height: 15),
+                            SliderTheme(
+                              data: SliderTheme.of(context).copyWith(
+                                activeTrackColor: const Color(0xFFe94560),
+                                inactiveTrackColor: Colors.grey.withOpacity(0.3),
+                                thumbColor: const Color(0xFFe94560),
+                                overlayColor: const Color(0xFFe94560).withOpacity(0.2),
+                                thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 12),
+                                trackHeight: 6,
+                              ),
+                              child: Slider(
+                                value: selectedCount.toDouble(),
+                                min: 1,
+                                max: maxCount.toDouble(),
+                                divisions: maxCount > 1 ? maxCount - 1 : null,
+                                onChanged: (double value) {
+                                  setState(() {
+                                    selectedCount = value.round();
+                                  });
+                                },
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 20),
+                      
+                      // 费用预览
+                      Container(
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [
+                              Colors.amber.withOpacity(0.1),
+                              Colors.orange.withOpacity(0.05),
+                            ],
+                          ),
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: Colors.amber.withOpacity(0.3)),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const Icon(
+                              Icons.diamond,
+                              color: Colors.amber,
+                              size: 20,
+                            ),
+                            const SizedBox(width: 8),
+                            Text(
+                              '总费用: $totalCost 灵石',
+                              style: TextStyle(
+                                color: canAfford ? Colors.amber : Colors.red,
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 24),
+                      
+                      // 按钮区域
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Container(
+                              height: 50,
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  colors: [Colors.grey.withOpacity(0.3), Colors.grey.withOpacity(0.1)],
+                                ),
+                                borderRadius: BorderRadius.circular(25),
+                                border: Border.all(color: Colors.grey.withOpacity(0.3)),
+                              ),
+                              child: TextButton(
+                                onPressed: () {
+                                  Navigator.of(context).pop();
+                                },
+                                style: TextButton.styleFrom(
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(25),
+                                  ),
+                                ),
+                                child: const Text(
+                                  '取消',
+                                  style: TextStyle(
+                                    color: Colors.white70,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 16),
+                          Expanded(
+                            child: Container(
+                              height: 50,
+                              decoration: BoxDecoration(
+                                gradient: canAfford 
+                                    ? const LinearGradient(colors: [Color(0xFFe94560), Colors.purple])
+                                    : LinearGradient(colors: [Colors.grey, Colors.grey.shade600]),
+                                borderRadius: BorderRadius.circular(25),
+                                boxShadow: canAfford ? [
+                                  BoxShadow(
+                                    color: const Color(0xFFe94560).withOpacity(0.3),
+                                    blurRadius: 10,
+                                    spreadRadius: 1,
+                                  ),
+                                ] : null,
+                              ),
+                              child: ElevatedButton(
+                                onPressed: canAfford ? () {
+                                  Navigator.of(context).pop();
+                                  _purchaseItemWithQuantity(item, shopService, gameProvider, selectedCount);
+                                } : null,
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: Colors.transparent,
+                                  shadowColor: Colors.transparent,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(25),
+                                  ),
+                                ),
+                                child: Text(
+                                  canAfford ? '确定购买' : '灵石不足',
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
+  // 批量购买道具
+  void _purchaseItemWithQuantity(ShopItem item, ShopService shopService, GameProvider gameProvider, int quantity) {
+    AudioService().playClickSound();
+    
+    debugPrint('🛒 开始批量购买: ${item.name} x$quantity');
+    
+    final price = item.cheapestPrice;
+    if (price == null) {
+      _showPurchaseFailDialog('商品价格错误');
+      return;
+    }
+    
+    final totalCost = price.actualPrice * quantity;
+    
+    // 预先检查是否有足够的灵石
+    if (gameProvider.player!.spiritStones < totalCost) {
+      _showPurchaseFailDialog('灵石不足，需要 $totalCost 灵石');
+      return;
+    }
+    
+    // 一次性扣除所有费用
+    gameProvider.player!.spiritStones -= totalCost;
+    debugPrint('🛒 一次性扣除 $totalCost 灵石，剩余: ${gameProvider.player!.spiritStones}');
+    
+    // 直接添加所有道具到背包
+    gameProvider.purchaseItemFromShop(item.name, quantity);
+    
+    // 保存游戏数据
+    gameProvider.saveGameData();
+    
+    // 播放购买音效
+    AudioService().playCoinsSound();
+    
+    _showPurchaseSuccessDialog(item, PurchaseResult(
+      success: true,
+      message: '购买成功！',
+      itemData: {'quantity': quantity},
+    ));
+    
+    debugPrint('🛒 批量购买道具完成: ${item.name} x$quantity');
   }
 }

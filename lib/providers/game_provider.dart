@@ -26,10 +26,14 @@ class GameProvider extends ChangeNotifier {
   // 装备栏数据 - 8个槽位
   List<EquipmentItem?> _equippedItems = List.filled(8, null);
   
+  // 道具背包
+  Map<String, int> _itemInventory = {};
+  
   Player? get player => _player;
   bool get isGameStarted => _player != null;
   List<EquipmentItem> get globalInventory => _globalInventory;
   List<EquipmentItem?> get equippedItems => _equippedItems;
+  Map<String, int> get itemInventory => _itemInventory;
   
   // 设置成就服务
   void setAchievementService(AchievementService achievementService) {
@@ -414,6 +418,10 @@ class GameProvider extends ChangeNotifier {
     // 保存装备栏数据
     final equippedJson = jsonEncode(_equippedItems.map((e) => e?.toJson()).toList());
     await prefs.setString('equipped_data', equippedJson);
+    
+    // 保存道具背包数据
+    final itemsJson = jsonEncode(_itemInventory);
+    await prefs.setString('items_data', itemsJson);
   }
 
   // 加载游戏数据
@@ -442,6 +450,15 @@ class GameProvider extends ChangeNotifier {
           _equippedItems = equippedList.map((e) => e != null ? EquipmentItem.fromJson(e) : null).toList();
         } else {
           _equippedItems = List.filled(8, null);
+        }
+        
+        // 加载道具背包数据
+        final itemsJson = prefs.getString('items_data');
+        if (itemsJson != null) {
+          final itemsData = jsonDecode(itemsJson) as Map<String, dynamic>;
+          _itemInventory = itemsData.map((key, value) => MapEntry(key, value as int));
+        } else {
+          _itemInventory = {};
         }
         
         _calculateOfflineRewards();
@@ -507,9 +524,87 @@ class GameProvider extends ChangeNotifier {
     // 更新成就和任务进度
     if (_player != null) {
       _achievementService?.checkAndUpdateAchievements(_player!);
-      // 可以添加购买装备相关的任务进度更新
-      // _taskService?.addTaskProgress('equipment_purchase', 1);
+      _taskService?.updateTaskProgress('equipment_purchased', _globalInventory.length);
     }
+    
+    notifyListeners();
+  }
+
+  // 从商店购买道具
+  void purchaseItemFromShop(String itemName, int quantity) {
+    final oldCount = _itemInventory[itemName] ?? 0;
+    addItemToInventory(itemName, quantity);
+    final newCount = _itemInventory[itemName] ?? 0;
+    debugPrint('🎒 道具购买: $itemName 数量从 $oldCount 增加到 $newCount (添加了 $quantity 个)');
+    debugPrint('🎒 当前道具背包: $_itemInventory');
+    
+    notifyListeners();
+  }
+
+  // 添加道具到背包
+  void addItemToInventory(String itemName, int quantity) {
+    final oldCount = _itemInventory[itemName] ?? 0;
+    _itemInventory[itemName] = oldCount + quantity;
+    final newCount = _itemInventory[itemName] ?? 0;
+    debugPrint('🎒 addItemToInventory: $itemName 从 $oldCount 增加 $quantity 到 $newCount');
+    _saveGameData();
+    debugPrint('🎒 数据已保存，当前背包: $_itemInventory');
+  }
+
+  // 使用道具
+  bool useItem(String itemName) {
+    if ((_itemInventory[itemName] ?? 0) <= 0) {
+      return false;
+    }
+
+    if (_player == null) return false;
+
+    bool used = false;
+    switch (itemName) {
+      case '疗伤丹':
+        final healAmount = 100.0;
+        final oldHealth = _player!.currentHealth;
+        _player!.currentHealth = (_player!.currentHealth + healAmount).clamp(0.0, _player!.actualMaxHealth + equipmentHealthBonus);
+        debugPrint('💊 使用疗伤丹: ${oldHealth.toInt()} -> ${_player!.currentHealth.toInt()}');
+        used = true;
+        break;
+      case '回灵丹':
+        final manaAmount = 80.0;
+        final oldMana = _player!.currentMana;
+        _player!.currentMana = (_player!.currentMana + manaAmount).clamp(0.0, _player!.actualMaxMana + equipmentManaBonus);
+        debugPrint('💊 使用回灵丹: ${oldMana.toInt()} -> ${_player!.currentMana.toInt()}');
+        used = true;
+        break;
+      case '经验丹':
+        final expAmount = 50;
+        _player!.currentExp += expAmount;
+        _player!.totalExp += expAmount;
+        debugPrint('💊 使用经验丹: +$expAmount 经验');
+        // 检查升级
+        while (_player!.currentExp >= _player!.expToNextLevel) {
+          _player!.currentExp -= _player!.expToNextLevel;
+          _player!.levelUp();
+          debugPrint('🎉 升级到 ${_player!.level} 级！');
+        }
+        used = true;
+        break;
+    }
+
+    if (used) {
+      _itemInventory[itemName] = _itemInventory[itemName]! - 1;
+      if (_itemInventory[itemName]! <= 0) {
+        _itemInventory.remove(itemName);
+      }
+      _saveGameData();
+      notifyListeners();
+    }
+
+    return used;
+  }
+
+  // 获取道具数量
+  int getItemCount(String itemName) {
+    return _itemInventory[itemName] ?? 0;
   }
 
   // 装备物品到指定槽位
