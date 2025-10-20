@@ -93,21 +93,6 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return SwipeBackScaffold(
-      appBar: AppBar(
-        title: Consumer<MapService>(
-          builder: (context, mapService, child) {
-            if (mapService.currentMapState == null) {
-              return const Text('地图探索');
-            }
-            final area = MapArea.predefinedAreas.firstWhere(
-              (a) => a.id == mapService.currentMapState!.currentAreaId
-            );
-            return Text(area.name);
-          },
-        ),
-        backgroundColor: const Color(0xFF2E7D32),
-        foregroundColor: Colors.white,
-      ),
       body: Consumer<MapService>(
         builder: (context, mapService, child) {
           if (_showAreaSelection || mapService.currentMapState == null) {
@@ -319,6 +304,20 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
                   ),
                 ),
               ],
+            ),
+          ),
+        ),
+        
+        // 返回按钮
+        Positioned(
+          left: 20,
+          top: 50,
+          child: IconButton(
+            onPressed: () => Navigator.of(context).pop(),
+            icon: const Icon(
+              Icons.arrow_back,
+              color: Colors.black,
+              size: 28,
             ),
           ),
         ),
