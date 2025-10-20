@@ -86,6 +86,7 @@ flutter:
     - assets/images/enemies/
     - assets/images/effects/
     - assets/images/backgrounds/
+    - assets/images/map/
     - assets/audio/
     - assets/audio/sfx/
     - assets/audio/music/
