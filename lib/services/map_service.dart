@@ -21,7 +21,7 @@ class MapService extends ChangeNotifier {
   bool _isManualControl = false; // 手动控制标志
   Timer? _smoothMoveTimer;
   MapPosition? _targetPosition;
-  double _moveSpeed = 1.8; // 每次移动的像素数
+  double _moveSpeed = 4.0; // 每次移动的像素数
 
   // 敌人移动相关
   Timer? _enemyMoveTimer;
@@ -32,19 +32,66 @@ class MapService extends ChangeNotifier {
   bool _isInBattle = false;
   List<MapEnemy> _battleEnemies = [];
   Timer? _battleTimer;
-  double _escapeRange = 150.0;
+  double _escapeRange = 300.0;
   Function(double)? onPlayerTakeDamage;
+  Function()? onPlayerAttack;
+  Function(String)? onEnemyAttack;
+  Function(String, int)? onMaterialDrop;
+  
+  // 屏幕信息，用于自适应攻击距离
+  double _screenWidth = 0;
+  double _screenHeight = 0;
+  double _devicePixelRatio = 1.0;
 
   MapService(this._battleService);
 
-  // 计算动态攻击距离（根据玩家和敌人大小）
+  // 设置屏幕信息，用于自适应攻击距离计算
+  void setScreenInfo(double width, double height, double pixelRatio) {
+    _screenWidth = width;
+    _screenHeight = height;
+    _devicePixelRatio = pixelRatio;
+  }
+
+  // 根据屏幕尺寸动态调整攻击距离，确保手机和网页体验一致
   double _calculateBattleRange(int playerLevel, int enemyLevel) {
-    // 玩家大小：80 + (等级 × 8)，最大200
-    final playerSize = (80 + (playerLevel * 8)).clamp(80, 200);
-    // 敌人大小：60 + (等级 × 5)，最大120  
-    final enemySize = (60 + (enemyLevel * 5)).clamp(60, 120);
-    // 攻击距离 = 两者大小的一半之和 + 基础距离
-    return (playerSize + enemySize) / 2 + 20;
+    // 获取屏幕信息来动态调整攻击距离
+    // 这样可以确保在不同设备上的视觉体验一致
+    return _getAdaptiveBattleRange();
+  }
+  
+  // 根据设备类型和屏幕尺寸计算自适应攻击距离
+  double _getAdaptiveBattleRange() {
+    // 如果屏幕信息未设置，使用默认值
+    if (_screenWidth == 0 || _screenHeight == 0) {
+      return 280.0;
+    }
+    
+    // 计算屏幕对角线长度（逻辑像素）
+    double screenDiagonal = sqrt(_screenWidth * _screenWidth + _screenHeight * _screenHeight);
+    
+    // 根据屏幕大小调整攻击距离
+    // 手机屏幕（对角线 < 800）：较小的攻击距离
+    // 平板屏幕（对角线 800-1200）：中等攻击距离  
+    // 网页/大屏（对角线 > 1200）：较大的攻击距离
+    
+    double adaptiveRange;
+    if (screenDiagonal < 800) {
+      // 手机屏幕：使用较小的攻击距离
+      adaptiveRange = 200.0;
+    } else if (screenDiagonal < 1200) {
+      // 平板屏幕：使用中等攻击距离
+      adaptiveRange = 280.0;
+    } else {
+      // 大屏幕/网页：使用较大的攻击距离
+      adaptiveRange = 360.0;
+    }
+    
+    // 根据设备像素比进一步微调
+    // 高密度屏幕可能需要稍微调整
+    double pixelRatioFactor = 1.0 + (_devicePixelRatio - 2.0) * 0.1;
+    adaptiveRange *= pixelRatioFactor.clamp(0.8, 1.2);
+    
+    return adaptiveRange;
   }
 
   MapState? get currentMapState => _currentMapState;
@@ -158,6 +205,9 @@ class MapService extends ChangeNotifier {
   // 执行自动探索步骤
   void _performAutoExploreStep() {
     if (_currentMapState == null || _isSmoothMoving) return;
+    
+    // 战斗时停止自动探索
+    if (_isInBattle) return;
 
     final area = _getCurrentArea();
     if (area == null) return;
@@ -288,13 +338,49 @@ class MapService extends ChangeNotifier {
         lastUpdate: DateTime.now(),
       );
       
+      // 战斗胜利后掉落材料
+      _dropMaterials();
+      
       debugPrint('🎉 战斗胜利！');
     } else {
       debugPrint('🏃 逃跑成功！');
     }
     
     _battleEnemies.clear();
+    
+    // 战斗结束后重新启动自动探索
+    if (!_isAutoExploring) {
+      startAutoExplore();
+    }
+    
     notifyListeners();
+  }
+
+  // 战斗胜利后掉落材料
+  void _dropMaterials() {
+    // 定义所有可能掉落的材料
+    final materials = [
+      // 丹药制作材料
+      '灵草', '血莲', '蓝晶', 
+      // 武器制作材料  
+      '铁矿', '钢材', '魔晶'
+    ];
+    
+    // 每个敌人都有机会掉落材料
+    for (int i = 0; i < _battleEnemies.length; i++) {
+      // 30%概率掉落材料
+      if (_random.nextDouble() < 0.3) {
+        // 随机选择一种材料
+        final materialName = materials[_random.nextInt(materials.length)];
+        // 随机掉落1-3个
+        final quantity = 1 + _random.nextInt(3);
+        
+        // 通过回调通知GameProvider添加到背包
+        onMaterialDrop?.call(materialName, quantity);
+        
+        debugPrint('💎 掉落材料: $materialName x$quantity');
+      }
+    }
   }
 
   // 处理战斗回合
@@ -330,6 +416,9 @@ class MapService extends ChangeNotifier {
     }
 
     if (closestEnemy != null) {
+      // 触发玩家攻击动画
+      onPlayerAttack?.call();
+      
       // 造成伤害 10-20
       final damage = 10.0 + _random.nextDouble() * 10.0;
       final newHealth = (closestEnemy.currentHealth - damage).clamp(0.0, closestEnemy.maxHealth);
@@ -361,6 +450,9 @@ class MapService extends ChangeNotifier {
   void _enemiesAttackPlayer() {
     for (final enemy in _battleEnemies) {
       if (enemy.currentHealth <= 0) continue;
+      
+      // 触发敌人攻击动画
+      onEnemyAttack?.call(enemy.id);
       
       // 敌人造成伤害 5-15
       final damage = 5.0 + _random.nextDouble() * 10.0;
@@ -549,6 +641,9 @@ class MapService extends ChangeNotifier {
   // 执行敌人平滑移动
   void _performEnemySmoothMove() {
     if (_currentMapState == null || _enemyTargets.isEmpty) return;
+    
+    // 战斗时停止敌人移动
+    if (_isInBattle) return;
 
     bool hasMovement = false;
     final updatedEnemies = _currentMapState!.enemies.map((enemy) {
@@ -610,7 +705,7 @@ class MapService extends ChangeNotifier {
     _targetPosition = target;
     _isSmoothMoving = true;
     
-    _smoothMoveTimer = Timer.periodic(const Duration(milliseconds: 50), (timer) {
+    _smoothMoveTimer = Timer.periodic(const Duration(milliseconds: 40), (timer) {
       _performSmoothMoveStep();
     });
   }
@@ -618,6 +713,12 @@ class MapService extends ChangeNotifier {
   // 执行平滑移动步骤
   void _performSmoothMoveStep() {
     if (_currentMapState == null || _targetPosition == null) {
+      _stopSmoothMove();
+      return;
+    }
+    
+    // 战斗时停止平滑移动
+    if (_isInBattle) {
       _stopSmoothMove();
       return;
     }

@@ -19,9 +19,18 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
   late Animation<double> _playerPulseAnimation;
   late TransformationController _transformationController;
   
+  // 战斗动画控制器
+  late AnimationController _battleAnimationController;
+  late Animation<double> _playerAttackAnimation;
+  late Animation<double> _enemyAttackAnimation;
+  
   bool _showAreaSelection = false; // 默认直接进入地图，不显示选择界面
   Timer? _autoResumeTimer; // 自动恢复巡逻定时器
   bool _hasInitialCentered = false; // 是否已经初始居中
+  
+  // 战斗动画状态
+  bool _isPlayerAttacking = false;
+  Map<String, bool> _attackingEnemies = {}; // 记录哪些敌人正在攻击
   
   // 地图尺寸倍数（比屏幕大多少倍）
   static const double _mapSizeMultiplier = 3.0;
@@ -45,12 +54,38 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
     _playerPulseAnimation = Tween<double>(begin: 0.8, end: 1.2).animate(
       CurvedAnimation(parent: _playerAnimationController, curve: Curves.easeInOut),
     );
+    
+    // 初始化战斗动画控制器
+    _battleAnimationController = AnimationController(
+      duration: const Duration(milliseconds: 300),
+      vsync: this,
+    );
+    
+    _playerAttackAnimation = Tween<double>(begin: 1.0, end: 1.3).animate(
+      CurvedAnimation(parent: _battleAnimationController, curve: Curves.elasticOut),
+    );
+    
+    _enemyAttackAnimation = Tween<double>(begin: 1.0, end: 1.2).animate(
+      CurvedAnimation(parent: _battleAnimationController, curve: Curves.easeOut),
+    );
 
     // 设置玩家受伤回调
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final mapService = Provider.of<MapService>(context, listen: false);
       final gameProvider = Provider.of<GameProvider>(context, listen: false);
       mapService.onPlayerTakeDamage = gameProvider.playerTakeDamage;
+      
+      // 设置战斗动画回调
+      mapService.onPlayerAttack = _triggerPlayerAttackAnimation;
+      mapService.onEnemyAttack = _triggerEnemyAttackAnimation;
+      
+      // 设置材料掉落回调
+      mapService.onMaterialDrop = gameProvider.addItemToInventory;
+      
+      // 设置屏幕信息用于自适应攻击距离
+      final screenSize = MediaQuery.of(context).size;
+      final devicePixelRatio = MediaQuery.of(context).devicePixelRatio;
+      mapService.setScreenInfo(screenSize.width, screenSize.height, devicePixelRatio);
       
       // 自动进入默认地图区域（新手森林）
       if (mapService.currentMapState == null) {
@@ -80,12 +115,49 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
     _transformationController.value = matrix;
   }
 
+  // 触发玩家攻击动画
+  void _triggerPlayerAttackAnimation() {
+    if (mounted) {
+      setState(() {
+        _isPlayerAttacking = true;
+      });
+      _battleAnimationController.forward().then((_) {
+        _battleAnimationController.reverse().then((_) {
+          if (mounted) {
+            setState(() {
+              _isPlayerAttacking = false;
+            });
+          }
+        });
+      });
+    }
+  }
+
+  // 触发敌人攻击动画
+  void _triggerEnemyAttackAnimation(String enemyId) {
+    if (mounted) {
+      setState(() {
+        _attackingEnemies[enemyId] = true;
+      });
+      _battleAnimationController.forward().then((_) {
+        _battleAnimationController.reverse().then((_) {
+          if (mounted) {
+            setState(() {
+              _attackingEnemies[enemyId] = false;
+            });
+          }
+        });
+      });
+    }
+  }
+
   @override
   void dispose() {
     _autoResumeTimer?.cancel();
     _transformationController.dispose();
     _playerAnimationController.dispose();
     _enemyAnimationController.dispose();
+    _battleAnimationController.dispose();
     super.dispose();
   }
 
@@ -381,18 +453,23 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
         final playerBloodBarWidth = playerContainerSize;
         final playerIconSize = (playerContainerSize * 0.7).toDouble(); // 图标大小为容器的70%
         final playerOffsetX = playerContainerSize / 2;
-        final playerOffsetY = playerContainerSize + 20; // 血条高度预留
+        final playerOffsetY = playerContainerSize + 16; // 血条高度预留
         
         return Positioned(
           left: x - playerOffsetX,
           top: y - playerOffsetY, // 向上移动以留出血条空间
           child: AnimatedBuilder(
-            animation: _playerPulseAnimation,
+            animation: Listenable.merge([_playerPulseAnimation, _playerAttackAnimation]),
             builder: (context, child) {
               // 获取当前地图缩放比例
               final currentScale = _transformationController.value.getMaxScaleOnAxis();
               // 计算补偿后的缩放值，让图标保持固定大小
-              final compensatedScale = _playerPulseAnimation.value / currentScale;
+              var compensatedScale = _playerPulseAnimation.value / currentScale;
+              
+              // 如果玩家正在攻击，应用攻击动画
+              if (_isPlayerAttacking) {
+                compensatedScale *= _playerAttackAnimation.value;
+              }
               
               return Transform.scale(
                 scale: compensatedScale,
@@ -401,7 +478,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
                     // 血条
                     Container(
                       width: playerBloodBarWidth,
-                      height: 20,
+                      height: 12,
                       decoration: BoxDecoration(
                         color: Colors.black.withOpacity(0.3),
                         borderRadius: BorderRadius.circular(3),
@@ -468,12 +545,18 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
       left: x - offsetX,
       top: y - offsetY, // 向上移动以留出血条空间
       child: AnimatedBuilder(
-        animation: _enemyAnimationController,
+        animation: Listenable.merge([_enemyAnimationController, _enemyAttackAnimation]),
         builder: (context, child) {
           // 获取当前地图缩放比例
           final currentScale = _transformationController.value.getMaxScaleOnAxis();
           // 计算基础缩放值
-          final baseScale = 0.8 + _enemyAnimationController.value * 0.2;
+          var baseScale = 0.8 + _enemyAnimationController.value * 0.2;
+          
+          // 如果敌人正在攻击，应用攻击动画
+          if (_attackingEnemies[enemy.id] == true) {
+            baseScale *= _enemyAttackAnimation.value;
+          }
+          
           // 计算补偿后的缩放值，让图标保持固定大小
           final compensatedScale = baseScale / currentScale;
           
@@ -563,7 +646,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
     if (mapService.currentMapState == null) return;
     
     final currentPos = mapService.currentMapState!.playerPosition;
-    final moveSpeed = 2.0; // 降低摇杆移动速度，减少抖动
+    final moveSpeed = 4.0; // 与自动巡逻速度一致
     
     final newPosition = MapPosition(
       x: (currentPos.x + dx * moveSpeed).clamp(0, area.width),
