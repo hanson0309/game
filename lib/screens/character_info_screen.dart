@@ -254,16 +254,206 @@ class _CharacterInfoScreenState extends State<CharacterInfoScreen> with TickerPr
           );
         }
         
+        // 合并相同装备并计算数量
+        final Map<String, List<EquipmentItem>> groupedEquipment = {};
+        for (final item in gameProvider.globalInventory) {
+          final key = '${item.name}_${item.attackBonus}_${item.defenseBonus}_${item.healthBonus}_${item.manaBonus}';
+          groupedEquipment.putIfAbsent(key, () => []).add(item);
+        }
+        
         return ListView(
-          children: gameProvider.globalInventory
-              .map((item) => _buildInventoryEquipmentItem(context, item))
+          children: groupedEquipment.entries
+              .map((entry) => _buildGroupedEquipmentItem(context, entry.value))
               .toList(),
         );
       },
     );
   }
 
-  // 构建背包中的装备项
+  // 构建合并后的装备组
+  Widget _buildGroupedEquipmentItem(BuildContext context, List<EquipmentItem> items) {
+    if (items.isEmpty) return const SizedBox.shrink();
+    
+    final item = items.first; // 使用第一个作为代表
+    final count = items.length; // 数量
+    
+    return Consumer<GameProvider>(
+      builder: (context, gameProvider, child) {
+        // 检查是否已装备（检查是否有任何一个在装备槽中）
+        final isEquipped = items.any((equipItem) => 
+          gameProvider.equippedItems.any((equipped) => 
+            equipped != null && equipped.id == equipItem.id));
+        
+        return Container(
+          margin: const EdgeInsets.only(bottom: 12),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            gradient: LinearGradient(
+              colors: [
+                const Color(0xFF2a2a3e).withOpacity(0.8),
+                const Color(0xFF1a1a2e).withOpacity(0.9),
+              ],
+            ),
+            border: Border.all(
+              color: isEquipped ? Colors.green.withOpacity(0.5) : Colors.white.withOpacity(0.1),
+              width: 1,
+            ),
+          ),
+          child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(12),
+              onTap: () => _showEquipmentGroupDialog(context, items),
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Row(
+                  children: [
+                    // 装备图标区域（带数量显示）
+                    Stack(
+                      children: [
+                        Container(
+                          width: 50,
+                          height: 50,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(8),
+                            gradient: LinearGradient(
+                              colors: [
+                                _getEquipmentColor(item).withOpacity(0.3),
+                                _getEquipmentColor(item).withOpacity(0.1),
+                              ],
+                            ),
+                            border: Border.all(
+                              color: _getEquipmentColor(item).withOpacity(0.5),
+                              width: 1,
+                            ),
+                          ),
+                          child: Icon(
+                            _getEquipmentIcon(item),
+                            color: _getEquipmentColor(item),
+                            size: 24,
+                          ),
+                        ),
+                        // 数量显示（右上角）
+                        if (count > 1)
+                          Positioned(
+                            top: 2,
+                            right: 2,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFD4AF37), // 金黄色背景
+                                borderRadius: BorderRadius.circular(10),
+                                border: Border.all(color: const Color(0xFFB8860B), width: 1), // 深金色边框
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    'x${count}',
+                                    style: const TextStyle(
+                                      color: Colors.black,
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(width: 16),
+                    
+                    // 装备信息区域
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  item.name,
+                                  style: TextStyle(
+                                    color: _getEquipmentColor(item),
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                              if (isEquipped)
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                  decoration: BoxDecoration(
+                                    color: Colors.green,
+                                    borderRadius: BorderRadius.circular(4),
+                                  ),
+                                  child: const Text(
+                                    '已装备',
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          ),
+                          const SizedBox(height: 4),
+                          // 装备属性显示
+                          Row(
+                            children: [
+                              if (item.attackBonus > 0) ...[
+                                Icon(Icons.local_fire_department, color: Colors.red.withOpacity(0.7), size: 14),
+                                const SizedBox(width: 2),
+                                Text(
+                                  '+${item.attackBonus}',
+                                  style: TextStyle(color: Colors.red.withOpacity(0.8), fontSize: 12),
+                                ),
+                                const SizedBox(width: 8),
+                              ],
+                              if (item.defenseBonus > 0) ...[
+                                Icon(Icons.shield, color: Colors.blue.withOpacity(0.7), size: 14),
+                                const SizedBox(width: 2),
+                                Text(
+                                  '+${item.defenseBonus}',
+                                  style: TextStyle(color: Colors.blue.withOpacity(0.8), fontSize: 12),
+                                ),
+                                const SizedBox(width: 8),
+                              ],
+                              if (item.healthBonus > 0) ...[
+                                Icon(Icons.favorite, color: Colors.green.withOpacity(0.7), size: 14),
+                                const SizedBox(width: 2),
+                                Text(
+                                  '+${item.healthBonus}',
+                                  style: TextStyle(color: Colors.green.withOpacity(0.8), fontSize: 12),
+                                ),
+                                const SizedBox(width: 8),
+                              ],
+                              if (item.manaBonus > 0) ...[
+                                Icon(Icons.auto_awesome, color: Colors.purple.withOpacity(0.7), size: 14),
+                                const SizedBox(width: 2),
+                                Text(
+                                  '+${item.manaBonus}',
+                                  style: TextStyle(color: Colors.purple.withOpacity(0.8), fontSize: 12),
+                                ),
+                              ],
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  // 构建背包中的装备项（保留原方法以备其他地方使用）
   Widget _buildInventoryEquipmentItem(BuildContext context, EquipmentItem item) {
     return Consumer<GameProvider>(
       builder: (context, gameProvider, child) {
@@ -743,6 +933,18 @@ class _CharacterInfoScreenState extends State<CharacterInfoScreen> with TickerPr
         const SnackBar(
           content: Text('功法卷轴需要在功法页面使用'),
           backgroundColor: Colors.purple,
+        ),
+      );
+      return;
+    }
+    
+    // 制作材料不能直接使用
+    final craftingMaterials = ['灵草', '血莲', '蓝晶', '铁矿', '钢材', '魔晶'];
+    if (craftingMaterials.contains(itemName)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('$itemName 是制作材料，请在丹堂或铁匠铺使用'),
+          backgroundColor: Colors.brown,
         ),
       );
       return;
@@ -1939,5 +2141,103 @@ class _CharacterInfoScreenState extends State<CharacterInfoScreen> with TickerPr
     }
     
     return null; // 没有空槽位
+  }
+
+  // 获取装备颜色
+  Color _getEquipmentColor(EquipmentItem item) {
+    // 根据装备属性决定颜色
+    if (item.attackBonus > 20 || item.defenseBonus > 20 || item.healthBonus > 50 || item.manaBonus > 30) {
+      return Colors.purple; // 紫色 - 史诗装备
+    } else if (item.attackBonus > 10 || item.defenseBonus > 10 || item.healthBonus > 25 || item.manaBonus > 15) {
+      return Colors.blue; // 蓝色 - 稀有装备
+    } else if (item.attackBonus > 5 || item.defenseBonus > 5 || item.healthBonus > 10 || item.manaBonus > 5) {
+      return Colors.green; // 绿色 - 优秀装备
+    } else {
+      return Colors.grey; // 灰色 - 普通装备
+    }
+  }
+
+  // 获取装备图标
+  IconData _getEquipmentIcon(EquipmentItem item) {
+    // 根据装备名称或属性决定图标
+    final name = item.name.toLowerCase();
+    if (name.contains('剑') || name.contains('刀') || name.contains('weapon')) {
+      return Icons.local_fire_department; // 武器图标
+    } else if (name.contains('甲') || name.contains('盾') || name.contains('armor')) {
+      return Icons.shield; // 防具图标
+    } else if (name.contains('法杖') || name.contains('staff')) {
+      return Icons.auto_awesome; // 法杖图标
+    } else if (name.contains('戒指') || name.contains('ring')) {
+      return Icons.circle; // 戒指图标
+    } else if (name.contains('项链') || name.contains('necklace')) {
+      return Icons.favorite; // 项链图标
+    } else {
+      return Icons.inventory; // 默认装备图标
+    }
+  }
+
+  // 显示装备组详情对话框
+  void _showEquipmentGroupDialog(BuildContext context, List<EquipmentItem> items) {
+    if (items.isEmpty) return;
+    
+    final item = items.first;
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: const Color(0xFF1a1a2e),
+        title: Text(
+          '${item.name} (x${items.length})',
+          style: TextStyle(
+            color: _getEquipmentColor(item),
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              '数量: ${items.length}',
+              style: const TextStyle(color: Colors.white70, fontSize: 14),
+            ),
+            const SizedBox(height: 8),
+            if (item.attackBonus > 0)
+              Text(
+                '攻击力: +${item.attackBonus}',
+                style: const TextStyle(color: Colors.red, fontSize: 14),
+              ),
+            if (item.defenseBonus > 0)
+              Text(
+                '防御力: +${item.defenseBonus}',
+                style: const TextStyle(color: Colors.blue, fontSize: 14),
+              ),
+            if (item.healthBonus > 0)
+              Text(
+                '生命值: +${item.healthBonus}',
+                style: const TextStyle(color: Colors.green, fontSize: 14),
+              ),
+            if (item.manaBonus > 0)
+              Text(
+                '法力值: +${item.manaBonus}',
+                style: const TextStyle(color: Colors.purple, fontSize: 14),
+              ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('关闭', style: TextStyle(color: Colors.white70)),
+          ),
+          TextButton(
+            onPressed: () {
+              Navigator.of(context).pop();
+              _showEquipmentSelection(context, 0); // 装备到第一个槽位
+            },
+            child: const Text('装备', style: TextStyle(color: Colors.green)),
+          ),
+        ],
+      ),
+    );
   }
 }

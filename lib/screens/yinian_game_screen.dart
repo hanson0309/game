@@ -12,6 +12,7 @@ import 'settings_screen.dart';
 import 'character_info_screen.dart';
 import 'map_screen.dart';
 import '../services/audio_service.dart';
+import '../models/equipment_item.dart';
 
 class YinianGameScreen extends StatefulWidget {
   const YinianGameScreen({super.key});
@@ -62,7 +63,8 @@ class _YinianGameScreenState extends State<YinianGameScreen>
     // 启动经验百分比切换定时器
     _startExpPercentageTimer();
     
-    // 不自动播放音乐，等待用户点击音乐按钮启动
+    // 尝试自动启动音乐，如果失败则显示提示
+    _tryAutoStartMusic();
   }
   
   void _startExpDisplayTimer() {
@@ -79,6 +81,55 @@ class _YinianGameScreenState extends State<YinianGameScreen>
         });
       }
     });
+  }
+
+  // 尝试自动启动音乐，失败时显示提示
+  void _tryAutoStartMusic() async {
+    try {
+      final audioService = context.read<AudioService>();
+      // 延迟500ms确保界面加载完成
+      await Future.delayed(const Duration(milliseconds: 500));
+      
+      // 尝试自动播放音乐
+      await audioService.playGameplayMusic();
+      debugPrint('🎵 背景音乐自动启动成功');
+      
+    } catch (e) {
+      debugPrint('⚠️ 自动启动音乐失败: $e');
+      
+      // 如果自动启动失败（通常是Web浏览器限制），显示用户提示
+      if (mounted) {
+        Timer(const Duration(seconds: 2), () {
+          if (mounted) {
+            final audioService = context.read<AudioService>();
+            if (!audioService.hasUserInteracted) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: const Row(
+                    children: [
+                      Icon(Icons.music_note, color: Colors.white),
+                      SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          '🎵 点击右上角音乐按钮启动背景音乐',
+                          style: TextStyle(color: Colors.white),
+                        ),
+                      ),
+                    ],
+                  ),
+                  backgroundColor: Colors.orange.withOpacity(0.9),
+                  duration: const Duration(seconds: 4),
+                  behavior: SnackBarBehavior.floating,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+              );
+            }
+          }
+        });
+      }
+    }
   }
   
   void _showAutoExpGain() async {
@@ -279,9 +330,21 @@ class _YinianGameScreenState extends State<YinianGameScreen>
               // 境界信息面板
               _buildRealmInfoPanel(),
               
-              // 悬浮的突破倒计时窗口
+              // 浮动的突破倒计时窗口
               if (_showBreakthroughDialog)
                 _buildFloatingBreakthroughDialog(),
+              
+              // 左下角丹药按钮
+              _buildPillButton(),
+              
+              // 临时测试按钮（右下角）
+              _buildTestButton(),
+              
+              // 药堂按钮（人物左上角）
+              _buildPharmacyButton(),
+              
+              // 铁匠铺按钮（人物右上角）
+              _buildBlacksmithButton(),
             ],
           ),
         );
@@ -440,7 +503,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                         borderRadius: BorderRadius.circular(10),
                         child: FractionallySizedBox(
                           alignment: Alignment.centerLeft,
-                          widthFactor: player.currentExp / player.currentRealm.maxExp,
+                          widthFactor: (player.currentExp / player.currentRealm.maxExp).clamp(0.0, 1.0),
                           child: Container(
                             decoration: BoxDecoration(
                               gradient: LinearGradient(
@@ -632,6 +695,1293 @@ class _YinianGameScreenState extends State<YinianGameScreen>
     Navigator.of(context).push(
       MaterialPageRoute(builder: (context) => screen),
     );
+  }
+
+  // 构建左下角丹药按钮
+  Widget _buildPillButton() {
+    return Consumer<GameProvider>(
+      builder: (context, gameProvider, child) {
+        final expPillCount = gameProvider.getItemCount('经验丹');
+        
+        return Positioned(
+          bottom: 80, // 在底部导航栏上方
+          left: 20,
+          child: GestureDetector(
+            onTap: () => _showExpPillDialog(gameProvider, expPillCount),
+            child: Container(
+              width: 60,
+              height: 60,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Colors.amber.withOpacity(0.8),
+                    Colors.orange.withOpacity(0.6),
+                  ],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                borderRadius: BorderRadius.circular(30),
+                border: Border.all(
+                  color: Colors.amber.withOpacity(0.8),
+                  width: 2,
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.amber.withOpacity(0.4),
+                    blurRadius: 8,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
+              ),
+              child: Stack(
+                children: [
+                  // 丹药图标
+                  Center(
+                    child: Icon(
+                      Icons.medication,
+                      color: Colors.white,
+                      size: 28,
+                    ),
+                  ),
+                  // 数量标签
+                  if (expPillCount > 0)
+                    Positioned(
+                      top: 2,
+                      right: 2,
+                      child: Container(
+                        padding: const EdgeInsets.all(4),
+                        decoration: BoxDecoration(
+                          color: Colors.red,
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(color: Colors.white, width: 1),
+                        ),
+                        constraints: const BoxConstraints(
+                          minWidth: 20,
+                          minHeight: 20,
+                        ),
+                        child: Text(
+                          '$expPillCount',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  // 显示经验丹使用对话框
+  void _showExpPillDialog(GameProvider gameProvider, int expPillCount) {
+    if (expPillCount <= 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('💊 你没有经验丹'),
+          duration: Duration(seconds: 2),
+        ),
+      );
+      return;
+    }
+
+    int selectedCount = 1;
+    final maxCount = expPillCount > 10 ? 10 : expPillCount;
+
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (BuildContext context) {
+        return StatefulBuilder(
+          builder: (context, setState) {
+            return Dialog(
+              backgroundColor: Colors.transparent,
+              child: Container(
+                width: 320,
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                      Colors.black.withOpacity(0.9),
+                      Colors.grey[900]!.withOpacity(0.9),
+                    ],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(
+                    color: Colors.amber.withOpacity(0.6),
+                    width: 2,
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.amber.withOpacity(0.3),
+                      blurRadius: 15,
+                      offset: const Offset(0, 5),
+                    ),
+                  ],
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    // 标题
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.medication,
+                          color: Colors.amber,
+                          size: 24,
+                        ),
+                        const SizedBox(width: 8),
+                        Text(
+                          '服用经验丹',
+                          style: GoogleFonts.stick(
+                            color: Colors.white,
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 20),
+                    
+                    // 当前拥有数量
+                    Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: Colors.black.withOpacity(0.3),
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(
+                          color: Colors.amber.withOpacity(0.3),
+                          width: 1,
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            '当前拥有:',
+                            style: TextStyle(
+                              color: Colors.white70,
+                              fontSize: 14,
+                            ),
+                          ),
+                          Text(
+                            '$expPillCount 个',
+                            style: TextStyle(
+                              color: Colors.amber,
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    
+                    // 使用数量选择
+                    Text(
+                      '使用数量: $selectedCount',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    
+                    // 滑条
+                    SliderTheme(
+                      data: SliderTheme.of(context).copyWith(
+                        activeTrackColor: Colors.amber,
+                        inactiveTrackColor: Colors.amber.withOpacity(0.3),
+                        thumbColor: Colors.amber,
+                        overlayColor: Colors.amber.withOpacity(0.2),
+                        thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 12),
+                        trackHeight: 6,
+                      ),
+                      child: Slider(
+                        value: selectedCount.toDouble(),
+                        min: 1,
+                        max: maxCount.toDouble(),
+                        divisions: maxCount > 1 ? maxCount - 1 : null,
+                        onChanged: (value) {
+                          setState(() {
+                            selectedCount = value.round();
+                          });
+                        },
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    
+                    // 效果预览
+                    Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: Colors.amber.withOpacity(0.1),
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(
+                          color: Colors.amber.withOpacity(0.3),
+                          width: 1,
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.trending_up,
+                            color: Colors.amber,
+                            size: 20,
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            '获得 ${50 * selectedCount} 点经验值',
+                            style: TextStyle(
+                              color: Colors.amber,
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                    
+                    // 按钮
+                    Row(
+                      children: [
+                        Expanded(
+                          child: TextButton(
+                            onPressed: () => Navigator.of(context).pop(),
+                            style: TextButton.styleFrom(
+                              padding: const EdgeInsets.symmetric(vertical: 12),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10),
+                                side: BorderSide(color: Colors.grey.withOpacity(0.5)),
+                              ),
+                            ),
+                            child: Text(
+                              '取消',
+                              style: TextStyle(
+                                color: Colors.white70,
+                                fontSize: 16,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Container(
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                colors: [Colors.amber, Colors.orange],
+                              ),
+                              borderRadius: BorderRadius.circular(10),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.amber.withOpacity(0.3),
+                                  blurRadius: 8,
+                                  offset: const Offset(0, 2),
+                                ),
+                              ],
+                            ),
+                            child: TextButton(
+                              onPressed: () {
+                                Navigator.of(context).pop();
+                                _useExpPills(gameProvider, selectedCount);
+                              },
+                              style: TextButton.styleFrom(
+                                padding: const EdgeInsets.symmetric(vertical: 12),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                              ),
+                              child: Text(
+                                '确定使用',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
+  // 使用经验丹
+  void _useExpPills(GameProvider gameProvider, int count) {
+    int successCount = 0;
+    
+    for (int i = 0; i < count; i++) {
+      final success = gameProvider.useItem('经验丹');
+      if (success) {
+        successCount++;
+      } else {
+        break; // 如果使用失败（数量不足），停止使用
+      }
+    }
+    
+    if (successCount > 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('💊 成功使用了 $successCount 个经验丹，获得 ${50 * successCount} 点经验值'),
+          duration: const Duration(seconds: 3),
+          backgroundColor: Colors.amber.withOpacity(0.9),
+        ),
+      );
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('💊 使用失败，经验丹数量不足'),
+          duration: Duration(seconds: 2),
+          backgroundColor: Colors.red,
+        ),
+      );
+    }
+  }
+
+  // 临时测试按钮
+  Widget _buildTestButton() {
+    return Positioned(
+      bottom: 80,
+      right: 20,
+      child: FloatingActionButton(
+        onPressed: () {
+          final gameProvider = context.read<GameProvider>();
+          gameProvider.addTestMaterials();
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('🎁 已添加制作材料用于测试！\n灵草x10, 血莲x8, 蓝晶x6\n铁矿x15, 钢材x12, 魔晶x5\n灵石+500'),
+              duration: Duration(seconds: 3),
+              backgroundColor: Colors.orange,
+            ),
+          );
+        },
+        backgroundColor: Colors.orange,
+        child: const Icon(
+          Icons.build,
+          color: Colors.white,
+        ),
+        tooltip: '添加制作材料',
+      ),
+    );
+  }
+
+  // 药堂按钮（人物左上角）
+  Widget _buildPharmacyButton() {
+    return Positioned(
+      top: 180, // 在人物上方
+      left: 80,  // 人物左上角
+      child: GestureDetector(
+        onTap: () => _showPharmacyDialog(),
+        child: Container(
+          width: 80,
+          height: 80,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                Colors.green.withOpacity(0.8),
+                Colors.teal.withOpacity(0.6),
+              ],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+            borderRadius: BorderRadius.circular(40),
+            border: Border.all(
+              color: Colors.green.withOpacity(0.8),
+              width: 2,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.green.withOpacity(0.4),
+                blurRadius: 8,
+                offset: const Offset(0, 2),
+              ),
+            ],
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                Icons.local_pharmacy,
+                color: Colors.white,
+                size: 28,
+              ),
+              const SizedBox(height: 4),
+              Text(
+                '药堂',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 12,
+                  fontWeight: FontWeight.bold,
+                  shadows: [
+                    Shadow(
+                      color: Colors.black,
+                      offset: Offset(1, 1),
+                      blurRadius: 2,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  // 铁匠铺按钮（人物右上角）
+  Widget _buildBlacksmithButton() {
+    return Positioned(
+      top: 180, // 在人物上方
+      right: 80, // 人物右上角
+      child: GestureDetector(
+        onTap: () => _showBlacksmithDialog(),
+        child: Container(
+          width: 80,
+          height: 80,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                Colors.orange.withOpacity(0.8),
+                Colors.red.withOpacity(0.6),
+              ],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+            borderRadius: BorderRadius.circular(40),
+            border: Border.all(
+              color: Colors.orange.withOpacity(0.8),
+              width: 2,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.orange.withOpacity(0.4),
+                blurRadius: 8,
+                offset: const Offset(0, 2),
+              ),
+            ],
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                Icons.build,
+                color: Colors.white,
+                size: 28,
+              ),
+              const SizedBox(height: 4),
+              Text(
+                '铁匠铺',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 10,
+                  fontWeight: FontWeight.bold,
+                  shadows: [
+                    Shadow(
+                      color: Colors.black,
+                      offset: Offset(1, 1),
+                      blurRadius: 2,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  // 显示药堂对话框
+  void _showPharmacyDialog() {
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (BuildContext context) {
+        return Dialog(
+          backgroundColor: Colors.transparent,
+          child: Container(
+            width: 450,
+            height: 600,
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  Colors.black.withOpacity(0.9),
+                  Colors.green[900]!.withOpacity(0.9),
+                ],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(
+                color: Colors.green.withOpacity(0.6),
+                width: 2,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.green.withOpacity(0.3),
+                  blurRadius: 15,
+                  offset: const Offset(0, 5),
+                ),
+              ],
+            ),
+            child: Column(
+              children: [
+                // 标题
+                Row(
+                  children: [
+                    Icon(
+                      Icons.local_pharmacy,
+                      color: Colors.green,
+                      size: 28,
+                    ),
+                    const SizedBox(width: 12),
+                    Text(
+                      '药堂 - 丹药制作',
+                      style: GoogleFonts.stick(
+                        color: Colors.white,
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                
+                // 丹药制作列表
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        _buildPillCraftItem(
+                          '经验丹',
+                          Icons.trending_up,
+                          Colors.amber,
+                          '提升50点经验值',
+                          {'灵草': 2, '灵石': 10},
+                          () => _craftPill('经验丹', {'灵草': 2, '灵石': 10}),
+                        ),
+                        const SizedBox(height: 12),
+                        _buildPillCraftItem(
+                          '疗伤丹',
+                          Icons.favorite,
+                          Colors.red,
+                          '恢复100点生命值',
+                          {'血莲': 1, '灵石': 15},
+                          () => _craftPill('疗伤丹', {'血莲': 1, '灵石': 15}),
+                        ),
+                        const SizedBox(height: 12),
+                        _buildPillCraftItem(
+                          '回灵丹',
+                          Icons.auto_awesome,
+                          Colors.blue,
+                          '恢复80点法力值',
+                          {'蓝晶': 1, '灵石': 12},
+                          () => _craftPill('回灵丹', {'蓝晶': 1, '灵石': 12}),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                
+                // 关闭按钮
+                Container(
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [Colors.green, Colors.teal],
+                    ),
+                    borderRadius: BorderRadius.circular(10),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.green.withOpacity(0.3),
+                        blurRadius: 8,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                  child: TextButton(
+                    onPressed: () => Navigator.of(context).pop(),
+                    style: TextButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                    child: Text(
+                      '关闭',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  // 构建丹药制作项目
+  Widget _buildPillCraftItem(
+    String pillName,
+    IconData icon,
+    Color color,
+    String description,
+    Map<String, int> materials,
+    VoidCallback onCraft,
+  ) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.black.withOpacity(0.3),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: color.withOpacity(0.4),
+          width: 1,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // 丹药信息
+          Row(
+            children: [
+              Container(
+                width: 50,
+                height: 50,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                      color.withOpacity(0.8),
+                      color.withOpacity(0.6),
+                    ],
+                  ),
+                  borderRadius: BorderRadius.circular(25),
+                ),
+                child: Icon(
+                  icon,
+                  color: Colors.white,
+                  size: 24,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      pillName,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      description,
+                      style: TextStyle(
+                        color: Colors.white70,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          
+          // 材料需求
+          Text(
+            '所需材料:',
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: 14,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            children: materials.entries.map((entry) {
+              return Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: color.withOpacity(0.2),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: color.withOpacity(0.4),
+                    width: 1,
+                  ),
+                ),
+                child: Text(
+                  '${entry.key} x${entry.value}',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 12,
+                  ),
+                ),
+              );
+            }).toList(),
+          ),
+          const SizedBox(height: 12),
+          
+          // 制作按钮
+          SizedBox(
+            width: double.infinity,
+            child: Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [color, color.withOpacity(0.7)],
+                ),
+                borderRadius: BorderRadius.circular(8),
+                boxShadow: [
+                  BoxShadow(
+                    color: color.withOpacity(0.3),
+                    blurRadius: 4,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
+              ),
+              child: TextButton(
+                onPressed: onCraft,
+                style: TextButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                ),
+                child: Text(
+                  '制作',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // 制作丹药
+  void _craftPill(String pillName, Map<String, int> materials) {
+    final gameProvider = context.read<GameProvider>();
+    
+    // 检查所有材料是否足够
+    for (final entry in materials.entries) {
+      final materialName = entry.key;
+      final neededAmount = entry.value;
+      
+      if (materialName == '灵石') {
+        // 检查灵石
+        if (gameProvider.player!.spiritStones < neededAmount) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('💎 灵石不足！需要 $neededAmount 灵石'),
+              duration: const Duration(seconds: 2),
+              backgroundColor: Colors.red,
+            ),
+          );
+          return;
+        }
+      } else {
+        // 检查制作材料
+        final currentAmount = gameProvider.getItemCount(materialName);
+        if (currentAmount < neededAmount) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('🧪 $materialName 不足！需要 $neededAmount 个，当前只有 $currentAmount 个'),
+              duration: const Duration(seconds: 2),
+              backgroundColor: Colors.red,
+            ),
+          );
+          return;
+        }
+      }
+    }
+    
+    // 消耗所有材料
+    for (final entry in materials.entries) {
+      final materialName = entry.key;
+      final neededAmount = entry.value;
+      
+      if (materialName == '灵石') {
+        // 扣除灵石
+        gameProvider.player!.spiritStones -= neededAmount;
+      } else {
+        // 扣除制作材料
+        for (int i = 0; i < neededAmount; i++) {
+          gameProvider.useItem(materialName);
+        }
+      }
+    }
+    
+    // 添加制作的丹药
+    gameProvider.addItemToInventory(pillName, 1);
+    
+    // 显示成功消息
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('🧪 成功制作了 $pillName！'),
+        duration: const Duration(seconds: 2),
+        backgroundColor: Colors.green,
+      ),
+    );
+    
+    // 关闭对话框
+    Navigator.of(context).pop();
+  }
+
+  // 显示铁匠铺对话框
+  void _showBlacksmithDialog() {
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (BuildContext context) {
+        return Dialog(
+          backgroundColor: Colors.transparent,
+          child: Container(
+            width: 450,
+            height: 600,
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  Colors.black.withOpacity(0.9),
+                  Colors.orange[900]!.withOpacity(0.9),
+                ],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(
+                color: Colors.orange.withOpacity(0.6),
+                width: 2,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.orange.withOpacity(0.3),
+                  blurRadius: 15,
+                  offset: const Offset(0, 5),
+                ),
+              ],
+            ),
+            child: Column(
+              children: [
+                // 标题
+                Row(
+                  children: [
+                    Icon(
+                      Icons.build,
+                      color: Colors.orange,
+                      size: 28,
+                    ),
+                    const SizedBox(width: 12),
+                    Text(
+                      '铁匠铺 - 武器打造',
+                      style: GoogleFonts.stick(
+                        color: Colors.white,
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                
+                // 武器打造列表
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        _buildWeaponCraftItem(
+                          '铁剑',
+                          Icons.flash_on,
+                          Colors.grey,
+                          '攻击力 +15',
+                          {'铁矿': 3, '灵石': 20},
+                          () => _craftWeapon('铁剑', {'铁矿': 3, '灵石': 20}),
+                        ),
+                        const SizedBox(height: 12),
+                        _buildWeaponCraftItem(
+                          '钢刀',
+                          Icons.sports_martial_arts,
+                          Colors.blueGrey,
+                          '攻击力 +25',
+                          {'钢材': 2, '灵石': 35},
+                          () => _craftWeapon('钢刀', {'钢材': 2, '灵石': 35}),
+                        ),
+                        const SizedBox(height: 12),
+                        _buildWeaponCraftItem(
+                          '法杖',
+                          Icons.auto_awesome,
+                          Colors.purple,
+                          '法力值 +30',
+                          {'魔晶': 1, '灵石': 40},
+                          () => _craftWeapon('法杖', {'魔晶': 1, '灵石': 40}),
+                        ),
+                        const SizedBox(height: 12),
+                        _buildWeaponCraftItem(
+                          '护甲',
+                          Icons.shield,
+                          Colors.brown,
+                          '防御力 +20',
+                          {'皮革': 2, '灵石': 30},
+                          () => _craftWeapon('护甲', {'皮革': 2, '灵石': 30}),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                
+                // 关闭按钮
+                Container(
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [Colors.orange, Colors.red],
+                    ),
+                    borderRadius: BorderRadius.circular(10),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.orange.withOpacity(0.3),
+                        blurRadius: 8,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                  child: TextButton(
+                    onPressed: () => Navigator.of(context).pop(),
+                    style: TextButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                    child: Text(
+                      '关闭',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  // 构建武器制作项目
+  Widget _buildWeaponCraftItem(
+    String weaponName,
+    IconData icon,
+    Color color,
+    String description,
+    Map<String, int> materials,
+    VoidCallback onCraft,
+  ) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.black.withOpacity(0.3),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: color.withOpacity(0.4),
+          width: 1,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // 武器信息
+          Row(
+            children: [
+              Container(
+                width: 50,
+                height: 50,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                      color.withOpacity(0.8),
+                      color.withOpacity(0.6),
+                    ],
+                  ),
+                  borderRadius: BorderRadius.circular(25),
+                ),
+                child: Icon(
+                  icon,
+                  color: Colors.white,
+                  size: 24,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      weaponName,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      description,
+                      style: TextStyle(
+                        color: Colors.white70,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          
+          // 材料需求
+          Text(
+            '所需材料:',
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: 14,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            children: materials.entries.map((entry) {
+              return Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: color.withOpacity(0.2),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: color.withOpacity(0.4),
+                    width: 1,
+                  ),
+                ),
+                child: Text(
+                  '${entry.key} x${entry.value}',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 12,
+                  ),
+                ),
+              );
+            }).toList(),
+          ),
+          const SizedBox(height: 12),
+          
+          // 制作按钮
+          SizedBox(
+            width: double.infinity,
+            child: Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [color, color.withOpacity(0.7)],
+                ),
+                borderRadius: BorderRadius.circular(8),
+                boxShadow: [
+                  BoxShadow(
+                    color: color.withOpacity(0.3),
+                    blurRadius: 4,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
+              ),
+              child: TextButton(
+                onPressed: onCraft,
+                style: TextButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                ),
+                child: Text(
+                  '打造',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // 制作武器
+  void _craftWeapon(String weaponName, Map<String, int> materials) {
+    final gameProvider = context.read<GameProvider>();
+    
+    // 检查所有材料是否足够
+    for (final entry in materials.entries) {
+      final materialName = entry.key;
+      final neededAmount = entry.value;
+      
+      if (materialName == '灵石') {
+        // 检查灵石
+        if (gameProvider.player!.spiritStones < neededAmount) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('💎 灵石不足！需要 $neededAmount 灵石'),
+              duration: const Duration(seconds: 2),
+              backgroundColor: Colors.red,
+            ),
+          );
+          return;
+        }
+      } else {
+        // 检查制作材料
+        final currentAmount = gameProvider.getItemCount(materialName);
+        if (currentAmount < neededAmount) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('🔨 $materialName 不足！需要 $neededAmount 个，当前只有 $currentAmount 个'),
+              duration: const Duration(seconds: 2),
+              backgroundColor: Colors.red,
+            ),
+          );
+          return;
+        }
+      }
+    }
+    
+    // 消耗所有材料
+    for (final entry in materials.entries) {
+      final materialName = entry.key;
+      final neededAmount = entry.value;
+      
+      if (materialName == '灵石') {
+        // 扣除灵石
+        gameProvider.player!.spiritStones -= neededAmount;
+      } else {
+        // 扣除制作材料
+        for (int i = 0; i < neededAmount; i++) {
+          gameProvider.useItem(materialName);
+        }
+      }
+    }
+    
+    // 添加制作的武器到装备背包
+    _addWeaponToEquipmentInventory(gameProvider, weaponName);
+    
+    // 显示成功消息
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('⚔️ 成功打造了 $weaponName！'),
+        duration: const Duration(seconds: 2),
+        backgroundColor: Colors.orange,
+      ),
+    );
+    
+    // 关闭对话框
+    Navigator.of(context).pop();
+  }
+
+  // 将制作的武器添加到装备背包
+  void _addWeaponToEquipmentInventory(GameProvider gameProvider, String weaponName) {
+    // 根据武器名称创建对应的装备项
+    EquipmentItem weapon;
+    
+    switch (weaponName) {
+      case '铁剑':
+        weapon = EquipmentItem(
+          '铁剑',
+          '攻击力 +15',
+          Icons.flash_on,
+          Colors.grey,
+          1,
+          attackBonus: 15,
+        );
+        break;
+      case '钢刀':
+        weapon = EquipmentItem(
+          '钢刀',
+          '攻击力 +25',
+          Icons.sports_martial_arts,
+          Colors.blueGrey,
+          2,
+          attackBonus: 25,
+        );
+        break;
+      case '法杖':
+        weapon = EquipmentItem(
+          '法杖',
+          '法力值 +30',
+          Icons.auto_awesome,
+          Colors.purple,
+          3,
+          manaBonus: 30,
+        );
+        break;
+      case '护甲':
+        weapon = EquipmentItem(
+          '护甲',
+          '防御力 +20',
+          Icons.shield,
+          Colors.brown,
+          4,
+          defenseBonus: 20,
+        );
+        break;
+      default:
+        // 默认创建一个基础武器
+        weapon = EquipmentItem(
+          weaponName,
+          '神秘道具',
+          Icons.help,
+          Colors.grey,
+          1,
+        );
+        break;
+    }
+    
+    // 添加到装备背包
+    gameProvider.addEquipmentToInventory(weapon);
   }
 
 }

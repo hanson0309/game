@@ -166,6 +166,14 @@ class GameProvider extends ChangeNotifier {
       debugPrint('🎮 开始初始化游戏...');
       await _loadGameData();
       debugPrint('🎮 游戏数据加载完成，玩家: ${_player?.name}');
+      
+      // 为测试添加经验丹和灵石（如果没有的话）
+      if (getItemCount('经验丹') == 0) {
+        addItemToInventory('经验丹', 10);
+        _player!.spiritStones += 1000; // 添加1000灵石用于测试制作功能
+        debugPrint('🎮 已添加 10 个经验丹和 1000 灵石用于测试');
+      }
+      
       _startGameTick();
       _startAutoTraining(); // 自动开始修炼
       debugPrint('🎮 游戏初始化完成');
@@ -186,6 +194,11 @@ class GameProvider extends ChangeNotifier {
       EquipmentItem('布甲', '防御力 +8', Icons.shield, Colors.blue, 2, defenseBonus: 8),
       EquipmentItem('法师帽', '法力值 +15', Icons.auto_awesome, Colors.purple, 3, manaBonus: 15),
     ];
+    
+    // 添加测试用的经验丹和灵石
+    addItemToInventory('经验丹', 10);
+    _player!.spiritStones += 1000; // 添加1000灵石用于测试制作功能
+    debugPrint('🎮 已添加 10 个经验丹和 1000 灵石用于测试');
     
     await _saveGameData();
     notifyListeners();
@@ -581,11 +594,20 @@ class GameProvider extends ChangeNotifier {
         _player!.totalExp += expAmount;
         debugPrint('💊 使用经验丹: +$expAmount 经验');
         // 检查升级
-        while (_player!.currentExp >= _player!.expToNextLevel) {
-          _player!.currentExp -= _player!.expToNextLevel;
+        while (_player!.currentExp >= _player!.currentRealm.maxExp) {
           _player!.levelUp();
           debugPrint('🎉 升级到 ${_player!.level} 级！');
         }
+        used = true;
+        break;
+      // 制作材料 - 只消耗不产生效果
+      case '灵草':
+      case '血莲':
+      case '蓝晶':
+      case '铁矿':
+      case '钢材':
+      case '魔晶':
+        debugPrint('🔨 消耗制作材料: $itemName');
         used = true;
         break;
     }
@@ -793,6 +815,30 @@ class GameProvider extends ChangeNotifier {
         debugPrint('⚠️ notifyListeners错误: $e');
       }
     }
+  }
+
+  // 测试方法：添加制作材料
+  void addTestMaterials() {
+    // 丹药制作材料
+    addItemToInventory('灵草', 10);
+    addItemToInventory('血莲', 8);
+    addItemToInventory('蓝晶', 6);
+    
+    // 武器制作材料
+    addItemToInventory('铁矿', 15);
+    addItemToInventory('钢材', 12);
+    addItemToInventory('魔晶', 5);
+    
+    // 额外灵石用于制作
+    _player!.spiritStones += 500;
+    
+    debugPrint('🎁 已添加测试材料：');
+    debugPrint('   灵草 x10, 血莲 x8, 蓝晶 x6');
+    debugPrint('   铁矿 x15, 钢材 x12, 魔晶 x5');
+    debugPrint('   灵石 +500');
+    
+    _saveGameData();
+    notifyListeners();
   }
 
   @override
