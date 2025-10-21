@@ -70,36 +70,9 @@ class _YinianGameScreenState extends State<YinianGameScreen>
     final gameProvider = context.read<GameProvider>();
     final player = gameProvider.player;
     if (player != null) {
-      // 根据境界计算基础经验值
-      int baseExp;
-      switch (player.currentRealm.level) {
-        case 0: // 凡人
-          baseExp = 5;
-          break;
-        case 1: // 练气期
-          baseExp = 12;
-          break;
-        case 2: // 筑基期
-          baseExp = 25;
-          break;
-        case 3: // 金丹期
-          baseExp = 50;
-          break;
-        case 4: // 元婴期
-          baseExp = 100;
-          break;
-        case 5: // 化神期
-          baseExp = 200;
-          break;
-        default:
-          baseExp = 10;
-      }
-      
-      // 加上等级加成
-      baseExp += (player.level * 3);
-      
-      // 应用经验加成倍数
-      final actualExp = (baseExp * player.expBonusMultiplier).round();
+      // 使用与trainOnce()相同的计算逻辑
+      final baseExpGain = 10 + (player.level * 5);
+      final actualExp = (baseExpGain * (1 + (player.spiritStones > 0 ? 0.1 : 0))).round();
       
       setState(() {
         _floatingExpText = '+$actualExp EXP';
@@ -146,8 +119,8 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                 child: _buildMainGameArea(),
               ),
               
-              // 底部属性面板
-              _buildBottomAttributePanel(),
+              // 底部属性面板已移除
+              // _buildBottomAttributePanel(),
               
               // 底部导航栏
               _buildBottomNavigation(),
@@ -264,7 +237,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
         children: [
           // 中央修仙角色 - 放置在石盘上
           Positioned(
-            bottom: 100, // 调整垂直位置，让人物坐在石盘上
+            bottom: 230, // 调整垂直位置，让人物坐在背景中的石台上
             left: 0,
             right: 0,
             child: AnimatedBuilder(
@@ -443,125 +416,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
     );
   }
 
-  Widget _buildBottomAttributePanel() {
-    return Consumer<GameProvider>(
-      builder: (context, gameProvider, child) {
-        final player = gameProvider.player;
-        if (player == null) return const SizedBox.shrink();
-        
-        return Container(
-          height: 140,
-          margin: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: Colors.black.withOpacity(0.8),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Column(
-            children: [
-              // 顶部信息栏
-              Container(
-                height: 40,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                decoration: BoxDecoration(
-                  color: Colors.red.withOpacity(0.8),
-                  borderRadius: const BorderRadius.only(
-                    topLeft: Radius.circular(12),
-                    topRight: Radius.circular(12),
-                  ),
-                ),
-                child: Row(
-                  children: [
-                    const Icon(Icons.local_fire_department, color: Colors.white, size: 20),
-                    const SizedBox(width: 8),
-                    Text(
-                      '${(player.totalPower + gameProvider.equipmentAttackBonus + gameProvider.equipmentDefenseBonus).toInt()}',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 16,
-                      ),
-                    ),
-                    const Spacer(),
-                    const Spacer(),
-                  ],
-                ),
-              ),
-              
-              // 属性列表
-              Expanded(
-                child: ListView(
-                  children: [
-                    _buildAttributeRow(
-                      Icons.flash_on,
-                      '攻击力',
-                      'Lv.${player.level}',
-                      '${(player.actualAttack + gameProvider.equipmentAttackBonus).toInt()}',
-                    ),
-                    _buildAttributeRow(
-                      Icons.favorite,
-                      '气血',
-                      'Lv.${player.level}',
-                      '${player.currentHealth.toInt()}/${(player.actualMaxHealth + gameProvider.equipmentHealthBonus).toInt()}',
-                    ),
-                    _buildAttributeRow(
-                      Icons.shield,
-                      '防御力',
-                      'Lv.${player.level}',
-                      '${(player.actualDefense + gameProvider.equipmentDefenseBonus).toInt()}',
-                    ),
-                    _buildAttributeRow(
-                      Icons.auto_fix_high,
-                      '法力值',
-                      'Lv.${player.level}',
-                      '${player.currentMana.toInt()}/${(player.actualMaxMana + gameProvider.equipmentManaBonus).toInt()}',
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
 
-  Widget _buildAttributeRow(
-    IconData icon,
-    String title,
-    String level,
-    String value,
-  ) {
-    return Container(
-      height: 32,
-      margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 1),
-      decoration: BoxDecoration(
-        color: Colors.grey.withOpacity(0.3),
-        borderRadius: BorderRadius.circular(4),
-      ),
-      child: Row(
-        children: [
-          const SizedBox(width: 8),
-          Icon(icon, color: Colors.amber, size: 20),
-          const SizedBox(width: 8),
-          Text(
-            title,
-            style: const TextStyle(color: Colors.white, fontSize: 12),
-          ),
-          const SizedBox(width: 8),
-          Text(
-            level,
-            style: const TextStyle(color: Colors.grey, fontSize: 10),
-          ),
-          const Spacer(),
-          Text(
-            value,
-            style: const TextStyle(color: Colors.amber, fontSize: 12, fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(width: 8),
-        ],
-      ),
-    );
-  }
 
   Widget _buildBottomNavigation() {
     return Container(
