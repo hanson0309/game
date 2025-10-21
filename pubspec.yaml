@@ -52,6 +52,9 @@ dependencies:
   
   # 音效系统
   audioplayers: ^5.2.1
+  
+  # Google字体
+  google_fonts: ^6.1.0
 
 dev_dependencies:
   flutter_test:

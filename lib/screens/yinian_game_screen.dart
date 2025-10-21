@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../providers/game_provider.dart';
 import '../utils/image_assets.dart';
 import '../screens/technique_screen.dart';
@@ -29,6 +30,10 @@ class _YinianGameScreenState extends State<YinianGameScreen>
   String _floatingExpText = '';
   bool _showFloatingExp = false;
   Timer? _expDisplayTimer;
+  Timer? _expPercentageTimer;
+  bool _showExpPercentage = false;
+  bool _showBreakthroughDialog = false;
+  double _breakthroughSecondsNeeded = 0;
 
   @override
   void initState() {
@@ -54,12 +59,25 @@ class _YinianGameScreenState extends State<YinianGameScreen>
     // 启动自动显示经验值定时器
     _startExpDisplayTimer();
     
+    // 启动经验百分比切换定时器
+    _startExpPercentageTimer();
+    
     // 不自动播放音乐，等待用户点击音乐按钮启动
   }
   
   void _startExpDisplayTimer() {
     _expDisplayTimer = Timer.periodic(const Duration(seconds: 2), (timer) {
       _showAutoExpGain();
+    });
+  }
+  
+  void _startExpPercentageTimer() {
+    _expPercentageTimer = Timer.periodic(const Duration(seconds: 5), (timer) {
+      if (mounted) {
+        setState(() {
+          _showExpPercentage = !_showExpPercentage;
+        });
+      }
     });
   }
   
@@ -95,6 +113,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
     _floatingController.dispose();
     _expFloatController.dispose();
     _expDisplayTimer?.cancel();
+    _expPercentageTimer?.cancel();
     super.dispose();
   }
 
@@ -214,17 +233,31 @@ class _YinianGameScreenState extends State<YinianGameScreen>
         final player = gameProvider.player;
         if (player == null) return const Center(child: CircularProgressIndicator());
         
-        return Stack(
-          children: [
-            // 中央战斗区域
-            _buildCenterBattleArea(),
-            
-            // 浮动伤害数字
-            _buildFloatingDamageNumbers(),
-            
-            // 境界信息面板
-            _buildRealmInfoPanel(),
-          ],
+        return GestureDetector(
+          onTap: () {
+            // 点击其他地方时隐藏突破对话框
+            if (_showBreakthroughDialog) {
+              setState(() {
+                _showBreakthroughDialog = false;
+              });
+            }
+          },
+          child: Stack(
+            children: [
+              // 中央战斗区域
+              _buildCenterBattleArea(),
+              
+              // 浮动伤害数字
+              _buildFloatingDamageNumbers(),
+              
+              // 境界信息面板
+              _buildRealmInfoPanel(),
+              
+              // 悬浮的突破倒计时窗口
+              if (_showBreakthroughDialog)
+                _buildFloatingBreakthroughDialog(),
+            ],
+          ),
         );
       },
     );
@@ -329,86 +362,178 @@ class _YinianGameScreenState extends State<YinianGameScreen>
         if (player == null) return const SizedBox.shrink();
         
         return Positioned(
-          top: 20,
-          left: 0,
-          right: 0,
+          bottom: 160, // 放置在人物下方，调高位置
+          left: 20,
+          right: 20,
           child: Center(
-            child: Container(
-              padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: Colors.black.withOpacity(0.8),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: Colors.amber.withOpacity(0.7), width: 2),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.amber.withOpacity(0.3),
-                  blurRadius: 8,
-                  spreadRadius: 2,
-                ),
-              ],
-            ),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
               children: [
                 // 当前境界
-                Row(
-                  mainAxisSize: MainAxisSize.min,
+                Stack(
                   children: [
-                    Icon(
-                      Icons.auto_awesome,
-                      color: Colors.amber,
-                      size: 16,
-                    ),
-                    const SizedBox(width: 4),
+                    // 白色描边
                     Text(
                       '${player.currentRealm.name}',
-                      style: const TextStyle(
-                        color: Colors.amber,
+                      style: GoogleFonts.stick(
+                        fontSize: 40,
                         fontWeight: FontWeight.bold,
-                        fontSize: 14,
+                        foreground: Paint()
+                          ..style = PaintingStyle.stroke
+                          ..strokeWidth = 4
+                          ..color = Colors.white,
+                      ),
+                    ),
+                    // 内部填充色
+                    Text(
+                      '${player.currentRealm.name}',
+                      style: GoogleFonts.stick(
+                        color: const Color.fromARGB(255, 7, 114, 255),
+                        fontWeight: FontWeight.bold,
+                        fontSize: 40,
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 20),
                 
                 // 经验进度
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      width: 80,
-                      height: 4,
-                      decoration: BoxDecoration(
-                        color: Colors.grey.withOpacity(0.3),
-                        borderRadius: BorderRadius.circular(2),
-                      ),
-                      child: FractionallySizedBox(
-                        alignment: Alignment.centerLeft,
-                        widthFactor: player.currentExp / player.currentRealm.maxExp,
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: Colors.amber,
-                            borderRadius: BorderRadius.circular(2),
+                Container(
+                  width: 420,
+                  height: 20,
+                  decoration: BoxDecoration(
+                    color: Colors.grey.withOpacity(0.4),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: const Color.fromARGB(255, 7, 114, 255).withOpacity(0.6), width: 3),
+                  ),
+                  child: Stack(
+                    children: [
+                      // 进度条
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(10),
+                        child: FractionallySizedBox(
+                          alignment: Alignment.centerLeft,
+                          widthFactor: player.currentExp / player.currentRealm.maxExp,
+                          child: Container(
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                colors: [
+                                  const Color.fromARGB(255, 7, 114, 255),
+                                  const Color.fromARGB(255, 100, 200, 255),
+                                ],
+                                begin: Alignment.centerLeft,
+                                end: Alignment.centerRight,
+                              ),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: const Color.fromARGB(255, 7, 114, 255).withOpacity(0.5),
+                                  blurRadius: 4,
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  ],
+                      // 经验数值文字
+                      Center(
+                        child: AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 800),
+                          child: Text(
+                            _showExpPercentage 
+                              ? '${((player.currentExp / player.currentRealm.maxExp) * 100).toStringAsFixed(1)}%'
+                              : '${player.currentExp}/${player.currentRealm.maxExp}',
+                            key: ValueKey(_showExpPercentage),
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                              shadows: [
+                                Shadow(
+                                  color: Colors.black,
+                                  offset: Offset(1, 1),
+                                  blurRadius: 2,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: 8),
                 
-                // 经验数值
-                Text(
-                  '${player.currentExp}/${player.currentRealm.maxExp}',
-                  style: const TextStyle(
-                    color: Colors.white70,
-                    fontSize: 10,
+                // 突破倒计时
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: Consumer<GameProvider>(
+                    builder: (context, gameProvider, child) {
+                      final player = gameProvider.player;
+                      if (player == null) return const SizedBox.shrink();
+                      
+                      // 计算还需要多少经验才能升级
+                      final remainingExp = player.currentRealm.maxExp - player.currentExp;
+                      
+                      // 假设每2秒获得33经验（根据你的自动修炼设置）
+                      final expPerSecond = 33.0 / 2.0; // 16.5经验/秒
+                      
+                      // 计算需要多少秒
+                      final secondsNeeded = remainingExp / expPerSecond;
+                      
+                      // 转换为道年（1道年 = 15分钟 = 900秒）
+                      final daoYears = (secondsNeeded / 900).ceil();
+                      
+                      return Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            '下次突破：$daoYears道年',
+                            style: GoogleFonts.stick(
+                              color: Colors.white70,
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                              shadows: const [
+                                Shadow(
+                                  color: Colors.black,
+                                  offset: Offset(1, 1),
+                                  blurRadius: 1,
+                                ),
+                              ],
+                            ),
+                          ),
+                          GestureDetector(
+                            onTap: () {
+                              setState(() {
+                                _showBreakthroughDialog = !_showBreakthroughDialog;
+                                _breakthroughSecondsNeeded = secondsNeeded;
+                              });
+                            },
+                            child: Container(
+                              width: 18,
+                              height: 18,
+                              decoration: const BoxDecoration(
+                                color: Colors.black,
+                                shape: BoxShape.circle,
+                              ),
+                              child: Center(
+                                child: Text(
+                                  '?',
+                                  style: GoogleFonts.stick(
+                                    color: Colors.white,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      );
+                    },
                   ),
                 ),
               ],
-            ),
             ),
           ),
         );
@@ -416,7 +541,13 @@ class _YinianGameScreenState extends State<YinianGameScreen>
     );
   }
 
-
+  Widget _buildFloatingBreakthroughDialog() {
+    return Positioned(
+      bottom: 120, // 在问号上方
+      right: 20,
+      child: _BreakthroughTimeDialog(initialSecondsNeeded: _breakthroughSecondsNeeded),
+    );
+  }
 
   Widget _buildBottomNavigation() {
     return Container(
@@ -477,4 +608,100 @@ class _YinianGameScreenState extends State<YinianGameScreen>
     );
   }
 
+}
+
+class _BreakthroughTimeDialog extends StatefulWidget {
+  final double initialSecondsNeeded;
+  
+  const _BreakthroughTimeDialog({required this.initialSecondsNeeded});
+  
+  @override
+  _BreakthroughTimeDialogState createState() => _BreakthroughTimeDialogState();
+}
+
+class _BreakthroughTimeDialogState extends State<_BreakthroughTimeDialog> {
+  late double remainingSeconds;
+  Timer? countdownTimer;
+  
+  @override
+  void initState() {
+    super.initState();
+    remainingSeconds = widget.initialSecondsNeeded;
+    
+    // 启动每秒更新的定时器
+    countdownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (mounted) {
+        setState(() {
+          remainingSeconds -= 1;
+          if (remainingSeconds <= 0) {
+            remainingSeconds = 0;
+            timer.cancel();
+          }
+        });
+      }
+    });
+  }
+  
+  @override
+  void dispose() {
+    countdownTimer?.cancel();
+    super.dispose();
+  }
+  
+  String _formatTime(double seconds) {
+    if (seconds <= 0) return '已完成突破！';
+    
+    final hours = (seconds / 3600).floor();
+    final minutes = ((seconds % 3600) / 60).floor();
+    final secs = (seconds % 60).floor();
+    
+    if (hours > 0) {
+      return '${hours}小时${minutes}分钟${secs}秒';
+    } else if (minutes > 0) {
+      return '${minutes}分钟${secs}秒';
+    } else {
+      return '${secs}秒';
+    }
+  }
+  
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.black.withOpacity(0.6),
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: Colors.white.withOpacity(0.2)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.5),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            '真实突破时间',
+            style: GoogleFonts.stick(
+              color: Colors.white,
+              fontSize: 12,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            _formatTime(remainingSeconds),
+            style: GoogleFonts.stick(
+              color: remainingSeconds <= 0 ? Colors.green : Colors.amber,
+              fontSize: 11,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
