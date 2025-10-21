@@ -188,28 +188,54 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                     builder: (context, audioService, child) {
                       return IconButton(
                         onPressed: () {
-                          // 启动音效系统（需要用户交互）
-                          audioService.playGameplayMusic();
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(audioService.hasUserInteracted 
-                                ? '🎵 音乐已启动' 
-                                : '🎵 音效系统已启动'),
-                              duration: const Duration(seconds: 2),
-                            ),
-                          );
+                          if (!audioService.hasUserInteracted) {
+                            // 首次点击：启动音效系统并播放音乐
+                            audioService.playGameplayMusic();
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('🎵 音效系统已启动'),
+                                duration: Duration(seconds: 2),
+                              ),
+                            );
+                          } else {
+                            // 后续点击：切换音乐开关
+                            if (audioService.isMusicEnabled) {
+                              audioService.setMusicEnabled(false);
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text('🔇 音乐已关闭'),
+                                  duration: Duration(seconds: 1),
+                                ),
+                              );
+                            } else {
+                              audioService.setMusicEnabled(true);
+                              audioService.playGameplayMusic();
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text('🎵 音乐已开启'),
+                                  duration: Duration(seconds: 1),
+                                ),
+                              );
+                            }
+                          }
                         },
                         icon: Icon(
-                          audioService.hasUserInteracted 
-                            ? Icons.volume_up 
-                            : Icons.volume_off,
-                          color: audioService.hasUserInteracted 
-                            ? Colors.green 
-                            : Colors.white,
+                          !audioService.hasUserInteracted 
+                            ? Icons.volume_off
+                            : audioService.isMusicEnabled 
+                              ? Icons.volume_up 
+                              : Icons.volume_mute,
+                          color: !audioService.hasUserInteracted 
+                            ? Colors.white
+                            : audioService.isMusicEnabled 
+                              ? Colors.green 
+                              : Colors.red,
                         ),
-                        tooltip: audioService.hasUserInteracted 
-                          ? '音乐已启动' 
-                          : '点击启动音乐',
+                        tooltip: !audioService.hasUserInteracted 
+                          ? '点击启动音乐'
+                          : audioService.isMusicEnabled 
+                            ? '点击关闭音乐' 
+                            : '点击开启音乐',
                       );
                     },
                   ),
