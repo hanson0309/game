@@ -526,7 +526,6 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
         final levelSizeMultiplier = (playerLevel * 8).clamp(0, 120);
         final playerContainerSize = (80 + levelSizeMultiplier).toDouble();
         final playerBloodBarWidth = playerContainerSize;
-        final playerIconSize = (playerContainerSize * 0.7).toDouble(); // 图标大小为容器的70%
         final playerOffsetX = playerContainerSize / 2;
         final playerOffsetY = playerContainerSize + 16; // 血条高度预留
         
@@ -570,13 +569,13 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
                       ),
                     ),
                     const SizedBox(height: 4),
-                    // 玩家图标
+                    // 玩家图片（带圆形边框）
                     Container(
                       width: playerContainerSize,
                       height: playerContainerSize,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: Colors.blue,
+                        color: Colors.blue.withOpacity(0.2), // 添加淡蓝色背景
                         border: Border.all(color: Colors.white, width: 3),
                         boxShadow: [
                           BoxShadow(
@@ -586,10 +585,21 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
                           ),
                         ],
                       ),
-                      child: Icon(
-                        Icons.person,
-                        color: Colors.white,
-                        size: playerIconSize,
+                      child: ClipOval(
+                        child: Image.asset(
+                          'assets/images/characters/map_character/character1.png',
+                          fit: BoxFit.contain, // 改为contain，完整显示图片
+                          filterQuality: FilterQuality.high,
+                          isAntiAlias: true,
+                          errorBuilder: (context, error, stackTrace) {
+                            // 如果图片加载失败，显示默认图标
+                            return Icon(
+                              Icons.person,
+                              color: Colors.white,
+                              size: playerContainerSize * 0.7,
+                            );
+                          },
+                        ),
                       ),
                     ),
                   ],
@@ -608,13 +618,13 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
     final y = (enemy.position.y / area.height) * mapHeight;
     final healthPercent = enemy.maxHealth > 0 ? enemy.currentHealth / enemy.maxHealth : 1.0;
     
-    // 根据敌人等级计算大小（基础60，每级增加5，最大120）
-    final levelSizeMultiplier = (enemy.level * 5).clamp(0, 60);
-    final containerSize = (60 + levelSizeMultiplier).toDouble();
+    // 根据敌人等级计算大小（基础80，每级增加8，最大200）- 和玩家一样
+    final enemyLevel = enemy.level;
+    final levelSizeMultiplier = (enemyLevel * 8).clamp(0, 120);
+    final containerSize = (80 + levelSizeMultiplier).toDouble();
     final bloodBarWidth = containerSize;
-    final iconSize = (containerSize * 0.67).toDouble(); // 图标大小为容器的2/3
     final offsetX = containerSize / 2;
-    final offsetY = containerSize + 10; // 血条高度预留
+    final offsetY = containerSize + 16; // 血条高度预留（和玩家一样）
 
     return Positioned(
       left: x - offsetX,
@@ -624,7 +634,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
         builder: (context, child) {
           // 获取当前地图缩放比例
           final currentScale = _transformationController.value.getMaxScaleOnAxis();
-          // 计算基础缩放值
+          // 计算基础缩放值（呼吸动画）
           var baseScale = 0.8 + _enemyAnimationController.value * 0.2;
           
           // 如果敌人正在攻击，应用攻击动画
@@ -632,7 +642,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
             baseScale *= _enemyAttackAnimation.value;
           }
           
-          // 计算补偿后的缩放值，让图标保持固定大小
+          // 计算补偿后的缩放值，让图标保持固定大小（不受地图缩放影响）
           final compensatedScale = baseScale / currentScale;
           
           return Transform.scale(
@@ -642,10 +652,10 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
                 // 血条
                 Container(
                   width: bloodBarWidth,
-                  height: 8,
+                  height: 12, // 和玩家一样的血条高度
                   decoration: BoxDecoration(
                     color: Colors.black.withOpacity(0.3),
-                    borderRadius: BorderRadius.circular(2),
+                    borderRadius: BorderRadius.circular(3),
                   ),
                   child: FractionallySizedBox(
                     alignment: Alignment.centerLeft,
@@ -653,32 +663,43 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
                     child: Container(
                       decoration: BoxDecoration(
                         color: Colors.red,
-                        borderRadius: BorderRadius.circular(2),
+                        borderRadius: BorderRadius.circular(3),
                       ),
                     ),
                   ),
                 ),
                 const SizedBox(height: 4),
-                // 敌人图标
+                // 敌人图片（带圆形边框）
                 Container(
                   width: containerSize,
                   height: containerSize,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: _getEnemyTypeColor(enemy.type),
-                    border: Border.all(color: Colors.white, width: 2),
+                    color: Colors.red.withOpacity(0.2), // 添加淡红色背景
+                    border: Border.all(color: Colors.white, width: 3),
                     boxShadow: [
                       BoxShadow(
-                        color: _getEnemyTypeColor(enemy.type).withOpacity(0.4),
-                        blurRadius: 10,
-                        spreadRadius: 2,
+                        color: Colors.red.withOpacity(0.5),
+                        blurRadius: 15,
+                        spreadRadius: 3,
                       ),
                     ],
                   ),
-                  child: Icon(
-                    _getEnemyTypeIcon(enemy.type),
-                    color: Colors.white,
-                    size: iconSize,
+                  child: ClipOval(
+                    child: Image.asset(
+                      'assets/images/enemies/敌人1.png',
+                      fit: BoxFit.contain,
+                      filterQuality: FilterQuality.high,
+                      isAntiAlias: true,
+                      errorBuilder: (context, error, stackTrace) {
+                        // 如果图片加载失败，显示默认图标
+                        return Icon(
+                          Icons.pets,
+                          color: Colors.white,
+                          size: containerSize * 0.7,
+                        );
+                      },
+                    ),
                   ),
                 ),
               ],
@@ -789,39 +810,6 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
   }
 
 
-  Color _getEnemyTypeColor(String type) {
-    switch (type) {
-      case 'beast':
-        return Colors.brown;
-      case 'demon':
-        return Colors.red;
-      case 'spirit':
-        return Colors.cyan;
-      case 'undead':
-        return Colors.purple;
-      case 'cultivator':
-        return Colors.orange;
-      default:
-        return Colors.grey;
-    }
-  }
-
-  IconData _getEnemyTypeIcon(String type) {
-    switch (type) {
-      case 'beast':
-        return Icons.pets;
-      case 'demon':
-        return Icons.whatshot;
-      case 'spirit':
-        return Icons.blur_on;
-      case 'undead':
-        return Icons.dangerous;
-      case 'cultivator':
-        return Icons.person;
-      default:
-        return Icons.help;
-    }
-  }
 }
 
 // 地图网格绘制器
