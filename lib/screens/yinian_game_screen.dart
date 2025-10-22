@@ -10,7 +10,8 @@ import '../screens/achievement_screen.dart';
 import 'shop_screen.dart';
 import 'settings_screen.dart';
 import 'character_info_screen.dart';
-import 'map_screen.dart';
+import '../screens/map_screen.dart';
+import '../screens/guild_screen.dart';
 import '../services/audio_service.dart';
 import '../models/equipment_item.dart';
 
@@ -289,6 +290,11 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                             : '点击开启音乐',
                       );
                     },
+                  ),
+                  IconButton(
+                    onPressed: () => _navigateToScreen(const GuildScreen()),
+                    icon: const Icon(Icons.groups, color: Colors.white),
+                    tooltip: '工会',
                   ),
                   IconButton(
                     onPressed: () => _navigateToScreen(const SettingsScreen()),

@@ -1,0 +1,620 @@
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:device_info_plus/device_info_plus.dart';
+import 'dart:io';
+import '../models/guild.dart';
+
+/// API 服务类
+class ApiService {
+  // 后端 API 地址（开发环境）
+  static const String baseUrl = 'http://localhost:3000';
+  
+  // 单例模式
+  static final ApiService _instance = ApiService._internal();
+  factory ApiService() => _instance;
+  ApiService._internal();
+
+  // 设备ID缓存
+  String? _deviceId;
+
+  /// 获取设备唯一ID
+  Future<String> getDeviceId() async {
+    if (_deviceId != null) return _deviceId!;
+
+    final prefs = await SharedPreferences.getInstance();
+    String? savedDeviceId = prefs.getString('device_id');
+
+    if (savedDeviceId != null) {
+      _deviceId = savedDeviceId;
+      return savedDeviceId;
+    }
+
+    // 生成新的设备ID
+    final deviceInfo = DeviceInfoPlugin();
+    String deviceId;
+
+    try {
+      if (Platform.isAndroid) {
+        final androidInfo = await deviceInfo.androidInfo;
+        deviceId = 'android_${androidInfo.id}';
+      } else if (Platform.isIOS) {
+        final iosInfo = await deviceInfo.iosInfo;
+        deviceId = 'ios_${iosInfo.identifierForVendor}';
+      } else if (Platform.isWindows) {
+        final windowsInfo = await deviceInfo.windowsInfo;
+        deviceId = 'windows_${windowsInfo.deviceId}';
+      } else {
+        deviceId = 'device_${DateTime.now().millisecondsSinceEpoch}';
+      }
+    } catch (e) {
+      deviceId = 'device_${DateTime.now().millisecondsSinceEpoch}';
+    }
+
+    await prefs.setString('device_id', deviceId);
+    _deviceId = deviceId;
+    return deviceId;
+  }
+
+  /// 获取或创建云端玩家ID
+  Future<String?> getCloudPlayerId() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString('cloud_player_id');
+  }
+
+  /// 保存云端玩家ID
+  Future<void> saveCloudPlayerId(String playerId) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('cloud_player_id', playerId);
+  }
+
+  // ==================== 玩家相关 API ====================
+
+  /// 注册/登录玩家
+  Future<Map<String, dynamic>?> registerPlayer(String playerName) async {
+    try {
+      final deviceId = await getDeviceId();
+      
+      final response = await http.post(
+        Uri.parse('$baseUrl/api/player/register'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          'name': playerName,
+          'deviceId': deviceId,
+        }),
+      );
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        if (data['success']) {
+          final playerId = data['player']['playerId'];
+          await saveCloudPlayerId(playerId);
+          return data;
+        }
+      }
+      return null;
+    } catch (e) {
+      print('注册玩家失败: $e');
+      return null;
+    }
+  }
+
+  /// 获取玩家信息
+  Future<Map<String, dynamic>?> getPlayerInfo(String playerId) async {
+    try {
+      final response = await http.get(
+        Uri.parse('$baseUrl/api/player/$playerId'),
+      );
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        if (data['success']) {
+          return data['player'];
+        }
+      }
+      return null;
+    } catch (e) {
+      print('获取玩家信息失败: $e');
+      return null;
+    }
+  }
+
+  /// 更新玩家信息
+  Future<bool> updatePlayerInfo(String playerId, Map<String, dynamic> updateData) async {
+    try {
+      final response = await http.put(
+        Uri.parse('$baseUrl/api/player/$playerId'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode(updateData),
+      );
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        return data['success'] ?? false;
+      }
+      return false;
+    } catch (e) {
+      print('更新玩家信息失败: $e');
+      return false;
+    }
+  }
+
+  /// 同步本地玩家数据到云端
+  Future<bool> syncPlayerToCloud({
+    required String playerName,
+    required int level,
+    required String realm,
+    required int power,
+  }) async {
+    try {
+      String? playerId = await getCloudPlayerId();
+      
+      // 如果没有云端ID，先注册
+      if (playerId == null) {
+        final registerResult = await registerPlayer(playerName);
+        if (registerResult == null) return false;
+        playerId = registerResult['player']['playerId'];
+      }
+
+      // 更新玩家信息
+      return await updatePlayerInfo(playerId!, {
+        'name': playerName,
+        'level': level,
+        'realm': realm,
+        'power': power,
+        'lastLoginAt': DateTime.now().toIso8601String(),
+      });
+    } catch (e) {
+      print('同步玩家数据失败: $e');
+      return false;
+    }
+  }
+
+  // ==================== 工会相关 API ====================
+
+  /// 创建工会
+  Future<Guild?> createGuild(String guildName) async {
+    try {
+      final playerId = await getCloudPlayerId();
+      if (playerId == null) {
+        print('未找到云端玩家ID，请先同步玩家数据');
+        return null;
+      }
+
+      final response = await http.post(
+        Uri.parse('$baseUrl/api/guild/create'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          'name': guildName,
+          'leaderId': playerId,
+        }),
+      );
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        if (data['success']) {
+          return Guild.fromJson(data['guild']);
+        } else {
+          print('创建工会失败: ${data['error']}');
+        }
+      }
+      return null;
+    } catch (e) {
+      print('创建工会失败: $e');
+      return null;
+    }
+  }
+
+  /// 搜索工会
+  Future<List<Guild>> searchGuilds({String? keyword, int page = 1, int limit = 10}) async {
+    try {
+      final queryParams = {
+        'page': page.toString(),
+        'limit': limit.toString(),
+      };
+      if (keyword != null && keyword.isNotEmpty) {
+        queryParams['keyword'] = keyword;
+      }
+
+      final uri = Uri.parse('$baseUrl/api/guild/search').replace(
+        queryParameters: queryParams,
+      );
+
+      final response = await http.get(uri);
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        if (data['success']) {
+          final guilds = (data['guilds'] as List)
+              .map((g) => Guild.fromJson(g))
+              .toList();
+          return guilds;
+        }
+      }
+      return [];
+    } catch (e) {
+      print('搜索工会失败: $e');
+      return [];
+    }
+  }
+
+  /// 获取工会详情
+  Future<Guild?> getGuildInfo(String guildId) async {
+    try {
+      final response = await http.get(
+        Uri.parse('$baseUrl/api/guild/$guildId'),
+      );
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        if (data['success']) {
+          return Guild.fromJson(data['guild']);
+        }
+      }
+      return null;
+    } catch (e) {
+      print('获取工会信息失败: $e');
+      return null;
+    }
+  }
+
+  /// 加入工会
+  Future<bool> joinGuild(String guildId) async {
+    try {
+      final playerId = await getCloudPlayerId();
+      if (playerId == null) {
+        print('未找到云端玩家ID，请先同步玩家数据');
+        return false;
+      }
+
+      final response = await http.post(
+        Uri.parse('$baseUrl/api/guild/$guildId/join'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          'playerId': playerId,
+        }),
+      );
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        if (data['success']) {
+          return true;
+        } else {
+          print('加入工会失败: ${data['error']}');
+        }
+      }
+      return false;
+    } catch (e) {
+      print('加入工会失败: $e');
+      return false;
+    }
+  }
+
+  /// 获取玩家的工会信息
+  Future<Guild?> getMyGuild() async {
+    try {
+      final playerId = await getCloudPlayerId();
+      if (playerId == null) return null;
+
+      final playerInfo = await getPlayerInfo(playerId);
+      if (playerInfo == null) return null;
+
+      final guildId = playerInfo['guildId'];
+      if (guildId == null) return null;
+
+      return await getGuildInfo(guildId);
+    } catch (e) {
+      print('获取我的工会失败: $e');
+      return null;
+    }
+  }
+
+  /// 测试连接
+  Future<bool> testConnection() async {
+    try {
+      final response = await http.get(Uri.parse('$baseUrl/'));
+      return response.statusCode == 200;
+    } catch (e) {
+      print('连接测试失败: $e');
+      return false;
+    }
+  }
+
+  // ==================== 工会聊天 API ====================
+
+  /// 发送聊天消息
+  Future<bool> sendChatMessage(String guildId, String message) async {
+    try {
+      final playerId = await getCloudPlayerId();
+      final playerName = await getPlayerName();
+      
+      if (playerId == null || playerName == null) return false;
+
+      final response = await http.post(
+        Uri.parse('$baseUrl/api/guild/$guildId/chat/send'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          'playerId': playerId,
+          'playerName': playerName,
+          'message': message,
+        }),
+      );
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        return data['success'] ?? false;
+      }
+      return false;
+    } catch (e) {
+      print('发送消息失败: $e');
+      return false;
+    }
+  }
+
+  /// 获取聊天记录
+  Future<List<Map<String, dynamic>>> getChatMessages(String guildId, {int limit = 50}) async {
+    try {
+      final uri = Uri.parse('$baseUrl/api/guild/$guildId/chat/messages').replace(
+        queryParameters: {'limit': limit.toString()},
+      );
+
+      final response = await http.get(uri);
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        if (data['success']) {
+          return List<Map<String, dynamic>>.from(data['messages']);
+        }
+      }
+      return [];
+    } catch (e) {
+      print('获取聊天记录失败: $e');
+      return [];
+    }
+  }
+
+  /// 获取玩家名字
+  Future<String?> getPlayerName() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      return prefs.getString('player_name');
+    } catch (e) {
+      print('获取玩家名字失败: $e');
+      return null;
+    }
+  }
+
+  // ==================== 工会管理 API ====================
+
+  /// 踢出成员
+  Future<bool> kickMember(String guildId, String targetPlayerId) async {
+    try {
+      final playerId = await getCloudPlayerId();
+      if (playerId == null) return false;
+
+      final response = await http.post(
+        Uri.parse('$baseUrl/api/guild/$guildId/kick'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          'leaderId': playerId,
+          'targetPlayerId': targetPlayerId,
+        }),
+      );
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        return data['success'] ?? false;
+      }
+      return false;
+    } catch (e) {
+      print('踢出成员失败: $e');
+      return false;
+    }
+  }
+
+  /// 任命长老
+  Future<bool> promoteMember(String guildId, String targetPlayerId) async {
+    try {
+      final playerId = await getCloudPlayerId();
+      if (playerId == null) return false;
+
+      final response = await http.post(
+        Uri.parse('$baseUrl/api/guild/$guildId/promote'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          'leaderId': playerId,
+          'targetPlayerId': targetPlayerId,
+        }),
+      );
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        return data['success'] ?? false;
+      }
+      return false;
+    } catch (e) {
+      print('任命长老失败: $e');
+      return false;
+    }
+  }
+
+  /// 撤销长老
+  Future<bool> demoteMember(String guildId, String targetPlayerId) async {
+    try {
+      final playerId = await getCloudPlayerId();
+      if (playerId == null) return false;
+
+      final response = await http.post(
+        Uri.parse('$baseUrl/api/guild/$guildId/demote'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          'leaderId': playerId,
+          'targetPlayerId': targetPlayerId,
+        }),
+      );
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        return data['success'] ?? false;
+      }
+      return false;
+    } catch (e) {
+      print('撤销长老失败: $e');
+      return false;
+    }
+  }
+
+  /// 修改公告
+  Future<bool> updateAnnouncement(String guildId, String announcement) async {
+    try {
+      final playerId = await getCloudPlayerId();
+      if (playerId == null) return false;
+
+      final response = await http.put(
+        Uri.parse('$baseUrl/api/guild/$guildId/announcement'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          'playerId': playerId,
+          'announcement': announcement,
+        }),
+      );
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        return data['success'] ?? false;
+      }
+      return false;
+    } catch (e) {
+      print('修改公告失败: $e');
+      return false;
+    }
+  }
+
+  /// 退出工会
+  Future<bool> leaveGuild(String guildId) async {
+    try {
+      final playerId = await getCloudPlayerId();
+      if (playerId == null) return false;
+
+      final response = await http.post(
+        Uri.parse('$baseUrl/api/guild/$guildId/leave'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          'playerId': playerId,
+        }),
+      );
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        return data['success'] ?? false;
+      }
+      return false;
+    } catch (e) {
+      print('退出工会失败: $e');
+      return false;
+    }
+  }
+
+  // ==================== 工会仓库 API ====================
+
+  /// 捐献灵石
+  Future<Map<String, dynamic>?> donateToGuild(String guildId, int amount) async {
+    try {
+      final playerId = await getCloudPlayerId();
+      if (playerId == null) return null;
+
+      final response = await http.post(
+        Uri.parse('$baseUrl/api/guild/$guildId/donate'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          'playerId': playerId,
+          'amount': amount,
+        }),
+      );
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        if (data['success']) {
+          return {
+            'contribution': data['contribution'],
+            'message': data['message'],
+          };
+        }
+      }
+      return null;
+    } catch (e) {
+      print('捐献失败: $e');
+      return null;
+    }
+  }
+
+  /// 获取工会仓库
+  Future<Map<String, dynamic>?> getGuildTreasury(String guildId) async {
+    try {
+      final response = await http.get(
+        Uri.parse('$baseUrl/api/guild/$guildId/treasury'),
+      );
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        if (data['success']) {
+          return data['treasury'];
+        }
+      }
+      return null;
+    } catch (e) {
+      print('获取工会仓库失败: $e');
+      return null;
+    }
+  }
+
+  // ==================== 排行榜 API ====================
+
+  /// 获取工会排行榜
+  Future<List<Map<String, dynamic>>> getGuildRanking({
+    String type = 'power',
+    int limit = 50,
+  }) async {
+    try {
+      final uri = Uri.parse('$baseUrl/api/guild/ranking').replace(
+        queryParameters: {
+          'type': type,
+          'limit': limit.toString(),
+        },
+      );
+
+      final response = await http.get(uri);
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        if (data['success']) {
+          return List<Map<String, dynamic>>.from(data['ranking']);
+        }
+      }
+      return [];
+    } catch (e) {
+      print('获取排行榜失败: $e');
+      return [];
+    }
+  }
+
+  /// 获取工会成员贡献度排行
+  Future<List<Map<String, dynamic>>> getContributionRanking(String guildId) async {
+    try {
+      final response = await http.get(
+        Uri.parse('$baseUrl/api/guild/$guildId/contribution-ranking'),
+      );
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        if (data['success']) {
+          return List<Map<String, dynamic>>.from(data['ranking']);
+        }
+      }
+      return [];
+    } catch (e) {
+      print('获取贡献度排行失败: $e');
+      return [];
+    }
+  }
+}

@@ -184,6 +184,51 @@ class GameProvider extends ChangeNotifier {
     }
   }
 
+  // 从云端数据初始化游戏
+  Future<void> initializeFromCloud(Map<String, dynamic> cloudData) async {
+    try {
+      debugPrint('☁️ 从云端初始化游戏数据');
+      
+      final playerData = cloudData['player'];
+      
+      // 创建玩家对象
+      _player = Player(
+        name: playerData['name'],
+        level: playerData['level'] ?? 1,
+        currentExp: 0,
+        totalExp: 100,
+        spiritStones: 0,
+      );
+      
+      // 保存云端玩家ID
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('cloud_player_id', playerData['playerId']);
+      await prefs.setString('player_name', playerData['name']);
+      
+      // 添加一些初始装备到背包
+      _globalInventory = [
+        EquipmentItem('新手剑', '攻击力 +10', Icons.flash_on, Colors.green, 1, attackBonus: 10),
+        EquipmentItem('布甲', '防御力 +8', Icons.shield, Colors.blue, 2, defenseBonus: 8),
+        EquipmentItem('法师帽', '法力值 +15', Icons.auto_awesome, Colors.purple, 3, manaBonus: 15),
+      ];
+      
+      // 添加测试用的经验丹和灵石
+      addItemToInventory('经验丹', 10);
+      _player!.spiritStones += 1000;
+      debugPrint('🎮 已添加初始物品：10个经验丹和1000灵石');
+      
+      await _saveGameData();
+      _startGameTick();
+      _startAutoTraining();
+      
+      debugPrint('✅ 云端数据初始化完成，玩家: ${_player!.name}');
+      notifyListeners();
+    } catch (e) {
+      debugPrint('❌ 云端数据初始化失败: $e');
+      rethrow;
+    }
+  }
+
   // 创建新角色
   Future<void> createNewPlayer(String name) async {
     _player = Player(name: name);
