@@ -8,7 +8,8 @@ import '../models/guild.dart';
 /// API 服务类
 class ApiService {
   // 后端 API 地址（开发环境）
-  static const String baseUrl = 'http://localhost:3000';
+  // 使用电脑的局域网 IP，手机和电脑需要在同一 WiFi 下
+  static const String baseUrl = 'http://172.20.10.14:3000';
   
   // 单例模式
   static final ApiService _instance = ApiService._internal();
@@ -74,6 +75,10 @@ class ApiService {
   Future<Map<String, dynamic>?> registerPlayer(String playerName) async {
     try {
       final deviceId = await getDeviceId();
+      print('🔍 开始注册玩家...');
+      print('📱 设备ID: $deviceId');
+      print('👤 玩家名: $playerName');
+      print('🌐 API地址: $baseUrl/api/player/register');
       
       final response = await http.post(
         Uri.parse('$baseUrl/api/player/register'),
@@ -82,20 +87,35 @@ class ApiService {
           'name': playerName,
           'deviceId': deviceId,
         }),
+      ).timeout(
+        const Duration(seconds: 10),
+        onTimeout: () {
+          print('❌ 请求超时：无法连接到服务器');
+          throw Exception('连接超时，请检查网络和服务器地址');
+        },
       );
+
+      print('📡 响应状态码: ${response.statusCode}');
+      print('📄 响应内容: ${response.body}');
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
         if (data['success']) {
           final playerId = data['player']['playerId'];
           await saveCloudPlayerId(playerId);
+          print('✅ 注册成功: $playerId');
           return data;
+        } else {
+          print('❌ 注册失败: ${data['error'] ?? '未知错误'}');
         }
+      } else {
+        print('❌ HTTP错误: ${response.statusCode}');
       }
       return null;
     } catch (e) {
-      print('注册玩家失败: $e');
-      return null;
+      print('❌ 注册玩家异常: $e');
+      print('📍 错误类型: ${e.runtimeType}');
+      rethrow; // 重新抛出异常，让上层捕获
     }
   }
 

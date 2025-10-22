@@ -47,27 +47,41 @@ class _PlayerRegisterScreenState extends State<PlayerRegisterScreen> {
     });
 
     try {
+      print('🎮 开始注册流程...');
       // 调用注册 API
       final result = await _apiService.registerPlayer(name);
       
       if (result != null && mounted) {
+        print('✅ 注册API返回成功');
         // 注册成功，初始化游戏数据
         final gameProvider = Provider.of<GameProvider>(context, listen: false);
         await gameProvider.initializeFromCloud(result);
         
         // 跳转到主界面
         if (mounted) {
+          print('🚀 跳转到主界面');
           Navigator.of(context).pushReplacementNamed('/home');
         }
       } else {
+        print('❌ 注册API返回null');
         setState(() {
-          _errorMessage = '注册失败，请重试';
+          _errorMessage = '注册失败：无法连接到服务器\n请确保：\n1. 手机和电脑在同一WiFi\n2. 后端服务器正在运行\n3. IP地址正确(172.20.10.14)';
           _isLoading = false;
         });
       }
     } catch (e) {
+      print('❌ 注册异常: $e');
+      String errorMsg = '注册失败: ';
+      if (e.toString().contains('SocketException') || e.toString().contains('连接')) {
+        errorMsg += '无法连接到服务器\n请检查网络连接和服务器地址';
+      } else if (e.toString().contains('超时')) {
+        errorMsg += '连接超时\n请检查网络和服务器状态';
+      } else {
+        errorMsg += e.toString();
+      }
+      
       setState(() {
-        _errorMessage = '注册失败: $e';
+        _errorMessage = errorMsg;
         _isLoading = false;
       });
     }
