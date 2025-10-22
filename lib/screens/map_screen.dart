@@ -5,6 +5,7 @@ import '../models/map_area.dart';
 import '../services/map_service.dart';
 import '../providers/game_provider.dart';
 import '../widgets/swipe_back_wrapper.dart';
+import '../widgets/battle_effects.dart';
 
 class MapScreen extends StatefulWidget {
   const MapScreen({super.key});
@@ -31,6 +32,9 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
   // 战斗动画状态
   bool _isPlayerAttacking = false;
   Map<String, bool> _attackingEnemies = {}; // 记录哪些敌人正在攻击
+  
+  // 飞剑特效列表
+  List<Widget> _swordEffects = [];
   
   // 地图尺寸倍数（比屏幕大多少倍）
   static const double _mapSizeMultiplier = 3.0;
@@ -121,6 +125,10 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
       setState(() {
         _isPlayerAttacking = true;
       });
+      
+      // 触发飞剑特效
+      _triggerSwordEffect();
+      
       _battleAnimationController.forward().then((_) {
         _battleAnimationController.reverse().then((_) {
           if (mounted) {
@@ -129,6 +137,70 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
             });
           }
         });
+      });
+    }
+  }
+  
+  // 触发飞剑特效
+  void _triggerSwordEffect() {
+    final mapService = Provider.of<MapService>(context, listen: false);
+    final mapState = mapService.currentMapState;
+    if (mapState == null) return;
+    
+    final area = MapArea.predefinedAreas.firstWhere(
+      (a) => a.id == mapState.currentAreaId
+    );
+    final screenSize = MediaQuery.of(context).size;
+    final mapWidth = screenSize.width * _mapSizeMultiplier;
+    final mapHeight = (screenSize.height - 200) * _mapSizeMultiplier;
+    
+    // 获取玩家位置（屏幕坐标）
+    final playerPos = mapState.playerPosition;
+    final playerX = (playerPos.x / area.width) * mapWidth;
+    final playerY = (playerPos.y / area.height) * mapHeight;
+    
+    // 找到最近的敌人
+    MapEnemy? nearestEnemy;
+    double minDistance = double.infinity;
+    
+    for (final enemy in mapState.enemies.where((e) => e.isAlive)) {
+      final dx = enemy.position.x - playerPos.x;
+      final dy = enemy.position.y - playerPos.y;
+      final distance = dx * dx + dy * dy;
+      
+      if (distance < minDistance) {
+        minDistance = distance;
+        nearestEnemy = enemy;
+      }
+    }
+    
+    if (nearestEnemy != null) {
+      // 计算敌人位置（屏幕坐标）
+      final enemyX = (nearestEnemy.position.x / area.width) * mapWidth;
+      final enemyY = (nearestEnemy.position.y / area.height) * mapHeight;
+      
+      // 创建唯一key用于识别特效
+      final effectKey = UniqueKey();
+      
+      // 创建飞剑特效
+      final swordEffect = FlyingSwordEffect(
+        key: effectKey,
+        startPosition: Offset(playerX, playerY),
+        endPosition: Offset(enemyX, enemyY),
+        onComplete: () {
+          // 特效完成后移除
+          if (mounted) {
+            setState(() {
+              _swordEffects.removeWhere((effect) {
+                return effect.key == effectKey;
+              });
+            });
+          }
+        },
+      );
+      
+      setState(() {
+        _swordEffects.add(swordEffect);
       });
     }
   }
@@ -371,6 +443,9 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
                         
                         // 玩家
                         _buildPlayerMarker(mapState.playerPosition, area, mapWidth, mapHeight),
+                        
+                        // 飞剑特效
+                        ..._swordEffects,
                       ],
                     ),
                   ),

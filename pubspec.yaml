@@ -86,8 +86,8 @@ flutter:
   assets:
     - assets/images/
     - assets/images/characters/
+    - assets/images/characters/skin/
     - assets/images/enemies/
-    - assets/images/effects/
     - assets/images/backgrounds/
     - assets/images/map/
     - assets/audio/

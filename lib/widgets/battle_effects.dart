@@ -457,3 +457,136 @@ class Particle {
     required this.size,
   });
 }
+
+// 飞剑攻击特效
+class FlyingSwordEffect extends StatefulWidget {
+  final Offset startPosition;
+  final Offset endPosition;
+  final VoidCallback? onComplete;
+
+  const FlyingSwordEffect({
+    super.key,
+    required this.startPosition,
+    required this.endPosition,
+    this.onComplete,
+  });
+
+  @override
+  State<FlyingSwordEffect> createState() => _FlyingSwordEffectState();
+}
+
+class _FlyingSwordEffectState extends State<FlyingSwordEffect>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<Offset> _positionAnimation;
+  late Animation<double> _scaleAnimation;
+  late double _angle;
+
+  @override
+  void initState() {
+    super.initState();
+    
+    // 计算剑的角度（指向目标）
+    final dx = widget.endPosition.dx - widget.startPosition.dx;
+    final dy = widget.endPosition.dy - widget.startPosition.dy;
+    // atan2返回的是从起点到终点的角度（0度是水平向右）
+    // 剑的图片是垂直向下的，需要减去90度(pi/2)让剑尖指向目标
+    _angle = atan2(dy, dx) - pi / 2;
+    
+    _controller = AnimationController(
+      duration: const Duration(milliseconds: 500),
+      vsync: this,
+    );
+
+    _positionAnimation = Tween<Offset>(
+      begin: widget.startPosition,
+      end: widget.endPosition,
+    ).animate(CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeInOut,
+    ));
+
+    _scaleAnimation = Tween<double>(
+      begin: 0.5,
+      end: 1.0,
+    ).animate(CurvedAnimation(
+      parent: _controller,
+      curve: const Interval(0.0, 0.3, curve: Curves.easeOut),
+    ));
+
+    _controller.forward().then((_) {
+      if (widget.onComplete != null) {
+        widget.onComplete!();
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (context, child) {
+        final position = _positionAnimation.value;
+        final scale = _scaleAnimation.value;
+        
+        return Positioned(
+          left: position.dx,
+          top: position.dy,
+          child: Transform.rotate(
+            angle: _angle,
+            alignment: Alignment.center, // 以中心点旋转
+            child: Transform.translate(
+              offset: const Offset(-30, -60), // 偏移让剑尖对准目标点
+              child: Transform.scale(
+                scale: scale,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    // 发光效果层 - 多层叠加产生光晕
+                    Opacity(
+                      opacity: 0.3,
+                      child: Image.asset(
+                        'assets/images/characters/skin/生成武侠剑.png',
+                        width: 66,
+                        height: 126,
+                        fit: BoxFit.contain,
+                        color: Colors.cyan,
+                        colorBlendMode: BlendMode.srcATop,
+                      ),
+                    ),
+                    Opacity(
+                      opacity: 0.2,
+                      child: Image.asset(
+                        'assets/images/characters/skin/生成武侠剑.png',
+                        width: 70,
+                        height: 130,
+                        fit: BoxFit.contain,
+                        color: Colors.cyan,
+                        colorBlendMode: BlendMode.srcATop,
+                      ),
+                    ),
+                    // 剑本体
+                    Image.asset(
+                      'assets/images/characters/skin/生成武侠剑.png',
+                      width: 60,
+                      height: 120,
+                      fit: BoxFit.contain,
+                      filterQuality: FilterQuality.high,
+                      isAntiAlias: true,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
