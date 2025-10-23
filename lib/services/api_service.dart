@@ -12,7 +12,11 @@ class ApiService {
   // static const String baseUrl = 'http://localhost:3000';
   
   // 生产环境：使用 Render 云端地址
+  // 注意：Render 免费服务在不活动时会休眠，首次连接可能需要 30-50 秒唤醒
   static const String baseUrl = 'https://immortal-cultivation-game-zjwa.onrender.com';
+  
+  // 超时时间（秒）- 考虑到 Render 服务唤醒时间
+  static const int timeoutSeconds = 60;
   
   // 单例模式
   static final ApiService _instance = ApiService._internal();
@@ -72,6 +76,41 @@ class ApiService {
     await prefs.setString('cloud_player_id', playerId);
   }
 
+  /// 检查服务器健康状态
+  Future<bool> checkServerHealth() async {
+    try {
+      print('🏥 检查服务器健康状态...');
+      print('🌐 服务器地址: $baseUrl');
+      
+      final response = await http.get(
+        Uri.parse(baseUrl),
+      ).timeout(
+        Duration(seconds: timeoutSeconds),
+        onTimeout: () {
+          print('❌ 服务器健康检查超时');
+          print('💡 提示：服务器可能正在唤醒（首次连接需要 30-50 秒）');
+          throw Exception('服务器连接超时');
+        },
+      );
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        if (data['success'] == true) {
+          print('✅ 服务器运行正常');
+          print('📊 服务器信息: ${data['message']}');
+          print('🔢 版本: ${data['version']}');
+          return true;
+        }
+      }
+      
+      print('⚠️ 服务器响应异常: ${response.statusCode}');
+      return false;
+    } catch (e) {
+      print('❌ 服务器健康检查失败: $e');
+      return false;
+    }
+  }
+
   // ==================== 账号相关 API ====================
 
   /// 账号注册（包含角色创建）
@@ -95,10 +134,11 @@ class ApiService {
           'playerName': playerName,
         }),
       ).timeout(
-        const Duration(seconds: 10),
+        Duration(seconds: timeoutSeconds),
         onTimeout: () {
           print('❌ 请求超时：无法连接到服务器');
-          throw Exception('连接超时，请检查网络和服务器地址');
+          print('💡 提示：如果是首次连接，服务器可能正在唤醒，请稍后重试');
+          throw Exception('连接超时，服务器可能正在唤醒，请稍后重试');
         },
       );
 
@@ -148,10 +188,11 @@ class ApiService {
           'password': password,
         }),
       ).timeout(
-        const Duration(seconds: 10),
+        Duration(seconds: timeoutSeconds),
         onTimeout: () {
           print('❌ 请求超时：无法连接到服务器');
-          throw Exception('连接超时，请检查网络和服务器地址');
+          print('💡 提示：如果是首次连接，服务器可能正在唤醒，请稍后重试');
+          throw Exception('连接超时，服务器可能正在唤醒，请稍后重试');
         },
       );
 
@@ -202,10 +243,11 @@ class ApiService {
           'deviceId': deviceId,
         }),
       ).timeout(
-        const Duration(seconds: 10),
+        Duration(seconds: timeoutSeconds),
         onTimeout: () {
           print('❌ 请求超时：无法连接到服务器');
-          throw Exception('连接超时，请检查网络和服务器地址');
+          print('💡 提示：如果是首次连接，服务器可能正在唤醒，请稍后重试');
+          throw Exception('连接超时，服务器可能正在唤醒，请稍后重试');
         },
       );
 
