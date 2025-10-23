@@ -36,6 +36,25 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
   // 飞剑特效列表
   List<Widget> _swordEffects = [];
   
+  // 奖励漂浮动画
+  late AnimationController _expFloatController;
+  late Animation<double> _expFloatAnimation;
+  late Animation<double> _expFadeAnimation;
+  String _floatingExpText = '';
+  bool _showFloatingExp = false;
+  
+  late AnimationController _stoneFloatController;
+  late Animation<double> _stoneFloatAnimation;
+  late Animation<double> _stoneFadeAnimation;
+  String _floatingStoneText = '';
+  bool _showFloatingStone = false;
+  
+  late AnimationController _materialFloatController;
+  late Animation<double> _materialFloatAnimation;
+  late Animation<double> _materialFadeAnimation;
+  String _floatingMaterialText = '';
+  bool _showFloatingMaterial = false;
+  
   // 地图尺寸倍数（比屏幕大多少倍）
   static const double _mapSizeMultiplier = 3.0;
 
@@ -72,6 +91,57 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
     _enemyAttackAnimation = Tween<double>(begin: 1.0, end: 1.2).animate(
       CurvedAnimation(parent: _battleAnimationController, curve: Curves.easeOut),
     );
+    
+    // 初始化经验漂浮动画控制器
+    _expFloatController = AnimationController(
+      duration: const Duration(milliseconds: 1500),
+      vsync: this,
+    );
+    
+    _expFloatAnimation = Tween<double>(begin: 0, end: -60).animate(
+      CurvedAnimation(parent: _expFloatController, curve: Curves.easeOut),
+    );
+    
+    _expFadeAnimation = Tween<double>(begin: 1.0, end: 0.0).animate(
+      CurvedAnimation(
+        parent: _expFloatController,
+        curve: const Interval(0.6, 1.0, curve: Curves.easeIn),
+      ),
+    );
+    
+    // 初始化灵石漂浮动画控制器
+    _stoneFloatController = AnimationController(
+      duration: const Duration(milliseconds: 1500),
+      vsync: this,
+    );
+    
+    _stoneFloatAnimation = Tween<double>(begin: 0, end: -60).animate(
+      CurvedAnimation(parent: _stoneFloatController, curve: Curves.easeOut),
+    );
+    
+    _stoneFadeAnimation = Tween<double>(begin: 1.0, end: 0.0).animate(
+      CurvedAnimation(
+        parent: _stoneFloatController,
+        curve: const Interval(0.6, 1.0, curve: Curves.easeIn),
+      ),
+    );
+    
+    // 初始化材料漂浮动画控制器
+    _materialFloatController = AnimationController(
+      duration: const Duration(milliseconds: 1500),
+      vsync: this,
+    );
+    
+    _materialFloatAnimation = Tween<double>(begin: 0, end: -60).animate(
+      CurvedAnimation(parent: _materialFloatController, curve: Curves.easeOut),
+    );
+    
+    _materialFadeAnimation = Tween<double>(begin: 1.0, end: 0.0).animate(
+      CurvedAnimation(
+        parent: _materialFloatController,
+        curve: const Interval(0.6, 1.0, curve: Curves.easeIn),
+      ),
+    );
 
     // 设置玩家受伤回调
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -84,7 +154,10 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
       mapService.onEnemyAttack = _triggerEnemyAttackAnimation;
       
       // 设置材料掉落回调
-      mapService.onMaterialDrop = gameProvider.addItemToInventory;
+      mapService.onMaterialDrop = _showMaterialDrop;
+      
+      // 设置奖励获得回调（用于漂浮动画）
+      mapService.onRewardGained = _showRewardFloatingText;
       
       // 设置屏幕信息用于自适应攻击距离
       final screenSize = MediaQuery.of(context).size;
@@ -223,6 +296,73 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
     }
   }
 
+  // 显示材料掉落
+  void _showMaterialDrop(String materialName, int quantity) async {
+    if (!mounted) return;
+    
+    // 添加到背包
+    final gameProvider = Provider.of<GameProvider>(context, listen: false);
+    gameProvider.addItemToInventory(materialName, quantity);
+    
+    setState(() {
+      _floatingMaterialText = '+$quantity $materialName';
+      _showFloatingMaterial = true;
+    });
+    
+    _materialFloatController.reset();
+    _materialFloatController.forward();
+    
+    // 等待动画完成后隐藏
+    await Future.delayed(const Duration(milliseconds: 1500));
+    if (mounted) {
+      setState(() {
+        _showFloatingMaterial = false;
+      });
+    }
+  }
+
+  // 显示奖励漂浮文字
+  void _showRewardFloatingText(int exp, int spiritStones) async {
+    if (!mounted) return;
+    
+    // 同时给玩家添加经验和灵石
+    final gameProvider = Provider.of<GameProvider>(context, listen: false);
+    gameProvider.player?.addExp(exp);
+    gameProvider.player?.spiritStones += spiritStones;
+    await gameProvider.saveGameData();
+    
+    // 先显示经验
+    setState(() {
+      _floatingExpText = '+$exp EXP';
+      _showFloatingExp = true;
+    });
+    
+    _expFloatController.reset();
+    _expFloatController.forward();
+    
+    // 延迟500ms后显示灵石
+    await Future.delayed(const Duration(milliseconds: 500));
+    
+    if (mounted) {
+      setState(() {
+        _floatingStoneText = '+$spiritStones 灵石';
+        _showFloatingStone = true;
+      });
+      
+      _stoneFloatController.reset();
+      _stoneFloatController.forward();
+    }
+    
+    // 等待动画完成后隐藏
+    await Future.delayed(const Duration(milliseconds: 1500));
+    if (mounted) {
+      setState(() {
+        _showFloatingExp = false;
+        _showFloatingStone = false;
+      });
+    }
+  }
+
   @override
   void dispose() {
     _autoResumeTimer?.cancel();
@@ -230,6 +370,9 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
     _playerAnimationController.dispose();
     _enemyAnimationController.dispose();
     _battleAnimationController.dispose();
+    _expFloatController.dispose();
+    _stoneFloatController.dispose();
+    _materialFloatController.dispose();
     super.dispose();
   }
 
@@ -499,6 +642,171 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
         
         // 方向轮盘
         _buildDirectionPad(mapService, area),
+        
+        // 经验漂浮文字
+        if (_showFloatingExp)
+          Positioned(
+            left: 0,
+            right: 0,
+            top: MediaQuery.of(context).size.height * 0.35,
+            child: AnimatedBuilder(
+              animation: _expFloatController,
+              builder: (context, child) {
+                return Transform.translate(
+                  offset: Offset(0, _expFloatAnimation.value),
+                  child: Opacity(
+                    opacity: _expFadeAnimation.value,
+                    child: Center(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [
+                              const Color.fromARGB(255, 123, 120, 112).withOpacity(0.6),
+                              const Color.fromARGB(255, 86, 84, 81).withOpacity(0.6),
+                            ],
+                          ),
+                          borderRadius: BorderRadius.circular(15),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.2),
+                              blurRadius: 6,
+                              spreadRadius: 1,
+                            ),
+                          ],
+                        ),
+                        child: Text(
+                          _floatingExpText,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            shadows: [
+                              Shadow(
+                                color: Colors.black,
+                                offset: Offset(1, 1),
+                                blurRadius: 2,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        
+        // 灵石漂浮文字
+        if (_showFloatingStone)
+          Positioned(
+            left: 0,
+            right: 0,
+            top: MediaQuery.of(context).size.height * 0.4,
+            child: AnimatedBuilder(
+              animation: _stoneFloatController,
+              builder: (context, child) {
+                return Transform.translate(
+                  offset: Offset(0, _stoneFloatAnimation.value),
+                  child: Opacity(
+                    opacity: _stoneFadeAnimation.value,
+                    child: Center(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [
+                              Colors.amber.withOpacity(0.6),
+                              Colors.orange.withOpacity(0.6),
+                            ],
+                          ),
+                          borderRadius: BorderRadius.circular(15),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.2),
+                              blurRadius: 6,
+                              spreadRadius: 1,
+                            ),
+                          ],
+                        ),
+                        child: Text(
+                          _floatingStoneText,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            shadows: [
+                              Shadow(
+                                color: Colors.black,
+                                offset: Offset(1, 1),
+                                blurRadius: 2,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        
+        // 材料掉落漂浮文字
+        if (_showFloatingMaterial)
+          Positioned(
+            left: 0,
+            right: 0,
+            top: MediaQuery.of(context).size.height * 0.45,
+            child: AnimatedBuilder(
+              animation: _materialFloatController,
+              builder: (context, child) {
+                return Transform.translate(
+                  offset: Offset(0, _materialFloatAnimation.value),
+                  child: Opacity(
+                    opacity: _materialFadeAnimation.value,
+                    child: Center(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [
+                              Colors.green.withOpacity(0.6),
+                              Colors.teal.withOpacity(0.6),
+                            ],
+                          ),
+                          borderRadius: BorderRadius.circular(15),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.2),
+                              blurRadius: 6,
+                              spreadRadius: 1,
+                            ),
+                          ],
+                        ),
+                        child: Text(
+                          _floatingMaterialText,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            shadows: [
+                              Shadow(
+                                color: Colors.black,
+                                offset: Offset(1, 1),
+                                blurRadius: 2,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
       ],
     );
   }

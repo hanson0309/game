@@ -37,6 +37,7 @@ class MapService extends ChangeNotifier {
   Function()? onPlayerAttack;
   Function(String)? onEnemyAttack;
   Function(String, int)? onMaterialDrop;
+  Function(int, int)? onRewardGained; // 回调：(经验值, 灵石数量)
   
   // 屏幕信息，用于自适应攻击距离
   double _screenWidth = 0;
@@ -341,6 +342,9 @@ class MapService extends ChangeNotifier {
       // 战斗胜利后掉落材料
       _dropMaterials();
       
+      // 计算并发放经验和灵石奖励
+      _grantBattleRewards();
+      
       debugPrint('🎉 战斗胜利！');
     } else {
       debugPrint('🏃 逃跑成功！');
@@ -380,6 +384,29 @@ class MapService extends ChangeNotifier {
         
         debugPrint('💎 掉落材料: $materialName x$quantity');
       }
+    }
+  }
+
+  // 计算并发放战斗奖励（经验和灵石）
+  void _grantBattleRewards() {
+    int totalExp = 0;
+    int totalSpiritStones = 0;
+    
+    // 根据击败的敌人数量和等级计算奖励
+    for (final enemy in _battleEnemies) {
+      // 基础经验：10 + 等级 * 5
+      final expReward = 10 + enemy.level * 5;
+      totalExp += expReward;
+      
+      // 基础灵石：3 + 等级 * 2
+      final stoneReward = 3 + enemy.level * 2;
+      totalSpiritStones += stoneReward;
+    }
+    
+    // 通过回调通知界面显示奖励（用于漂浮动画）
+    if (onRewardGained != null) {
+      onRewardGained!(totalExp, totalSpiritStones);
+      debugPrint('🎁 获得奖励: +$totalExp EXP, +$totalSpiritStones 灵石');
     }
   }
 
