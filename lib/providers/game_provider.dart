@@ -20,6 +20,7 @@ class GameProvider extends ChangeNotifier {
   TaskService? _taskService;
   BattleService? _battleService;
   int _cultivationCount = 0; // 修炼次数计数器
+  int _onlineTimeSeconds = 0; // 在线时长（秒）
   
   // 全局装备背包
   List<EquipmentItem> _globalInventory = [];
@@ -377,10 +378,11 @@ class GameProvider extends ChangeNotifier {
       
       if (_player != null) {
         tickCount++;
-        // 这里可以添加游戏的持续逻辑，比如：
-        // - 自动恢复生命值和法力值
-        // - 检查离线收益
-        // - 更新游戏状态等
+        
+        // 更新在线时长
+        _onlineTimeSeconds++;
+        // 每秒更新在线时长任务进度
+        _taskService?.updateTaskProgress('online_time', _onlineTimeSeconds);
         
         // 检查是否在战斗中，如果在战斗中则暂停自动回复
         final isInBattle = _battleService?.isInBattle ?? false;
@@ -954,6 +956,8 @@ class GameProvider extends ChangeNotifier {
   void dispose() {
     // 在销毁前保存最新的游戏数据
     _saveGameData();
+    // 重置在线时长（退出游戏时清零）
+    _onlineTimeSeconds = 0;
     _autoTrainingTimer?.cancel();
     _gameTickTimer?.cancel();
     super.dispose();

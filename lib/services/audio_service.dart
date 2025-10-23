@@ -53,8 +53,8 @@ class AudioService extends ChangeNotifier {
 
   // 播放背景音乐
   Future<void> playBackgroundMusic(String musicPath) async {
-    if (!_isMusicEnabled) {
-      debugPrint('🎵 音乐已关闭，跳过播放: $musicPath');
+    if (!_isMusicEnabled || _musicPlayer == null) {
+      debugPrint('🎵 音乐已关闭或播放器未初始化，跳过播放: $musicPath');
       return;
     }
     
@@ -67,22 +67,20 @@ class AudioService extends ChangeNotifier {
         debugPrint('🎵 播放背景音乐: $musicPath');
       }
     } catch (e) {
-      debugPrint('🎵 播放背景音乐失败: $musicPath - $e');
-      if (e.toString().contains('NotAllowedError')) {
-        debugPrint('🎵 需要用户交互才能播放音乐，请点击音乐按钮启动');
-      }
       // Web平台音乐播放失败时的静默处理，不影响游戏体验
+      // 不打印错误信息，避免控制台刷屏
     }
   }
 
   // 停止背景音乐
   Future<void> stopBackgroundMusic() async {
+    if (_musicPlayer == null) return;
+    
     try {
       await _musicPlayer?.stop();
       _currentBackgroundMusic = null;
-      debugPrint('🎵 停止背景音乐');
     } catch (e) {
-      debugPrint('停止背景音乐失败: $e');
+      // 静默处理错误
     }
   }
 
@@ -93,10 +91,9 @@ class AudioService extends ChangeNotifier {
     try {
       await _sfxPlayer!.play(AssetSource(sfxPath));
       _hasUserInteracted = true; // 标记用户已交互
-      debugPrint('🔊 播放音效: $sfxPath');
     } catch (e) {
-      debugPrint('🔊 播放音效失败: $sfxPath - $e');
       // Web平台音效播放失败时的静默处理，不影响游戏体验
+      // 不打印错误信息，避免控制台刷屏
     }
   }
 
@@ -191,11 +188,13 @@ class AudioService extends ChangeNotifier {
 
   // 更新音量设置
   Future<void> _updateVolumes() async {
+    if (_musicPlayer == null || _sfxPlayer == null) return;
+    
     try {
       await _musicPlayer?.setVolume(_isMusicEnabled ? _musicVolume : 0.0);
       await _sfxPlayer?.setVolume(_isSfxEnabled ? _sfxVolume : 0.0);
     } catch (e) {
-      debugPrint('更新音量失败: $e');
+      // 静默处理错误
     }
   }
 
@@ -226,33 +225,36 @@ class AudioService extends ChangeNotifier {
   }
 
   // 释放资源
-  Future<void> dispose() async {
+  void disposeAudio() {
     try {
       _musicPlayer?.dispose();
       _sfxPlayer?.dispose();
+      _musicPlayer = null;
+      _sfxPlayer = null;
     } catch (e) {
       debugPrint('释放音效资源失败: $e');
     }
-    super.dispose();
   }
 
   // 暂停音乐（用于应用进入后台时）
   Future<void> pauseMusic() async {
+    if (_musicPlayer == null) return;
+    
     try {
       await _musicPlayer?.pause();
     } catch (e) {
-      debugPrint('暂停音乐失败: $e');
+      // 静默处理错误
     }
   }
 
   // 恢复音乐（用于应用回到前台时）
   Future<void> resumeMusic() async {
-    if (!_isMusicEnabled) return;
+    if (!_isMusicEnabled || _musicPlayer == null) return;
     
     try {
       await _musicPlayer?.resume();
     } catch (e) {
-      debugPrint('恢复音乐失败: $e');
+      // 静默处理错误
     }
   }
 

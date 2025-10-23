@@ -463,12 +463,14 @@ class FlyingSwordEffect extends StatefulWidget {
   final Offset startPosition;
   final Offset endPosition;
   final VoidCallback? onComplete;
+  final double mapScale; // 地图缩放比例，用于补偿
 
   const FlyingSwordEffect({
     super.key,
     required this.startPosition,
     required this.endPosition,
     this.onComplete,
+    this.mapScale = 1.0, // 默认不缩放
   });
 
   @override
@@ -535,53 +537,28 @@ class _FlyingSwordEffectState extends State<FlyingSwordEffect>
         final position = _positionAnimation.value;
         final scale = _scaleAnimation.value;
         
+        // 计算缩放补偿，让飞剑不受地图缩放影响
+        final compensatedScale = scale / widget.mapScale;
+        
+        // 剑的尺寸
+        const swordWidth = 90.0;
+        const swordHeight = 180.0;
+        
         return Positioned(
-          left: position.dx,
-          top: position.dy,
+          left: position.dx - (swordWidth / 2) / widget.mapScale,  // 水平居中
+          top: position.dy - swordHeight / widget.mapScale,  // 剑柄位于起点
           child: Transform.rotate(
             angle: _angle,
-            alignment: Alignment.center, // 以中心点旋转
-            child: Transform.translate(
-              offset: const Offset(-30, -60), // 偏移让剑尖对准目标点
-              child: Transform.scale(
-                scale: scale,
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    // 发光效果层 - 多层叠加产生光晕
-                    Opacity(
-                      opacity: 0.3,
-                      child: Image.asset(
-                        'assets/images/characters/skin/生成武侠剑.png',
-                        width: 66,
-                        height: 126,
-                        fit: BoxFit.contain,
-                        color: Colors.cyan,
-                        colorBlendMode: BlendMode.srcATop,
-                      ),
-                    ),
-                    Opacity(
-                      opacity: 0.2,
-                      child: Image.asset(
-                        'assets/images/characters/skin/生成武侠剑.png',
-                        width: 70,
-                        height: 130,
-                        fit: BoxFit.contain,
-                        color: Colors.cyan,
-                        colorBlendMode: BlendMode.srcATop,
-                      ),
-                    ),
-                    // 剑本体
-                    Image.asset(
-                      'assets/images/characters/skin/生成武侠剑.png',
-                      width: 60,
-                      height: 120,
-                      fit: BoxFit.contain,
-                      filterQuality: FilterQuality.high,
-                      isAntiAlias: true,
-                    ),
-                  ],
-                ),
+            alignment: Alignment.bottomCenter, // 以剑柄（底部中心）为旋转点
+            child: Transform.scale(
+              scale: compensatedScale,
+              child: Image.asset(
+                'assets/images/characters/skin/生成武侠剑.png',
+                width: swordWidth,
+                height: swordHeight,
+                fit: BoxFit.contain,
+                filterQuality: FilterQuality.high,
+                isAntiAlias: true,
               ),
             ),
           ),

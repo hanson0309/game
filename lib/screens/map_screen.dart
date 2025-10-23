@@ -227,10 +227,10 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
     final mapWidth = screenSize.width * _mapSizeMultiplier;
     final mapHeight = (screenSize.height - 200) * _mapSizeMultiplier;
     
-    // 获取玩家位置（屏幕坐标）
+    // 获取玩家位置（屏幕坐标）- 这是圆圈的中心点
     final playerPos = mapState.playerPosition;
-    final playerX = (playerPos.x / area.width) * mapWidth;
-    final playerY = (playerPos.y / area.height) * mapHeight;
+    final playerCenterX = (playerPos.x / area.width) * mapWidth;
+    final playerCenterY = (playerPos.y / area.height) * mapHeight;
     
     // 找到最近的敌人
     MapEnemy? nearestEnemy;
@@ -255,11 +255,15 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
       // 创建唯一key用于识别特效
       final effectKey = UniqueKey();
       
-      // 创建飞剑特效
+      // 获取当前地图缩放比例
+      final currentScale = _transformationController.value.getMaxScaleOnAxis();
+      
+      // 创建飞剑特效 - 从玩家圆圈中心点发出，不受地图缩放影响
       final swordEffect = FlyingSwordEffect(
         key: effectKey,
-        startPosition: Offset(playerX, playerY),
+        startPosition: Offset(playerCenterX, playerCenterY),
         endPosition: Offset(enemyX, enemyY),
+        mapScale: currentScale, // 传入地图缩放比例
         onComplete: () {
           // 特效完成后移除
           if (mounted) {
@@ -546,13 +550,15 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
 
     return Stack(
       children: [
-        // 可交互的地图视图
+        // 可交互的地图视图（禁用缩放，只允许平移）
         InteractiveViewer(
           transformationController: _transformationController,
           boundaryMargin: const EdgeInsets.all(20),
-          minScale: 0.5,
-          maxScale: 3.0,
+          minScale: 1.0,  // 固定缩放比例
+          maxScale: 1.0,  // 固定缩放比例
           constrained: false,
+          panEnabled: true,  // 允许平移
+          scaleEnabled: false,  // 禁用缩放
           child: Container(
             width: mapWidth,
             height: mapHeight,
@@ -594,20 +600,6 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
                   ),
                 ),
               ],
-            ),
-          ),
-        ),
-        
-        // 返回按钮
-        Positioned(
-          left: 20,
-          top: 50,
-          child: IconButton(
-            onPressed: () => Navigator.of(context).pop(),
-            icon: const Icon(
-              Icons.arrow_back,
-              color: Colors.black,
-              size: 28,
             ),
           ),
         ),
@@ -1023,7 +1015,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
   Widget _buildDirectionPad(MapService mapService, MapArea area) {
     return Positioned(
       left: 20,
-      bottom: 20,
+      bottom: 100,  // 提高摇杆位置
       child: _JoystickWidget(
         onDirectionChanged: (dx, dy) => _movePlayerWithJoystick(mapService, area, dx, dy),
         onStop: () {

@@ -750,4 +750,142 @@ class ApiService {
       return [];
     }
   }
+
+  // ==================== 任务系统 API ====================
+
+  /// 获取玩家所有任务
+  Future<Map<String, dynamic>?> getPlayerTasks(String playerId) async {
+    try {
+      print('📋 获取玩家任务: $playerId');
+      final response = await http.get(
+        Uri.parse('$baseUrl/api/tasks/$playerId'),
+      );
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        if (data['success']) {
+          print('✅ 任务数据获取成功');
+          return data['data'];
+        }
+      }
+      print('⚠️ 任务数据为空，返回默认值');
+      return null;
+    } catch (e) {
+      print('❌ 获取任务失败: $e');
+      return null;
+    }
+  }
+
+  /// 更新任务进度
+  Future<bool> updateTaskProgress(String playerId, List<Map<String, dynamic>> tasks) async {
+    try {
+      final response = await http.post(
+        Uri.parse('$baseUrl/api/tasks/$playerId/progress'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          'tasks': tasks,
+        }),
+      );
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        return data['success'] ?? false;
+      }
+      return false;
+    } catch (e) {
+      print('❌ 更新任务进度失败: $e');
+      return false;
+    }
+  }
+
+  /// 领取任务奖励
+  Future<bool> claimTaskReward(String playerId, String taskId) async {
+    try {
+      final response = await http.post(
+        Uri.parse('$baseUrl/api/tasks/$playerId/claim'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          'taskId': taskId,
+        }),
+      );
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        return data['success'] ?? false;
+      }
+      return false;
+    } catch (e) {
+      print('❌ 领取任务奖励失败: $e');
+      return false;
+    }
+  }
+
+  // ==================== 成就系统 API ====================
+
+  /// 获取玩家所有成就
+  Future<Map<String, dynamic>?> getPlayerAchievements(String playerId) async {
+    try {
+      print('🏆 获取玩家成就: $playerId');
+      final response = await http.get(
+        Uri.parse('$baseUrl/api/achievements/$playerId'),
+      );
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        if (data['success']) {
+          print('✅ 成就数据获取成功');
+          return data['data'];
+        }
+      }
+      print('⚠️ 成就数据为空，返回默认值');
+      return null;
+    } catch (e) {
+      print('❌ 获取成就失败: $e');
+      return null;
+    }
+  }
+
+  /// 更新成就进度
+  Future<bool> updateAchievementProgress(String playerId, List<Map<String, dynamic>> achievements) async {
+    try {
+      final response = await http.post(
+        Uri.parse('$baseUrl/api/achievements/$playerId/progress'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          'achievements': achievements,
+        }),
+      );
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        return data['success'] ?? false;
+      }
+      return false;
+    } catch (e) {
+      print('❌ 更新成就进度失败: $e');
+      return false;
+    }
+  }
+
+  /// 领取成就奖励
+  Future<bool> claimAchievementReward(String playerId, String achievementId) async {
+    try {
+      final response = await http.post(
+        Uri.parse('$baseUrl/api/achievements/$playerId/claim'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          'achievementId': achievementId,
+        }),
+      );
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        return data['success'] ?? false;
+      }
+      return false;
+    } catch (e) {
+      print('❌ 领取成就奖励失败: $e');
+      return false;
+    }
+  }
 }

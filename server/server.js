@@ -8,6 +8,8 @@ const { connectDB } = require('./config/database');
 const accountRoutes = require('./routes/accountRoutes');
 const playerRoutes = require('./routes/playerRoutes');
 const guildRoutes = require('./routes/guildRoutes');
+const taskRoutes = require('./routes/taskRoutes');
+const achievementRoutes = require('./routes/achievementRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -40,6 +42,8 @@ app.get('/', (req, res) => {
       account: '/api/account',
       player: '/api/player',
       guild: '/api/guild',
+      tasks: '/api/tasks',
+      achievements: '/api/achievements',
     }
   });
 });
@@ -48,6 +52,8 @@ app.get('/', (req, res) => {
 app.use('/api/account', accountRoutes);
 app.use('/api/player', playerRoutes);
 app.use('/api/guild', guildRoutes);
+app.use('/api/tasks', taskRoutes);
+app.use('/api/achievements', achievementRoutes);
 
 // 404 处理
 app.use((req, res) => {

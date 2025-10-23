@@ -71,11 +71,6 @@ class _CharacterInfoScreenState extends State<CharacterInfoScreen> with TickerPr
                       padding: const EdgeInsets.all(16),
                       child: Row(
                         children: [
-                          // 返回按钮
-                          IconButton(
-                            onPressed: () => Navigator.pop(context),
-                            icon: const Icon(Icons.arrow_back, color: Colors.black87, size: 28),
-                          ),
                           const Spacer(),
                           // 背包按钮
                           IconButton(

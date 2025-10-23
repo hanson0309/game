@@ -43,6 +43,9 @@ class MapService extends ChangeNotifier {
   double _screenWidth = 0;
   double _screenHeight = 0;
   double _devicePixelRatio = 1.0;
+  
+  // 地图缩放比例
+  double _mapScale = 1.0;
 
   MapService(this._battleService);
 
@@ -52,12 +55,22 @@ class MapService extends ChangeNotifier {
     _screenHeight = height;
     _devicePixelRatio = pixelRatio;
   }
+  
+  // 设置地图缩放比例
+  void setMapScale(double scale) {
+    _mapScale = scale;
+  }
 
   // 根据屏幕尺寸动态调整攻击距离，确保手机和网页体验一致
   double _calculateBattleRange(int playerLevel, int enemyLevel) {
     // 获取屏幕信息来动态调整攻击距离
     // 这样可以确保在不同设备上的视觉体验一致
-    return _getAdaptiveBattleRange();
+    double baseRange = _getAdaptiveBattleRange();
+    
+    // 根据地图缩放调整攻击范围
+    // 地图缩小时（scale < 1），攻击范围也要相应减小
+    // 地图放大时（scale > 1），攻击范围也要相应增大
+    return baseRange * _mapScale;
   }
   
   // 根据设备类型和屏幕尺寸计算自适应攻击距离
@@ -304,9 +317,11 @@ class MapService extends ChangeNotifier {
 
     // 检查逃跑条件 - 玩家距离所有敌人都超过逃跑范围
     final playerPos = _currentMapState!.playerPosition;
+    // 逃跑范围也要根据地图缩放调整
+    final adjustedEscapeRange = _escapeRange * _mapScale;
     final canEscape = _battleEnemies.every((enemy) {
       final distance = playerPos.distanceTo(enemy.position);
-      return distance > _escapeRange;
+      return distance > adjustedEscapeRange;
     });
 
     if (canEscape) {

@@ -5,11 +5,15 @@ import '../models/task.dart';
 import '../models/player.dart';
 import 'audio_service.dart';
 import 'ai_task_generator.dart';
+import 'api_service.dart';
+import 'dart:async';
 
 class TaskService extends ChangeNotifier {
   List<Task> _allTasks = [];
   List<PlayerTask> _playerTasks = [];
   List<String> _newlyCompletedTasks = [];
+  final ApiService _apiService = ApiService();
+  Timer? _syncTimer;
 
   List<Task> get allTasks => _allTasks;
   List<PlayerTask> get playerTasks => _playerTasks;
@@ -47,6 +51,7 @@ class TaskService extends ChangeNotifier {
       _initializeTaskTemplates();
       await _loadPlayerTasks();
       _refreshDailyTasks();
+      _refreshWeeklyTasks();
       debugPrint('🎯 任务系统初始化完成，共 ${_allTasks.length} 个任务');
     } catch (e) {
       debugPrint('🎯 任务系统初始化失败: $e');
@@ -56,54 +61,166 @@ class TaskService extends ChangeNotifier {
   // 初始化任务模板
   void _initializeTaskTemplates() {
     _allTasks = [
-      // 日常任务
+      // === 在线时长任务（递进式，不循环）===
       Task(
-        id: 'daily_cultivation_10',
-        name: '日常修炼',
-        description: '进行10次修炼',
+        id: 'online_time_5min',
+        name: '初入江湖',
+        description: '在线时长达到5分钟',
+        type: TaskType.main,
+        priority: 1,
+        conditions: [
+          TaskCondition(type: 'online_time', targetValue: 300), // 5分钟
+        ],
+        rewards: [
+          TaskReward(type: RewardType.spiritStones, amount: 100),
+          TaskReward(type: RewardType.experience, amount: 50),
+        ],
+      ),
+      
+      Task(
+        id: 'online_time_15min',
+        name: '小有所成',
+        description: '在线时长达到15分钟',
+        type: TaskType.main,
+        priority: 2,
+        conditions: [
+          TaskCondition(type: 'online_time', targetValue: 900), // 15分钟
+        ],
+        rewards: [
+          TaskReward(type: RewardType.spiritStones, amount: 250),
+          TaskReward(type: RewardType.experience, amount: 150),
+        ],
+        prerequisites: ['online_time_5min'],
+      ),
+      
+      Task(
+        id: 'online_time_30min',
+        name: '勤修苦练',
+        description: '在线时长达到30分钟',
+        type: TaskType.main,
+        priority: 3,
+        conditions: [
+          TaskCondition(type: 'online_time', targetValue: 1800), // 30分钟
+        ],
+        rewards: [
+          TaskReward(type: RewardType.spiritStones, amount: 500),
+          TaskReward(type: RewardType.experience, amount: 300),
+        ],
+        prerequisites: ['online_time_15min'],
+      ),
+      
+      Task(
+        id: 'online_time_1hour',
+        name: '专心致志',
+        description: '在线时长达到1小时',
+        type: TaskType.main,
+        priority: 4,
+        conditions: [
+          TaskCondition(type: 'online_time', targetValue: 3600), // 1小时
+        ],
+        rewards: [
+          TaskReward(type: RewardType.spiritStones, amount: 1000),
+          TaskReward(type: RewardType.experience, amount: 600),
+        ],
+        prerequisites: ['online_time_30min'],
+      ),
+      
+      Task(
+        id: 'online_time_2hour',
+        name: '废寝忘食',
+        description: '在线时长达到2小时',
+        type: TaskType.main,
+        priority: 5,
+        conditions: [
+          TaskCondition(type: 'online_time', targetValue: 7200), // 2小时
+        ],
+        rewards: [
+          TaskReward(type: RewardType.spiritStones, amount: 2000),
+          TaskReward(type: RewardType.experience, amount: 1200),
+        ],
+        prerequisites: ['online_time_1hour'],
+      ),
+      
+      Task(
+        id: 'online_time_4hour',
+        name: '修仙狂人',
+        description: '在线时长达到4小时',
+        type: TaskType.main,
+        priority: 6,
+        conditions: [
+          TaskCondition(type: 'online_time', targetValue: 14400), // 4小时
+        ],
+        rewards: [
+          TaskReward(type: RewardType.spiritStones, amount: 4000),
+          TaskReward(type: RewardType.experience, amount: 2500),
+        ],
+        prerequisites: ['online_time_2hour'],
+      ),
+      
+      // === 日常任务 ===
+      Task(
+        id: 'daily_map_explore',
+        name: '地图探索',
+        description: '在地图中探索5分钟',
         type: TaskType.daily,
         priority: 1,
         conditions: [
-          TaskCondition(type: 'cultivation_count', targetValue: 10),
+          TaskCondition(type: 'exploration_time', targetValue: 300), // 5分钟
         ],
         rewards: [
           TaskReward(type: RewardType.spiritStones, amount: 100),
           TaskReward(type: RewardType.experience, amount: 50),
         ],
         repeatable: true,
-        timeLimit: 86400, // 24小时
+        timeLimit: 86400,
       ),
       
       Task(
-        id: 'daily_battle_5',
-        name: '日常战斗',
-        description: '进行5次战斗',
+        id: 'daily_shop_visit',
+        name: '商店购物',
+        description: '在商店购买任意物品',
         type: TaskType.daily,
-        priority: 2,
+        priority: 3,
         conditions: [
-          TaskCondition(type: 'battle_count', targetValue: 5),
+          TaskCondition(type: 'shop_purchase', targetValue: 1),
         ],
         rewards: [
-          TaskReward(type: RewardType.spiritStones, amount: 150),
+          TaskReward(type: RewardType.spiritStones, amount: 80),
         ],
         repeatable: true,
         timeLimit: 86400,
       ),
 
-      // 主线任务
+      // === 主线任务 ===
       Task(
-        id: 'main_reach_level_5',
+        id: 'main_first_cultivation',
+        name: '修仙之路',
+        description: '进行第一次修炼',
+        type: TaskType.main,
+        priority: 1,
+        conditions: [
+          TaskCondition(type: 'cultivation_count', targetValue: 1),
+        ],
+        rewards: [
+          TaskReward(type: RewardType.spiritStones, amount: 200),
+          TaskReward(type: RewardType.experience, amount: 100),
+        ],
+      ),
+
+      Task(
+        id: 'main_reach_level_2',
         name: '初入修仙',
         description: '达到筑基期境界',
         type: TaskType.main,
-        priority: 1,
+        priority: 2,
         conditions: [
           TaskCondition(type: 'level_reach', targetValue: 2),
         ],
         rewards: [
           TaskReward(type: RewardType.spiritStones, amount: 500),
-          TaskReward(type: RewardType.experience, amount: 200),
+          TaskReward(type: RewardType.experience, amount: 300),
         ],
+        prerequisites: ['main_first_cultivation'],
       ),
 
       Task(
@@ -111,22 +228,52 @@ class TaskService extends ChangeNotifier {
         name: '功法入门',
         description: '学会第一个功法',
         type: TaskType.main,
-        priority: 2,
+        priority: 3,
         conditions: [
           TaskCondition(type: 'technique_count', targetValue: 1),
         ],
         rewards: [
-          TaskReward(type: RewardType.spiritStones, amount: 300),
+          TaskReward(type: RewardType.spiritStones, amount: 400),
+          TaskReward(type: RewardType.experience, amount: 200),
         ],
-        prerequisites: ['main_reach_level_5'],
+        prerequisites: ['main_reach_level_2'],
       ),
 
       Task(
-        id: 'main_reach_level_10',
+        id: 'main_explore_map',
+        name: '初探江湖',
+        description: '进入地图探索',
+        type: TaskType.main,
+        priority: 4,
+        conditions: [
+          TaskCondition(type: 'map_entered', targetValue: 1),
+        ],
+        rewards: [
+          TaskReward(type: RewardType.spiritStones, amount: 300),
+        ],
+        prerequisites: ['main_learn_technique'],
+      ),
+
+      Task(
+        id: 'main_first_purchase',
+        name: '商道初识',
+        description: '在商店购买第一件物品',
+        type: TaskType.main,
+        priority: 5,
+        conditions: [
+          TaskCondition(type: 'shop_purchase', targetValue: 1),
+        ],
+        rewards: [
+          TaskReward(type: RewardType.spiritStones, amount: 250),
+        ],
+      ),
+
+      Task(
+        id: 'main_reach_level_3',
         name: '修仙有成',
         description: '达到金丹期境界',
         type: TaskType.main,
-        priority: 3,
+        priority: 6,
         conditions: [
           TaskCondition(type: 'level_reach', targetValue: 3),
         ],
@@ -134,24 +281,24 @@ class TaskService extends ChangeNotifier {
           TaskReward(type: RewardType.spiritStones, amount: 1000),
           TaskReward(type: RewardType.experience, amount: 500),
         ],
-        prerequisites: ['main_learn_technique'],
+        prerequisites: ['main_explore_map'],
       ),
 
       Task(
-        id: 'main_equip_weapon',
-        name: '装备精良',
-        description: '装备一件武器',
+        id: 'main_use_item',
+        name: '丹药妙用',
+        description: '使用一次道具',
         type: TaskType.main,
-        priority: 4,
+        priority: 7,
         conditions: [
-          TaskCondition(type: 'weapon_equipped', targetValue: 1),
+          TaskCondition(type: 'item_used', targetValue: 1),
         ],
         rewards: [
-          TaskReward(type: RewardType.spiritStones, amount: 800),
+          TaskReward(type: RewardType.spiritStones, amount: 300),
         ],
       ),
 
-      // 周常任务
+      // === 周常任务 ===
       Task(
         id: 'weekly_cultivation_50',
         name: '勤修苦练',
@@ -163,23 +310,56 @@ class TaskService extends ChangeNotifier {
         ],
         rewards: [
           TaskReward(type: RewardType.spiritStones, amount: 1000),
-          TaskReward(type: RewardType.experience, amount: 300),
+          TaskReward(type: RewardType.experience, amount: 500),
         ],
         repeatable: true,
         timeLimit: 604800, // 7天
       ),
 
       Task(
-        id: 'weekly_battle_20',
-        name: '征战四方',
-        description: '本周进行20次战斗',
+        id: 'weekly_technique_upgrade',
+        name: '功法精进',
+        description: '本周升级功法3次',
         type: TaskType.weekly,
         priority: 2,
         conditions: [
-          TaskCondition(type: 'battle_count', targetValue: 20),
+          TaskCondition(type: 'technique_upgrade', targetValue: 3),
         ],
         rewards: [
-          TaskReward(type: RewardType.spiritStones, amount: 1500),
+          TaskReward(type: RewardType.spiritStones, amount: 800),
+          TaskReward(type: RewardType.experience, amount: 400),
+        ],
+        repeatable: true,
+        timeLimit: 604800,
+      ),
+
+      Task(
+        id: 'weekly_exploration',
+        name: '江湖游历',
+        description: '本周在地图探索30分钟',
+        type: TaskType.weekly,
+        priority: 3,
+        conditions: [
+          TaskCondition(type: 'exploration_time', targetValue: 1800), // 30分钟
+        ],
+        rewards: [
+          TaskReward(type: RewardType.spiritStones, amount: 1200),
+        ],
+        repeatable: true,
+        timeLimit: 604800,
+      ),
+
+      Task(
+        id: 'weekly_shopping',
+        name: '资源采购',
+        description: '本周在商店购买10次',
+        type: TaskType.weekly,
+        priority: 4,
+        conditions: [
+          TaskCondition(type: 'shop_purchase', targetValue: 10),
+        ],
+        rewards: [
+          TaskReward(type: RewardType.spiritStones, amount: 600),
         ],
         repeatable: true,
         timeLimit: 604800,
@@ -239,7 +419,7 @@ class TaskService extends ChangeNotifier {
   }
 
   // 更新任务进度
-  void updateTaskProgress(String conditionType, int value) {
+  void updateTaskProgress(String conditionType, int value) async {
     bool hasNewCompletion = false;
 
     for (final playerTask in _playerTasks) {
@@ -266,6 +446,12 @@ class TaskService extends ChangeNotifier {
     if (hasNewCompletion) {
       _savePlayerTasks();
       notifyListeners();
+      
+      // 自动同步到云端
+      final playerId = await _apiService.getCloudPlayerId();
+      if (playerId != null) {
+        syncTasksToCloud(playerId);
+      }
     }
   }
 
@@ -394,6 +580,31 @@ class TaskService extends ChangeNotifier {
     }
   }
 
+  // 刷新周常任务
+  void _refreshWeeklyTasks() {
+    final now = DateTime.now();
+    // 获取本周的开始时间（周一00:00）
+    final weekStart = DateTime(
+      now.year,
+      now.month,
+      now.day - (now.weekday - 1),
+    );
+
+    for (final task in _allTasks.where((t) => t.type == TaskType.weekly)) {
+      final playerTask = getPlayerTask(task.id);
+      
+      if (playerTask == null) {
+        // 激活新的周常任务
+        activateTask(task.id);
+      } else if (playerTask.startTime != null) {
+        // 如果任务开始时间早于本周开始，重置任务
+        if (playerTask.startTime!.isBefore(weekStart)) {
+          _resetRepeatableTask(task.id);
+        }
+      }
+    }
+  }
+
   // 生成AI任务
   void generateAITasks(Player player, {int count = 3}) {
     try {
@@ -489,8 +700,11 @@ class TaskService extends ChangeNotifier {
 
   // 激活初始任务
   void _activateInitialTasks() {
-    // 激活第一个主线任务
-    activateTask('main_reach_level_5');
+    // 激活第一个在线时长任务
+    activateTask('online_time_5min');
+    
+    // 激活第一个修炼任务
+    activateTask('main_first_cultivation');
     
     // 激活日常任务
     for (final task in _allTasks.where((t) => t.type == TaskType.daily)) {
@@ -522,5 +736,109 @@ class TaskService extends ChangeNotifier {
       'completed': completedTasks.length,
       'claimable': claimableTasks.length,
     };
+  }
+
+  // ==================== 云端同步功能 ====================
+
+  /// 从云端加载任务数据
+  Future<void> loadTasksFromCloud(String playerId) async {
+    try {
+      debugPrint('☁️ 从云端加载任务数据: $playerId');
+      final data = await _apiService.getPlayerTasks(playerId);
+      
+      if (data != null && data['tasks'] != null) {
+        final cloudTasks = data['tasks'] as List;
+        _playerTasks = cloudTasks.map((taskData) {
+          return PlayerTask(
+            taskId: taskData['taskId'] ?? '',
+            status: _parseTaskStatus(taskData['status']),
+            progress: Map<String, int>.from(taskData['progress'] ?? {}),
+            startTime: taskData['startTime'] != null 
+                ? DateTime.parse(taskData['startTime']) 
+                : null,
+          );
+        }).toList();
+        
+        debugPrint('✅ 从云端加载了 ${_playerTasks.length} 个任务');
+        notifyListeners();
+      } else {
+        debugPrint('⚠️ 云端没有任务数据，使用本地数据');
+      }
+    } catch (e) {
+      debugPrint('❌ 从云端加载任务失败: $e');
+    }
+  }
+
+  /// 同步任务数据到云端
+  Future<void> syncTasksToCloud(String playerId) async {
+    try {
+      final tasksData = _playerTasks.map((task) => {
+        'taskId': task.taskId,
+        'status': task.status.toString().split('.').last,
+        'progress': task.progress,
+        'startTime': task.startTime?.toIso8601String(),
+      }).toList();
+      
+      final success = await _apiService.updateTaskProgress(playerId, tasksData);
+      if (success) {
+        debugPrint('✅ 任务数据已同步到云端');
+      } else {
+        debugPrint('⚠️ 任务数据同步失败');
+      }
+    } catch (e) {
+      debugPrint('❌ 同步任务到云端失败: $e');
+    }
+  }
+
+  /// 领取奖励并同步到云端
+  Future<void> claimRewardAndSync(String playerId, String taskId, Player player) async {
+    try {
+      // 本地领取奖励
+      claimTaskReward(taskId, player);
+      
+      // 同步到云端
+      final success = await _apiService.claimTaskReward(playerId, taskId);
+      if (success) {
+        debugPrint('✅ 任务奖励已同步到云端');
+      }
+    } catch (e) {
+      debugPrint('❌ 同步任务奖励失败: $e');
+    }
+  }
+
+  /// 启动自动同步（每30秒同步一次）
+  void startAutoSync(String playerId) {
+    _syncTimer?.cancel();
+    _syncTimer = Timer.periodic(const Duration(seconds: 30), (timer) {
+      syncTasksToCloud(playerId);
+    });
+    debugPrint('🔄 任务自动同步已启动');
+  }
+
+  /// 停止自动同步
+  void stopAutoSync() {
+    _syncTimer?.cancel();
+    _syncTimer = null;
+    debugPrint('⏹️ 任务自动同步已停止');
+  }
+
+  /// 解析任务状态
+  TaskStatus _parseTaskStatus(String? status) {
+    switch (status) {
+      case 'active':
+        return TaskStatus.active;
+      case 'completed':
+        return TaskStatus.completed;
+      case 'claimed':
+        return TaskStatus.claimed;
+      default:
+        return TaskStatus.active;
+    }
+  }
+
+  @override
+  void dispose() {
+    stopAutoSync();
+    super.dispose();
   }
 }

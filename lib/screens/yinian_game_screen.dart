@@ -13,7 +13,10 @@ import 'character_info_screen.dart';
 import '../screens/map_screen.dart';
 import '../screens/guild_screen.dart';
 import '../services/audio_service.dart';
+import '../services/task_service.dart';
+import '../services/achievement_service.dart';
 import '../models/equipment_item.dart';
+import '../test_cloud_sync.dart';
 
 class YinianGameScreen extends StatefulWidget {
   const YinianGameScreen({super.key});
@@ -36,6 +39,10 @@ class _YinianGameScreenState extends State<YinianGameScreen>
   bool _showExpPercentage = false;
   bool _showBreakthroughDialog = false;
   double _breakthroughSecondsNeeded = 0;
+  
+  // 页面导航相关
+  int _currentPageIndex = 0;
+  bool _isMoreMenuExpanded = false; // 更多菜单是否展开
 
   @override
   void initState() {
@@ -180,21 +187,36 @@ class _YinianGameScreenState extends State<YinianGameScreen>
           ),
         ),
         child: SafeArea(
-          child: Column(
+          child: Stack(
             children: [
-              // 顶部资源栏
-              _buildTopBar(),
-              
-              // 主游戏区域
-              Expanded(
-                child: _buildMainGameArea(),
+              // 主要内容区域
+              Column(
+                children: [
+                  // 顶部资源栏 - 只在修炼页面显示
+                  if (_currentPageIndex == 0) _buildTopBar(),
+                  
+                  // 主游戏区域 - 使用 IndexedStack 实现页面切换
+                  Expanded(
+                    child: IndexedStack(
+                      index: _currentPageIndex,
+                      children: [
+                        _buildMainGameArea(),         // 0 - 修炼（主页）
+                        const CharacterInfoScreen(),  // 1 - 人物
+                        const TechniqueScreen(),      // 2 - 功法
+                        const MapScreen(),            // 3 - 战斗
+                        const ShopScreen(),           // 4 - 商店
+                      ],
+                    ),
+                  ),
+                  
+                  // 底部导航栏
+                  _buildBottomNavigation(),
+                ],
               ),
               
-              // 底部属性面板已移除
-              // _buildBottomAttributePanel(),
-              
-              // 底部导航栏
-              _buildBottomNavigation(),
+              // 展开的更多菜单（任务和成就）
+              if (_isMoreMenuExpanded)
+                _buildExpandedMoreMenu(),
             ],
           ),
         ),
@@ -213,24 +235,6 @@ class _YinianGameScreenState extends State<YinianGameScreen>
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: Row(
             children: [
-              // 左侧角色信息按钮
-              IconButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const CharacterInfoScreen(),
-                    ),
-                  );
-                },
-                icon: const Icon(
-                  Icons.person,
-                  color: Colors.white,
-                  size: 28,
-                ),
-                tooltip: '角色信息',
-              ),
-              
               const Spacer(),
               
               // 右侧功能按钮
@@ -292,13 +296,46 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                     },
                   ),
                   IconButton(
-                    onPressed: () => _navigateToScreen(const GuildScreen()),
-                    icon: const Icon(Icons.groups, color: Colors.white),
-                    tooltip: '工会',
-                  ),
-                  IconButton(
                     onPressed: () => _navigateToScreen(const SettingsScreen()),
                     icon: const Icon(Icons.settings, color: Colors.white),
+                    tooltip: '设置',
+                  ),
+                  // 更多按钮（展开任务和成就）
+                  Stack(
+                    children: [
+                      IconButton(
+                        onPressed: () {
+                          setState(() {
+                            _isMoreMenuExpanded = !_isMoreMenuExpanded;
+                          });
+                        },
+                        icon: Icon(
+                          _isMoreMenuExpanded ? Icons.expand_less : Icons.expand_more,
+                          color: Colors.white,
+                        ),
+                        tooltip: '更多',
+                      ),
+                      // 红点提示（当有可领取的任务或成就时显示）
+                      Consumer<GameProvider>(
+                        builder: (context, gameProvider, child) {
+                          final hasClaimable = _hasClaimableTasksOrAchievements(gameProvider);
+                          if (!hasClaimable) return const SizedBox.shrink();
+                          
+                          return Positioned(
+                            right: 8,
+                            top: 8,
+                            child: Container(
+                              width: 8,
+                              height: 8,
+                              decoration: const BoxDecoration(
+                                color: Colors.red,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -656,23 +693,26 @@ class _YinianGameScreenState extends State<YinianGameScreen>
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          _buildNavItem(Icons.task_alt, '任务', () => _navigateToScreen(const TaskScreen())),
-          _buildNavItem(Icons.book, '功法', () => _navigateToScreen(const TechniqueScreen())),
-          _buildNavItem(Icons.sports_martial_arts, '战斗', () => _navigateToScreen(const MapScreen())),
-          _buildNavItem(Icons.emoji_events, '成就', () => _navigateToScreen(const AchievementScreen())),
-          _buildNavItem(Icons.store, '商店', () => _navigateToScreen(const ShopScreen())),
+          _buildNavItem(Icons.self_improvement, '修炼', 0),
+          _buildNavItem(Icons.person, '人物', 1),
+          _buildNavItem(Icons.book, '功法', 2),
+          _buildNavItem(Icons.sports_martial_arts, '战斗', 3),
+          _buildNavItem(Icons.store, '商店', 4),
         ],
       ),
     );
   }
 
-  Widget _buildNavItem(IconData icon, String label, VoidCallback onTap) {
+  Widget _buildNavItem(IconData icon, String label, int pageIndex) {
+    final isSelected = _currentPageIndex == pageIndex;
     return Material(
       color: Colors.transparent,
       child: InkWell(
         onTap: () {
           print('导航按钮 $label 被点击了！');
-          onTap();
+          setState(() {
+            _currentPageIndex = pageIndex;
+          });
         },
         borderRadius: BorderRadius.circular(8),
         child: Container(
@@ -680,13 +720,18 @@ class _YinianGameScreenState extends State<YinianGameScreen>
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, color: Colors.white, size: 24),
+              Icon(
+                icon,
+                color: isSelected ? const Color(0xFFe94560) : Colors.white,
+                size: 24,
+              ),
               const SizedBox(height: 2),
               Text(
                 label,
-                style: const TextStyle(
-                  color: Colors.white,
+                style: TextStyle(
+                  color: isSelected ? const Color(0xFFe94560) : Colors.white,
                   fontSize: 10,
+                  fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                 ),
               ),
             ],
@@ -700,6 +745,153 @@ class _YinianGameScreenState extends State<YinianGameScreen>
   void _navigateToScreen(Widget screen) {
     Navigator.of(context).push(
       MaterialPageRoute(builder: (context) => screen),
+    );
+  }
+  
+  // 检查是否有可领取的任务或成就
+  bool _hasClaimableTasksOrAchievements(GameProvider gameProvider) {
+    // 检查任务服务
+    final taskService = Provider.of<TaskService>(context, listen: false);
+    final hasClaimableTasks = taskService.claimableTasks.isNotEmpty;
+    
+    // 检查成就服务
+    final achievementService = Provider.of<AchievementService>(context, listen: false);
+    final hasClaimableAchievements = achievementService.claimableAchievements.isNotEmpty;
+    
+    return hasClaimableTasks || hasClaimableAchievements;
+  }
+  
+  // 构建展开的更多菜单
+  Widget _buildExpandedMoreMenu() {
+    return Positioned(
+      top: 60, // 在顶部栏下方
+      right: 16,
+      child: Material(
+        color: Colors.transparent,
+        child: Container(
+          decoration: BoxDecoration(
+            color: Colors.black.withOpacity(0.9),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: Colors.grey.withOpacity(0.3)),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.5),
+                blurRadius: 10,
+                spreadRadius: 2,
+              ),
+            ],
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // 任务按钮
+              InkWell(
+                onTap: () {
+                  setState(() {
+                    _isMoreMenuExpanded = false;
+                  });
+                  _navigateToScreen(const TaskScreen());
+                },
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.task_alt, color: Colors.white, size: 20),
+                      const SizedBox(width: 12),
+                      const Text(
+                        '任务',
+                        style: TextStyle(color: Colors.white, fontSize: 16),
+                      ),
+                      const SizedBox(width: 20),
+                      // 红点提示
+                      Consumer<TaskService>(
+                        builder: (context, taskService, child) {
+                          final hasClaimable = taskService.claimableTasks.isNotEmpty;
+                          if (!hasClaimable) return const SizedBox.shrink();
+                          
+                          return Container(
+                            width: 8,
+                            height: 8,
+                            decoration: const BoxDecoration(
+                              color: Colors.red,
+                              shape: BoxShape.circle,
+                            ),
+                          );
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Divider(color: Colors.grey.withOpacity(0.3), height: 1),
+              // 成就按钮
+              InkWell(
+                onTap: () {
+                  setState(() {
+                    _isMoreMenuExpanded = false;
+                  });
+                  _navigateToScreen(const AchievementScreen());
+                },
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.emoji_events, color: Colors.white, size: 20),
+                      const SizedBox(width: 12),
+                      const Text(
+                        '成就',
+                        style: TextStyle(color: Colors.white, fontSize: 16),
+                      ),
+                      const SizedBox(width: 20),
+                      // 红点提示
+                      Consumer<AchievementService>(
+                        builder: (context, achievementService, child) {
+                          final hasClaimable = achievementService.claimableAchievements.isNotEmpty;
+                          if (!hasClaimable) return const SizedBox.shrink();
+                          
+                          return Container(
+                            width: 8,
+                            height: 8,
+                            decoration: const BoxDecoration(
+                              color: Colors.red,
+                              shape: BoxShape.circle,
+                            ),
+                          );
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Divider(color: Colors.grey.withOpacity(0.3), height: 1),
+              // 云端测试按钮
+              InkWell(
+                onTap: () {
+                  setState(() {
+                    _isMoreMenuExpanded = false;
+                  });
+                  _navigateToScreen(const CloudSyncTestPage());
+                },
+                borderRadius: const BorderRadius.vertical(bottom: Radius.circular(12)),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                  child: const Row(
+                    children: [
+                      Icon(Icons.cloud_sync, color: Colors.blue, size: 20),
+                      SizedBox(width: 12),
+                      Text(
+                        '云端测试',
+                        style: TextStyle(color: Colors.blue, fontSize: 16),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 
