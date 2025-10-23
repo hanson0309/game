@@ -16,6 +16,10 @@ class GameProvider extends ChangeNotifier {
   Player? _player;
   Timer? _autoTrainingTimer;
   Timer? _gameTickTimer;
+  Timer? _cloudSyncTimer; // 云端同步定时器
+  bool _playerDataChanged = false; // 玩家数据是否变化
+  List<Map<String, dynamic>> _offlineQueue = []; // 离线更新队列
+  bool _isOnline = true; // 网络状态
   AchievementService? _achievementService;
   TaskService? _taskService;
   BattleService? _battleService;
@@ -167,6 +171,7 @@ class GameProvider extends ChangeNotifier {
     try {
       debugPrint('🎮 开始初始化游戏...');
       await _loadGameData();
+      await _loadOfflineQueue(); // 加载离线队列
       debugPrint('🎮 游戏数据加载完成，玩家: ${_player?.name}');
       
       // 为测试添加经验丹和灵石（如果没有的话）
@@ -281,6 +286,9 @@ class GameProvider extends ChangeNotifier {
     // 应用功法加成
     final actualExpGained = (baseExpGained * _player!.expBonusMultiplier).round();
     
+    // 标记数据已变化
+    _markPlayerDataChanged();
+    
     // 检查是否升级了
     if (_player!.level > oldLevel) {
       // 播放升级音效
@@ -326,9 +334,12 @@ class GameProvider extends ChangeNotifier {
         return;
       }
       
-      if (_player != null) {
+      if (_player != null && _player!.isAutoTraining) {
         final oldLevel = _player!.level;
         final expGained = _player!.trainOnce();
+        
+        // 标记数据已变化
+        _markPlayerDataChanged();
         
         // 检查是否升级了
         if (_player!.level > oldLevel) {
@@ -591,19 +602,127 @@ class GameProvider extends ChangeNotifier {
     
     try {
       final apiService = ApiService();
-      final success = await apiService.syncPlayerToCloud(
-        playerName: _player!.name,
-        level: _player!.level,
-        power: _player!.totalPower,
-      );
+      final playerId = await apiService.getCloudPlayerId();
+      
+      if (playerId == null) {
+        debugPrint('⚠️ 未获取到玩家ID，跳过同步');
+        return;
+      }
+      
+      // 先尝试同步离线队列
+      await _syncOfflineQueue(playerId, apiService);
+      
+      // 批量更新所有玩家数据
+      final updates = {
+        'name': _player!.name,
+        'level': _player!.level,
+        'currentExp': _player!.currentExp,
+        'totalExp': _player!.totalExp,
+        'spiritStones': _player!.spiritStones,
+        'currentHealth': _player!.currentHealth,
+        'currentMana': _player!.currentMana,
+        'cultivationPoints': _player!.cultivationPoints,
+        'power': _player!.totalPower,
+        'timestamp': DateTime.now().toIso8601String(),
+      };
+      
+      final success = await apiService.batchUpdatePlayer(playerId, updates);
       
       if (success) {
-        debugPrint('☁️ 玩家数据已同步到云端: ${_player!.name}, 战力: ${_player!.totalPower}');
+        _isOnline = true;
+        debugPrint('☁️ 玩家数据已批量同步到云端: ${_player!.name}, 等级: ${_player!.level}, 战力: ${_player!.totalPower}');
       } else {
-        debugPrint('⚠️ 同步玩家数据失败');
+        _isOnline = false;
+        // 同步失败，添加到离线队列
+        _addToOfflineQueue(updates);
+        debugPrint('⚠️ 批量同步失败，已添加到离线队列');
       }
     } catch (e) {
-      debugPrint('❌ 同步玩家数据异常: $e');
+      _isOnline = false;
+      // 网络异常，添加到离线队列
+      final updates = {
+        'name': _player!.name,
+        'level': _player!.level,
+        'currentExp': _player!.currentExp,
+        'totalExp': _player!.totalExp,
+        'spiritStones': _player!.spiritStones,
+        'currentHealth': _player!.currentHealth,
+        'currentMana': _player!.currentMana,
+        'cultivationPoints': _player!.cultivationPoints,
+        'power': _player!.totalPower,
+        'timestamp': DateTime.now().toIso8601String(),
+      };
+      _addToOfflineQueue(updates);
+      debugPrint('❌ 网络异常，已添加到离线队列: $e');
+    }
+  }
+
+  /// 添加更新到离线队列
+  void _addToOfflineQueue(Map<String, dynamic> updates) {
+    _offlineQueue.add(updates);
+    // 限制队列大小，最多保留最近100次更新
+    if (_offlineQueue.length > 100) {
+      _offlineQueue.removeAt(0);
+    }
+    _saveOfflineQueue();
+    debugPrint('📥 离线队列: ${_offlineQueue.length} 条待同步');
+  }
+
+  /// 同步离线队列
+  Future<void> _syncOfflineQueue(String playerId, ApiService apiService) async {
+    if (_offlineQueue.isEmpty) return;
+
+    debugPrint('🔄 开始同步离线队列: ${_offlineQueue.length} 条记录');
+    
+    int successCount = 0;
+    final failedUpdates = <Map<String, dynamic>>[];
+
+    for (final updates in _offlineQueue) {
+      try {
+        final success = await apiService.batchUpdatePlayer(playerId, updates);
+        if (success) {
+          successCount++;
+        } else {
+          failedUpdates.add(updates);
+        }
+      } catch (e) {
+        failedUpdates.add(updates);
+        debugPrint('❌ 同步离线数据失败: $e');
+      }
+    }
+
+    // 更新队列，只保留失败的
+    _offlineQueue = failedUpdates;
+    _saveOfflineQueue();
+
+    if (successCount > 0) {
+      debugPrint('✅ 离线队列同步完成: 成功 $successCount 条, 失败 ${failedUpdates.length} 条');
+    }
+  }
+
+  /// 保存离线队列到本地
+  Future<void> _saveOfflineQueue() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final queueJson = jsonEncode(_offlineQueue);
+      await prefs.setString('offline_queue', queueJson);
+    } catch (e) {
+      debugPrint('❌ 保存离线队列失败: $e');
+    }
+  }
+
+  /// 加载离线队列
+  Future<void> _loadOfflineQueue() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final queueJson = prefs.getString('offline_queue');
+      if (queueJson != null) {
+        final queueList = jsonDecode(queueJson) as List;
+        _offlineQueue = queueList.map((e) => Map<String, dynamic>.from(e)).toList();
+        debugPrint('📥 加载离线队列: ${_offlineQueue.length} 条记录');
+      }
+    } catch (e) {
+      debugPrint('❌ 加载离线队列失败: $e');
     }
   }
 
@@ -703,6 +822,7 @@ class GameProvider extends ChangeNotifier {
         final expAmount = 50;
         _player!.currentExp += expAmount;
         _player!.totalExp += expAmount;
+        _markPlayerDataChanged();
         debugPrint('💊 使用经验丹: +$expAmount 经验');
         // 检查升级
         while (_player!.currentExp >= _player!.currentRealm.maxExp) {
@@ -952,10 +1072,51 @@ class GameProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  // ==================== 云端智能同步功能 ====================
+
+  /// 标记玩家数据已变化
+  void _markPlayerDataChanged() {
+    _playerDataChanged = true;
+  }
+
+  /// 启动云端智能同步（每30秒检查，只在数据变化时同步）
+  void startCloudAutoSync() {
+    // 立即同步一次
+    _syncIfNeeded();
+
+    // 启动定时同步
+    _cloudSyncTimer?.cancel();
+    _cloudSyncTimer = Timer.periodic(const Duration(seconds: 30), (timer) {
+      _syncIfNeeded();
+    });
+    
+    debugPrint('🔄 云端智能同步已启动（每30秒检查）');
+  }
+
+  /// 智能同步：只在数据变化时同步
+  void _syncIfNeeded() {
+    if (_playerDataChanged) {
+      syncPlayerDataToCloud();
+      _playerDataChanged = false;
+      debugPrint('✅ 检测到数据变化，已同步到云端');
+    } else {
+      debugPrint('⏭️ 数据未变化，跳过本次同步');
+    }
+  }
+
+  /// 停止云端自动同步
+  void stopCloudAutoSync() {
+    _cloudSyncTimer?.cancel();
+    _cloudSyncTimer = null;
+    debugPrint('⏹️ 云端智能同步已停止');
+  }
+
   @override
   void dispose() {
     // 在销毁前保存最新的游戏数据
     _saveGameData();
+    // 停止云端同步
+    stopCloudAutoSync();
     // 重置在线时长（退出游戏时清零）
     _onlineTimeSeconds = 0;
     _autoTrainingTimer?.cancel();

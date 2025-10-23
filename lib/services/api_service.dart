@@ -888,4 +888,33 @@ class ApiService {
       return false;
     }
   }
+
+  // ==================== 批量更新 API ====================
+
+  /// 批量更新玩家数据
+  Future<bool> batchUpdatePlayer(String playerId, Map<String, dynamic> updates) async {
+    try {
+      print('📦 批量更新玩家数据: $playerId');
+      print('   更新字段: ${updates.keys.join(", ")}');
+      
+      final response = await http.post(
+        Uri.parse('$baseUrl/api/player/$playerId/batch-update'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode(updates),
+      );
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        if (data['success']) {
+          print('✅ 批量更新成功');
+          return true;
+        }
+      }
+      print('⚠️ 批量更新失败');
+      return false;
+    } catch (e) {
+      print('❌ 批量更新异常: $e');
+      return false;
+    }
+  }
 }

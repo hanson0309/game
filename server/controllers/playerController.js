@@ -164,8 +164,55 @@ async function updatePlayerInfo(req, res) {
   }
 }
 
+/**
+ * 批量更新玩家数据
+ */
+async function batchUpdatePlayer(req, res) {
+  try {
+    const { playerId } = req.params;
+    const updates = req.body;
+
+    console.log('📦 批量更新玩家数据:');
+    console.log('  - 玩家ID:', playerId);
+    console.log('  - 更新字段:', Object.keys(updates).join(', '));
+
+    const playersCollection = getCollection('players');
+
+    // 添加更新时间
+    updates.updatedAt = new Date();
+
+    const result = await playersCollection.updateOne(
+      { playerId },
+      { $set: updates },
+      { upsert: true }
+    );
+
+    console.log('✅ 批量更新结果:');
+    console.log('  - 修改数量:', result.modifiedCount);
+    console.log('  - 插入数量:', result.upsertedCount);
+
+    res.json({
+      success: true,
+      message: '批量更新成功',
+      data: {
+        playerId,
+        modified: result.modifiedCount,
+        upserted: result.upsertedCount,
+      },
+    });
+  } catch (error) {
+    console.error('❌ 批量更新失败:', error);
+    res.status(500).json({
+      success: false,
+      error: '批量更新失败',
+      message: error.message,
+    });
+  }
+}
+
 module.exports = {
   registerPlayer,
   getPlayerInfo,
   updatePlayerInfo,
+  batchUpdatePlayer,
 };

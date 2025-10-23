@@ -300,23 +300,6 @@ class TaskService extends ChangeNotifier {
 
       // === 周常任务 ===
       Task(
-        id: 'weekly_cultivation_50',
-        name: '勤修苦练',
-        description: '本周进行50次修炼',
-        type: TaskType.weekly,
-        priority: 1,
-        conditions: [
-          TaskCondition(type: 'cultivation_count', targetValue: 50),
-        ],
-        rewards: [
-          TaskReward(type: RewardType.spiritStones, amount: 1000),
-          TaskReward(type: RewardType.experience, amount: 500),
-        ],
-        repeatable: true,
-        timeLimit: 604800, // 7天
-      ),
-
-      Task(
         id: 'weekly_technique_upgrade',
         name: '功法精进',
         description: '本周升级功法3次',
