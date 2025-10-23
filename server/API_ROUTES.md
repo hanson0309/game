@@ -29,6 +29,7 @@ https://immortal-cultivation-game-zjma.onrender.com
 
 ```json
 {
+  // 玩家基础数据
   "name": "玩家名称",
   "level": 5,
   "currentExp": 1234,
@@ -38,9 +39,48 @@ https://immortal-cultivation-game-zjma.onrender.com
   "currentMana": 500.0,
   "cultivationPoints": 100,
   "power": 1234,
+  
+  // 装备和道具数据（新增）
+  "equipment": [
+    {
+      "name": "铁剑",
+      "description": "攻击力 +15",
+      "icon": "flash_on",
+      "color": "grey",
+      "level": 1,
+      "attackBonus": 15,
+      "defenseBonus": 0,
+      "healthBonus": 0,
+      "manaBonus": 0
+    }
+  ],
+  "equipped": [
+    {
+      "name": "铁剑",
+      "attackBonus": 15
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "items": {
+    "疗伤丹": 10,
+    "回灵丹": 5,
+    "经验丹": 3
+  },
+  
   "timestamp": "2025-10-23T23:30:00.000Z"
 }
 ```
+
+**说明**：
+- `equipment` - 装备背包数组，包含所有拥有的装备
+- `equipped` - 装备栏数组，8个槽位，null表示未装备
+- `items` - 道具背包对象，键为道具名称，值为数量
 
 ### 2. 任务相关 (`/api/tasks`)
 
@@ -233,10 +273,29 @@ curl -X POST https://immortal-cultivation-game-zjma.onrender.com/api/achievement
 
 | 集合名 | 说明 | 主要字段 |
 |--------|------|----------|
-| `players` | 玩家数据 | playerId, name, level, power, currentExp, spiritStones |
+| `players` | 玩家数据 | playerId, name, level, power, currentExp, spiritStones, **equipment[], equipped[], items{}** |
 | `player_tasks` | 玩家任务 | playerId, tasks[], lastUpdated |
 | `player_achievements` | 玩家成就 | playerId, achievements[], lastUpdated |
 | `guilds` | 工会数据 | guildId, name, leaderId, members[], treasury |
+
+#### players 集合详细字段
+
+**基础数据**：
+- `playerId` - 玩家唯一ID
+- `name` - 玩家名称
+- `level` - 等级
+- `currentExp` - 当前经验
+- `totalExp` - 总经验
+- `spiritStones` - 灵石数量
+- `currentHealth` - 当前生命值
+- `currentMana` - 当前法力值
+- `cultivationPoints` - 修炼点数
+- `power` - 战力
+
+**装备和道具数据（新增）**：
+- `equipment` - 装备背包数组
+- `equipped` - 装备栏数组（8个槽位）
+- `items` - 道具背包对象
 
 ---
 
@@ -277,8 +336,13 @@ static const String baseUrl = 'https://immortal-cultivation-game-zjma.onrender.c
 
 ### 批量同步
 
-- **策略**：9个字段一次性更新
+- **策略**：所有数据一次性更新
 - **方法**：POST `/api/player/:playerId/batch-update`
+- **包含数据**：
+  - 玩家基础数据（9个字段）
+  - 装备背包（equipment[]）
+  - 装备栏（equipped[]）
+  - 道具背包（items{}）
 - **节省**：89%HTTP请求
 
 ### 离线队列
@@ -306,6 +370,7 @@ static const String baseUrl = 'https://immortal-cultivation-game-zjma.onrender.c
 - ✅ 任务API已实现
 - ✅ 成就API已实现
 - ✅ 离线队列已实现
+- ✅ 装备和道具同步已实现
 
 ---
 
@@ -346,8 +411,27 @@ ALLOWED_ORIGINS=http://localhost:*,http://172.20.10.14:*
 
 ---
 
-**最后更新时间**：2025-10-23 23:42
+## 📦 同步数据完整列表
+
+### 已实现云端同步的所有数据
+
+| 数据类型 | 字段 | 上传 | 下载 | 跨设备 |
+|----------|------|------|------|--------|
+| **玩家基础** | name, level, exp, spiritStones, health, mana, power | ✅ | ✅ | ✅ |
+| **装备背包** | equipment[] | ✅ | ✅ | ✅ |
+| **装备栏** | equipped[8] | ✅ | ✅ | ✅ |
+| **道具背包** | items{} | ✅ | ✅ | ✅ |
+| **成就数据** | achievements[] | ✅ | ✅ | ✅ |
+| **任务数据** | tasks[] | ✅ | ✅ | ✅ |
+
+**总结**：所有游戏数据都已实现完整的跨设备云端同步！
+
+---
+
+**最后更新时间**：2025-10-24 00:10
 
 **API 版本**：v1.0.0
 
 **服务器状态**：✅ 运行中
+
+**新增功能**：装备和道具云端同步 🎉

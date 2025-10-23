@@ -30,9 +30,40 @@ class AchievementService extends ChangeNotifier {
 
   // 初始化成就系统
   Future<void> initializeAchievements() async {
-    await _loadAchievements();
+    // 先尝试从云端加载
+    await _loadAchievementsFromCloud();
+    // 如果云端没有数据，再从本地加载
+    if (_playerAchievements.isEmpty) {
+      await _loadAchievements();
+    }
     _initializeNewAchievements();
     notifyListeners();
+  }
+
+  // 从云端加载成就数据
+  Future<void> _loadAchievementsFromCloud() async {
+    try {
+      final playerId = await _apiService.getCloudPlayerId();
+      if (playerId == null) {
+        debugPrint('⚠️ 未获取到玩家ID，跳过云端加载成就');
+        return;
+      }
+
+      final data = await _apiService.getPlayerAchievements(playerId);
+      if (data != null && data['achievements'] != null) {
+        final achievementsList = data['achievements'] as List;
+        _playerAchievements = achievementsList
+            .map((json) => PlayerAchievement.fromJson(json))
+            .toList();
+        // 同步到本地
+        await _saveAchievements();
+        debugPrint('☁️ 从云端加载成就成功: ${_playerAchievements.length} 个成就');
+      } else {
+        debugPrint('☁️ 云端暂无成就数据');
+      }
+    } catch (e) {
+      debugPrint('❌ 从云端加载成就失败: $e');
+    }
   }
 
   // 初始化新成就（为所有预定义成就创建PlayerAchievement）

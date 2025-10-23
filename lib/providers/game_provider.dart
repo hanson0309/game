@@ -170,7 +170,12 @@ class GameProvider extends ChangeNotifier {
   Future<void> initializeGame() async {
     try {
       debugPrint('🎮 开始初始化游戏...');
-      await _loadGameData();
+      // 先尝试从云端加载玩家数据
+      await _loadGameDataFromCloud();
+      // 如果云端没有数据，再从本地加载
+      if (_player == null) {
+        await _loadGameData();
+      }
       await _loadOfflineQueue(); // 加载离线队列
       debugPrint('🎮 游戏数据加载完成，玩家: ${_player?.name}');
       
@@ -188,6 +193,98 @@ class GameProvider extends ChangeNotifier {
       debugPrint('🎮 游戏初始化失败: $e');
       // 如果初始化失败，创建默认玩家
       await createNewPlayer('修仙者');
+    }
+  }
+
+  // 从云端加载玩家数据
+  Future<void> _loadGameDataFromCloud() async {
+    try {
+      final apiService = ApiService();
+      final playerId = await apiService.getCloudPlayerId();
+      
+      if (playerId == null) {
+        debugPrint('⚠️ 未获取到玩家ID，跳过云端加载');
+        return;
+      }
+
+      final playerData = await apiService.getPlayerInfo(playerId);
+      if (playerData != null && playerData['player'] != null) {
+        final player = playerData['player'];
+        
+        // 创建 Player 对象
+        _player = Player(
+          name: player['name'] ?? '修仙者',
+          level: player['level'] ?? 1,
+          currentExp: player['currentExp'] ?? 0,
+          totalExp: player['totalExp'] ?? 0,
+          spiritStones: player['spiritStones'] ?? 0,
+        );
+        
+        // 恢复其他属性
+        if (player['currentHealth'] != null) {
+          _player!.currentHealth = (player['currentHealth'] as num).toDouble();
+        }
+        if (player['currentMana'] != null) {
+          _player!.currentMana = (player['currentMana'] as num).toDouble();
+        }
+        if (player['cultivationPoints'] != null) {
+          _player!.cultivationPoints = player['cultivationPoints'] as int;
+        }
+        
+        // 加载装备背包
+        if (player['equipment'] != null) {
+          try {
+            final equipmentList = player['equipment'] as List;
+            _globalInventory = equipmentList
+                .map((e) => EquipmentItem.fromJson(e as Map<String, dynamic>))
+                .toList();
+            debugPrint('☁️ 从云端加载装备背包: ${_globalInventory.length} 件装备');
+          } catch (e) {
+            debugPrint('⚠️ 加载装备背包失败: $e');
+            _globalInventory = [];
+          }
+        } else {
+          _globalInventory = [];
+        }
+        
+        // 加载装备栏
+        if (player['equipped'] != null) {
+          try {
+            final equippedList = player['equipped'] as List;
+            _equippedItems = equippedList
+                .map((e) => e != null ? EquipmentItem.fromJson(e as Map<String, dynamic>) : null)
+                .toList();
+            final equippedCount = _equippedItems.where((e) => e != null).length;
+            debugPrint('☁️ 从云端加载装备栏: $equippedCount 件装备');
+          } catch (e) {
+            debugPrint('⚠️ 加载装备栏失败: $e');
+            _equippedItems = List.filled(8, null);
+          }
+        } else {
+          _equippedItems = List.filled(8, null);
+        }
+        
+        // 加载道具背包
+        if (player['items'] != null) {
+          try {
+            _itemInventory = Map<String, int>.from(player['items'] as Map);
+            debugPrint('☁️ 从云端加载道具背包: ${_itemInventory.length} 种道具');
+          } catch (e) {
+            debugPrint('⚠️ 加载道具背包失败: $e');
+            _itemInventory = {};
+          }
+        } else {
+          _itemInventory = {};
+        }
+        
+        // 同步到本地
+        await _saveGameData();
+        debugPrint('☁️ 从云端加载玩家数据成功: ${_player!.name}, 等级: ${_player!.level}');
+      } else {
+        debugPrint('☁️ 云端暂无玩家数据');
+      }
+    } catch (e) {
+      debugPrint('❌ 从云端加载玩家数据失败: $e');
     }
   }
 
@@ -614,6 +711,7 @@ class GameProvider extends ChangeNotifier {
       
       // 批量更新所有玩家数据
       final updates = {
+        // 玩家基础数据
         'name': _player!.name,
         'level': _player!.level,
         'currentExp': _player!.currentExp,
@@ -623,6 +721,12 @@ class GameProvider extends ChangeNotifier {
         'currentMana': _player!.currentMana,
         'cultivationPoints': _player!.cultivationPoints,
         'power': _player!.totalPower,
+        
+        // 装备和道具数据
+        'equipment': _globalInventory.map((e) => e.toJson()).toList(),
+        'equipped': _equippedItems.map((e) => e?.toJson()).toList(),
+        'items': _itemInventory,
+        
         'timestamp': DateTime.now().toIso8601String(),
       };
       
@@ -641,6 +745,7 @@ class GameProvider extends ChangeNotifier {
       _isOnline = false;
       // 网络异常，添加到离线队列
       final updates = {
+        // 玩家基础数据
         'name': _player!.name,
         'level': _player!.level,
         'currentExp': _player!.currentExp,
@@ -650,6 +755,12 @@ class GameProvider extends ChangeNotifier {
         'currentMana': _player!.currentMana,
         'cultivationPoints': _player!.cultivationPoints,
         'power': _player!.totalPower,
+        
+        // 装备和道具数据
+        'equipment': _globalInventory.map((e) => e.toJson()).toList(),
+        'equipped': _equippedItems.map((e) => e?.toJson()).toList(),
+        'items': _itemInventory,
+        
         'timestamp': DateTime.now().toIso8601String(),
       };
       _addToOfflineQueue(updates);

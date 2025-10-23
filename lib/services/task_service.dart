@@ -49,12 +49,41 @@ class TaskService extends ChangeNotifier {
     try {
       debugPrint('🎯 开始初始化任务系统...');
       _initializeTaskTemplates();
-      await _loadPlayerTasks();
+      // 先尝试从云端加载
+      await _loadPlayerTasksFromCloud();
+      // 如果云端没有数据，再从本地加载
+      if (_playerTasks.isEmpty) {
+        await _loadPlayerTasks();
+      }
       _refreshDailyTasks();
       _refreshWeeklyTasks();
       debugPrint('🎯 任务系统初始化完成，共 ${_allTasks.length} 个任务');
     } catch (e) {
       debugPrint('🎯 任务系统初始化失败: $e');
+    }
+  }
+
+  // 从云端加载任务数据
+  Future<void> _loadPlayerTasksFromCloud() async {
+    try {
+      final playerId = await _apiService.getCloudPlayerId();
+      if (playerId == null) {
+        debugPrint('⚠️ 未获取到玩家ID，跳过云端加载任务');
+        return;
+      }
+
+      final data = await _apiService.getPlayerTasks(playerId);
+      if (data != null && data['tasks'] != null) {
+        final tasksList = data['tasks'] as List;
+        _playerTasks = tasksList.map((json) => PlayerTask.fromJson(json)).toList();
+        // 同步到本地
+        await _savePlayerTasks();
+        debugPrint('☁️ 从云端加载任务成功: ${_playerTasks.length} 个任务');
+      } else {
+        debugPrint('☁️ 云端暂无任务数据');
+      }
+    } catch (e) {
+      debugPrint('❌ 从云端加载任务失败: $e');
     }
   }
 
