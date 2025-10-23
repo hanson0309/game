@@ -1,4 +1,11 @@
 {
+  "name": "xiuxian-game",
+  "version": "1.0.0",
+  "description": "修仙之路游戏",
+  "scripts": {
+    "start": "cd server && npm install && npm start",
+    "install-server": "cd server && npm install"
+  },
   "dependencies": {
     "mongodb": "^6.20.0"
   }
