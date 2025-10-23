@@ -269,11 +269,15 @@ class GameProvider extends ChangeNotifier {
           try {
             _itemInventory = Map<String, int>.from(player['items'] as Map);
             debugPrint('☁️ 从云端加载道具背包: ${_itemInventory.length} 种道具');
+            _itemInventory.forEach((key, value) {
+              debugPrint('   - $key: $value 个');
+            });
           } catch (e) {
             debugPrint('⚠️ 加载道具背包失败: $e');
             _itemInventory = {};
           }
         } else {
+          debugPrint('⚠️ 云端没有道具数据');
           _itemInventory = {};
         }
         
@@ -735,6 +739,7 @@ class GameProvider extends ChangeNotifier {
       if (success) {
         _isOnline = true;
         debugPrint('☁️ 玩家数据已批量同步到云端: ${_player!.name}, 等级: ${_player!.level}, 战力: ${_player!.totalPower}');
+        debugPrint('   📦 装备背包: ${_globalInventory.length} 件, 装备栏: ${_equippedItems.where((e) => e != null).length} 件, 道具: ${_itemInventory.length} 种');
       } else {
         _isOnline = false;
         // 同步失败，添加到离线队列

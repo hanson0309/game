@@ -897,6 +897,24 @@ class ApiService {
       print('📦 批量更新玩家数据: $playerId');
       print('   更新字段: ${updates.keys.join(", ")}');
       
+      // 详细显示装备和道具数据
+      if (updates.containsKey('equipment')) {
+        final equipment = updates['equipment'] as List;
+        print('   📦 装备背包: ${equipment.length} 件');
+      }
+      if (updates.containsKey('equipped')) {
+        final equipped = updates['equipped'] as List;
+        final count = equipped.where((e) => e != null).length;
+        print('   ⚔️ 装备栏: $count 件');
+      }
+      if (updates.containsKey('items')) {
+        final items = updates['items'] as Map;
+        print('   💊 道具背包: ${items.length} 种');
+        items.forEach((key, value) {
+          print('      - $key: $value 个');
+        });
+      }
+      
       final response = await http.post(
         Uri.parse('$baseUrl/api/player/$playerId/batch-update'),
         headers: {'Content-Type': 'application/json'},
@@ -910,7 +928,8 @@ class ApiService {
           return true;
         }
       }
-      print('⚠️ 批量更新失败');
+      print('⚠️ 批量更新失败: ${response.statusCode}');
+      print('   响应: ${response.body}');
       return false;
     } catch (e) {
       print('❌ 批量更新异常: $e');
