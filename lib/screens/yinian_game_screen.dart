@@ -204,7 +204,8 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                         const CharacterInfoScreen(),  // 1 - 人物
                         const TechniqueScreen(),      // 2 - 功法
                         const MapScreen(),            // 3 - 战斗
-                        const ShopScreen(),           // 4 - 商店
+                        const GuildScreen(),          // 4 - 工会
+                        const ShopScreen(),           // 5 - 商店
                       ],
                     ),
                   ),
@@ -697,7 +698,8 @@ class _YinianGameScreenState extends State<YinianGameScreen>
           _buildNavItem(Icons.person, '人物', 1),
           _buildNavItem(Icons.book, '功法', 2),
           _buildNavItem(Icons.sports_martial_arts, '战斗', 3),
-          _buildNavItem(Icons.store, '商店', 4),
+          _buildNavItem(Icons.groups, '工会', 4),
+          _buildNavItem(Icons.store, '商店', 5),
         ],
       ),
     );
