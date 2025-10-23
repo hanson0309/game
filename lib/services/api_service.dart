@@ -8,8 +8,9 @@ import '../models/guild.dart';
 /// API 服务类
 class ApiService {
   // 后端 API 地址（开发环境）
-  // 使用电脑的局域网 IP，手机和电脑需要在同一 WiFi 下
-  static const String baseUrl = 'http://172.20.10.14:3000';
+  // 本地开发：使用 localhost
+  // 手机测试：使用电脑的局域网 IP（如 http://172.20.10.14:3000）
+  static const String baseUrl = 'http://localhost:3000';
   
   // 单例模式
   static final ApiService _instance = ApiService._internal();
@@ -159,11 +160,11 @@ class ApiService {
     }
   }
 
+
   /// 同步本地玩家数据到云端
   Future<bool> syncPlayerToCloud({
     required String playerName,
     required int level,
-    required String realm,
     required int power,
   }) async {
     try {
@@ -180,7 +181,6 @@ class ApiService {
       return await updatePlayerInfo(playerId!, {
         'name': playerName,
         'level': level,
-        'realm': realm,
         'power': power,
         'lastLoginAt': DateTime.now().toIso8601String(),
       });

@@ -1,0 +1,171 @@
+const { getCollection } = require('../config/database');
+const { v4: uuidv4 } = require('uuid');
+
+/**
+ * 注册/登录玩家
+ */
+async function registerPlayer(req, res) {
+  try {
+    const { name, deviceId } = req.body;
+
+    if (!name || !deviceId) {
+      return res.status(400).json({
+        success: false,
+        error: '缺少必要参数: name 和 deviceId',
+      });
+    }
+
+    const playersCollection = getCollection('players');
+
+    // 检查设备是否已注册
+    let player = await playersCollection.findOne({ deviceId });
+
+    if (player) {
+      // 设备已存在，返回现有玩家信息
+      console.log(`✅ 玩家登录: ${player.name} (${player.playerId})`);
+      
+      // 更新最后登录时间
+      await playersCollection.updateOne(
+        { deviceId },
+        { 
+          $set: { 
+            lastLoginAt: new Date(),
+          } 
+        }
+      );
+
+      return res.json({
+        success: true,
+        message: '登录成功',
+        player: {
+          playerId: player.playerId,
+          name: player.name,
+          level: player.level || 1,
+          power: player.power || 0,
+          guildId: player.guildId || null,
+        },
+      });
+    }
+
+    // 新设备，创建新玩家
+    const playerId = uuidv4();
+    const newPlayer = {
+      playerId,
+      name,
+      deviceId,
+      level: 1,
+      power: 0,
+      guildId: null,
+      createdAt: new Date(),
+      lastLoginAt: new Date(),
+    };
+
+    await playersCollection.insertOne(newPlayer);
+    console.log(`🆕 新玩家注册: ${name} (${playerId})`);
+
+    res.json({
+      success: true,
+      message: '注册成功',
+      player: {
+        playerId: newPlayer.playerId,
+        name: newPlayer.name,
+        power: newPlayer.power,
+        guildId: newPlayer.guildId,
+      },
+    });
+  } catch (error) {
+    console.error('❌ 注册玩家失败:', error);
+    res.status(500).json({
+      success: false,
+      error: '注册失败',
+      message: error.message,
+    });
+  }
+}
+
+/**
+ * 获取玩家信息
+ */
+async function getPlayerInfo(req, res) {
+  try {
+    const { playerId } = req.params;
+
+    const playersCollection = getCollection('players');
+    const player = await playersCollection.findOne({ playerId });
+
+    if (!player) {
+      return res.status(404).json({
+        success: false,
+        error: '玩家不存在',
+      });
+    }
+
+    res.json({
+      success: true,
+      player: {
+        playerId: player.playerId,
+        name: player.name,
+        level: player.level,
+        power: player.power,
+        guildId: player.guildId,
+        createdAt: player.createdAt,
+        lastLoginAt: player.lastLoginAt,
+      },
+    });
+  } catch (error) {
+    console.error('❌ 获取玩家信息失败:', error);
+    res.status(500).json({
+      success: false,
+      error: '获取玩家信息失败',
+      message: error.message,
+    });
+  }
+}
+
+/**
+ * 更新玩家信息
+ */
+async function updatePlayerInfo(req, res) {
+  try {
+    const { playerId } = req.params;
+    const updateData = req.body;
+
+    // 移除不允许更新的字段
+    delete updateData.playerId;
+    delete updateData.deviceId;
+    delete updateData.createdAt;
+
+    const playersCollection = getCollection('players');
+    const result = await playersCollection.updateOne(
+      { playerId },
+      { $set: { ...updateData, updatedAt: new Date() } }
+    );
+
+    if (result.matchedCount === 0) {
+      return res.status(404).json({
+        success: false,
+        error: '玩家不存在',
+      });
+    }
+
+    console.log(`📝 玩家信息已更新: ${playerId}`);
+
+    res.json({
+      success: true,
+      message: '更新成功',
+    });
+  } catch (error) {
+    console.error('❌ 更新玩家信息失败:', error);
+    res.status(500).json({
+      success: false,
+      error: '更新失败',
+      message: error.message,
+    });
+  }
+}
+
+module.exports = {
+  registerPlayer,
+  getPlayerInfo,
+  updatePlayerInfo,
+};

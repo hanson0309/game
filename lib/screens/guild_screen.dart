@@ -148,7 +148,6 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
       final syncSuccess = await _apiService.syncPlayerToCloud(
         playerName: player.name,
         level: player.level,
-        realm: player.currentRealm.name,
         power: (player.actualAttack + player.actualDefense + player.actualMaxHealth / 10).toInt(),
       );
 

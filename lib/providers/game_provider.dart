@@ -9,6 +9,7 @@ import '../services/achievement_service.dart';
 import '../services/audio_service.dart';
 import '../services/task_service.dart';
 import '../services/battle_service.dart';
+import '../services/api_service.dart';
 import '../models/battle.dart';
 
 class GameProvider extends ChangeNotifier {
@@ -233,6 +234,11 @@ class GameProvider extends ChangeNotifier {
   Future<void> createNewPlayer(String name) async {
     _player = Player(name: name);
     
+    // 保存玩家名字到SharedPreferences
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('player_name', name);
+    debugPrint('💾 保存玩家名字: $name');
+    
     // 添加一些初始装备到背包
     _globalInventory = [
       EquipmentItem('新手剑', '攻击力 +10', Icons.flash_on, Colors.green, 1, attackBonus: 10),
@@ -279,6 +285,9 @@ class GameProvider extends ChangeNotifier {
       // 播放升级音效
       AudioService().playLevelUpSound();
       debugPrint('🎉 境界突破！当前境界: ${_player!.currentRealm.name}');
+      
+      // 同步玩家数据到云端
+      _syncPlayerDataToCloud();
     }
     
     // 给功法增加经验
@@ -325,6 +334,9 @@ class GameProvider extends ChangeNotifier {
           // 播放升级音效
           AudioService().playLevelUpSound();
           debugPrint('🎉 自动修炼境界突破！当前境界: ${_player!.currentRealm.name}');
+          
+          // 同步玩家数据到云端
+          _syncPlayerDataToCloud();
           
           // 更新成就和任务进度（升级时）
           _achievementService?.checkAndUpdateAchievements(_player!);
@@ -492,6 +504,19 @@ class GameProvider extends ChangeNotifier {
         final playerData = jsonDecode(playerJson);
         _player = Player.fromJson(playerData);
         
+        // 从SharedPreferences恢复玩家名字（确保使用注册时的名字）
+        final savedName = prefs.getString('player_name');
+        if (savedName != null && savedName.isNotEmpty) {
+          _player = Player(
+            name: savedName,  // 使用保存的名字
+            level: _player!.level,
+            currentExp: _player!.currentExp,
+            totalExp: _player!.totalExp,
+            spiritStones: _player!.spiritStones,
+          );
+          debugPrint('✅ 恢复玩家名字: $savedName');
+        }
+        
         // 加载装备数据
         final equipmentJson = prefs.getString('equipment_data');
         if (equipmentJson != null) {
@@ -532,12 +557,51 @@ class GameProvider extends ChangeNotifier {
         notifyListeners();
       } catch (e) {
         debugPrint('加载游戏数据失败: $e');
-        // 如果加载失败，创建新玩家
-        await createNewPlayer('修仙者');
+        // 如果加载失败，尝试从保存的名字创建玩家
+        final savedName = prefs.getString('player_name');
+        if (savedName != null && savedName.isNotEmpty) {
+          debugPrint('⚠️ 使用保存的名字创建玩家: $savedName');
+          await createNewPlayer(savedName);
+        } else {
+          await createNewPlayer('修仙者');
+        }
       }
     } else {
-      // 如果没有保存的数据，创建新玩家
-      await createNewPlayer('修仙者');
+      // 如果没有保存的数据，检查是否有保存的名字
+      final savedName = prefs.getString('player_name');
+      if (savedName != null && savedName.isNotEmpty) {
+        debugPrint('⚠️ 没有游戏数据，使用保存的名字: $savedName');
+        await createNewPlayer(savedName);
+      } else {
+        await createNewPlayer('修仙者');
+      }
+    }
+  }
+
+  // 同步玩家数据到云端（私有方法）
+  Future<void> _syncPlayerDataToCloud() async {
+    await syncPlayerDataToCloud();
+  }
+  
+  // 同步玩家数据到云端（公共方法，可以手动调用）
+  Future<void> syncPlayerDataToCloud() async {
+    if (_player == null) return;
+    
+    try {
+      final apiService = ApiService();
+      final success = await apiService.syncPlayerToCloud(
+        playerName: _player!.name,
+        level: _player!.level,
+        power: _player!.totalPower,
+      );
+      
+      if (success) {
+        debugPrint('☁️ 玩家数据已同步到云端: ${_player!.name}, 战力: ${_player!.totalPower}');
+      } else {
+        debugPrint('⚠️ 同步玩家数据失败');
+      }
+    } catch (e) {
+      debugPrint('❌ 同步玩家数据异常: $e');
     }
   }
 

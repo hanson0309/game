@@ -40,6 +40,11 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
 
   Future<void> _loadData() async {
     _myPlayerId = await _apiService.getCloudPlayerId();
+    
+    // 先同步玩家数据到云端，确保战力是最新的
+    final gameProvider = Provider.of<GameProvider>(context, listen: false);
+    await gameProvider.syncPlayerDataToCloud();
+    
     await Future.wait([
       _refreshGuildInfo(),
       _loadContributionRanking(),

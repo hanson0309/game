@@ -25,7 +25,7 @@ class XiuXianApp extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => AchievementService()..initializeAchievements()),
         ChangeNotifierProvider(create: (context) => TaskService()..initializeTasks()),
         ChangeNotifierProvider(create: (context) => ShopService()..initializeShops()),
-        ChangeNotifierProvider(create: (context) => BattleService()..initializeBattleSystem()),
+        ChangeNotifierProvider(create: (context) => BattleService()),
         ChangeNotifierProxyProvider<BattleService, MapService>(
           create: (context) => MapService(context.read<BattleService>()),
           update: (context, battleService, mapService) => MapService(battleService),
@@ -33,7 +33,7 @@ class XiuXianApp extends StatelessWidget {
         ChangeNotifierProxyProvider4<AchievementService, TaskService, BattleService, MapService, GameProvider>(
           create: (context) {
             final gameProvider = GameProvider();
-            gameProvider.initializeGame();
+            // 不要在这里初始化，让SplashScreen或注册页面来决定何时初始化
             return gameProvider;
           },
           update: (context, achievementService, taskService, battleService, mapService, gameProvider) {

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../providers/game_provider.dart';
 import 'player_register_screen.dart';
 import 'yinian_game_screen.dart';
 
@@ -30,7 +32,12 @@ class _SplashScreenState extends State<SplashScreen> {
     final playerName = prefs.getString('player_name');
 
     if (playerId != null && playerName != null) {
-      // 已注册，进入游戏
+      // 已注册，初始化游戏数据后进入游戏
+      final gameProvider = Provider.of<GameProvider>(context, listen: false);
+      await gameProvider.initializeGame();
+      
+      if (!mounted) return;
+      
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(builder: (context) => const YinianGameScreen()),
       );
