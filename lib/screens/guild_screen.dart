@@ -174,13 +174,13 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
     }
   }
 
-  /// 加入工会
+  /// 加入工会（直接加入）
   Future<void> _joinGuild(Guild guild) async {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('加入工会'),
-        content: Text('确定要加入 ${guild.name} 吗？'),
+        content: Text('确定要直接加入 ${guild.name} 吗？'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -198,7 +198,7 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
       setState(() => _isLoading = true);
 
       final success = await _apiService.joinGuild(guild.guildId);
-      
+
       setState(() => _isLoading = false);
 
       if (success) {
@@ -209,6 +209,64 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
         _showMessage('加入工会失败，请重试');
       }
     }
+  }
+
+  /// 申请加入工会
+  Future<void> _applyToGuild(Guild guild) async {
+    final TextEditingController messageController = TextEditingController();
+    
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('申请加入工会'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('工会：${guild.name}'),
+            const SizedBox(height: 16),
+            TextField(
+              controller: messageController,
+              decoration: const InputDecoration(
+                labelText: '申请留言（可选）',
+                hintText: '向会长介绍一下自己吧',
+                border: OutlineInputBorder(),
+              ),
+              maxLength: 100,
+              maxLines: 3,
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('取消'),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('提交申请'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true) {
+      // TODO: 这里需要后端支持申请功能
+      // 暂时显示提示信息
+      _showMessage('申请已提交！请等待会长审核\n（此功能需要后端支持，暂时使用直接加入）');
+      
+      // 暂时使用直接加入的方式
+      setState(() => _isLoading = true);
+      final success = await _apiService.joinGuild(guild.guildId);
+      setState(() => _isLoading = false);
+
+      if (success) {
+        await _loadMyGuild();
+        _tabController.animateTo(0);
+      }
+    }
+    
+    messageController.dispose();
   }
 
   /// 退出工会
@@ -421,26 +479,94 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
                       itemBuilder: (context, index) {
                         final guild = _searchResults[index];
                         return Card(
-                          child: ListTile(
-                            leading: const Icon(Icons.shield, size: 40, color: Colors.amber),
-                            title: Text(guild.name),
-                            subtitle: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+                            child: Row(
                               children: [
-                                Text('等级 ${guild.level} | 成员 ${guild.memberCount}/${guild.maxMembers}'),
-                                Text('总战力: ${guild.stats.totalPower}'),
+                                const Icon(Icons.shield, size: 40, color: Colors.amber),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Text(
+                                        guild.name,
+                                        style: const TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        '等级 ${guild.level} | 成员 ${guild.memberCount}/${guild.maxMembers}',
+                                        style: TextStyle(
+                                          fontSize: 14,
+                                          color: Colors.grey[600],
+                                        ),
+                                      ),
+                                      Text(
+                                        '总战力: ${guild.stats.totalPower}',
+                                        style: TextStyle(
+                                          fontSize: 14,
+                                          color: Colors.grey[600],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                const SizedBox(width: 12),
+                                guild.isFull
+                                    ? const Chip(
+                                        label: Text('已满'),
+                                        backgroundColor: Colors.grey,
+                                      )
+                                    : Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          SizedBox(
+                                            width: 70,
+                                            height: 30,
+                                            child: TextButton(
+                                              onPressed: () => _joinGuild(guild),
+                                              style: TextButton.styleFrom(
+                                                padding: EdgeInsets.zero,
+                                                backgroundColor: Colors.transparent,
+                                                shape: RoundedRectangleBorder(
+                                                  borderRadius: BorderRadius.circular(20),
+                                                  side: BorderSide(
+                                                    color: Theme.of(context).primaryColor.withOpacity(0.3),
+                                                    width: 1,
+                                                  ),
+                                                ),
+                                              ),
+                                              child: const Text('加入', style: TextStyle(fontSize: 12)),
+                                            ),
+                                          ),
+                                          const SizedBox(height: 6),
+                                          SizedBox(
+                                            width: 70,
+                                            height: 30,
+                                            child: TextButton(
+                                              onPressed: () => _applyToGuild(guild),
+                                              style: TextButton.styleFrom(
+                                                padding: EdgeInsets.zero,
+                                                backgroundColor: Colors.transparent,
+                                                shape: RoundedRectangleBorder(
+                                                  borderRadius: BorderRadius.circular(20),
+                                                  side: BorderSide(
+                                                    color: Theme.of(context).primaryColor.withOpacity(0.3),
+                                                    width: 1,
+                                                  ),
+                                                ),
+                                              ),
+                                              child: const Text('申请', style: TextStyle(fontSize: 12)),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
                               ],
                             ),
-                            trailing: guild.isFull
-                                ? const Chip(
-                                    label: Text('已满'),
-                                    backgroundColor: Colors.grey,
-                                  )
-                                : ElevatedButton(
-                                    onPressed: () => _joinGuild(guild),
-                                    child: const Text('加入'),
-                                  ),
-                            isThreeLine: true,
                           ),
                         );
                       },
