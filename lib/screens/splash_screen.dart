@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../providers/game_provider.dart';
-import 'player_register_screen.dart';
+import 'login_screen.dart';
 import 'yinian_game_screen.dart';
 
 /// 启动检查界面
@@ -42,9 +42,9 @@ class _SplashScreenState extends State<SplashScreen> {
         MaterialPageRoute(builder: (context) => const YinianGameScreen()),
       );
     } else {
-      // 未注册，进入注册界面
+      // 未登录，进入登录界面
       Navigator.of(context).pushReplacement(
-        MaterialPageRoute(builder: (context) => const PlayerRegisterScreen()),
+        MaterialPageRoute(builder: (context) => const LoginScreen()),
       );
     }
   }

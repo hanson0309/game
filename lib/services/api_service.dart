@@ -72,9 +72,120 @@ class ApiService {
     await prefs.setString('cloud_player_id', playerId);
   }
 
+  // ==================== 账号相关 API ====================
+
+  /// 账号注册（包含角色创建）
+  Future<Map<String, dynamic>?> registerAccount(
+    String username,
+    String password,
+    String playerName,
+  ) async {
+    try {
+      print('📝 开始账号注册...');
+      print('👤 用户名: $username');
+      print('🎮 角色名: $playerName');
+      print('🌐 API地址: $baseUrl/api/account/register');
+      
+      final response = await http.post(
+        Uri.parse('$baseUrl/api/account/register'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          'username': username,
+          'password': password,
+          'playerName': playerName,
+        }),
+      ).timeout(
+        const Duration(seconds: 10),
+        onTimeout: () {
+          print('❌ 请求超时：无法连接到服务器');
+          throw Exception('连接超时，请检查网络和服务器地址');
+        },
+      );
+
+      print('📡 响应状态码: ${response.statusCode}');
+      print('📄 响应内容: ${response.body}');
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        if (data['success']) {
+          final playerId = data['player']['playerId'];
+          await saveCloudPlayerId(playerId);
+          print('✅ 注册成功: $playerId');
+          return data;
+        } else {
+          print('❌ 注册失败: ${data['error'] ?? '未知错误'}');
+          throw Exception(data['error'] ?? '注册失败');
+        }
+      } else if (response.statusCode == 409) {
+        final data = jsonDecode(response.body);
+        throw Exception(data['error'] ?? '用户名已存在');
+      } else {
+        print('❌ HTTP错误: ${response.statusCode}');
+        throw Exception('注册失败');
+      }
+    } catch (e) {
+      print('❌ 注册账号异常: $e');
+      print('📍 错误类型: ${e.runtimeType}');
+      rethrow;
+    }
+  }
+
+  /// 账号登录
+  Future<Map<String, dynamic>?> login(
+    String username,
+    String password,
+  ) async {
+    try {
+      print('🔐 开始账号登录...');
+      print('👤 用户名: $username');
+      print('🌐 API地址: $baseUrl/api/account/login');
+      
+      final response = await http.post(
+        Uri.parse('$baseUrl/api/account/login'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          'username': username,
+          'password': password,
+        }),
+      ).timeout(
+        const Duration(seconds: 10),
+        onTimeout: () {
+          print('❌ 请求超时：无法连接到服务器');
+          throw Exception('连接超时，请检查网络和服务器地址');
+        },
+      );
+
+      print('📡 响应状态码: ${response.statusCode}');
+      print('📄 响应内容: ${response.body}');
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        if (data['success']) {
+          final playerId = data['player']['playerId'];
+          await saveCloudPlayerId(playerId);
+          print('✅ 登录成功: $playerId');
+          return data;
+        } else {
+          print('❌ 登录失败: ${data['error'] ?? '未知错误'}');
+          throw Exception(data['error'] ?? '登录失败');
+        }
+      } else if (response.statusCode == 401) {
+        final data = jsonDecode(response.body);
+        throw Exception(data['error'] ?? '用户名或密码错误');
+      } else {
+        print('❌ HTTP错误: ${response.statusCode}');
+        throw Exception('登录失败');
+      }
+    } catch (e) {
+      print('❌ 登录异常: $e');
+      print('📍 错误类型: ${e.runtimeType}');
+      rethrow;
+    }
+  }
+
   // ==================== 玩家相关 API ====================
 
-  /// 注册/登录玩家
+  /// 注册/登录玩家（旧版本，保留兼容性）
   Future<Map<String, dynamic>?> registerPlayer(String playerName) async {
     try {
       final deviceId = await getDeviceId();
@@ -118,7 +229,7 @@ class ApiService {
     } catch (e) {
       print('❌ 注册玩家异常: $e');
       print('📍 错误类型: ${e.runtimeType}');
-      rethrow; // 重新抛出异常，让上层捕获
+      rethrow;
     }
   }
 
