@@ -7,10 +7,12 @@ import '../models/guild.dart';
 
 /// API 服务类
 class ApiService {
-  // 后端 API 地址（开发环境）
-  // 本地开发：使用 localhost
-  // 手机测试：使用电脑的局域网 IP（如 http://172.20.10.14:3000）
-  static const String baseUrl = 'http://localhost:3000';
+  // 后端 API 地址
+  // 开发环境：使用 localhost
+  // static const String baseUrl = 'http://localhost:3000';
+  
+  // 生产环境：使用 Render 云端地址
+  static const String baseUrl = 'https://immortal-cultivation-game-zjwa.onrender.com';
   
   // 单例模式
   static final ApiService _instance = ApiService._internal();
