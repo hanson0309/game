@@ -862,6 +862,7 @@ class GameProvider extends ChangeNotifier {
   void addEquipmentToInventory(EquipmentItem equipment) {
     _globalInventory.add(equipment);
     debugPrint('📦 装备添加成功: ${equipment.name}');
+    _markPlayerDataChanged(); // 标记数据已变化，触发云端同步
     _saveGameData();
     notifyListeners();
   }
@@ -897,6 +898,7 @@ class GameProvider extends ChangeNotifier {
     debugPrint('🎒 道具购买: $itemName 数量从 $oldCount 增加到 $newCount (添加了 $quantity 个)');
     debugPrint('🎒 当前道具背包: $_itemInventory');
     
+    _markPlayerDataChanged(); // 标记数据已变化，触发云端同步
     notifyListeners();
   }
 
@@ -905,6 +907,7 @@ class GameProvider extends ChangeNotifier {
     final oldCount = _itemInventory[itemName] ?? 0;
     _itemInventory[itemName] = oldCount + quantity;
     final newCount = _itemInventory[itemName] ?? 0;
+    _markPlayerDataChanged(); // 标记数据已变化
     debugPrint('🎒 addItemToInventory: $itemName 从 $oldCount 增加 $quantity 到 $newCount');
     _saveGameData();
     debugPrint('🎒 数据已保存，当前背包: $_itemInventory');
@@ -1196,7 +1199,7 @@ class GameProvider extends ChangeNotifier {
   }
 
   /// 启动云端智能同步（每30秒检查，只在数据变化时同步）
-  void startCloudAutoSync() {
+  void startCloudAutoSync() async {
     // 立即同步一次
     _syncIfNeeded();
 
@@ -1206,7 +1209,24 @@ class GameProvider extends ChangeNotifier {
       _syncIfNeeded();
     });
     
-    debugPrint('🔄 云端智能同步已启动（每30秒检查）');
+    debugPrint(' 云端智能同步已启动（每30秒检查）');
+    
+    // 启动成就和任务的自动同步
+    final apiService = ApiService();
+    final playerId = await apiService.getCloudPlayerId();
+    if (playerId != null) {
+      // 启动成就自动同步
+      if (_achievementService != null) {
+        _achievementService!.startAutoSync(playerId);
+        debugPrint(' 成就自动同步已启动');
+      }
+      
+      // 启动任务自动同步
+      if (_taskService != null) {
+        _taskService!.startAutoSync(playerId);
+        debugPrint(' 任务自动同步已启动');
+      }
+    }
   }
 
   /// 智能同步：只在数据变化时同步

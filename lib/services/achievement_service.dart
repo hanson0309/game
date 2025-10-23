@@ -45,7 +45,7 @@ class AchievementService extends ChangeNotifier {
     try {
       final playerId = await _apiService.getCloudPlayerId();
       if (playerId == null) {
-        debugPrint('⚠️ 未获取到玩家ID，跳过云端加载成就');
+        debugPrint('⚠️ 未获取到玩家ID，将使用本地数据初始化成就');
         return;
       }
 

@@ -68,7 +68,7 @@ class TaskService extends ChangeNotifier {
     try {
       final playerId = await _apiService.getCloudPlayerId();
       if (playerId == null) {
-        debugPrint('⚠️ 未获取到玩家ID，跳过云端加载任务');
+        debugPrint('⚠️ 未获取到玩家ID，将使用本地数据初始化任务');
         return;
       }
 
@@ -80,10 +80,10 @@ class TaskService extends ChangeNotifier {
         await _savePlayerTasks();
         debugPrint('☁️ 从云端加载任务成功: ${_playerTasks.length} 个任务');
       } else {
-        debugPrint('☁️ 云端暂无任务数据');
+        debugPrint('☁️ 云端暂无任务数据，将创建默认任务');
       }
     } catch (e) {
-      debugPrint('❌ 从云端加载任务失败: $e');
+      debugPrint('❌ 从云端加载任务失败: $e，将使用本地数据');
     }
   }
 
