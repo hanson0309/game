@@ -211,6 +211,57 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
     }
   }
 
+  /// 退出工会
+  Future<void> _leaveGuild() async {
+    if (_myGuild == null) return;
+
+    final playerId = await _apiService.getCloudPlayerId();
+    if (playerId == null) return;
+
+    // 检查是否是会长
+    if (_myGuild!.isLeader(playerId)) {
+      _showMessage('会长不能退出工会，请先转让会长或解散工会');
+      return;
+    }
+
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('退出工会'),
+        content: Text('确定要退出 ${_myGuild!.name} 吗？'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('取消'),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(context, true),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.red,
+              foregroundColor: Colors.white,
+            ),
+            child: const Text('退出'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true) {
+      setState(() => _isLoading = true);
+
+      final success = await _apiService.leaveGuild(_myGuild!.guildId);
+      
+      setState(() => _isLoading = false);
+
+      if (success) {
+        setState(() => _myGuild = null);
+        _showMessage('已退出工会');
+      } else {
+        _showMessage('退出工会失败，请重试');
+      }
+    }
+  }
+
   void _showMessage(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(message)),
@@ -302,6 +353,15 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
             onPressed: () => _openGuildDetail(_myGuild!),
             icon: const Icon(Icons.info),
             label: const Text('查看详情'),
+          ),
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: _leaveGuild,
+            icon: const Icon(Icons.exit_to_app, color: Colors.red),
+            label: const Text('退出工会', style: TextStyle(color: Colors.red)),
+            style: OutlinedButton.styleFrom(
+              side: const BorderSide(color: Colors.red),
+            ),
           ),
         ],
       ),
