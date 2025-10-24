@@ -188,6 +188,7 @@ class GameProvider extends ChangeNotifier {
       
       _startGameTick();
       _startAutoTraining(); // 自动开始修炼
+      startCloudAutoSync(); // 启动云端自动同步
       debugPrint('🎮 游戏初始化完成');
     } catch (e) {
       debugPrint('🎮 游戏初始化失败: $e');
@@ -281,6 +282,18 @@ class GameProvider extends ChangeNotifier {
           _itemInventory = {};
         }
         
+        // 从云端加载成就和任务数据
+        debugPrint('📥 开始从云端加载成就和任务数据...');
+        if (_achievementService != null) {
+          await _achievementService!.loadAchievementsFromCloud(playerId);
+          debugPrint('✅ 成就数据已从云端加载');
+        }
+        
+        if (_taskService != null) {
+          await _taskService!.loadTasksFromCloud(playerId);
+          debugPrint('✅ 任务数据已从云端加载');
+        }
+        
         // 同步到本地
         await _saveGameData();
         debugPrint('☁️ 从云端加载玩家数据成功: ${_player!.name}, 等级: ${_player!.level}');
@@ -298,6 +311,7 @@ class GameProvider extends ChangeNotifier {
       debugPrint('☁️ 从云端初始化游戏数据');
       
       final playerData = cloudData['player'];
+      final playerId = playerData['playerId'];
       
       // 创建玩家对象
       _player = Player(
@@ -310,7 +324,7 @@ class GameProvider extends ChangeNotifier {
       
       // 保存云端玩家ID
       final prefs = await SharedPreferences.getInstance();
-      await prefs.setString('cloud_player_id', playerData['playerId']);
+      await prefs.setString('cloud_player_id', playerId);
       await prefs.setString('player_name', playerData['name']);
       
       // 添加一些初始装备到背包
@@ -325,9 +339,22 @@ class GameProvider extends ChangeNotifier {
       _player!.spiritStones += 1000;
       debugPrint('🎮 已添加初始物品：10个经验丹和1000灵石');
       
+      // 从云端加载成就和任务数据
+      debugPrint('📥 开始从云端加载成就和任务数据...');
+      if (_achievementService != null) {
+        await _achievementService!.loadAchievementsFromCloud(playerId);
+        debugPrint('✅ 成就数据已从云端加载');
+      }
+      
+      if (_taskService != null) {
+        await _taskService!.loadTasksFromCloud(playerId);
+        debugPrint('✅ 任务数据已从云端加载');
+      }
+      
       await _saveGameData();
       _startGameTick();
       _startAutoTraining();
+      startCloudAutoSync(); // 启动云端自动同步
       
       debugPrint('✅ 云端数据初始化完成，玩家: ${_player!.name}');
       notifyListeners();
