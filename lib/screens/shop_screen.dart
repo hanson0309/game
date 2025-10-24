@@ -579,6 +579,23 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
         // 传递商店中的实际属性数据
         gameProvider.purchaseEquipmentFromShop(item.name, item.description, equipmentId, item.itemData);
         debugPrint('🛒 购买装备: ${item.name}, ID: $equipmentId');
+      } else if (item.type == ShopItemType.technique) {
+        // 功法类物品，直接学习（跳过修炼点检查，因为已经花费灵石购买）
+        final techniqueId = item.itemData?['techniqueId'] as String?;
+        if (techniqueId != null) {
+          final success = gameProvider.learnTechnique(techniqueId, skipCostCheck: true);
+          if (success) {
+            debugPrint('📚 学习功法: ${item.name} (ID: $techniqueId)');
+            _showTechniqueLearnedDialog(item);
+          } else {
+            _showPurchaseFailDialog('学习功法失败：可能已经学会该功法');
+          }
+          return;
+        } else {
+          debugPrint('⚠️ 功法商品缺少techniqueId: ${item.name}');
+          _showPurchaseFailDialog('功法数据错误');
+          return;
+        }
       } else {
         // 其他类型的物品（道具）添加到道具背包
         final quantity = result.itemData?['quantity'] ?? 1;
@@ -659,6 +676,54 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
             child: const Text(
               '确定',
               style: TextStyle(color: Color(0xFFe94560)),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showTechniqueLearnedDialog(ShopItem item) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: const Color(0xFF1a1a1a),
+        title: Row(
+          children: [
+            const Icon(Icons.auto_stories, color: Colors.purple),
+            const SizedBox(width: 8),
+            const Text(
+              '学习成功！',
+              style: TextStyle(color: Colors.white),
+            ),
+          ],
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              '成功学习：${item.name}',
+              style: const TextStyle(color: Colors.white, fontSize: 16),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              '功法已添加到功法列表中',
+              style: TextStyle(color: Colors.grey[400], fontSize: 14),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              item.description,
+              style: TextStyle(color: Colors.purple[200], fontSize: 13, fontStyle: FontStyle.italic),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text(
+              '确定',
+              style: TextStyle(color: Colors.purple),
             ),
           ),
         ],

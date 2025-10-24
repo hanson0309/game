@@ -90,38 +90,97 @@ class ShopService extends ChangeNotifier {
       // 功法类
       ShopItem(
         id: 'basic_cultivation_manual',
-        name: '基础修炼手册',
-        description: '记录基础修炼方法的手册',
+        name: '基础吐纳术',
+        description: '最基础的修炼功法，提升修炼效率',
         type: ShopItemType.technique,
         rarity: ItemRarity.common,
         prices: [
           ItemPrice(currency: CurrencyType.spiritStones, amount: 200),
         ],
         itemData: {
-          'techniqueType': 'cultivation',
-          'expBonus': 0.1,
-          'maxLevel': 10,
+          'techniqueId': 'basic_cultivation', // 对应功法系统中的ID
         },
         maxStock: -1, // 无限库存
       ),
 
       ShopItem(
-        id: 'advanced_sword_technique',
-        name: '高级剑法',
-        description: '威力强大的剑法技巧',
+        id: 'qi_gathering_manual',
+        name: '聚气诀',
+        description: '聚集天地灵气，大幅提升修炼速度',
         type: ShopItemType.technique,
         rarity: ItemRarity.rare,
+        prices: [
+          ItemPrice(currency: CurrencyType.spiritStones, amount: 800),
+        ],
+        itemData: {
+          'techniqueId': 'qi_gathering',
+        },
+        maxStock: -1,
+        playerLevelRequired: 3,
+      ),
+
+      ShopItem(
+        id: 'spirit_strike_manual',
+        name: '灵力冲击',
+        description: '凝聚灵力进行攻击',
+        type: ShopItemType.technique,
+        rarity: ItemRarity.common,
+        prices: [
+          ItemPrice(currency: CurrencyType.spiritStones, amount: 500),
+        ],
+        itemData: {
+          'techniqueId': 'spirit_strike',
+        },
+        maxStock: -1,
+      ),
+
+      ShopItem(
+        id: 'flame_burst_manual',
+        name: '烈焰爆发',
+        description: '释放强大的火焰攻击',
+        type: ShopItemType.technique,
+        rarity: ItemRarity.epic,
         prices: [
           ItemPrice(currency: CurrencyType.spiritStones, amount: 2000),
         ],
         itemData: {
-          'techniqueType': 'combat',
-          'attackBonus': 0.3,
-          'maxLevel': 20,
+          'techniqueId': 'flame_burst',
         },
         maxStock: 1,
         refreshHours: 168, // 一周刷新
         playerLevelRequired: 5,
+      ),
+
+      ShopItem(
+        id: 'meditation_manual',
+        name: '冥想术',
+        description: '通过冥想恢复法力值',
+        type: ShopItemType.technique,
+        rarity: ItemRarity.common,
+        prices: [
+          ItemPrice(currency: CurrencyType.spiritStones, amount: 400),
+        ],
+        itemData: {
+          'techniqueId': 'meditation',
+        },
+        maxStock: -1,
+      ),
+
+      ShopItem(
+        id: 'iron_body_manual',
+        name: '金刚不坏身',
+        description: '强化身体，提升防御力',
+        type: ShopItemType.technique,
+        rarity: ItemRarity.legendary,
+        prices: [
+          ItemPrice(currency: CurrencyType.spiritStones, amount: 5000),
+        ],
+        itemData: {
+          'techniqueId': 'iron_body',
+        },
+        maxStock: 1,
+        refreshHours: 336, // 两周刷新
+        playerLevelRequired: 10,
       ),
 
       // 消耗品类

@@ -192,17 +192,19 @@ class Player {
   // 功法相关方法
   
   // 学习功法
-  bool learnTechnique(String techniqueId) {
+  bool learnTechnique(String techniqueId, {bool skipCostCheck = false}) {
     // 检查是否已经学会
     if (hasLearnedTechnique(techniqueId)) return false;
     
     final technique = Technique.getTechniqueById(techniqueId);
     if (technique == null) return false;
     
-    // 检查是否有足够的修炼点
-    if (cultivationPoints < technique.baseCost) return false;
+    // 如果不跳过费用检查，则检查是否有足够的修炼点
+    if (!skipCostCheck) {
+      if (cultivationPoints < technique.baseCost) return false;
+      cultivationPoints -= technique.baseCost;
+    }
     
-    cultivationPoints -= technique.baseCost;
     learnedTechniques.add(LearnedTechnique(techniqueId: techniqueId));
     return true;
   }

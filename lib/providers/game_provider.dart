@@ -136,12 +136,12 @@ class GameProvider extends ChangeNotifier {
   }
 
   // 学习功法
-  bool learnTechnique(String techniqueId) {
+  bool learnTechnique(String techniqueId, {bool skipCostCheck = false}) {
     if (_player == null) return false;
     
-    final success = _player!.learnTechnique(techniqueId);
+    final success = _player!.learnTechnique(techniqueId, skipCostCheck: skipCostCheck);
     if (success) {
-      debugPrint('📚 学习功法成功: $techniqueId');
+      debugPrint('📚 学习功法成功: $techniqueId ${skipCostCheck ? "(商店购买)" : ""}');
       
       // 更新成就和任务进度
       _achievementService?.checkAndUpdateAchievements(_player!);
