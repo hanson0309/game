@@ -139,16 +139,30 @@ class GameProvider extends ChangeNotifier {
   bool learnTechnique(String techniqueId, {bool skipCostCheck = false}) {
     if (_player == null) return false;
     
+    debugPrint('🔍 尝试学习功法: $techniqueId, skipCostCheck: $skipCostCheck');
+    debugPrint('🔍 当前已学功法数量: ${_player!.learnedTechniques.length}');
+    
     final success = _player!.learnTechnique(techniqueId, skipCostCheck: skipCostCheck);
     if (success) {
       debugPrint('📚 学习功法成功: $techniqueId ${skipCostCheck ? "(商店购买)" : ""}');
+      debugPrint('📚 当前已学功法列表:');
+      _player!.learnedTechniques.forEach((tech) {
+        final technique = tech.technique;
+        if (technique != null) {
+          debugPrint('   - ${technique.name} (ID: ${tech.techniqueId}): 等级 ${tech.level}');
+        }
+      });
       
       // 更新成就和任务进度
       _achievementService?.checkAndUpdateAchievements(_player!);
       _taskService?.updateTaskProgress('technique_count', _player!.learnedTechniques.length);
       
+      // 标记数据已变化，触发云端同步
+      _markPlayerDataChanged();
       _saveGameData();
       notifyListeners();
+    } else {
+      debugPrint('❌ 学习功法失败: $techniqueId');
     }
     
     return success;
@@ -410,6 +424,36 @@ class GameProvider extends ChangeNotifier {
           _itemInventory = {};
           addItemToInventory('经验丹', 10);
           _player!.spiritStones += 1000;
+        }
+        
+        // 加载功法数据
+        debugPrint('🔍 检查云端功法数据...');
+        debugPrint('🔍 player[learnedTechniques] = ${player['learnedTechniques']}');
+        if (player['learnedTechniques'] != null) {
+          try {
+            final techniquesList = player['learnedTechniques'] as List;
+            debugPrint('🔍 techniquesList 长度: ${techniquesList.length}');
+            debugPrint('🔍 techniquesList 内容: $techniquesList');
+            
+            _player!.learnedTechniques = techniquesList
+                .map((t) => LearnedTechnique.fromJson(t as Map<String, dynamic>))
+                .toList();
+            debugPrint('☁️ 从云端加载功法: ${_player!.learnedTechniques.length} 个');
+            _player!.learnedTechniques.forEach((tech) {
+              final technique = tech.technique;
+              if (technique != null) {
+                debugPrint('   - ${technique.name}: 等级 ${tech.level}');
+              } else {
+                debugPrint('   - ⚠️ 未找到功法定义: ${tech.techniqueId}');
+              }
+            });
+          } catch (e) {
+            debugPrint('⚠️ 加载功法数据失败: $e');
+            _player!.learnedTechniques = [];
+          }
+        } else {
+          debugPrint('⚠️ 云端没有功法数据');
+          _player!.learnedTechniques = [];
         }
         
         // 从云端加载成就和任务数据
@@ -873,6 +917,9 @@ class GameProvider extends ChangeNotifier {
         'equipped': _equippedItems.map((e) => e?.toJson()).toList(),
         'items': _itemInventory,
         
+        // 功法数据
+        'learnedTechniques': _player!.learnedTechniques.map((t) => t.toJson()).toList(),
+        
         'timestamp': DateTime.now().toIso8601String(),
       };
       
@@ -882,6 +929,7 @@ class GameProvider extends ChangeNotifier {
         _isOnline = true;
         debugPrint('☁️ 玩家数据已批量同步到云端: ${_player!.name}, 等级: ${_player!.level}, 战力: ${_player!.totalPower}');
         debugPrint('   📦 装备背包: ${_globalInventory.length} 件, 装备栏: ${_equippedItems.where((e) => e != null).length} 件, 道具: ${_itemInventory.length} 种');
+        debugPrint('   📚 功法: ${_player!.learnedTechniques.length} 个');
       } else {
         _isOnline = false;
         // 同步失败，添加到离线队列
@@ -907,6 +955,9 @@ class GameProvider extends ChangeNotifier {
         'equipment': _globalInventory.map((e) => e.toJson()).toList(),
         'equipped': _equippedItems.map((e) => e?.toJson()).toList(),
         'items': _itemInventory,
+        
+        // 功法数据
+        'learnedTechniques': _player!.learnedTechniques.map((t) => t.toJson()).toList(),
         
         'timestamp': DateTime.now().toIso8601String(),
       };

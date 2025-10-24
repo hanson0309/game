@@ -970,6 +970,10 @@ class ApiService {
           print('      - $key: $value 个');
         });
       }
+      if (updates.containsKey('learnedTechniques')) {
+        final techniques = updates['learnedTechniques'] as List;
+        print('   📚 功法: ${techniques.length} 个');
+      }
       
       final response = await http.post(
         Uri.parse('$baseUrl/api/player/$playerId/batch-update'),
