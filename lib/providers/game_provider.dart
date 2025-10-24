@@ -405,9 +405,35 @@ class GameProvider extends ChangeNotifier {
           addItemToInventory('经验丹', 10);
           _player!.spiritStones += 1000;
         }
+        
+        // 从云端加载成就和任务数据
+        debugPrint('📥 开始从云端加载成就和任务数据...');
+        if (_achievementService != null) {
+          await _achievementService!.loadAchievementsFromCloud(playerId);
+          debugPrint('✅ 成就数据已从云端加载');
+        }
+        
+        if (_taskService != null) {
+          await _taskService!.loadTasksFromCloud(playerId);
+          debugPrint('✅ 任务数据已从云端加载');
+        }
+        
+        // 只有成功加载云端数据后才保存到本地
+        await _saveGameData();
+        debugPrint('💾 已将云端数据同步到本地');
+        
+        // 启动游戏循环和自动同步
+        _startGameTick();
+        _startAutoTraining();
+        startCloudAutoSync(); // 启动云端自动同步
+        
+        debugPrint('✅ 云端数据初始化完成，玩家: ${_player!.name}');
       } else {
-        // 如果获取完整数据失败，使用登录返回的基本数据
-        debugPrint('⚠️ 无法获取完整玩家数据，使用基本数据初始化');
+        // 如果获取完整数据失败，不要保存数据，避免覆盖云端数据
+        debugPrint('❌ 无法获取完整玩家数据，请检查网络连接');
+        debugPrint('⚠️ 为避免覆盖云端数据，将不保存本地数据，也不启动自动同步');
+        
+        // 使用登录返回的基本数据临时初始化（仅用于显示，不保存）
         _player = Player(
           name: playerData['name'],
           level: playerData['level'] ?? 1,
@@ -424,26 +450,22 @@ class GameProvider extends ChangeNotifier {
         _equippedItems = List.filled(8, null);
         _itemInventory = {};
         addItemToInventory('经验丹', 10);
+        
+        // 尝试加载成就和任务
+        if (_achievementService != null) {
+          await _achievementService!.loadAchievementsFromCloud(playerId);
+        }
+        if (_taskService != null) {
+          await _taskService!.loadTasksFromCloud(playerId);
+        }
+        
+        // 只启动游戏循环，不启动自动同步
+        _startGameTick();
+        _startAutoTraining();
+        
+        debugPrint('⚠️ 游戏以临时数据启动，请检查网络后重新登录以加载完整数据');
       }
       
-      // 从云端加载成就和任务数据
-      debugPrint('📥 开始从云端加载成就和任务数据...');
-      if (_achievementService != null) {
-        await _achievementService!.loadAchievementsFromCloud(playerId);
-        debugPrint('✅ 成就数据已从云端加载');
-      }
-      
-      if (_taskService != null) {
-        await _taskService!.loadTasksFromCloud(playerId);
-        debugPrint('✅ 任务数据已从云端加载');
-      }
-      
-      await _saveGameData();
-      _startGameTick();
-      _startAutoTraining();
-      startCloudAutoSync(); // 启动云端自动同步
-      
-      debugPrint('✅ 云端数据初始化完成，玩家: ${_player!.name}');
       notifyListeners();
     } catch (e) {
       debugPrint('❌ 云端数据初始化失败: $e');
