@@ -4,6 +4,7 @@ import '../models/technique.dart';
 // import '../services/technique_service.dart'; // 临时注释掉，文件不存在
 import '../providers/game_provider.dart';
 import '../widgets/swipe_back_wrapper.dart';
+import '../widgets/floating_notification.dart';
 
 class TechniqueScreen extends StatefulWidget {
   const TechniqueScreen({super.key});
@@ -356,30 +357,24 @@ class _TechniqueScreenState extends State<TechniqueScreen>
     final player = gameProvider.player!;
     
     if (player.learnTechnique(techniqueId)) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('成功学会 ${Technique.getTechniqueById(techniqueId)?.name}！'),
-          backgroundColor: Colors.green,
-        ),
+      FloatingNotification.showSuccess(
+        context,
+        '成功学会 ${Technique.getTechniqueById(techniqueId)?.name}！',
       );
       gameProvider.saveGameData();
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('学习失败，修炼点不足或已学会该功法'),
-          backgroundColor: Colors.red,
-        ),
+      FloatingNotification.showError(
+        context,
+        '学习失败，修炼点不足或已学会该功法',
       );
     }
   }
 
   void _upgradeTechnique(String techniqueId) {
     // 升级功法的逻辑
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('功法升级功能开发中...'),
-        backgroundColor: Colors.orange,
-      ),
+    FloatingNotification.showInfo(
+      context,
+      '功法升级功能开发中...',
     );
   }
 

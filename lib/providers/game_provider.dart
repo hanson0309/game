@@ -188,6 +188,7 @@ class GameProvider extends ChangeNotifier {
       
       _startGameTick();
       _startAutoTraining(); // 自动开始修炼
+      startCloudAutoSync(); // 启动云端自动同步
       debugPrint('🎮 游戏初始化完成');
     } catch (e) {
       debugPrint('🎮 游戏初始化失败: $e');
@@ -281,6 +282,18 @@ class GameProvider extends ChangeNotifier {
           _itemInventory = {};
         }
         
+        // 从云端加载成就和任务数据
+        debugPrint('📥 开始从云端加载成就和任务数据...');
+        if (_achievementService != null) {
+          await _achievementService!.loadAchievementsFromCloud(playerId);
+          debugPrint('✅ 成就数据已从云端加载');
+        }
+        
+        if (_taskService != null) {
+          await _taskService!.loadTasksFromCloud(playerId);
+          debugPrint('✅ 任务数据已从云端加载');
+        }
+        
         // 同步到本地
         await _saveGameData();
         debugPrint('☁️ 从云端加载玩家数据成功: ${_player!.name}, 等级: ${_player!.level}');
@@ -298,38 +311,167 @@ class GameProvider extends ChangeNotifier {
       debugPrint('☁️ 从云端初始化游戏数据');
       
       final playerData = cloudData['player'];
-      
-      // 创建玩家对象
-      _player = Player(
-        name: playerData['name'],
-        level: playerData['level'] ?? 1,
-        currentExp: 0,
-        totalExp: 100,
-        spiritStones: 0,
-      );
+      final playerId = playerData['playerId'];
       
       // 保存云端玩家ID
       final prefs = await SharedPreferences.getInstance();
-      await prefs.setString('cloud_player_id', playerData['playerId']);
+      await prefs.setString('cloud_player_id', playerId);
       await prefs.setString('player_name', playerData['name']);
       
-      // 添加一些初始装备到背包
-      _globalInventory = [
-        EquipmentItem('新手剑', '攻击力 +10', Icons.flash_on, Colors.green, 1, attackBonus: 10),
-        EquipmentItem('布甲', '防御力 +8', Icons.shield, Colors.blue, 2, defenseBonus: 8),
-        EquipmentItem('法师帽', '法力值 +15', Icons.auto_awesome, Colors.purple, 3, manaBonus: 15),
-      ];
+      // 从云端获取完整的玩家数据
+      final apiService = ApiService();
+      debugPrint('🔍 准备获取玩家完整数据，playerId: $playerId');
+      final fullPlayerData = await apiService.getPlayerInfo(playerId);
       
-      // 添加测试用的经验丹和灵石
-      addItemToInventory('经验丹', 10);
-      _player!.spiritStones += 1000;
-      debugPrint('🎮 已添加初始物品：10个经验丹和1000灵石');
+      debugPrint('🔍 getPlayerInfo返回结果: ${fullPlayerData != null ? "有数据" : "null"}');
+      if (fullPlayerData != null) {
+        debugPrint('🔍 返回数据的keys: ${fullPlayerData.keys.toList()}');
+      }
       
-      await _saveGameData();
-      _startGameTick();
-      _startAutoTraining();
+      if (fullPlayerData != null) {
+        final player = fullPlayerData;
+        
+        // 创建 Player 对象，使用云端的完整数据
+        _player = Player(
+          name: player['name'] ?? playerData['name'],
+          level: player['level'] ?? 1,
+          currentExp: player['currentExp'] ?? 0,
+          totalExp: player['totalExp'] ?? 100,
+          spiritStones: player['spiritStones'] ?? 0,
+        );
+        
+        // 恢复其他属性
+        if (player['currentHealth'] != null) {
+          _player!.currentHealth = (player['currentHealth'] as num).toDouble();
+        }
+        if (player['currentMana'] != null) {
+          _player!.currentMana = (player['currentMana'] as num).toDouble();
+        }
+        if (player['cultivationPoints'] != null) {
+          _player!.cultivationPoints = player['cultivationPoints'] as int;
+        }
+        
+        // 加载装备背包
+        if (player['equipment'] != null) {
+          try {
+            final equipmentList = player['equipment'] as List;
+            _globalInventory = equipmentList
+                .map((e) => EquipmentItem.fromJson(e as Map<String, dynamic>))
+                .toList();
+            debugPrint('☁️ 从云端加载装备背包: ${_globalInventory.length} 件装备');
+          } catch (e) {
+            debugPrint('⚠️ 加载装备背包失败: $e，使用默认装备');
+            _globalInventory = [
+              EquipmentItem('新手剑', '攻击力 +10', Icons.flash_on, Colors.green, 1, attackBonus: 10),
+              EquipmentItem('布甲', '防御力 +8', Icons.shield, Colors.blue, 2, defenseBonus: 8),
+              EquipmentItem('法师帽', '法力值 +15', Icons.auto_awesome, Colors.purple, 3, manaBonus: 15),
+            ];
+          }
+        } else {
+          debugPrint('⚠️ 云端没有装备数据，使用默认装备');
+          _globalInventory = [
+            EquipmentItem('新手剑', '攻击力 +10', Icons.flash_on, Colors.green, 1, attackBonus: 10),
+            EquipmentItem('布甲', '防御力 +8', Icons.shield, Colors.blue, 2, defenseBonus: 8),
+            EquipmentItem('法师帽', '法力值 +15', Icons.auto_awesome, Colors.purple, 3, manaBonus: 15),
+          ];
+        }
+        
+        // 加载装备栏
+        if (player['equipped'] != null) {
+          try {
+            final equippedList = player['equipped'] as List;
+            _equippedItems = equippedList
+                .map((e) => e != null ? EquipmentItem.fromJson(e as Map<String, dynamic>) : null)
+                .toList();
+            final equippedCount = _equippedItems.where((e) => e != null).length;
+            debugPrint('☁️ 从云端加载装备栏: $equippedCount 件装备');
+          } catch (e) {
+            debugPrint('⚠️ 加载装备栏失败: $e');
+            _equippedItems = List.filled(8, null);
+          }
+        } else {
+          _equippedItems = List.filled(8, null);
+        }
+        
+        // 加载道具背包
+        if (player['items'] != null) {
+          try {
+            _itemInventory = Map<String, int>.from(player['items'] as Map);
+            debugPrint('☁️ 从云端加载道具背包: ${_itemInventory.length} 种道具');
+            _itemInventory.forEach((key, value) {
+              debugPrint('   - $key: $value 个');
+            });
+          } catch (e) {
+            debugPrint('⚠️ 加载道具背包失败: $e');
+            _itemInventory = {};
+          }
+        } else {
+          debugPrint('⚠️ 云端没有道具数据，添加初始道具');
+          _itemInventory = {};
+          addItemToInventory('经验丹', 10);
+          _player!.spiritStones += 1000;
+        }
+        
+        // 从云端加载成就和任务数据
+        debugPrint('📥 开始从云端加载成就和任务数据...');
+        if (_achievementService != null) {
+          await _achievementService!.loadAchievementsFromCloud(playerId);
+          debugPrint('✅ 成就数据已从云端加载');
+        }
+        
+        if (_taskService != null) {
+          await _taskService!.loadTasksFromCloud(playerId);
+          debugPrint('✅ 任务数据已从云端加载');
+        }
+        
+        // 只有成功加载云端数据后才保存到本地
+        await _saveGameData();
+        debugPrint('💾 已将云端数据同步到本地');
+        
+        // 启动游戏循环和自动同步
+        _startGameTick();
+        _startAutoTraining();
+        startCloudAutoSync(); // 启动云端自动同步
+        
+        debugPrint('✅ 云端数据初始化完成，玩家: ${_player!.name}');
+      } else {
+        // 如果获取完整数据失败，不要保存数据，避免覆盖云端数据
+        debugPrint('❌ 无法获取完整玩家数据，请检查网络连接');
+        debugPrint('⚠️ 为避免覆盖云端数据，将不保存本地数据，也不启动自动同步');
+        
+        // 使用登录返回的基本数据临时初始化（仅用于显示，不保存）
+        _player = Player(
+          name: playerData['name'],
+          level: playerData['level'] ?? 1,
+          currentExp: 0,
+          totalExp: 100,
+          spiritStones: 1000,
+        );
+        
+        _globalInventory = [
+          EquipmentItem('新手剑', '攻击力 +10', Icons.flash_on, Colors.green, 1, attackBonus: 10),
+          EquipmentItem('布甲', '防御力 +8', Icons.shield, Colors.blue, 2, defenseBonus: 8),
+          EquipmentItem('法师帽', '法力值 +15', Icons.auto_awesome, Colors.purple, 3, manaBonus: 15),
+        ];
+        _equippedItems = List.filled(8, null);
+        _itemInventory = {};
+        addItemToInventory('经验丹', 10);
+        
+        // 尝试加载成就和任务
+        if (_achievementService != null) {
+          await _achievementService!.loadAchievementsFromCloud(playerId);
+        }
+        if (_taskService != null) {
+          await _taskService!.loadTasksFromCloud(playerId);
+        }
+        
+        // 只启动游戏循环，不启动自动同步
+        _startGameTick();
+        _startAutoTraining();
+        
+        debugPrint('⚠️ 游戏以临时数据启动，请检查网络后重新登录以加载完整数据');
+      }
       
-      debugPrint('✅ 云端数据初始化完成，玩家: ${_player!.name}');
       notifyListeners();
     } catch (e) {
       debugPrint('❌ 云端数据初始化失败: $e');

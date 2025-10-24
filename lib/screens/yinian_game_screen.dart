@@ -17,6 +17,7 @@ import '../services/task_service.dart';
 import '../services/achievement_service.dart';
 import '../models/equipment_item.dart';
 import '../test_cloud_sync.dart';
+import '../widgets/floating_notification.dart';
 
 class YinianGameScreen extends StatefulWidget {
   const YinianGameScreen({super.key});
@@ -982,11 +983,9 @@ class _YinianGameScreenState extends State<YinianGameScreen>
   // 显示经验丹使用对话框
   void _showExpPillDialog(GameProvider gameProvider, int expPillCount) {
     if (expPillCount <= 0) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('💊 你没有经验丹'),
-          duration: Duration(seconds: 2),
-        ),
+      FloatingNotification.showWarning(
+        context,
+        '💊 你没有经验丹',
       );
       return;
     }
@@ -1238,20 +1237,14 @@ class _YinianGameScreenState extends State<YinianGameScreen>
     }
     
     if (successCount > 0) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('💊 成功使用了 $successCount 个经验丹，获得 ${50 * successCount} 点经验值'),
-          duration: const Duration(seconds: 3),
-          backgroundColor: Colors.amber.withOpacity(0.9),
-        ),
+      FloatingNotification.showSuccess(
+        context,
+        '💊 成功使用了 $successCount 个经验丹，获得 ${50 * successCount} 点经验值',
       );
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('💊 使用失败，经验丹数量不足'),
-          duration: Duration(seconds: 2),
-          backgroundColor: Colors.red,
-        ),
+      FloatingNotification.showError(
+        context,
+        '💊 使用失败，经验丹数量不足',
       );
     }
   }
@@ -1265,12 +1258,9 @@ class _YinianGameScreenState extends State<YinianGameScreen>
         onPressed: () {
           final gameProvider = context.read<GameProvider>();
           gameProvider.addTestMaterials();
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('🎁 已添加制作材料用于测试！\n灵草x10, 血莲x8, 蓝晶x6\n铁矿x15, 钢材x12, 魔晶x5\n灵石+500'),
-              duration: Duration(seconds: 3),
-              backgroundColor: Colors.orange,
-            ),
+          FloatingNotification.showReward(
+            context,
+            '🎁 已添加制作材料用于测试！\n灵草x10, 血莲x8, 蓝晶x6\n铁矿x15, 钢材x12, 魔晶x5\n灵石+500',
           );
         },
         backgroundColor: Colors.orange,
@@ -1704,12 +1694,9 @@ class _YinianGameScreenState extends State<YinianGameScreen>
       if (materialName == '灵石') {
         // 检查灵石
         if (gameProvider.player!.spiritStones < neededAmount) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('💎 灵石不足！需要 $neededAmount 灵石'),
-              duration: const Duration(seconds: 2),
-              backgroundColor: Colors.red,
-            ),
+          FloatingNotification.showError(
+            context,
+            '💎 灵石不足！需要 $neededAmount 灵石',
           );
           return;
         }
@@ -1717,12 +1704,9 @@ class _YinianGameScreenState extends State<YinianGameScreen>
         // 检查制作材料
         final currentAmount = gameProvider.getItemCount(materialName);
         if (currentAmount < neededAmount) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('🧪 $materialName 不足！需要 $neededAmount 个，当前只有 $currentAmount 个'),
-              duration: const Duration(seconds: 2),
-              backgroundColor: Colors.red,
-            ),
+          FloatingNotification.showError(
+            context,
+            '🧪 $materialName 不足！需要 $neededAmount 个，当前只有 $currentAmount 个',
           );
           return;
         }
@@ -1749,12 +1733,9 @@ class _YinianGameScreenState extends State<YinianGameScreen>
     gameProvider.addItemToInventory(pillName, 1);
     
     // 显示成功消息
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('🧪 成功制作了 $pillName！'),
-        duration: const Duration(seconds: 2),
-        backgroundColor: Colors.green,
-      ),
+    FloatingNotification.showSuccess(
+      context,
+      '🧪 成功制作了 $pillName！',
     );
     
     // 关闭对话框
@@ -2065,12 +2046,9 @@ class _YinianGameScreenState extends State<YinianGameScreen>
       if (materialName == '灵石') {
         // 检查灵石
         if (gameProvider.player!.spiritStones < neededAmount) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('💎 灵石不足！需要 $neededAmount 灵石'),
-              duration: const Duration(seconds: 2),
-              backgroundColor: Colors.red,
-            ),
+          FloatingNotification.showError(
+            context,
+            '💎 灵石不足！需要 $neededAmount 灵石',
           );
           return;
         }
@@ -2078,12 +2056,9 @@ class _YinianGameScreenState extends State<YinianGameScreen>
         // 检查制作材料
         final currentAmount = gameProvider.getItemCount(materialName);
         if (currentAmount < neededAmount) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('🔨 $materialName 不足！需要 $neededAmount 个，当前只有 $currentAmount 个'),
-              duration: const Duration(seconds: 2),
-              backgroundColor: Colors.red,
-            ),
+          FloatingNotification.showError(
+            context,
+            '🔨 $materialName 不足！需要 $neededAmount 个，当前只有 $currentAmount 个',
           );
           return;
         }
@@ -2110,12 +2085,9 @@ class _YinianGameScreenState extends State<YinianGameScreen>
     _addWeaponToEquipmentInventory(gameProvider, weaponName);
     
     // 显示成功消息
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('⚔️ 成功打造了 $weaponName！'),
-        duration: const Duration(seconds: 2),
-        backgroundColor: Colors.orange,
-      ),
+    FloatingNotification.showSuccess(
+      context,
+      '⚔️ 成功打造了 $weaponName！',
     );
     
     // 关闭对话框
