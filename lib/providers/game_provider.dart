@@ -320,10 +320,16 @@ class GameProvider extends ChangeNotifier {
       
       // 从云端获取完整的玩家数据
       final apiService = ApiService();
+      debugPrint('🔍 准备获取玩家完整数据，playerId: $playerId');
       final fullPlayerData = await apiService.getPlayerInfo(playerId);
       
-      if (fullPlayerData != null && fullPlayerData['player'] != null) {
-        final player = fullPlayerData['player'];
+      debugPrint('🔍 getPlayerInfo返回结果: ${fullPlayerData != null ? "有数据" : "null"}');
+      if (fullPlayerData != null) {
+        debugPrint('🔍 返回数据的keys: ${fullPlayerData.keys.toList()}');
+      }
+      
+      if (fullPlayerData != null) {
+        final player = fullPlayerData;
         
         // 创建 Player 对象，使用云端的完整数据
         _player = Player(

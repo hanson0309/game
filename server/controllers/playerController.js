@@ -100,17 +100,35 @@ async function getPlayerInfo(req, res) {
       });
     }
 
+    // 返回完整的玩家数据，包括经验、灵石、装备、道具等
+    const playerData = {
+      playerId: player.playerId,
+      name: player.name,
+      level: player.level || 1,
+      power: player.power || 0,
+      guildId: player.guildId || null,
+      createdAt: player.createdAt,
+      lastLoginAt: player.lastLoginAt,
+      // 添加完整的游戏数据
+      currentExp: player.currentExp || 0,
+      totalExp: player.totalExp || 100,
+      spiritStones: player.spiritStones || 0,
+      currentHealth: player.currentHealth || null,
+      currentMana: player.currentMana || null,
+      cultivationPoints: player.cultivationPoints || 0,
+      equipment: player.equipment || [],
+      equipped: player.equipped || [],
+      items: player.items || {},
+    };
+
+    console.log(`✅ 获取玩家完整信息: ${player.name} (${playerId})`);
+    console.log(`   - 等级: ${playerData.level}, 经验: ${playerData.currentExp}/${playerData.totalExp}`);
+    console.log(`   - 灵石: ${playerData.spiritStones}, 装备: ${playerData.equipment.length}件`);
+    console.log(`   - 道具种类: ${Object.keys(playerData.items).length}`);
+
     res.json({
       success: true,
-      player: {
-        playerId: player.playerId,
-        name: player.name,
-        level: player.level,
-        power: player.power,
-        guildId: player.guildId,
-        createdAt: player.createdAt,
-        lastLoginAt: player.lastLoginAt,
-      },
+      player: playerData,
     });
   } catch (error) {
     console.error('❌ 获取玩家信息失败:', error);

@@ -278,19 +278,33 @@ class ApiService {
   /// 获取玩家信息
   Future<Map<String, dynamic>?> getPlayerInfo(String playerId) async {
     try {
+      print('📥 开始获取玩家完整信息: $playerId');
+      final url = '$baseUrl/api/player/$playerId';
+      print('🌐 请求URL: $url');
+      
       final response = await http.get(
-        Uri.parse('$baseUrl/api/player/$playerId'),
+        Uri.parse(url),
       );
+
+      print('📡 响应状态码: ${response.statusCode}');
+      print('📄 响应内容: ${response.body}');
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
         if (data['success']) {
+          print('✅ 成功获取玩家信息');
           return data['player'];
+        } else {
+          print('❌ API返回失败: ${data['error'] ?? '未知错误'}');
+          return null;
         }
+      } else {
+        print('❌ HTTP错误: ${response.statusCode}');
+        return null;
       }
-      return null;
     } catch (e) {
-      print('获取玩家信息失败: $e');
+      print('❌ 获取玩家信息异常: $e');
+      print('📍 错误类型: ${e.runtimeType}');
       return null;
     }
   }
