@@ -452,8 +452,10 @@ class GameProvider extends ChangeNotifier {
             _player!.learnedTechniques = [];
           }
         } else {
-          debugPrint('⚠️ 云端没有功法数据');
+          debugPrint('⚠️ 云端没有功法数据，初始化为空数组');
           _player!.learnedTechniques = [];
+          // 标记需要同步，将空数组同步到云端
+          _markPlayerDataChanged();
         }
         
         // 从云端加载成就和任务数据

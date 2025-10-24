@@ -973,6 +973,11 @@ class ApiService {
       if (updates.containsKey('learnedTechniques')) {
         final techniques = updates['learnedTechniques'] as List;
         print('   📚 功法: ${techniques.length} 个');
+        if (techniques.isNotEmpty) {
+          for (var tech in techniques) {
+            print('      - ${tech['techniqueId']}: 等级 ${tech['level']}');
+          }
+        }
       }
       
       final response = await http.post(

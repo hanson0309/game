@@ -119,12 +119,14 @@ async function getPlayerInfo(req, res) {
       equipment: player.equipment || [],
       equipped: player.equipped || [],
       items: player.items || {},
+      learnedTechniques: player.learnedTechniques || [],
     };
 
     console.log(`✅ 获取玩家完整信息: ${player.name} (${playerId})`);
     console.log(`   - 等级: ${playerData.level}, 经验: ${playerData.currentExp}/${playerData.totalExp}`);
     console.log(`   - 灵石: ${playerData.spiritStones}, 装备: ${playerData.equipment.length}件`);
     console.log(`   - 道具种类: ${Object.keys(playerData.items).length}`);
+    console.log(`   - 功法数量: ${playerData.learnedTechniques.length}`);
 
     res.json({
       success: true,
