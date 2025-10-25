@@ -56,6 +56,18 @@ class _LoginScreenState extends State<LoginScreen> {
         final gameProvider = Provider.of<GameProvider>(context, listen: false);
         await gameProvider.initializeFromCloud(result);
         
+        // 连接Socket.IO服务器
+        if (mounted) {
+          final socketService = Provider.of<SocketService>(context, listen: false);
+          final playerId = result['player']['playerId'];
+          final playerName = result['player']['name'];
+          
+          // 使用与HTTP API相同的服务器地址
+          const serverUrl = 'https://immortal-cultivation-game-zjwa.onrender.com';
+          socketService.connect(serverUrl, playerId, playerName);
+          print('🔌 Socket.IO连接已初始化: $serverUrl');
+        }
+        
         // 跳转到主界面
         if (mounted) {
           print('🚀 跳转到主界面');
