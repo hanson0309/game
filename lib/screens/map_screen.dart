@@ -171,9 +171,13 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
         mapService.enterArea('newbie_forest');
       }
       
-      // 🆕 初始化多人功能
+      // 🆕 延迟初始化多人功能，等待Socket连接
       debugPrint('🔍 准备初始化多人功能...');
-      _initMultiplayer();
+      Future.delayed(const Duration(seconds: 2), () {
+        if (mounted) {
+          _initMultiplayer();
+        }
+      });
     });
   }
   

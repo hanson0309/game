@@ -62,7 +62,7 @@ class _LoginScreenState extends State<LoginScreen> {
           final playerId = result['player']['playerId'];
           final playerName = result['player']['name'];
           
-
+          // 本地环境：http://localhost:3000
           // 生产环境: https://immortal-cultivation-game-zjwa.onrender.com
           const serverUrl = 'https://immortal-cultivation-game-zjwa.onrender.com';
           socketService.connect(serverUrl, playerId, playerName);
