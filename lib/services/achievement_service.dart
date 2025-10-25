@@ -308,6 +308,11 @@ class AchievementService extends ChangeNotifier {
 
   /// 同步成就数据到云端
   Future<void> syncAchievementsToCloud(String playerId) async {
+    // 如果定时器已停止，不执行同步
+    if (_syncTimer == null) {
+      return;
+    }
+    
     try {
       final achievementsData = _playerAchievements.map((achievement) => {
         'id': achievement.achievementId,

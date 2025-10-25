@@ -31,6 +31,10 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
   Timer? _autoResumeTimer; // 自动恢复巡逻定时器
   bool _hasInitialCentered = false; // 是否已经初始居中
   
+  // 缓存服务引用，避免在 dispose 中访问 context
+  SocketService? _cachedSocketService;
+  MapService? _cachedMapService;
+  
   // 战斗动画状态
   bool _isPlayerAttacking = false;
   Map<String, bool> _attackingEnemies = {}; // 记录哪些敌人正在攻击
@@ -185,8 +189,8 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
   }
   
   /// 初始化多人功能
-  void _initMultiplayer() {
-    debugPrint('🔍 _initMultiplayer 方法被调用');
+  void _initMultiplayer({int retryCount = 0}) {
+    debugPrint('🔍 _initMultiplayer 方法被调用 (尝试 ${retryCount + 1}/3)');
     try {
       final socketService = Provider.of<SocketService>(context, listen: false);
       final mapService = Provider.of<MapService>(context, listen: false);
@@ -195,7 +199,18 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
       debugPrint('🔍 Socket连接状态: ${socketService.isConnected}');
       
       if (!socketService.isConnected) {
-        debugPrint('⚠️ Socket未连接，跳过多人功能');
+        debugPrint('⚠️ Socket未连接');
+        // 如果还有重试次数，2秒后重试
+        if (retryCount < 2 && mounted) {
+          debugPrint('🔄 将在2秒后重试...');
+          Future.delayed(const Duration(seconds: 2), () {
+            if (mounted) {
+              _initMultiplayer(retryCount: retryCount + 1);
+            }
+          });
+        } else {
+          debugPrint('❌ 已达到最大重试次数，跳过多人功能');
+        }
         return;
       }
       
@@ -454,20 +469,22 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
 
   @override
   void dispose() {
-    // 清理多人功能
+    // 清理多人功能 - 使用缓存的服务引用
     try {
-      final socketService = Provider.of<SocketService>(context, listen: false);
-      final mapService = Provider.of<MapService>(context, listen: false);
-      
-      if (mapService.currentMapId != null) {
-        socketService.leaveMap(mapService.currentMapId!);
+      if (_cachedSocketService != null && _cachedMapService != null) {
+        // 停止位置同步
+        _cachedMapService!.stopPositionSync();
+        
+        if (_cachedMapService!.currentMapId != null) {
+          _cachedSocketService!.leaveMap(_cachedMapService!.currentMapId!);
+        }
+        _cachedMapService!.clearOnlinePlayers();
+        
+        // 清除事件监听
+        _cachedSocketService!.onPlayerJoinedMap = null;
+        _cachedSocketService!.onPlayerLeftMap = null;
+        _cachedSocketService!.onPlayerMoved = null;
       }
-      mapService.clearOnlinePlayers();
-      
-      // 清除事件监听
-      socketService.onPlayerJoinedMap = null;
-      socketService.onPlayerLeftMap = null;
-      socketService.onPlayerMoved = null;
     } catch (e) {
       debugPrint('清理多人功能失败: $e');
     }
@@ -486,6 +503,10 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
+    // 缓存服务引用供 dispose 使用
+    _cachedSocketService ??= Provider.of<SocketService>(context, listen: false);
+    _cachedMapService ??= Provider.of<MapService>(context, listen: false);
+    
     return SwipeBackScaffold(
       body: Consumer<MapService>(
         builder: (context, mapService, child) {
@@ -1257,16 +1278,19 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
   
   /// 同步玩家位置到其他在线玩家
   void _syncPlayerPosition(MapPosition position) {
+    // 检查 widget 是否已经被销毁
+    if (!mounted) {
+      return;
+    }
+    
     try {
       final socketService = Provider.of<SocketService>(context, listen: false);
       final mapService = Provider.of<MapService>(context, listen: false);
       final gameProvider = Provider.of<GameProvider>(context, listen: false);
       
-      debugPrint('🔍 尝试同步位置: x=${position.x}, y=${position.y}');
-      debugPrint('🔍 Socket连接: ${socketService.isConnected}, 地图ID: ${mapService.currentMapId}');
-      
+      // 只在失败时打印日志
       if (socketService.isConnected && mapService.currentMapId != null) {
-        debugPrint('📍 发送移动事件到服务器');
+        // 成功发送，不打印日志
         final playerId = gameProvider.player?.name ?? 'unknown';
         socketService.sendPlayerMove(
           mapService.currentMapId!,
@@ -1274,7 +1298,8 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
           {'x': position.x, 'y': position.y},
         );
       } else {
-        debugPrint('⚠️ 无法发送移动: Socket=${socketService.isConnected}, MapId=${mapService.currentMapId}');
+        // 失败时才打印日志
+        debugPrint('⚠️ 无法同步位置: Socket=${socketService.isConnected}, MapId=${mapService.currentMapId}');
       }
     } catch (e) {
       debugPrint('❌ 同步位置失败: $e');

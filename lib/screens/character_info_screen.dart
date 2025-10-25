@@ -1484,14 +1484,18 @@ class _CharacterInfoScreenState extends State<CharacterInfoScreen> with TickerPr
   Widget _buildSideSlots(BuildContext context, bool isLeft) {
     List<Widget> children = List.generate(4, (index) {
       final slotIndex = isLeft ? index : index + 4;
-      return Consumer<GameProvider>(
-        builder: (context, gameProvider, child) {
-          final equippedItem = gameProvider.equippedItems[slotIndex];
-          
-          return Container(
-            margin: const EdgeInsets.symmetric(vertical: 20),
-            width: 70,
-            height: 70,
+      return Flexible(
+        child: Consumer<GameProvider>(
+          builder: (context, gameProvider, child) {
+            final equippedItem = gameProvider.equippedItems[slotIndex];
+            
+            return Container(
+              margin: const EdgeInsets.symmetric(vertical: 8),
+              width: 70,
+              constraints: const BoxConstraints(
+                minHeight: 60,
+                maxHeight: 80,
+              ),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(8),
               border: Border.all(
@@ -1526,6 +1530,7 @@ class _CharacterInfoScreenState extends State<CharacterInfoScreen> with TickerPr
             ),
           );
         },
+        ),
       );
     });
 

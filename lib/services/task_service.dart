@@ -783,6 +783,11 @@ class TaskService extends ChangeNotifier {
 
   /// 同步任务数据到云端
   Future<void> syncTasksToCloud(String playerId) async {
+    // 如果定时器已停止，不执行同步
+    if (_syncTimer == null) {
+      return;
+    }
+    
     try {
       final tasksData = _playerTasks.map((task) => {
         'taskId': task.taskId,

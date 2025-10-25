@@ -28,9 +28,16 @@ class SocketService extends ChangeNotifier {
   
   /// 连接到Socket.IO服务器
   void connect(String serverUrl, String playerId, String playerName) {
+    // 如果已经连接到同一个服务器，跳过
     if (_socket != null && _isConnected) {
       debugPrint('⚠️ Socket已连接，跳过重复连接');
       return;
+    }
+    
+    // 如果有旧连接，先断开
+    if (_socket != null) {
+      debugPrint('🔄 检测到旧连接，先断开...');
+      disconnect();
     }
     
     _currentPlayerId = playerId;
@@ -38,21 +45,43 @@ class SocketService extends ChangeNotifier {
     
     debugPrint('🔌 正在连接Socket.IO服务器: $serverUrl');
     
-    _socket = IO.io(serverUrl, <String, dynamic>{
-      'transports': ['websocket'],
-      'autoConnect': true,
-      'reconnection': true,
-      'reconnectionDelay': 1000,
-      'reconnectionDelayMax': 5000,
-      'reconnectionAttempts': 5,
-    });
-    
-    _setupEventHandlers();
+    try {
+      _socket = IO.io(serverUrl, <String, dynamic>{
+        'transports': ['websocket'],
+        'autoConnect': false,  // 改为 false，手动连接
+        'reconnection': true,
+        'reconnectionDelay': 1000,
+        'reconnectionDelayMax': 5000,
+        'reconnectionAttempts': 5,
+      });
+      
+      debugPrint('🔧 Socket实例已创建');
+      _setupEventHandlers();
+      debugPrint('✅ Socket事件处理器设置完成');
+      
+      // 手动连接
+      debugPrint('🔌 开始手动连接Socket...');
+      _socket!.connect();
+      debugPrint('✅ Socket.connect() 已调用');
+    } catch (e) {
+      debugPrint('❌ 创建Socket失败: $e');
+      _isConnected = false;
+    }
   }
   
   /// 设置事件处理器
   void _setupEventHandlers() {
-    if (_socket == null) return;
+    if (_socket == null) {
+      debugPrint('⚠️ Socket为null，无法设置事件处理器');
+      return;
+    }
+    
+    debugPrint('🔧 开始设置Socket事件处理器...');
+    
+    // 连接中
+    _socket!.on('connecting', (_) {
+      debugPrint('🔄 Socket.IO正在连接...');
+    });
     
     // 连接成功
     _socket!.on('connect', (_) {
@@ -65,14 +94,32 @@ class SocketService extends ChangeNotifier {
     _socket!.on('connect_error', (error) {
       _isConnected = false;
       debugPrint('❌ Socket.IO连接失败: $error');
+      debugPrint('❌ 错误类型: ${error.runtimeType}');
       onError?.call('连接失败，请检查网络');
       notifyListeners();
     });
     
-    // 断开连接
-    _socket!.on('disconnect', (_) {
+    // 连接超时
+    _socket!.on('connect_timeout', (_) {
       _isConnected = false;
-      debugPrint('❌ Socket.IO断开连接');
+      debugPrint('⏱️ Socket.IO连接超时');
+      notifyListeners();
+    });
+    
+    // 重新连接尝试
+    _socket!.on('reconnect_attempt', (attempt) {
+      debugPrint('🔄 Socket.IO重连尝试: $attempt');
+    });
+    
+    // 重新连接失败
+    _socket!.on('reconnect_failed', (_) {
+      debugPrint('❌ Socket.IO重连失败');
+    });
+    
+    // 断开连接
+    _socket!.on('disconnect', (reason) {
+      _isConnected = false;
+      debugPrint('❌ Socket.IO断开连接，原因: $reason');
       notifyListeners();
     });
     
@@ -270,12 +317,23 @@ class SocketService extends ChangeNotifier {
   /// 断开连接
   void disconnect() {
     if (_socket != null) {
+      debugPrint('🔌 开始断开Socket连接...');
+      
+      // 先断开连接
       _socket!.disconnect();
-      _socket!.dispose();
+      
+      // 清除所有事件监听器
+      _socket!.clearListeners();
+      
+      // 不要调用 dispose()，因为 SocketService 是全局的，会被重用
+      // _socket!.dispose(); // ❌ 这会导致再次连接失败
+      
+      // 清空引用
       _socket = null;
       _isConnected = false;
       _currentGuildId = null;
-      debugPrint('🔌 Socket.IO已断开');
+      
+      debugPrint('✅ Socket.IO已断开并清理');
       notifyListeners();
     }
   }

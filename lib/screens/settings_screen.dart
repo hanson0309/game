@@ -1,8 +1,10 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../services/audio_service.dart';
 import '../providers/game_provider.dart';
 import '../services/socket_service.dart';
+import '../services/map_service.dart';
 import '../widgets/swipe_back_wrapper.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -328,19 +330,46 @@ class SettingsScreen extends StatelessWidget {
           ),
           TextButton(
             onPressed: () async {
-              Navigator.of(context).pop();
+              // 先获取 Navigator，避免 context 失效
+              final navigator = Navigator.of(context);
               
-              // 断开Socket连接
-              final socketService = Provider.of<SocketService>(context, listen: false);
-              socketService.disconnect();
-              
-              // 登出账号
-              final gameProvider = Provider.of<GameProvider>(context, listen: false);
-              await gameProvider.logout();
-              
-              // 返回登录界面
-              if (context.mounted) {
-                Navigator.of(context).pushNamedAndRemoveUntil(
+              try {
+                // 停止背景音乐
+                final audioService = Provider.of<AudioService>(context, listen: false);
+                await audioService.stopBackgroundMusic();
+                
+                // 停止地图服务的所有定时器
+                final mapService = Provider.of<MapService>(context, listen: false);
+                mapService.exitArea(); // 停止所有地图相关的定时器
+                
+                // 断开Socket连接
+                final socketService = Provider.of<SocketService>(context, listen: false);
+                socketService.disconnect();
+                
+                // 登出账号
+                final gameProvider = Provider.of<GameProvider>(context, listen: false);
+                await gameProvider.logout();
+                
+                // 等待一小段时间确保所有清理完成
+                await Future.delayed(const Duration(milliseconds: 100));
+                
+                // 关闭对话框
+                navigator.pop();
+                
+                // 等待对话框关闭动画完成
+                await Future.delayed(const Duration(milliseconds: 300));
+                
+                // 返回登录界面
+                navigator.pushNamedAndRemoveUntil(
+                  '/login',
+                  (route) => false,
+                );
+              } catch (e) {
+                debugPrint('登出清理失败: $e');
+                // 即使出错也要返回登录界面
+                navigator.pop();
+                await Future.delayed(const Duration(milliseconds: 300));
+                navigator.pushNamedAndRemoveUntil(
                   '/login',
                   (route) => false,
                 );

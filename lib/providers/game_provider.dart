@@ -68,7 +68,9 @@ class GameProvider extends ChangeNotifier {
     
     // 更新成就进度
     _achievementService?.onBattleWon();
-    _achievementService?.checkAndUpdateAchievements(_player!);
+    if (_player != null) {
+      _achievementService?.checkAndUpdateAchievements(_player!);
+    }
     
     // 更新任务进度
     _taskService?.addTaskProgress('battle_count', 1);
@@ -266,9 +268,15 @@ class GameProvider extends ChangeNotifier {
         if (player['equipped'] != null) {
           try {
             final equippedList = player['equipped'] as List;
-            _equippedItems = equippedList
+            final loadedItems = equippedList
                 .map((e) => e != null ? EquipmentItem.fromJson(e as Map<String, dynamic>) : null)
                 .toList();
+            
+            // 确保装备栏长度为8，如果不足则补null
+            _equippedItems = List.filled(8, null);
+            for (int i = 0; i < loadedItems.length && i < 8; i++) {
+              _equippedItems[i] = loadedItems[i];
+            }
             final equippedCount = _equippedItems.where((e) => e != null).length;
             debugPrint('☁️ 从云端加载装备栏: $equippedCount 件装备');
           } catch (e) {
@@ -330,7 +338,7 @@ class GameProvider extends ChangeNotifier {
       // 保存云端玩家ID
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString('cloud_player_id', playerId);
-      await prefs.setString('player_name', playerData['name']);
+      await prefs.setString('player_name', playerData['name'] ?? '修仙者');
       
       // 从云端获取完整的玩家数据
       final apiService = ApiService();
@@ -394,9 +402,15 @@ class GameProvider extends ChangeNotifier {
         if (player['equipped'] != null) {
           try {
             final equippedList = player['equipped'] as List;
-            _equippedItems = equippedList
+            final loadedItems = equippedList
                 .map((e) => e != null ? EquipmentItem.fromJson(e as Map<String, dynamic>) : null)
                 .toList();
+            
+            // 确保装备栏长度为8，如果不足则补null
+            _equippedItems = List.filled(8, null);
+            for (int i = 0; i < loadedItems.length && i < 8; i++) {
+              _equippedItems[i] = loadedItems[i];
+            }
             final equippedCount = _equippedItems.where((e) => e != null).length;
             debugPrint('☁️ 从云端加载装备栏: $equippedCount 件装备');
           } catch (e) {
@@ -487,7 +501,7 @@ class GameProvider extends ChangeNotifier {
         
         // 使用登录返回的基本数据临时初始化（仅用于显示，不保存）
         _player = Player(
-          name: playerData['name'],
+          name: playerData['name'] ?? '修仙者',
           level: playerData['level'] ?? 1,
           currentExp: 0,
           totalExp: 100,
@@ -832,7 +846,13 @@ class GameProvider extends ChangeNotifier {
         final equippedJson = prefs.getString('equipped_data');
         if (equippedJson != null) {
           final equippedList = jsonDecode(equippedJson) as List;
-          _equippedItems = equippedList.map((e) => e != null ? EquipmentItem.fromJson(e) : null).toList();
+          final loadedItems = equippedList.map((e) => e != null ? EquipmentItem.fromJson(e) : null).toList();
+          
+          // 确保装备栏长度为8，如果不足则补null
+          _equippedItems = List.filled(8, null);
+          for (int i = 0; i < loadedItems.length && i < 8; i++) {
+            _equippedItems[i] = loadedItems[i];
+          }
         } else {
           _equippedItems = List.filled(8, null);
         }
@@ -1061,6 +1081,10 @@ class GameProvider extends ChangeNotifier {
     _stopAutoTraining();
     _gameTickTimer?.cancel();
     _cloudSyncTimer?.cancel();
+    
+    // 停止成就和任务的自动同步
+    _achievementService?.stopAutoSync();
+    _taskService?.stopAutoSync();
     
     // 清空玩家数据
     _player = null;

@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'services/api_service.dart';
+import 'providers/game_provider.dart';
+import 'services/socket_service.dart';
 
 /// 云端同步测试页面
 class CloudSyncTestPage extends StatefulWidget {
@@ -139,12 +142,140 @@ class _CloudSyncTestPageState extends State<CloudSyncTestPage> {
     }
   }
 
+  Future<void> _testPlayerDataAPI() async {
+    setState(() {
+      _isLoading = true;
+    });
+
+    try {
+      _addLog('👤 测试玩家数据 API...');
+      
+      final playerId = await _apiService.getCloudPlayerId() ?? 'test_player_123';
+      
+      // 测试获取玩家完整数据
+      final playerData = await _apiService.getPlayerInfo(playerId);
+      if (playerData != null) {
+        _addLog('✅ 获取玩家数据成功');
+        _addLog('📊 玩家名称: ${playerData['name']}');
+        _addLog('📊 等级: ${playerData['level']}');
+        _addLog('📊 战力: ${playerData['power']}');
+        _addLog('📊 装备数量: ${playerData['equipment']?.length ?? 0}');
+        _addLog('📊 道具种类: ${playerData['items']?.length ?? 0}');
+        _addLog('📊 功法数量: ${playerData['learnedTechniques']?.length ?? 0}');
+      } else {
+        _addLog('❌ 获取玩家数据失败');
+      }
+
+    } catch (e) {
+      _addLog('❌ 玩家数据 API 测试失败: $e');
+    } finally {
+      setState(() {
+        _isLoading = false;
+      });
+    }
+  }
+
+  Future<void> _testSocketConnection() async {
+    setState(() {
+      _isLoading = true;
+    });
+
+    try {
+      _addLog('🔌 测试 Socket.IO 连接...');
+      
+      final socketService = Provider.of<SocketService>(context, listen: false);
+      
+      if (socketService.isConnected) {
+        _addLog('✅ Socket 已连接');
+        _addLog('📊 连接状态: 正常');
+      } else {
+        _addLog('⚠️ Socket 未连接');
+        _addLog('📝 尝试重新连接...');
+        
+        final gameProvider = Provider.of<GameProvider>(context, listen: false);
+        final playerId = gameProvider.player?.name ?? 'test_player';
+        
+        socketService.connect(
+          'https://immortal-cultivation-game-zjwa.onrender.com',
+          playerId,
+          playerId,
+        );
+        
+        // 等待连接
+        await Future.delayed(const Duration(seconds: 3));
+        
+        if (socketService.isConnected) {
+          _addLog('✅ Socket 重连成功');
+        } else {
+          _addLog('❌ Socket 重连失败');
+        }
+      }
+
+    } catch (e) {
+      _addLog('❌ Socket 连接测试失败: $e');
+    } finally {
+      setState(() {
+        _isLoading = false;
+      });
+    }
+  }
+
+  Future<void> _testBatchUpdate() async {
+    setState(() {
+      _isLoading = true;
+    });
+
+    try {
+      _addLog('📦 测试批量更新 API...');
+      
+      final playerId = await _apiService.getCloudPlayerId() ?? 'test_player_123';
+      
+      // 测试批量更新玩家数据
+      final testData = {
+        'name': '测试玩家',
+        'level': 10,
+        'currentExp': 5000,
+        'totalExp': 15000,
+        'spiritStones': 1000,
+        'currentHealth': 1000,
+        'currentMana': 500,
+        'cultivationPoints': 100,
+        'power': 500,
+        'equipment': [],
+        'equipped': [null, null, null, null, null, null, null, null],
+        'items': {'测试道具': 10},
+        'learnedTechniques': [],
+        'timestamp': DateTime.now().toIso8601String(),
+      };
+      
+      final success = await _apiService.batchUpdatePlayer(playerId, testData);
+      if (success) {
+        _addLog('✅ 批量更新成功');
+      } else {
+        _addLog('❌ 批量更新失败');
+      }
+
+    } catch (e) {
+      _addLog('❌ 批量更新测试失败: $e');
+    } finally {
+      setState(() {
+        _isLoading = false;
+      });
+    }
+  }
+
   Future<void> _runAllTests() async {
     await _testConnection();
+    await Future.delayed(const Duration(seconds: 1));
+    await _testPlayerDataAPI();
     await Future.delayed(const Duration(seconds: 1));
     await _testTaskAPI();
     await Future.delayed(const Duration(seconds: 1));
     await _testAchievementAPI();
+    await Future.delayed(const Duration(seconds: 1));
+    await _testBatchUpdate();
+    await Future.delayed(const Duration(seconds: 1));
+    await _testSocketConnection();
     _addLog('');
     _addLog('🎉 所有测试完成！');
   }
@@ -205,15 +336,54 @@ class _CloudSyncTestPageState extends State<CloudSyncTestPage> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: ElevatedButton.icon(
-                        onPressed: _isLoading ? null : _runAllTests,
-                        icon: const Icon(Icons.play_arrow),
-                        label: const Text('全部测试'),
+                        onPressed: _isLoading ? null : _testPlayerDataAPI,
+                        icon: const Icon(Icons.person),
+                        label: const Text('测试玩家'),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.purple,
+                          backgroundColor: Colors.teal,
                         ),
                       ),
                     ),
                   ],
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: ElevatedButton.icon(
+                        onPressed: _isLoading ? null : _testBatchUpdate,
+                        icon: const Icon(Icons.upload),
+                        label: const Text('批量更新'),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.indigo,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: ElevatedButton.icon(
+                        onPressed: _isLoading ? null : _testSocketConnection,
+                        icon: const Icon(Icons.wifi),
+                        label: const Text('测试Socket'),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.cyan,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton.icon(
+                    onPressed: _isLoading ? null : _runAllTests,
+                    icon: const Icon(Icons.play_arrow),
+                    label: const Text('运行全部测试'),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.purple,
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                    ),
+                  ),
                 ),
               ],
             ),

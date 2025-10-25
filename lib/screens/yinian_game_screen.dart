@@ -715,6 +715,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
           print('导航按钮 $label 被点击了！');
           setState(() {
             _currentPageIndex = pageIndex;
+            _isMoreMenuExpanded = false; // 切换页面时关闭下拉菜单
           });
         },
         borderRadius: BorderRadius.circular(8),
