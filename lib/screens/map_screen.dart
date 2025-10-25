@@ -2,7 +2,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/map_area.dart';
+import '../models/online_player.dart';
 import '../services/map_service.dart';
+import '../services/socket_service.dart';
 import '../providers/game_provider.dart';
 import '../widgets/swipe_back_wrapper.dart';
 import '../widgets/battle_effects.dart';
@@ -168,7 +170,68 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
       if (mapService.currentMapState == null) {
         mapService.enterArea('newbie_forest');
       }
+      
+      // 🆕 初始化多人功能
+      debugPrint('🔍 准备初始化多人功能...');
+      _initMultiplayer();
     });
+  }
+  
+  /// 初始化多人功能
+  void _initMultiplayer() {
+    debugPrint('🔍 _initMultiplayer 方法被调用');
+    try {
+      final socketService = Provider.of<SocketService>(context, listen: false);
+      final mapService = Provider.of<MapService>(context, listen: false);
+      final gameProvider = Provider.of<GameProvider>(context, listen: false);
+      
+      debugPrint('🔍 Socket连接状态: ${socketService.isConnected}');
+      
+      if (!socketService.isConnected) {
+        debugPrint('⚠️ Socket未连接，跳过多人功能');
+        return;
+      }
+      
+      // 生成地图ID
+      final mapId = 'map_default';
+      mapService.setCurrentMapId(mapId);
+      
+      // 监听其他玩家加入
+      socketService.onPlayerJoinedMap = (data) {
+        debugPrint('👥 玩家加入: ${data['playerName']}');
+        mapService.updateOnlinePlayer(OnlinePlayer.fromJson(data));
+      };
+      
+      // 监听其他玩家离开
+      socketService.onPlayerLeftMap = (data) {
+        debugPrint('👋 玩家离开: ${data['playerName']}');
+        mapService.removeOnlinePlayer(data['playerId']);
+      };
+      
+      // 监听其他玩家移动
+      socketService.onPlayerMoved = (data) {
+        final pos = data['position'];
+        mapService.updatePlayerPosition(
+          data['playerId'],
+          (pos['x'] as num).toDouble(),
+          (pos['y'] as num).toDouble(),
+        );
+      };
+      
+      // 加入地图房间
+      final playerId = gameProvider.player?.name ?? 'unknown';
+      final playerName = gameProvider.player?.name ?? '未知玩家';
+      socketService.joinMap(
+        mapId,
+        playerId,
+        playerName,
+        {'x': 0.0, 'y': 0.0},
+      );
+      
+      debugPrint('✅ 多人功能已启用');
+    } catch (e) {
+      debugPrint('❌ 多人功能初始化失败: $e');
+    }
   }
 
   // 让地图跟随玩家移动
@@ -369,6 +432,24 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
 
   @override
   void dispose() {
+    // 清理多人功能
+    try {
+      final socketService = Provider.of<SocketService>(context, listen: false);
+      final mapService = Provider.of<MapService>(context, listen: false);
+      
+      if (mapService.currentMapId != null) {
+        socketService.leaveMap(mapService.currentMapId!);
+      }
+      mapService.clearOnlinePlayers();
+      
+      // 清除事件监听
+      socketService.onPlayerJoinedMap = null;
+      socketService.onPlayerLeftMap = null;
+      socketService.onPlayerMoved = null;
+    } catch (e) {
+      debugPrint('清理多人功能失败: $e');
+    }
+    
     _autoResumeTimer?.cancel();
     _transformationController.dispose();
     _playerAnimationController.dispose();

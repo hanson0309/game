@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 import 'package:flutter/foundation.dart';
 import '../models/map_area.dart';
+import '../models/online_player.dart';
 import 'battle_service.dart';
 
 class MapService extends ChangeNotifier {
@@ -46,6 +47,11 @@ class MapService extends ChangeNotifier {
   
   // 地图缩放比例
   double _mapScale = 1.0;
+  
+  // 多人系统相关
+  final Map<String, OnlinePlayer> _onlinePlayers = {}; // 在线玩家列表
+  String? _currentMapId; // 当前地图ID
+  Timer? _positionSyncTimer; // 位置同步定时器
 
   MapService(this._battleService);
 
@@ -816,6 +822,7 @@ class MapService extends ChangeNotifier {
     _enemyMoveTimer?.cancel();
     _enemySmoothMoveTimer?.cancel();
     _battleTimer?.cancel();
+    _positionSyncTimer?.cancel();
     _stopSmoothMove();
     _enemySpawnTimer = null;
     _enemyRespawnTimer = null;
@@ -823,10 +830,68 @@ class MapService extends ChangeNotifier {
     _enemyMoveTimer = null;
     _enemySmoothMoveTimer = null;
     _battleTimer = null;
+    _positionSyncTimer = null;
     _enemyTargets.clear();
     _isAutoExploring = false;
     _isInBattle = false;
     _battleEnemies.clear();
+  }
+  
+  // ==================== 多人系统方法 ====================
+  
+  /// 获取在线玩家列表
+  List<OnlinePlayer> get onlinePlayers => _onlinePlayers.values.toList();
+  
+  /// 获取当前地图ID
+  String? get currentMapId => _currentMapId;
+  
+  /// 设置当前地图ID
+  void setCurrentMapId(String mapId) {
+    _currentMapId = mapId;
+  }
+  
+  /// 添加或更新在线玩家
+  void updateOnlinePlayer(OnlinePlayer player) {
+    _onlinePlayers[player.playerId] = player;
+    notifyListeners();
+  }
+  
+  /// 移除在线玩家
+  void removeOnlinePlayer(String playerId) {
+    _onlinePlayers.remove(playerId);
+    notifyListeners();
+  }
+  
+  /// 更新玩家位置
+  void updatePlayerPosition(String playerId, double x, double y) {
+    final player = _onlinePlayers[playerId];
+    if (player != null) {
+      _onlinePlayers[playerId] = player.copyWithPosition(x, y);
+      notifyListeners();
+    }
+  }
+  
+  /// 清空所有在线玩家
+  void clearOnlinePlayers() {
+    _onlinePlayers.clear();
+    notifyListeners();
+  }
+  
+  /// 开始位置同步（定期发送当前玩家位置）
+  void startPositionSync(Function(double x, double y) onSendPosition) {
+    _positionSyncTimer?.cancel();
+    _positionSyncTimer = Timer.periodic(const Duration(milliseconds: 500), (_) {
+      if (_currentMapState != null) {
+        final pos = _currentMapState!.playerPosition;
+        onSendPosition(pos.x, pos.y);
+      }
+    });
+  }
+  
+  /// 停止位置同步
+  void stopPositionSync() {
+    _positionSyncTimer?.cancel();
+    _positionSyncTimer = null;
   }
 
   @override

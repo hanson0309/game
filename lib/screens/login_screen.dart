@@ -62,7 +62,8 @@ class _LoginScreenState extends State<LoginScreen> {
           final playerId = result['player']['playerId'];
           final playerName = result['player']['name'];
           
-          // 使用与HTTP API相同的服务器地址
+
+          // 生产环境: https://immortal-cultivation-game-zjwa.onrender.com
           const serverUrl = 'https://immortal-cultivation-game-zjwa.onrender.com';
           socketService.connect(serverUrl, playerId, playerName);
           print('🔌 Socket.IO连接已初始化: $serverUrl');
