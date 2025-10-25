@@ -1053,6 +1053,35 @@ class GameProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  // 登出账号
+  Future<void> logout() async {
+    debugPrint('🚪 开始登出流程...');
+    
+    // 停止所有定时器
+    _stopAutoTraining();
+    _gameTickTimer?.cancel();
+    _cloudSyncTimer?.cancel();
+    
+    // 清空玩家数据
+    _player = null;
+    _globalInventory.clear();
+    _equippedItems = List.filled(8, null);
+    _itemInventory.clear();
+    _offlineQueue.clear();
+    
+    // 清空本地存储
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove('player_data');
+    await prefs.remove('equipment_data');
+    await prefs.remove('equipped_data');
+    await prefs.remove('cloud_player_id');
+    await prefs.remove('player_name');
+    await prefs.remove('offline_queue');
+    
+    debugPrint('✅ 登出成功，已清空所有数据');
+    notifyListeners();
+  }
+
   // 添加装备到全局背包
   void addEquipmentToInventory(EquipmentItem equipment) {
     _globalInventory.add(equipment);

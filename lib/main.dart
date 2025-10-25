@@ -9,6 +9,7 @@ import 'services/battle_service.dart';
 import 'services/map_service.dart';
 import 'services/socket_service.dart';
 import 'screens/splash_screen.dart';
+import 'screens/login_screen.dart';
 import 'screens/yinian_game_screen.dart';
 
 void main() {
@@ -62,6 +63,7 @@ class XiuXianApp extends StatelessWidget {
         ),
         home: const SplashScreen(),
         routes: {
+          '/login': (context) => const LoginScreen(),
           '/home': (context) => const YinianGameScreen(),
         },
         debugShowCheckedModeBanner: false,

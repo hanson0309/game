@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../services/audio_service.dart';
 import '../providers/game_provider.dart';
+import '../services/socket_service.dart';
 import '../widgets/swipe_back_wrapper.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -88,6 +89,13 @@ class SettingsScreen extends StatelessWidget {
                   '游戏设置',
                   Icons.gamepad,
                   [
+                    _buildActionTile(
+                      '登出账号',
+                      '退出当前账号并返回登录界面',
+                      Icons.logout,
+                      Colors.orange,
+                      () => _showLogoutDialog(context),
+                    ),
                     _buildActionTile(
                       '重置游戏数据',
                       '清除所有游戏进度和数据',
@@ -293,6 +301,57 @@ class SettingsScreen extends StatelessWidget {
           ),
         ),
         child: Text(text),
+      ),
+    );
+  }
+
+  void _showLogoutDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: const Color(0xFF1a1a1a),
+        title: const Text(
+          '🚪 登出账号',
+          style: TextStyle(color: Colors.white),
+        ),
+        content: const Text(
+          '确定要退出当前账号吗？\n您可以稍后重新登录继续游戏。',
+          style: TextStyle(color: Colors.grey),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text(
+              '取消',
+              style: TextStyle(color: Colors.grey),
+            ),
+          ),
+          TextButton(
+            onPressed: () async {
+              Navigator.of(context).pop();
+              
+              // 断开Socket连接
+              final socketService = Provider.of<SocketService>(context, listen: false);
+              socketService.disconnect();
+              
+              // 登出账号
+              final gameProvider = Provider.of<GameProvider>(context, listen: false);
+              await gameProvider.logout();
+              
+              // 返回登录界面
+              if (context.mounted) {
+                Navigator.of(context).pushNamedAndRemoveUntil(
+                  '/login',
+                  (route) => false,
+                );
+              }
+            },
+            child: const Text(
+              '确定',
+              style: TextStyle(color: Colors.orange),
+            ),
+          ),
+        ],
       ),
     );
   }
