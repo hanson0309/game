@@ -625,7 +625,7 @@ class GameProvider extends ChangeNotifier {
       
       if (_player != null && _player!.isAutoTraining) {
         final oldLevel = _player!.level;
-        final expGained = _player!.trainOnce();
+        _player!.trainOnce();
         
         // 标记数据已变化
         _markPlayerDataChanged();
@@ -653,7 +653,7 @@ class GameProvider extends ChangeNotifier {
         
         // 安全地调用notifyListeners
         _safeNotifyListeners();
-        debugPrint('自动修炼获得 $expGained 经验值');
+        // debugPrint('自动修炼获得 $expGained 经验值'); // 已注释：减少日志输出
       } else {
         timer.cancel();
       }
@@ -1306,7 +1306,7 @@ class GameProvider extends ChangeNotifier {
     _player!.currentHealth = (_player!.currentHealth - actualDamage)
         .clamp(0.0, _player!.actualMaxHealth + equipmentHealthBonus);
     
-    debugPrint('💔 玩家受到 ${actualDamage.toStringAsFixed(1)} 点伤害，剩余血量: ${_player!.currentHealth.toStringAsFixed(1)}');
+    // debugPrint('💔 玩家受到 ${actualDamage.toStringAsFixed(1)} 点伤害，剩余血量: ${_player!.currentHealth.toStringAsFixed(1)}'); // 已注释：减少日志输出
     
     // 检查死亡
     if (_player!.currentHealth <= 0) {

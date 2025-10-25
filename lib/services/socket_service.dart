@@ -21,6 +21,7 @@ class SocketService extends ChangeNotifier {
   Function(Map<String, dynamic>)? onPlayerJoinedMap;
   Function(Map<String, dynamic>)? onPlayerLeftMap;
   Function(Map<String, dynamic>)? onPlayerMoved;
+  Function(Map<String, dynamic>)? onMapPlayers; // 🆕 地图中已有玩家列表
   
   bool get isConnected => _isConnected;
   String? get currentGuildId => _currentGuildId;
@@ -146,6 +147,12 @@ class SocketService extends ChangeNotifier {
       onPlayerMoved?.call(Map<String, dynamic>.from(data));
     });
     
+    // 🆕 地图中已有玩家列表
+    _socket!.on('map_players', (data) {
+      debugPrint('📋 收到地图玩家列表事件');
+      onMapPlayers?.call(Map<String, dynamic>.from(data));
+    });
+    
     // 错误消息
     _socket!.on('error', (data) {
       debugPrint('❌ Socket错误: ${data['message']}');
@@ -217,7 +224,7 @@ class SocketService extends ChangeNotifier {
   // ==================== 地图多人功能（预留）====================
   
   /// 加入地图
-  void joinMap(String mapId, String playerId, String playerName, Map<String, double> position) {
+  void joinMap(String mapId, String playerId, String playerName, Map<String, double> position, int level) {
     if (_socket == null || !_isConnected) {
       debugPrint('⚠️ Socket未连接，无法加入地图');
       return;
@@ -228,19 +235,21 @@ class SocketService extends ChangeNotifier {
       'playerId': playerId,
       'playerName': playerName,
       'position': position,
+      'level': level, // 🆕 包含等级
     });
     
-    debugPrint('📨 发送加入地图请求: $mapId');
+    debugPrint('📨 发送加入地图请求: $mapId, 等级: $level');
   }
   
   /// 发送玩家移动
-  void sendPlayerMove(String mapId, Map<String, double> position) {
+  void sendPlayerMove(String mapId, String playerId, Map<String, double> position) {
     if (_socket == null || !_isConnected) {
       return;
     }
     
     _socket!.emit('player_move', {
       'mapId': mapId,
+      'playerId': playerId,
       'position': position,
     });
   }

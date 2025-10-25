@@ -52,6 +52,7 @@ class MapService extends ChangeNotifier {
   final Map<String, OnlinePlayer> _onlinePlayers = {}; // 在线玩家列表
   String? _currentMapId; // 当前地图ID
   Timer? _positionSyncTimer; // 位置同步定时器
+  Function(MapPosition)? onPlayerPositionChanged; // 🆕 玩家位置变化回调
 
   MapService(this._battleService);
 
@@ -192,6 +193,9 @@ class MapService extends ChangeNotifier {
       lastUpdate: DateTime.now(),
     );
 
+    // 🆕 通知位置变化（用于多人同步）
+    onPlayerPositionChanged?.call(clampedPosition);
+
     // 检查是否触发战斗
     _checkForBattleTrigger(area, playerLevel: playerLevel);
 
@@ -305,7 +309,7 @@ class MapService extends ChangeNotifier {
     });
     
     notifyListeners();
-    debugPrint('⚔️ 开始战斗，敌人数量: ${enemies.length}');
+    // debugPrint('⚔️ 开始战斗，敌人数量: ${enemies.length}'); // 已注释：减少日志输出
   }
 
   // 检查战斗结束条件
@@ -366,7 +370,7 @@ class MapService extends ChangeNotifier {
       // 计算并发放经验和灵石奖励
       _grantBattleRewards();
       
-      debugPrint('🎉 战斗胜利！');
+      // debugPrint('🎉 战斗胜利！'); // 已注释：减少日志输出
     } else {
       debugPrint('🏃 逃跑成功！');
     }
@@ -427,7 +431,7 @@ class MapService extends ChangeNotifier {
     // 通过回调通知界面显示奖励（用于漂浮动画）
     if (onRewardGained != null) {
       onRewardGained!(totalExp, totalSpiritStones);
-      debugPrint('🎁 获得奖励: +$totalExp EXP, +$totalSpiritStones 灵石');
+      // debugPrint('🎁 获得奖励: +$totalExp EXP, +$totalSpiritStones 灵石'); // 已注释：减少日志输出
     }
   }
 
@@ -490,7 +494,7 @@ class MapService extends ChangeNotifier {
         lastUpdate: DateTime.now(),
       );
       
-      debugPrint('⚔️ 玩家攻击 ${closestEnemy.type}，造成 ${damage.toStringAsFixed(1)} 伤害');
+      // debugPrint('⚔️ 玩家攻击 ${closestEnemy.type}，造成 ${damage.toStringAsFixed(1)} 伤害'); // 已注释：减少日志输出
     }
   }
 
@@ -506,7 +510,7 @@ class MapService extends ChangeNotifier {
       final damage = 5.0 + _random.nextDouble() * 10.0;
       onPlayerTakeDamage?.call(damage);
       
-      debugPrint('💥 ${enemy.type} 攻击玩家，造成 ${damage.toStringAsFixed(1)} 伤害');
+      // debugPrint('💥 ${enemy.type} 攻击玩家，造成 ${damage.toStringAsFixed(1)} 伤害'); // 已注释：减少日志输出
     }
   }
 
@@ -598,7 +602,7 @@ class MapService extends ChangeNotifier {
     );
 
     notifyListeners();
-    debugPrint('🆕 生成新敌人: $spawnCount 个');
+    // debugPrint('🆕 生成新敌人: $spawnCount 个'); // 已注释：减少日志输出
   }
 
   // 复活死亡敌人
@@ -639,7 +643,7 @@ class MapService extends ChangeNotifier {
       );
 
       notifyListeners();
-      debugPrint('♻️ 复活敌人: $respawnedCount 个');
+      // debugPrint('♻️ 复活敌人: $respawnedCount 个'); // 已注释：减少日志输出
     }
   }
 
@@ -676,7 +680,7 @@ class MapService extends ChangeNotifier {
       _enemyTargets[enemy.id] = clampedTarget;
     }
 
-    debugPrint('👹 设置敌人移动目标: ${_enemyTargets.length} 个敌人');
+    // debugPrint('👹 设置敌人移动目标: ${_enemyTargets.length} 个敌人'); // 已注释：减少日志输出
   }
 
   // 启动敌人平滑移动定时器
@@ -867,7 +871,10 @@ class MapService extends ChangeNotifier {
     final player = _onlinePlayers[playerId];
     if (player != null) {
       _onlinePlayers[playerId] = player.copyWithPosition(x, y);
+      debugPrint('✅ 更新玩家位置成功: $playerId, 当前列表大小: ${_onlinePlayers.length}');
       notifyListeners();
+    } else {
+      debugPrint('⚠️ 未找到玩家: $playerId, 当前列表: ${_onlinePlayers.keys.toList()}');
     }
   }
   

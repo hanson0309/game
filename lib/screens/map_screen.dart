@@ -36,7 +36,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
   Map<String, bool> _attackingEnemies = {}; // 记录哪些敌人正在攻击
   
   // 飞剑特效列表
-  List<Widget> _swordEffects = [];
+  final List<Widget> _swordEffects = [];
   
   // 奖励漂浮动画
   late AnimationController _expFloatController;
@@ -161,6 +161,9 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
       // 设置奖励获得回调（用于漂浮动画）
       mapService.onRewardGained = _showRewardFloatingText;
       
+      // 🆕 设置玩家位置变化回调（用于多人同步）
+      mapService.onPlayerPositionChanged = _syncPlayerPosition;
+      
       // 设置屏幕信息用于自适应攻击距离
       final screenSize = MediaQuery.of(context).size;
       final devicePixelRatio = MediaQuery.of(context).devicePixelRatio;
@@ -204,6 +207,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
       socketService.onPlayerJoinedMap = (data) {
         debugPrint('👥 玩家加入: ${data['playerName']}');
         mapService.updateOnlinePlayer(OnlinePlayer.fromJson(data));
+        debugPrint('📊 当前在线玩家数: ${mapService.onlinePlayers.length}');
       };
       
       // 监听其他玩家离开
@@ -214,22 +218,41 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
       
       // 监听其他玩家移动
       socketService.onPlayerMoved = (data) {
+        debugPrint('📍 收到玩家移动: ${data['playerName']}, playerId=${data['playerId']}');
         final pos = data['position'];
+        final x = (pos['x'] as num).toDouble();
+        final y = (pos['y'] as num).toDouble();
+        debugPrint('   位置: ($x, $y)');
         mapService.updatePlayerPosition(
           data['playerId'],
-          (pos['x'] as num).toDouble(),
-          (pos['y'] as num).toDouble(),
+          x,
+          y,
         );
+        debugPrint('📊 当前在线玩家数: ${mapService.onlinePlayers.length}');
+      };
+      
+      // 🆕 监听地图中已有的玩家列表
+      socketService.onMapPlayers = (data) {
+        debugPrint('📋 收到地图玩家列表: ${data['players']}');
+        final players = data['players'] as List;
+        for (final playerData in players) {
+          debugPrint('   添加玩家: ${playerData['playerName']} at ${playerData['position']}');
+          mapService.updateOnlinePlayer(OnlinePlayer.fromJson(playerData));
+        }
+        debugPrint('📊 当前在线玩家数: ${mapService.onlinePlayers.length}');
       };
       
       // 加入地图房间
       final playerId = gameProvider.player?.name ?? 'unknown';
       final playerName = gameProvider.player?.name ?? '未知玩家';
+      final playerLevel = gameProvider.player?.level ?? 1; // 🆕 获取玩家等级
+      final currentPos = mapService.currentMapState?.playerPosition ?? MapPosition(x: 0, y: 0);
       socketService.joinMap(
         mapId,
         playerId,
         playerName,
-        {'x': 0.0, 'y': 0.0},
+        {'x': currentPos.x, 'y': currentPos.y},
+        playerLevel, // 🆕 传入等级
       );
       
       debugPrint('✅ 多人功能已启用');
@@ -319,32 +342,27 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
       final enemyX = (nearestEnemy.position.x / area.width) * mapWidth;
       final enemyY = (nearestEnemy.position.y / area.height) * mapHeight;
       
-      // 创建唯一key用于识别特效
-      final effectKey = UniqueKey();
-      
       // 获取当前地图缩放比例
       final currentScale = _transformationController.value.getMaxScaleOnAxis();
       
       // 创建飞剑特效 - 从玩家圆圈中心点发出，不受地图缩放影响
-      final swordEffect = FlyingSwordEffect(
-        key: effectKey,
-        startPosition: Offset(playerCenterX, playerCenterY),
-        endPosition: Offset(enemyX, enemyY),
-        mapScale: currentScale, // 传入地图缩放比例
-        onComplete: () {
-          // 特效完成后移除
-          if (mounted) {
-            setState(() {
-              _swordEffects.removeWhere((effect) {
-                return effect.key == effectKey;
-              });
-            });
-          }
-        },
-      );
-      
       setState(() {
-        _swordEffects.add(swordEffect);
+        _swordEffects.add(
+          FlyingSwordEffect(
+            key: UniqueKey(),
+            startPosition: Offset(playerCenterX, playerCenterY),
+            endPosition: Offset(enemyX, enemyY),
+            mapScale: currentScale, // 传入地图缩放比例
+            onComplete: () {
+              // 特效完成后移除 - 移除第一个（最早的）特效
+              if (mounted && _swordEffects.isNotEmpty) {
+                setState(() {
+                  _swordEffects.removeAt(0);
+                });
+              }
+            },
+          ),
+        );
       });
     }
   }
@@ -625,6 +643,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
 
   // 构建地图视图
   Widget _buildMapView(MapService mapService) {
+    // debugPrint('🗺️ 构建地图视图，在线玩家数: ${mapService.onlinePlayers.length}'); // 已注释：减少日志输出
     final mapState = mapService.currentMapState!;
     final area = MapArea.predefinedAreas.firstWhere((a) => a.id == mapState.currentAreaId);
     final screenSize = MediaQuery.of(context).size;
@@ -673,6 +692,12 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
                         // 敌人
                         ...mapState.enemies.where((e) => e.isAlive).map((enemy) {
                           return _buildEnemyMarker(enemy, area, mapWidth, mapHeight);
+                        }).toList(),
+                        
+                        // 🆕 其他在线玩家
+                        ...mapService.onlinePlayers.map((player) {
+                          // debugPrint('🎨 绘制在线玩家: ${player.playerName} at (${player.x}, ${player.y})'); // 已注释：减少日志输出
+                          return _buildOnlinePlayerMarker(player, area, mapWidth, mapHeight);
                         }).toList(),
                         
                         // 玩家
@@ -997,6 +1022,87 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
     );
   }
 
+  // 🆕 构建其他在线玩家标记
+  Widget _buildOnlinePlayerMarker(OnlinePlayer player, MapArea area, double mapWidth, double mapHeight) {
+    final x = (player.x / area.width) * mapWidth;
+    final y = (player.y / area.height) * mapHeight;
+    
+    // 🆕 根据等级计算大小（和敌人一样的算法）
+    final playerLevel = player.level;
+    final levelSizeMultiplier = (playerLevel * 8).clamp(0, 120);
+    final playerSize = (80 + levelSizeMultiplier).toDouble();
+    final offsetX = playerSize / 2;
+    final offsetY = playerSize + 20; // 留出名字空间
+    
+    return Positioned(
+      left: x - offsetX,
+      top: y - offsetY,
+      child: AnimatedBuilder(
+        animation: _playerPulseAnimation, // 🆕 使用呼吸动画
+        builder: (context, child) {
+          // 获取当前地图缩放比例
+          final currentScale = _transformationController.value.getMaxScaleOnAxis();
+          // 计算补偿后的缩放值，让图标保持固定大小
+          final compensatedScale = _playerPulseAnimation.value / currentScale;
+          
+          return Transform.scale(
+            scale: compensatedScale,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // 玩家名字
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withOpacity(0.6),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Text(
+                    player.playerName,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 4),
+                // 玩家图标
+                Container(
+                  width: playerSize,
+                  height: playerSize,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.purple.withOpacity(0.2),
+                    border: Border.all(color: Colors.purple, width: 2),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.purple.withOpacity(0.5),
+                        blurRadius: 10,
+                        spreadRadius: 2,
+                      ),
+                    ],
+                  ),
+                  child: ClipOval(
+                    child: Image.asset(
+                      'assets/images/characters/map_character/character1.png',
+                      fit: BoxFit.contain,
+                      filterQuality: FilterQuality.high,
+                      isAntiAlias: true,
+                      errorBuilder: (context, error, stackTrace) {
+                        return const Icon(Icons.person, color: Colors.purple, size: 40);
+                      },
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
   // 构建敌人标记
   Widget _buildEnemyMarker(MapEnemy enemy, MapArea area, double mapWidth, double mapHeight) {
     final x = (enemy.position.x / area.width) * mapWidth;
@@ -1142,8 +1248,37 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
     final playerLevel = gameProvider.player?.level ?? 1;
     mapService.movePlayer(newPosition, isManual: true, playerLevel: playerLevel);
     
+    // 🆕 同步移动到其他玩家
+    _syncPlayerPosition(newPosition);
+    
     // 重新启动自动恢复定时器
     _startAutoResumeTimer(mapService);
+  }
+  
+  /// 同步玩家位置到其他在线玩家
+  void _syncPlayerPosition(MapPosition position) {
+    try {
+      final socketService = Provider.of<SocketService>(context, listen: false);
+      final mapService = Provider.of<MapService>(context, listen: false);
+      final gameProvider = Provider.of<GameProvider>(context, listen: false);
+      
+      debugPrint('🔍 尝试同步位置: x=${position.x}, y=${position.y}');
+      debugPrint('🔍 Socket连接: ${socketService.isConnected}, 地图ID: ${mapService.currentMapId}');
+      
+      if (socketService.isConnected && mapService.currentMapId != null) {
+        debugPrint('📍 发送移动事件到服务器');
+        final playerId = gameProvider.player?.name ?? 'unknown';
+        socketService.sendPlayerMove(
+          mapService.currentMapId!,
+          playerId,
+          {'x': position.x, 'y': position.y},
+        );
+      } else {
+        debugPrint('⚠️ 无法发送移动: Socket=${socketService.isConnected}, MapId=${mapService.currentMapId}');
+      }
+    } catch (e) {
+      debugPrint('❌ 同步位置失败: $e');
+    }
   }
 
   // 处理地图点击

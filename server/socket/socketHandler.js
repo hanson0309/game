@@ -39,9 +39,11 @@ function initializeSocketHandlers(io) {
         // 更新在线用户列表
         onlineUsers.set(playerId, {
           socketId: socket.id,
+          playerId: playerId, // 🔧 添加playerId字段
           playerName,
           guildId,
           mapId: null,
+          position: null,
         });
 
         console.log(`👥 ${playerName} 加入工会聊天室: ${guildId}`);
@@ -155,9 +157,12 @@ function initializeSocketHandlers(io) {
      */
     socket.on('join_map', async (data) => {
       try {
-        const { mapId, playerId, playerName, position } = data;
+        const { mapId, playerId, playerName, position, level } = data;
+        
+        console.log(`📥 收到加入地图请求:`, { mapId, playerId, playerName, position, level });
         
         if (!mapId || !playerId || !playerName) {
+          console.log(`⚠️ 加入地图参数不完整`);
           socket.emit('error', { message: '缺少必要参数' });
           return;
         }
@@ -165,35 +170,66 @@ function initializeSocketHandlers(io) {
         // 加入地图房间
         socket.join(`map_${mapId}`);
         
-        // 保存信息
+        // 保存信息到socket对象
         socket.mapId = mapId;
         socket.playerId = playerId;
         socket.playerName = playerName;
         socket.position = position || { x: 0, y: 0 };
+        socket.level = level || 1; // 🆕 保存等级
 
-        // 更新在线用户
-        const user = onlineUsers.get(playerId);
-        if (user) {
-          user.mapId = mapId;
+        console.log(`✅ Socket信息已保存: playerId=${socket.playerId}, playerName=${socket.playerName}`);
+
+        // 更新在线用户（如果不存在则创建）
+        let user = onlineUsers.get(playerId);
+        if (!user) {
+          // 玩家不在列表中，创建新条目
+          console.log(`🆕 创建新的在线用户记录: ${playerName}`);
+          user = {
+            socketId: socket.id,
+            playerId: playerId, // 🔧 添加playerId字段
+            playerName,
+            guildId: socket.guildId || null,
+            mapId: null,
+            position: null,
+            level: level || 1, // 🆕 添加等级
+          };
+          onlineUsers.set(playerId, user);
         }
+        
+        // 更新地图、位置和等级信息
+        user.mapId = mapId;
+        user.position = position || { x: 0, y: 0 }; // 保存位置
+        user.level = level || 1; // 🆕 更新等级
+        user.socketId = socket.id; // 更新socketId（防止重连后ID变化）
 
         console.log(`🗺️ ${playerName} 进入地图: ${mapId}`);
+        console.log(`📊 当前在线用户列表:`, Array.from(onlineUsers.entries()).map(([id, user]) => `${user.playerName}(${id}) - mapId: ${user.mapId}`));
 
         // 通知其他玩家
         socket.to(`map_${mapId}`).emit('player_joined_map', {
           playerId,
           playerName,
+          level: socket.level, // 🆕 包含等级
           position: socket.position,
         });
 
         // 获取地图中的其他玩家
-        const mapPlayers = Array.from(onlineUsers.values())
-          .filter(user => user.mapId === mapId && user.playerId !== playerId)
+        const allUsers = Array.from(onlineUsers.values());
+        console.log(`🔍 过滤前的用户数: ${allUsers.length}`);
+        const mapPlayers = allUsers
+          .filter(user => {
+            const match = user.mapId === mapId && user.playerId !== playerId;
+            console.log(`   检查用户 ${user.playerName}: mapId=${user.mapId}, playerId=${user.playerId}, 匹配=${match}`);
+            return match;
+          })
           .map(user => ({
             playerId: user.playerId,
             playerName: user.playerName,
+            level: user.level || 1, // 🆕 包含等级
+            position: user.position || { x: 0, y: 0 }, // 包含位置信息
           }));
 
+        console.log(`📋 发送地图玩家列表给 ${playerName}: ${mapPlayers.length} 个玩家`, mapPlayers.map(p => `${p.playerName} at (${p.position.x}, ${p.position.y})`));
         socket.emit('map_players', { players: mapPlayers });
 
       } catch (error) {
@@ -208,17 +244,33 @@ function initializeSocketHandlers(io) {
     socket.on('player_move', (data) => {
       try {
         const { mapId, position } = data;
-        const { playerId } = socket;
+        const { playerId, playerName } = socket;
 
-        if (!mapId || !position || !playerId) return;
+        console.log(`📍 收到移动事件: mapId=${mapId}, playerId=${playerId}, position=`, position);
+
+        if (!mapId || !position || !playerId) {
+          console.log(`⚠️ 移动事件参数不完整: mapId=${mapId}, playerId=${playerId}, position=${position}`);
+          return;
+        }
 
         socket.position = position;
+        
+        // 同步更新 onlineUsers 中的位置
+        const user = onlineUsers.get(playerId);
+        if (user) {
+          user.position = position;
+        }
+
+        console.log(`📡 ${playerName} 移动到: (${position.x.toFixed(1)}, ${position.y.toFixed(1)})`);
 
         // 广播给地图中的其他玩家
         socket.to(`map_${mapId}`).emit('player_moved', {
           playerId,
+          playerName,
           position,
         });
+
+        console.log(`✅ 已广播移动给地图 ${mapId} 的其他玩家`);
 
       } catch (error) {
         console.error('❌ 玩家移动失败:', error);
