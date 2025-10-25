@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
+import 'package:provider/provider.dart';
 import '../services/api_service.dart';
+import '../services/socket_service.dart';
 import '../models/guild.dart';
 
 /// 工会聊天界面
@@ -22,11 +24,78 @@ class _GuildChatScreenState extends State<GuildChatScreen> {
   Timer? _refreshTimer;
   bool _isLoading = false;
   bool _isSending = false;
+  SocketService? _socketService;
+  bool _useRealtime = true; // 是否使用实时通信
+  String? _playerId;
+  String? _playerName;
 
   @override
   void initState() {
     super.initState();
-    _loadMessages();
+    _initializeChat();
+  }
+  
+  Future<void> _initializeChat() async {
+    // 获取玩家信息
+    _playerId = await _apiService.getCloudPlayerId();
+    _playerName = await _apiService.getPlayerName();
+    
+    // 加载历史消息
+    await _loadMessages();
+    
+    // 尝试连接Socket.IO
+    if (mounted) {
+      _socketService = Provider.of<SocketService>(context, listen: false);
+      
+      if (_socketService!.isConnected) {
+        _setupRealtimeChat();
+      } else {
+        // Socket未连接，使用轮询降级方案
+        _useRealtime = false;
+        _startPolling();
+      }
+    }
+  }
+  
+  void _setupRealtimeChat() {
+    if (_socketService == null || _playerId == null || _playerName == null) {
+      _startPolling();
+      return;
+    }
+    
+    debugPrint('✅ 使用Socket.IO实时聊天');
+    _useRealtime = true;
+    
+    // 设置消息接收回调
+    _socketService!.onNewGuildMessage = (message) {
+      if (mounted) {
+        setState(() {
+          _messages.add(message);
+        });
+        _scrollToBottom();
+      }
+    };
+    
+    // 设置错误回调
+    _socketService!.onError = (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(error)),
+        );
+      }
+    };
+    
+    // 加入工会聊天室
+    _socketService!.joinGuildChat(
+      widget.guild.guildId,
+      _playerId!,
+      _playerName!,
+    );
+  }
+  
+  void _startPolling() {
+    debugPrint('⚠️ Socket未连接，使用HTTP轮询');
+    _useRealtime = false;
     // 每5秒自动刷新消息
     _refreshTimer = Timer.periodic(const Duration(seconds: 5), (_) {
       _loadMessages(silent: true);
@@ -36,6 +105,14 @@ class _GuildChatScreenState extends State<GuildChatScreen> {
   @override
   void dispose() {
     _refreshTimer?.cancel();
+    
+    // 离开工会聊天室
+    if (_useRealtime && _socketService != null) {
+      _socketService!.leaveGuildChat(widget.guild.guildId);
+      _socketService!.onNewGuildMessage = null;
+      _socketService!.onError = null;
+    }
+    
     _messageController.dispose();
     _scrollController.dispose();
     super.dispose();
@@ -54,41 +131,52 @@ class _GuildChatScreenState extends State<GuildChatScreen> {
         _isLoading = false;
       });
       
-      // 滚动到底部
-      if (_scrollController.hasClients) {
-        Future.delayed(const Duration(milliseconds: 100), () {
-          if (_scrollController.hasClients) {
-            _scrollController.animateTo(
-              _scrollController.position.maxScrollExtent,
-              duration: const Duration(milliseconds: 300),
-              curve: Curves.easeOut,
-            );
-          }
-        });
-      }
+      _scrollToBottom();
     }
   }
 
+  void _scrollToBottom() {
+    if (_scrollController.hasClients) {
+      Future.delayed(const Duration(milliseconds: 100), () {
+        if (_scrollController.hasClients) {
+          _scrollController.animateTo(
+            _scrollController.position.maxScrollExtent,
+            duration: const Duration(milliseconds: 300),
+            curve: Curves.easeOut,
+          );
+        }
+      });
+    }
+  }
+  
   Future<void> _sendMessage() async {
     final message = _messageController.text.trim();
     if (message.isEmpty) return;
 
     setState(() => _isSending = true);
 
-    final success = await _apiService.sendChatMessage(widget.guild.guildId, message);
-
-    if (success) {
+    if (_useRealtime && _socketService != null && _socketService!.isConnected) {
+      // 使用Socket.IO实时发送
+      _socketService!.sendGuildMessage(widget.guild.guildId, message);
       _messageController.clear();
-      await _loadMessages(silent: true);
+      setState(() => _isSending = false);
     } else {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('发送失败，请重试')),
-        );
-      }
-    }
+      // 降级到HTTP发送
+      final success = await _apiService.sendChatMessage(widget.guild.guildId, message);
 
-    setState(() => _isSending = false);
+      if (success) {
+        _messageController.clear();
+        await _loadMessages(silent: true);
+      } else {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('发送失败，请重试')),
+          );
+        }
+      }
+
+      setState(() => _isSending = false);
+    }
   }
 
   String _formatTime(dynamic timestamp) {
@@ -121,7 +209,27 @@ class _GuildChatScreenState extends State<GuildChatScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('${widget.guild.name} - 聊天'),
+        title: Row(
+          children: [
+            Text('${widget.guild.name} - 聊天'),
+            const SizedBox(width: 8),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+              decoration: BoxDecoration(
+                color: _useRealtime && _socketService?.isConnected == true
+                    ? Colors.green
+                    : Colors.orange,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text(
+                _useRealtime && _socketService?.isConnected == true
+                    ? '实时'
+                    : '轮询',
+                style: const TextStyle(fontSize: 10),
+              ),
+            ),
+          ],
+        ),
         backgroundColor: Colors.purple.shade900,
       ),
       body: Container(

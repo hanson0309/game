@@ -1,8 +1,11 @@
 require('dotenv').config();
 const express = require('express');
+const http = require('http');
+const { Server } = require('socket.io');
 const cors = require('cors');
 const bodyParser = require('body-parser');
 const { connectDB } = require('./config/database');
+const { initializeSocketHandlers } = require('./socket/socketHandler');
 
 // 导入路由
 const accountRoutes = require('./routes/accountRoutes');
@@ -12,6 +15,14 @@ const taskRoutes = require('./routes/taskRoutes');
 const achievementRoutes = require('./routes/achievementRoutes');
 
 const app = express();
+const server = http.createServer(app);
+const io = new Server(server, {
+  cors: {
+    origin: '*',
+    methods: ['GET', 'POST'],
+  },
+});
+
 const PORT = process.env.PORT || 3000;
 
 // 中间件配置
@@ -87,8 +98,11 @@ async function startServer() {
     // 连接数据库
     await connectDB(process.env.MONGODB_URI);
     
-    // 启动服务器
-    app.listen(PORT, '0.0.0.0', () => {
+    // 初始化Socket.IO处理器
+    initializeSocketHandlers(io);
+    
+    // 启动服务器（使用http server而不是app）
+    server.listen(PORT, '0.0.0.0', () => {
       console.log('');
       console.log('🚀 ================================');
       console.log('🎮 修仙之路游戏服务器已启动！');
@@ -96,6 +110,7 @@ async function startServer() {
       console.log('🌐 局域网地址: http://172.20.10.14:' + PORT);
       console.log('📦 环境: ' + process.env.NODE_ENV);
       console.log('🗄️  数据库: MongoDB Atlas');
+      console.log('🔌 Socket.IO: 已启用');
       console.log('🚀 ================================');
       console.log('');
       console.log('📡 等待客户端连接...');

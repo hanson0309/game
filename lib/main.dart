@@ -7,6 +7,7 @@ import 'services/task_service.dart';
 import 'services/shop_service.dart';
 import 'services/battle_service.dart';
 import 'services/map_service.dart';
+import 'services/socket_service.dart';
 import 'screens/splash_screen.dart';
 import 'screens/yinian_game_screen.dart';
 
@@ -26,6 +27,12 @@ class XiuXianApp extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => TaskService()..initializeTasks()),
         ChangeNotifierProvider(create: (context) => ShopService()..initializeShops()),
         ChangeNotifierProvider(create: (context) => BattleService()),
+        ChangeNotifierProvider(create: (context) {
+          // 初始化Socket.IO服务
+          final socketService = SocketService();
+          // 在登录后连接，这里先创建实例
+          return socketService;
+        }),
         ChangeNotifierProxyProvider<BattleService, MapService>(
           create: (context) => MapService(context.read<BattleService>()),
           update: (context, battleService, mapService) => MapService(battleService),

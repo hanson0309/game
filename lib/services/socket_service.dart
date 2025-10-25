@@ -1,0 +1,279 @@
+import 'package:flutter/foundation.dart';
+import 'package:socket_io_client/socket_io_client.dart' as IO;
+
+/// Socket.IO 实时通信服务
+/// 处理工会聊天、地图多人等实时功能
+class SocketService extends ChangeNotifier {
+  IO.Socket? _socket;
+  bool _isConnected = false;
+  String? _currentPlayerId;
+  String? _currentPlayerName;
+  String? _currentGuildId;
+  
+  // 回调函数
+  Function(Map<String, dynamic>)? onNewGuildMessage;
+  Function(Map<String, dynamic>)? onMemberOnline;
+  Function(Map<String, dynamic>)? onMemberOffline;
+  Function(List<Map<String, dynamic>>)? onOnlineMembers;
+  Function(String)? onError;
+  
+  // 地图相关回调（预留）
+  Function(Map<String, dynamic>)? onPlayerJoinedMap;
+  Function(Map<String, dynamic>)? onPlayerLeftMap;
+  Function(Map<String, dynamic>)? onPlayerMoved;
+  
+  bool get isConnected => _isConnected;
+  String? get currentGuildId => _currentGuildId;
+  
+  /// 连接到Socket.IO服务器
+  void connect(String serverUrl, String playerId, String playerName) {
+    if (_socket != null && _isConnected) {
+      debugPrint('⚠️ Socket已连接，跳过重复连接');
+      return;
+    }
+    
+    _currentPlayerId = playerId;
+    _currentPlayerName = playerName;
+    
+    debugPrint('🔌 正在连接Socket.IO服务器: $serverUrl');
+    
+    _socket = IO.io(serverUrl, <String, dynamic>{
+      'transports': ['websocket'],
+      'autoConnect': true,
+      'reconnection': true,
+      'reconnectionDelay': 1000,
+      'reconnectionDelayMax': 5000,
+      'reconnectionAttempts': 5,
+    });
+    
+    _setupEventHandlers();
+  }
+  
+  /// 设置事件处理器
+  void _setupEventHandlers() {
+    if (_socket == null) return;
+    
+    // 连接成功
+    _socket!.on('connect', (_) {
+      _isConnected = true;
+      debugPrint('✅ Socket.IO连接成功: ${_socket!.id}');
+      notifyListeners();
+    });
+    
+    // 连接失败
+    _socket!.on('connect_error', (error) {
+      _isConnected = false;
+      debugPrint('❌ Socket.IO连接失败: $error');
+      onError?.call('连接失败，请检查网络');
+      notifyListeners();
+    });
+    
+    // 断开连接
+    _socket!.on('disconnect', (_) {
+      _isConnected = false;
+      debugPrint('❌ Socket.IO断开连接');
+      notifyListeners();
+    });
+    
+    // 重连中
+    _socket!.on('reconnect_attempt', (attempt) {
+      debugPrint('🔄 Socket.IO重连尝试: $attempt');
+    });
+    
+    // 重连成功
+    _socket!.on('reconnect', (attempt) {
+      _isConnected = true;
+      debugPrint('✅ Socket.IO重连成功');
+      
+      // 重连后重新加入工会聊天室
+      if (_currentGuildId != null && _currentPlayerId != null && _currentPlayerName != null) {
+        joinGuildChat(_currentGuildId!, _currentPlayerId!, _currentPlayerName!);
+      }
+      
+      notifyListeners();
+    });
+    
+    // 心跳响应
+    _socket!.on('pong', (_) {
+      // debugPrint('💓 心跳响应');
+    });
+    
+    // ==================== 工会聊天事件 ====================
+    
+    // 新消息
+    _socket!.on('new_guild_message', (data) {
+      debugPrint('💬 收到新消息: ${data['playerName']}: ${data['message']}');
+      onNewGuildMessage?.call(Map<String, dynamic>.from(data));
+    });
+    
+    // 成员上线
+    _socket!.on('member_online', (data) {
+      debugPrint('👥 成员上线: ${data['playerName']}');
+      onMemberOnline?.call(Map<String, dynamic>.from(data));
+    });
+    
+    // 成员下线
+    _socket!.on('member_offline', (data) {
+      debugPrint('👋 成员下线: ${data['playerName']}');
+      onMemberOffline?.call(Map<String, dynamic>.from(data));
+    });
+    
+    // 在线成员列表
+    _socket!.on('online_members', (data) {
+      final members = (data['members'] as List)
+          .map((m) => Map<String, dynamic>.from(m))
+          .toList();
+      debugPrint('📋 在线成员: ${members.length}人');
+      onOnlineMembers?.call(members);
+    });
+    
+    // ==================== 地图多人事件（预留）====================
+    
+    // 玩家加入地图
+    _socket!.on('player_joined_map', (data) {
+      debugPrint('🗺️ 玩家加入地图: ${data['playerName']}');
+      onPlayerJoinedMap?.call(Map<String, dynamic>.from(data));
+    });
+    
+    // 玩家离开地图
+    _socket!.on('player_left_map', (data) {
+      debugPrint('🚪 玩家离开地图: ${data['playerName']}');
+      onPlayerLeftMap?.call(Map<String, dynamic>.from(data));
+    });
+    
+    // 玩家移动
+    _socket!.on('player_moved', (data) {
+      onPlayerMoved?.call(Map<String, dynamic>.from(data));
+    });
+    
+    // 错误消息
+    _socket!.on('error', (data) {
+      debugPrint('❌ Socket错误: ${data['message']}');
+      onError?.call(data['message'] ?? '未知错误');
+    });
+  }
+  
+  /// 加入工会聊天室
+  void joinGuildChat(String guildId, String playerId, String playerName) {
+    if (_socket == null || !_isConnected) {
+      debugPrint('⚠️ Socket未连接，无法加入工会聊天');
+      return;
+    }
+    
+    _currentGuildId = guildId;
+    _currentPlayerId = playerId;
+    _currentPlayerName = playerName;
+    
+    _socket!.emit('join_guild_chat', {
+      'guildId': guildId,
+      'playerId': playerId,
+      'playerName': playerName,
+    });
+    
+    debugPrint('📨 发送加入工会聊天请求: $guildId');
+  }
+  
+  /// 发送工会消息
+  void sendGuildMessage(String guildId, String message) {
+    if (_socket == null || !_isConnected) {
+      debugPrint('⚠️ Socket未连接，无法发送消息');
+      onError?.call('未连接到服务器');
+      return;
+    }
+    
+    if (message.trim().isEmpty) {
+      return;
+    }
+    
+    _socket!.emit('send_guild_message', {
+      'guildId': guildId,
+      'message': message.trim(),
+    });
+    
+    debugPrint('📨 发送消息: $message');
+  }
+  
+  /// 离开工会聊天室
+  void leaveGuildChat(String guildId) {
+    if (_socket == null || !_isConnected) {
+      return;
+    }
+    
+    _socket!.emit('leave_guild_chat', {
+      'guildId': guildId,
+    });
+    
+    _currentGuildId = null;
+    debugPrint('👋 离开工会聊天: $guildId');
+  }
+  
+  /// 发送心跳
+  void sendPing() {
+    if (_socket != null && _isConnected) {
+      _socket!.emit('ping');
+    }
+  }
+  
+  // ==================== 地图多人功能（预留）====================
+  
+  /// 加入地图
+  void joinMap(String mapId, String playerId, String playerName, Map<String, double> position) {
+    if (_socket == null || !_isConnected) {
+      debugPrint('⚠️ Socket未连接，无法加入地图');
+      return;
+    }
+    
+    _socket!.emit('join_map', {
+      'mapId': mapId,
+      'playerId': playerId,
+      'playerName': playerName,
+      'position': position,
+    });
+    
+    debugPrint('📨 发送加入地图请求: $mapId');
+  }
+  
+  /// 发送玩家移动
+  void sendPlayerMove(String mapId, Map<String, double> position) {
+    if (_socket == null || !_isConnected) {
+      return;
+    }
+    
+    _socket!.emit('player_move', {
+      'mapId': mapId,
+      'position': position,
+    });
+  }
+  
+  /// 离开地图
+  void leaveMap(String mapId) {
+    if (_socket == null || !_isConnected) {
+      return;
+    }
+    
+    _socket!.emit('leave_map', {
+      'mapId': mapId,
+    });
+    
+    debugPrint('👋 离开地图: $mapId');
+  }
+  
+  /// 断开连接
+  void disconnect() {
+    if (_socket != null) {
+      _socket!.disconnect();
+      _socket!.dispose();
+      _socket = null;
+      _isConnected = false;
+      _currentGuildId = null;
+      debugPrint('🔌 Socket.IO已断开');
+      notifyListeners();
+    }
+  }
+  
+  @override
+  void dispose() {
+    disconnect();
+    super.dispose();
+  }
+}
