@@ -5,6 +5,7 @@ import '../services/achievement_service.dart';
 import '../services/audio_service.dart';
 import '../providers/game_provider.dart';
 import '../widgets/swipe_back_wrapper.dart';
+import '../widgets/floating_notification.dart';
 
 class AchievementScreen extends StatefulWidget {
   const AchievementScreen({super.key});
@@ -418,66 +419,34 @@ class _AchievementScreenState extends State<AchievementScreen>
         gameProvider.saveGameData();
         
         // 显示奖励提示
-        _showRewardDialog(rewards);
+        _showRewardNotification(rewards);
       }
     }
   }
 
-  void _showRewardDialog(Map<String, dynamic> rewards) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: const Color(0xFF1a1a1a),
-        title: const Text(
-          '🎉 获得奖励',
-          style: TextStyle(color: Colors.white),
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: rewards.entries.map((entry) {
-            String rewardName;
-            switch (entry.key) {
-              case 'spiritStones':
-                rewardName = '灵石';
-                break;
-              case 'cultivationPoints':
-                rewardName = '修炼点';
-                break;
-              default:
-                rewardName = entry.key;
-            }
-            
-            return Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    rewardName,
-                    style: const TextStyle(color: Colors.white),
-                  ),
-                  Text(
-                    '+${entry.value}',
-                    style: const TextStyle(
-                      color: Colors.orange,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ],
-              ),
-            );
-          }).toList(),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text(
-              '确定',
-              style: TextStyle(color: Color(0xFFe94560)),
-            ),
-          ),
-        ],
-      ),
+  void _showRewardNotification(Map<String, dynamic> rewards) {
+    // 构建奖励消息
+    final List<String> rewardMessages = [];
+    
+    rewards.forEach((key, value) {
+      String rewardName;
+      switch (key) {
+        case 'spiritStones':
+          rewardName = '灵石';
+          break;
+        case 'cultivationPoints':
+          rewardName = '修炼点';
+          break;
+        default:
+          rewardName = key;
+      }
+      rewardMessages.add('$rewardName +$value');
+    });
+    
+    // 显示浮动通知
+    FloatingNotification.showReward(
+      context,
+      '🎉 成就奖励：${rewardMessages.join('，')}',
     );
   }
 }

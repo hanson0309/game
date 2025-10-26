@@ -519,7 +519,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                         borderRadius: BorderRadius.circular(10),
                         child: FractionallySizedBox(
                           alignment: Alignment.centerLeft,
-                          widthFactor: (player.currentExp / player.currentRealm.maxExp).clamp(0.0, 1.0),
+                          widthFactor: player.levelProgress,
                           child: Container(
                             decoration: BoxDecoration(
                               gradient: LinearGradient(
@@ -546,8 +546,8 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                           duration: const Duration(milliseconds: 800),
                           child: Text(
                             _showExpPercentage 
-                              ? '${((player.currentExp / player.currentRealm.maxExp) * 100).toStringAsFixed(1)}%'
-                              : '${player.currentExp}/${player.currentRealm.maxExp}',
+                              ? '${(player.levelProgress * 100).toStringAsFixed(1)}%'
+                              : '${player.currentExp}/${player.expForCurrentLayer}',
                             key: ValueKey(_showExpPercentage),
                             style: const TextStyle(
                               color: Colors.white,

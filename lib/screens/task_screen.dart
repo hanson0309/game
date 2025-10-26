@@ -5,6 +5,7 @@ import '../services/task_service.dart';
 import '../services/audio_service.dart';
 import '../providers/game_provider.dart';
 import '../widgets/swipe_back_wrapper.dart';
+import '../widgets/floating_notification.dart';
 
 class TaskScreen extends StatefulWidget {
   const TaskScreen({super.key});
@@ -367,7 +368,7 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
           AudioService().playCoinsSound();
           final rewards = taskService.claimTaskReward(task.id, gameProvider.player!);
           if (rewards != null) {
-            _showRewardDialog(task, rewards);
+            _showRewardNotification(task, rewards);
           }
         },
         style: ElevatedButton.styleFrom(
@@ -444,64 +445,32 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
     }
   }
 
-  void _showRewardDialog(Task task, Map<String, dynamic> rewards) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: const Color(0xFF1a1a1a),
-        title: Row(
-          children: [
-            const Icon(Icons.card_giftcard, color: Color(0xFFe94560)),
-            const SizedBox(width: 8),
-            const Text(
-              '任务完成！',
-              style: TextStyle(color: Colors.white),
-            ),
-          ],
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              '完成任务：${task.name}',
-              style: const TextStyle(color: Colors.white, fontSize: 16),
-            ),
-            const SizedBox(height: 16),
-            const Text(
-              '获得奖励：',
-              style: TextStyle(color: Colors.grey, fontSize: 14),
-            ),
-            const SizedBox(height: 8),
-            ...rewards.entries.map((entry) => Padding(
-              padding: const EdgeInsets.symmetric(vertical: 2),
-              child: Row(
-                children: [
-                  Icon(
-                    entry.key == 'spiritStones' ? Icons.diamond : Icons.star,
-                    color: entry.key == 'spiritStones' ? Colors.blue : Colors.yellow,
-                    size: 16,
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    '${entry.key == 'spiritStones' ? '灵石' : '经验值'} +${entry.value}',
-                    style: const TextStyle(color: Colors.white),
-                  ),
-                ],
-              ),
-            )).toList(),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text(
-              '确定',
-              style: TextStyle(color: Color(0xFFe94560)),
-            ),
-          ),
-        ],
-      ),
+  void _showRewardNotification(Task task, Map<String, dynamic> rewards) {
+    // 构建奖励消息
+    final List<String> rewardMessages = [];
+    
+    rewards.forEach((key, value) {
+      String rewardName;
+      switch (key) {
+        case 'spiritStones':
+          rewardName = '灵石';
+          break;
+        case 'exp':
+          rewardName = '经验值';
+          break;
+        case 'cultivationPoints':
+          rewardName = '修炼点';
+          break;
+        default:
+          rewardName = key;
+      }
+      rewardMessages.add('$rewardName +$value');
+    });
+    
+    // 显示浮动通知
+    FloatingNotification.showReward(
+      context,
+      '✅ ${task.name}：${rewardMessages.join('，')}',
     );
   }
 

@@ -73,8 +73,92 @@ class Player {
     return null;
   }
   
-  // 获取当前层需要的经验
-  int get expForCurrentLayer => currentRealm.expPerLayer;
+  // 获取当前层需要的经验（动态计算，每层递增）
+  int get expForCurrentLayer {
+    // 每个境界的基础经验值（第一层）
+    int baseExp;
+    
+    // 根据境界等级设置基础经验
+    switch (level) {
+      case 0: // 凡人
+        baseExp = 100;
+        break;
+      case 1: // 练气期
+        baseExp = 250;
+        break;
+      case 2: // 筑基期
+        baseExp = 500;
+        break;
+      case 3: // 金丹期
+        baseExp = 1000;
+        break;
+      case 4: // 元婴期
+        baseExp = 2000;
+        break;
+      case 5: // 化神期
+        baseExp = 4000;
+        break;
+      case 6: // 炼虚期
+        baseExp = 8000;
+        break;
+      case 7: // 合体期
+        baseExp = 16000;
+        break;
+      case 8: // 大乘期
+        baseExp = 32000;
+        break;
+      case 9: // 渡劫期
+        baseExp = 64000;
+        break;
+      case 10: // 飞升期
+        baseExp = 128000;
+        break;
+      case 11: // 真仙
+        baseExp = 256000;
+        break;
+      case 12: // 玄仙
+        baseExp = 512000;
+        break;
+      case 13: // 金仙
+        baseExp = 1024000;
+        break;
+      case 14: // 太乙真仙
+        baseExp = 2048000;
+        break;
+      case 15: // 大罗金仙
+        baseExp = 4096000;
+        break;
+      case 16: // 神君
+        baseExp = 8192000;
+        break;
+      case 17: // 真神
+        baseExp = 16384000;
+        break;
+      case 18: // 主神
+        baseExp = 32768000;
+        break;
+      case 19: // 至高神
+        baseExp = 65536000;
+        break;
+      case 20: // 混元道祖
+        baseExp = 131072000;
+        break;
+      case 21: // 太初圣尊
+        baseExp = 262144000;
+        break;
+      case 22: // 无上天尊
+        baseExp = 524288000;
+        break;
+      case 23: // 永恒主宰
+        baseExp = 1048576000;
+        break;
+      default:
+        baseExp = 100;
+    }
+    
+    // 每层递增50%（第1层=baseExp, 第2层=baseExp*1.5, 第3层=baseExp*2.0...）
+    return (baseExp * (1.0 + (currentLayer - 1) * 0.5)).round();
+  }
   
   // 获取当前境界剩余层数
   int get remainingLayers => currentRealm.layers - currentLayer;
@@ -140,8 +224,9 @@ class Player {
       }
       
       // 如果已经是当前境界的最高层，检查是否可以突破到下一境界
-      if (currentLayer >= currentRealm.layers && currentExp >= currentRealm.maxExp && nextRealm != null) {
-        currentExp -= currentRealm.maxExp;
+      // 突破到下一境界只需要再积累一层的经验
+      if (currentLayer >= currentRealm.layers && currentExp >= expForCurrentLayer && nextRealm != null) {
+        currentExp -= expForCurrentLayer;
         level++;
         currentLayer = 1;  // 重置为新境界的第一层
         hasBreakthrough = true;
@@ -161,7 +246,7 @@ class Player {
     if (nextRealm == null) return false;
     if (currentLayer < currentRealm.layers) return false;  // 必须先突破完所有层
     
-    currentExp -= currentRealm.maxExp;
+    currentExp -= expForCurrentLayer;
     level++;
     currentLayer = 1;
     
