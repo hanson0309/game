@@ -297,11 +297,6 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                       );
                     },
                   ),
-                  IconButton(
-                    onPressed: () => _navigateToScreen(const SettingsScreen()),
-                    icon: const Icon(Icons.settings, color: Colors.white),
-                    tooltip: '设置',
-                  ),
                   // 更多按钮（展开任务和成就）
                   Stack(
                     children: [
@@ -798,21 +793,26 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                 },
                 borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
                 child: Container(
+                  width: 140,
                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                   child: Row(
                     children: [
-                      const Icon(Icons.task_alt, color: Colors.white, size: 20),
-                      const SizedBox(width: 12),
-                      const Text(
-                        '任务',
-                        style: TextStyle(color: Colors.white, fontSize: 16),
+                      const SizedBox(
+                        width: 20,
+                        child: Icon(Icons.task_alt, color: Colors.white, size: 20),
                       ),
-                      const SizedBox(width: 20),
+                      const SizedBox(width: 12),
+                      const Expanded(
+                        child: Text(
+                          '任务',
+                          style: TextStyle(color: Colors.white, fontSize: 16),
+                        ),
+                      ),
                       // 红点提示
                       Consumer<TaskService>(
                         builder: (context, taskService, child) {
                           final hasClaimable = taskService.claimableTasks.isNotEmpty;
-                          if (!hasClaimable) return const SizedBox.shrink();
+                          if (!hasClaimable) return const SizedBox(width: 8);
                           
                           return Container(
                             width: 8,
@@ -838,21 +838,26 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                   _navigateToScreen(const AchievementScreen());
                 },
                 child: Container(
+                  width: 140,
                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                   child: Row(
                     children: [
-                      const Icon(Icons.emoji_events, color: Colors.white, size: 20),
-                      const SizedBox(width: 12),
-                      const Text(
-                        '成就',
-                        style: TextStyle(color: Colors.white, fontSize: 16),
+                      const SizedBox(
+                        width: 20,
+                        child: Icon(Icons.emoji_events, color: Colors.white, size: 20),
                       ),
-                      const SizedBox(width: 20),
+                      const SizedBox(width: 12),
+                      const Expanded(
+                        child: Text(
+                          '成就',
+                          style: TextStyle(color: Colors.white, fontSize: 16),
+                        ),
+                      ),
                       // 红点提示
                       Consumer<AchievementService>(
                         builder: (context, achievementService, child) {
                           final hasClaimable = achievementService.claimableAchievements.isNotEmpty;
-                          if (!hasClaimable) return const SizedBox.shrink();
+                          if (!hasClaimable) return const SizedBox(width: 8);
                           
                           return Container(
                             width: 8,
@@ -869,6 +874,35 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                 ),
               ),
               Divider(color: Colors.grey.withOpacity(0.3), height: 1),
+              // 设置按钮
+              InkWell(
+                onTap: () {
+                  setState(() {
+                    _isMoreMenuExpanded = false;
+                  });
+                  _navigateToScreen(const SettingsScreen());
+                },
+                child: Container(
+                  width: 140,
+                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                  child: const Row(
+                    children: [
+                      SizedBox(
+                        width: 20,
+                        child: Icon(Icons.settings, color: Colors.white, size: 20),
+                      ),
+                      SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          '设置',
+                          style: TextStyle(color: Colors.white, fontSize: 16),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Divider(color: Colors.grey.withOpacity(0.3), height: 1),
               // 云端测试按钮
               InkWell(
                 onTap: () {
@@ -879,14 +913,20 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                 },
                 borderRadius: const BorderRadius.vertical(bottom: Radius.circular(12)),
                 child: Container(
+                  width: 140,
                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                   child: const Row(
                     children: [
-                      Icon(Icons.cloud_sync, color: Colors.blue, size: 20),
+                      SizedBox(
+                        width: 20,
+                        child: Icon(Icons.cloud_sync, color: Colors.blue, size: 20),
+                      ),
                       SizedBox(width: 12),
-                      Text(
-                        '云端测试',
-                        style: TextStyle(color: Colors.blue, fontSize: 16),
+                      Expanded(
+                        child: Text(
+                          '云端测试',
+                          style: TextStyle(color: Colors.blue, fontSize: 16),
+                        ),
                       ),
                     ],
                   ),
