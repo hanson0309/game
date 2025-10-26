@@ -112,27 +112,9 @@ class _YinianGameScreenState extends State<YinianGameScreen>
           if (mounted) {
             final audioService = context.read<AudioService>();
             if (!audioService.hasUserInteracted) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: const Row(
-                    children: [
-                      Icon(Icons.music_note, color: Colors.white),
-                      SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          '🎵 点击右上角音乐按钮启动背景音乐',
-                          style: TextStyle(color: Colors.white),
-                        ),
-                      ),
-                    ],
-                  ),
-                  backgroundColor: Colors.orange.withOpacity(0.9),
-                  duration: const Duration(seconds: 4),
-                  behavior: SnackBarBehavior.floating,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                ),
+              FloatingNotification.showInfo(
+                context,
+                '🎵 点击右上角音乐按钮启动背景音乐',
               );
             }
           }
@@ -249,30 +231,24 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                           if (!audioService.hasUserInteracted) {
                             // 首次点击：启动音效系统并播放音乐
                             audioService.playGameplayMusic();
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('🎵 音效系统已启动'),
-                                duration: Duration(seconds: 2),
-                              ),
+                            FloatingNotification.showSuccess(
+                              context,
+                              '🎵 音效系统已启动',
                             );
                           } else {
                             // 后续点击：切换音乐开关
                             if (audioService.isMusicEnabled) {
                               audioService.setMusicEnabled(false);
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text('🔇 音乐已关闭'),
-                                  duration: Duration(seconds: 1),
-                                ),
+                              FloatingNotification.showInfo(
+                                context,
+                                '🔇 音乐已关闭',
                               );
                             } else {
                               audioService.setMusicEnabled(true);
                               audioService.playGameplayMusic();
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text('🎵 音乐已开启'),
-                                  duration: Duration(seconds: 1),
-                                ),
+                              FloatingNotification.showSuccess(
+                                context,
+                                '🎵 音乐已开启',
                               );
                             }
                           }

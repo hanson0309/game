@@ -55,9 +55,13 @@ class TaskService extends ChangeNotifier {
       if (_playerTasks.isEmpty) {
         await _loadPlayerTasks();
       }
+      // 如果还是空的（新玩家），激活初始任务
+      if (_playerTasks.isEmpty) {
+        _activateInitialTasks();
+      }
       _refreshDailyTasks();
       _refreshWeeklyTasks();
-      debugPrint('🎯 任务系统初始化完成，共 ${_allTasks.length} 个任务');
+      debugPrint('🎯 任务系统初始化完成，共 ${_allTasks.length} 个任务模板，${_playerTasks.length} 个激活任务');
     } catch (e) {
       debugPrint('🎯 任务系统初始化失败: $e');
     }
@@ -617,6 +621,34 @@ class TaskService extends ChangeNotifier {
     }
   }
 
+  // 激活新玩家的初始任务
+  void _activateInitialTasks() {
+    debugPrint('🎯 新玩家，激活初始任务...');
+    
+    // 激活第一个主线任务（在线时长5分钟）
+    final firstMainTask = _allTasks.firstWhere(
+      (task) => task.type == TaskType.main && task.prerequisites.isEmpty,
+      orElse: () => _allTasks.first,
+    );
+    activateTask(firstMainTask.id);
+    debugPrint('✅ 激活初始主线任务: ${firstMainTask.name}');
+    
+    // 激活所有日常任务
+    for (final task in _allTasks.where((t) => t.type == TaskType.daily)) {
+      activateTask(task.id);
+    }
+    debugPrint('✅ 激活所有日常任务');
+    
+    // 激活所有周常任务
+    for (final task in _allTasks.where((t) => t.type == TaskType.weekly)) {
+      activateTask(task.id);
+    }
+    debugPrint('✅ 激活所有周常任务');
+    
+    // 保存到本地
+    _savePlayerTasks();
+  }
+
   // 生成AI任务
   void generateAITasks(Player player, {int count = 3}) {
     try {
@@ -710,19 +742,6 @@ class TaskService extends ChangeNotifier {
     }
   }
 
-  // 激活初始任务
-  void _activateInitialTasks() {
-    // 激活第一个在线时长任务
-    activateTask('online_time_5min');
-    
-    // 激活第一个修炼任务
-    activateTask('main_first_cultivation');
-    
-    // 激活日常任务
-    for (final task in _allTasks.where((t) => t.type == TaskType.daily)) {
-      activateTask(task.id);
-    }
-  }
 
   // 清理无效任务
   void _cleanupInvalidTasks() {
@@ -758,7 +777,7 @@ class TaskService extends ChangeNotifier {
       debugPrint('☁️ 从云端加载任务数据: $playerId');
       final data = await _apiService.getPlayerTasks(playerId);
       
-      if (data != null && data['tasks'] != null) {
+      if (data != null && data['tasks'] != null && (data['tasks'] as List).isNotEmpty) {
         final cloudTasks = data['tasks'] as List;
         _playerTasks = cloudTasks.map((taskData) {
           return PlayerTask(
@@ -774,10 +793,20 @@ class TaskService extends ChangeNotifier {
         debugPrint('✅ 从云端加载了 ${_playerTasks.length} 个任务');
         notifyListeners();
       } else {
-        debugPrint('⚠️ 云端没有任务数据，使用本地数据');
+        debugPrint('⚠️ 云端没有任务数据，激活初始任务');
+        // 新玩家，激活初始任务
+        _activateInitialTasks();
+        // 立即同步到云端
+        await syncTasksToCloud(playerId);
+        notifyListeners();
       }
     } catch (e) {
       debugPrint('❌ 从云端加载任务失败: $e');
+      // 加载失败也激活初始任务
+      if (_playerTasks.isEmpty) {
+        _activateInitialTasks();
+        notifyListeners();
+      }
     }
   }
 

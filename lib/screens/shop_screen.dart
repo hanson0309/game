@@ -7,6 +7,7 @@ import '../services/shop_service.dart';
 import '../services/audio_service.dart';
 import '../providers/game_provider.dart';
 import '../widgets/swipe_back_wrapper.dart';
+import '../widgets/floating_notification.dart';
 
 class ShopScreen extends StatefulWidget {
   const ShopScreen({super.key});
@@ -609,125 +610,23 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
   }
 
   void _showPurchaseSuccessDialog(ShopItem item, PurchaseResult result) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: const Color(0xFF1a1a1a),
-        title: Row(
-          children: [
-            const Icon(Icons.check_circle, color: Colors.green),
-            const SizedBox(width: 8),
-            const Text(
-              '购买成功！',
-              style: TextStyle(color: Colors.white),
-            ),
-          ],
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              '成功购买：${item.name}',
-              style: const TextStyle(color: Colors.white, fontSize: 16),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              '物品已添加到背包中',
-              style: TextStyle(color: Colors.grey[400], fontSize: 14),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text(
-              '确定',
-              style: TextStyle(color: Color(0xFFe94560)),
-            ),
-          ),
-        ],
-      ),
+    FloatingNotification.showSuccess(
+      context,
+      '✅ 成功购买: ${item.name}',
     );
   }
 
   void _showPurchaseFailDialog(String message) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: const Color(0xFF1a1a1a),
-        title: const Row(
-          children: [
-            Icon(Icons.error, color: Colors.red),
-            SizedBox(width: 8),
-            Text(
-              '购买失败',
-              style: TextStyle(color: Colors.white),
-            ),
-          ],
-        ),
-        content: Text(
-          message,
-          style: const TextStyle(color: Colors.white),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text(
-              '确定',
-              style: TextStyle(color: Color(0xFFe94560)),
-            ),
-          ),
-        ],
-      ),
+    FloatingNotification.showError(
+      context,
+      '❌ $message',
     );
   }
 
   void _showTechniqueLearnedDialog(ShopItem item) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: const Color(0xFF1a1a1a),
-        title: Row(
-          children: [
-            const Icon(Icons.auto_stories, color: Colors.purple),
-            const SizedBox(width: 8),
-            const Text(
-              '学习成功！',
-              style: TextStyle(color: Colors.white),
-            ),
-          ],
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              '成功学习：${item.name}',
-              style: const TextStyle(color: Colors.white, fontSize: 16),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              '功法已添加到功法列表中',
-              style: TextStyle(color: Colors.grey[400], fontSize: 14),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              item.description,
-              style: TextStyle(color: Colors.purple[200], fontSize: 13, fontStyle: FontStyle.italic),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text(
-              '确定',
-              style: TextStyle(color: Colors.purple),
-            ),
-          ),
-        ],
-      ),
+    FloatingNotification.showSuccess(
+      context,
+      '📚 成功学习: ${item.name}',
     );
   }
 

@@ -6,6 +6,7 @@ import '../providers/game_provider.dart';
 import '../services/socket_service.dart';
 import '../services/map_service.dart';
 import '../widgets/swipe_back_wrapper.dart';
+import '../widgets/floating_notification.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -416,11 +417,9 @@ class SettingsScreen extends StatelessWidget {
               
               // 显示重置成功提示
               if (context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('游戏数据已重置'),
-                    backgroundColor: Colors.green,
-                  ),
+                FloatingNotification.showSuccess(
+                  context,
+                  '✅ 游戏数据已重置',
                 );
               }
             },
@@ -435,11 +434,9 @@ class SettingsScreen extends StatelessWidget {
   }
 
   void _showComingSoon(BuildContext context, String feature) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('$feature 功能即将推出'),
-        backgroundColor: const Color(0xFFe94560),
-      ),
+    FloatingNotification.showInfo(
+      context,
+      '🚧 $feature 功能即将推出',
     );
   }
 }

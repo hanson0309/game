@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/game_provider.dart';
 import '../services/api_service.dart';
+import '../services/socket_service.dart';
 
 /// 玩家注册界面
 class PlayerRegisterScreen extends StatefulWidget {
@@ -47,30 +48,55 @@ class _PlayerRegisterScreenState extends State<PlayerRegisterScreen> {
     });
 
     try {
-      print('🎮 开始注册流程...');
+      debugPrint('🎮 开始注册流程...');
       // 调用注册 API
       final result = await _apiService.registerPlayer(name);
       
       if (result != null && mounted) {
-        print('✅ 注册API返回成功');
+        debugPrint('✅ 注册API返回成功');
+        
+        // 连接Socket.IO服务器（在初始化游戏数据之前）
+        final socketService = Provider.of<SocketService>(context, listen: false);
+        final playerId = result['player']['playerId'];
+        final playerName = result['player']['name'];
+        
+        debugPrint('🔌 准备连接Socket.IO服务器...');
+        debugPrint('🔌 玩家ID: $playerId');
+        debugPrint('🔌 玩家名: $playerName');
+        
+        // 本地环境：http://localhost:3000
+        // 生产环境: https://immortal-cultivation-game-zjwa.onrender.com
+        const serverUrl = 'https://immortal-cultivation-game-zjwa.onrender.com';
+        debugPrint('🔌 服务器地址: $serverUrl');
+        
+        socketService.connect(serverUrl, playerId, playerName);
+        debugPrint('🔌 Socket.IO连接已调用: $serverUrl');
+        
+        // 等待Socket连接建立（增加到2秒）
+        await Future.delayed(const Duration(seconds: 2));
+        debugPrint('🔌 Socket连接状态: ${socketService.isConnected}');
+        
         // 注册成功，初始化游戏数据
         final gameProvider = Provider.of<GameProvider>(context, listen: false);
         await gameProvider.initializeFromCloud(result);
         
+        // 再次检查Socket状态
+        debugPrint('🔌 初始化后Socket连接状态: ${socketService.isConnected}');
+        
         // 跳转到主界面
         if (mounted) {
-          print('🚀 跳转到主界面');
+          debugPrint('🚀 跳转到主界面');
           Navigator.of(context).pushReplacementNamed('/home');
         }
       } else {
-        print('❌ 注册API返回null');
+        debugPrint('❌ 注册API返回null');
         setState(() {
           _errorMessage = '注册失败：无法连接到服务器\n请确保：\n1. 手机和电脑在同一WiFi\n2. 后端服务器正在运行\n3. IP地址正确(172.20.10.14)';
           _isLoading = false;
         });
       }
     } catch (e) {
-      print('❌ 注册异常: $e');
+      debugPrint('❌ 注册异常: $e');
       String errorMsg = '注册失败: ';
       if (e.toString().contains('SocketException') || e.toString().contains('连接')) {
         errorMsg += '无法连接到服务器\n请检查网络连接和服务器地址';

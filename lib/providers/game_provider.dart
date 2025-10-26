@@ -19,7 +19,6 @@ class GameProvider extends ChangeNotifier {
   Timer? _cloudSyncTimer; // 云端同步定时器
   bool _playerDataChanged = false; // 玩家数据是否变化
   List<Map<String, dynamic>> _offlineQueue = []; // 离线更新队列
-  bool _isOnline = true; // 网络状态
   AchievementService? _achievementService;
   TaskService? _taskService;
   BattleService? _battleService;
@@ -948,18 +947,15 @@ class GameProvider extends ChangeNotifier {
       final success = await apiService.batchUpdatePlayer(playerId, updates);
       
       if (success) {
-        _isOnline = true;
         debugPrint('☁️ 玩家数据已批量同步到云端: ${_player!.name}, 等级: ${_player!.level}, 战力: ${_player!.totalPower}');
         debugPrint('   📦 装备背包: ${_globalInventory.length} 件, 装备栏: ${_equippedItems.where((e) => e != null).length} 件, 道具: ${_itemInventory.length} 种');
         debugPrint('   📚 功法: ${_player!.learnedTechniques.length} 个');
       } else {
-        _isOnline = false;
         // 同步失败，添加到离线队列
         _addToOfflineQueue(updates);
         debugPrint('⚠️ 批量同步失败，已添加到离线队列');
       }
     } catch (e) {
-      _isOnline = false;
       // 网络异常，添加到离线队列
       final updates = {
         // 玩家基础数据

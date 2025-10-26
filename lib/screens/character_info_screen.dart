@@ -4,6 +4,7 @@ import '../models/player.dart';
 import '../models/equipment_item.dart';
 import '../providers/game_provider.dart';
 import '../widgets/swipe_back_wrapper.dart';
+import '../widgets/floating_notification.dart';
 
 class CharacterInfoScreen extends StatefulWidget {
   const CharacterInfoScreen({super.key});
@@ -448,221 +449,6 @@ class _CharacterInfoScreenState extends State<CharacterInfoScreen> with TickerPr
     );
   }
 
-  // 构建背包中的装备项（保留原方法以备其他地方使用）
-  Widget _buildInventoryEquipmentItem(BuildContext context, EquipmentItem item) {
-    return Consumer<GameProvider>(
-      builder: (context, gameProvider, child) {
-        final isEquipped = gameProvider.equippedItems.contains(item);
-        
-        return Container(
-          margin: const EdgeInsets.only(bottom: 12),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [
-                item.color.withOpacity(0.15),
-                item.color.withOpacity(0.08),
-                Colors.black.withOpacity(0.1),
-              ],
-            ),
-            border: Border.all(
-              color: isEquipped ? Colors.green.withOpacity(0.6) : item.color.withOpacity(0.4),
-              width: 2,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: isEquipped ? Colors.green.withOpacity(0.3) : item.color.withOpacity(0.2),
-                blurRadius: 8,
-                spreadRadius: 1,
-                offset: const Offset(0, 2),
-              ),
-            ],
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Row(
-              children: [
-                // 装备图标区域
-                Container(
-                  width: 50,
-                  height: 50,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(12),
-                    gradient: LinearGradient(
-                      colors: [
-                        item.color.withOpacity(0.4),
-                        item.color.withOpacity(0.2),
-                      ],
-                    ),
-                    border: Border.all(
-                      color: item.color.withOpacity(0.6),
-                      width: 2,
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: item.color.withOpacity(0.4),
-                        blurRadius: 6,
-                        spreadRadius: 1,
-                      ),
-                    ],
-                  ),
-                  child: Icon(
-                    item.icon,
-                    color: item.color,
-                    size: 24,
-                  ),
-                ),
-                const SizedBox(width: 16),
-                
-                // 装备信息区域
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Text(
-                            item.name,
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              shadows: [
-                                Shadow(
-                                  color: item.color.withOpacity(0.5),
-                                  blurRadius: 2,
-                                ),
-                              ],
-                            ),
-                          ),
-                          if (isEquipped) ...[
-                            const SizedBox(width: 8),
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                              decoration: BoxDecoration(
-                                gradient: const LinearGradient(
-                                  colors: [Colors.green, Colors.lightGreen],
-                                ),
-                                borderRadius: BorderRadius.circular(12),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.green.withOpacity(0.3),
-                                    blurRadius: 4,
-                                    spreadRadius: 1,
-                                  ),
-                                ],
-                              ),
-                              child: const Text(
-                                '已装备',
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ],
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        item.description,
-                        style: const TextStyle(
-                          color: Colors.white70,
-                          fontSize: 13,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      // 装备属性显示
-                      Row(
-                        children: [
-                          if (item.attackBonus > 0) ...[
-                            Icon(Icons.flash_on, color: Colors.red, size: 14),
-                            Text(
-                              '+${item.attackBonus.toInt()}',
-                              style: const TextStyle(color: Colors.red, fontSize: 12),
-                            ),
-                            const SizedBox(width: 8),
-                          ],
-                          if (item.defenseBonus > 0) ...[
-                            Icon(Icons.shield, color: Colors.blue, size: 14),
-                            Text(
-                              '+${item.defenseBonus.toInt()}',
-                              style: const TextStyle(color: Colors.blue, fontSize: 12),
-                            ),
-                            const SizedBox(width: 8),
-                          ],
-                          if (item.healthBonus > 0) ...[
-                            Icon(Icons.favorite, color: Colors.green, size: 14),
-                            Text(
-                              '+${item.healthBonus.toInt()}',
-                              style: const TextStyle(color: Colors.green, fontSize: 12),
-                            ),
-                          ],
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-                
-                // 状态指示区域
-                if (isEquipped)
-                  Container(
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [Colors.green, Colors.lightGreen],
-                      ),
-                      borderRadius: BorderRadius.circular(20),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.green.withOpacity(0.3),
-                          blurRadius: 6,
-                          spreadRadius: 1,
-                        ),
-                      ],
-                    ),
-                    child: const Icon(
-                      Icons.check_circle,
-                      color: Colors.white,
-                      size: 20,
-                    ),
-                  )
-                else
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          item.color.withOpacity(0.2),
-                          item.color.withOpacity(0.1),
-                        ],
-                      ),
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(
-                        color: item.color.withOpacity(0.4),
-                        width: 1,
-                      ),
-                    ),
-                    child: Text(
-                      'x1',
-                      style: TextStyle(
-                        color: item.color,
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
-
   // 道具标签内容
   Widget _buildItemsTab(BuildContext context) {
     return Consumer<GameProvider>(
@@ -914,21 +700,17 @@ class _CharacterInfoScreenState extends State<CharacterInfoScreen> with TickerPr
   void _useItem(BuildContext context, String itemName, GameProvider gameProvider) {
     // 特殊处理灵石和功法卷轴
     if (itemName == '灵石') {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('灵石是货币，不能直接使用'),
-          backgroundColor: Colors.orange,
-        ),
+      FloatingNotification.showWarning(
+        context,
+        '💎 灵石是货币，不能直接使用',
       );
       return;
     }
     
     if (itemName == '功法卷轴' || itemName == '基础修炼手册') {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('功法卷轴需要在功法页面使用'),
-          backgroundColor: Colors.purple,
-        ),
+      FloatingNotification.showInfo(
+        context,
+        '📜 功法卷轴需要在功法页面使用',
       );
       return;
     }
@@ -936,11 +718,9 @@ class _CharacterInfoScreenState extends State<CharacterInfoScreen> with TickerPr
     // 制作材料不能直接使用
     final craftingMaterials = ['灵草', '血莲', '蓝晶', '铁矿', '钢材', '魔晶'];
     if (craftingMaterials.contains(itemName)) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('$itemName 是制作材料，请在丹堂或铁匠铺使用'),
-          backgroundColor: Colors.brown,
-        ),
+      FloatingNotification.showWarning(
+        context,
+        '🧪 $itemName 是制作材料，请在丹堂或铁匠铺使用',
       );
       return;
     }
@@ -953,11 +733,9 @@ class _CharacterInfoScreenState extends State<CharacterInfoScreen> with TickerPr
   void _showUseItemDialog(BuildContext context, String itemName, GameProvider gameProvider) {
     final maxCount = gameProvider.getItemCount(itemName);
     if (maxCount <= 0) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('$itemName 数量不足'),
-          backgroundColor: Colors.red,
-        ),
+      FloatingNotification.showError(
+        context,
+        '❌ $itemName 数量不足',
       );
       return;
     }
@@ -1378,18 +1156,14 @@ class _CharacterInfoScreenState extends State<CharacterInfoScreen> with TickerPr
     }
     
     if (successCount > 0) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('成功使用了 $successCount 个 $itemName'),
-          backgroundColor: Colors.green,
-        ),
+      FloatingNotification.showSuccess(
+        context,
+        '✅ 成功使用了 $successCount 个 $itemName',
       );
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('使用 $itemName 失败'),
-          backgroundColor: Colors.red,
-        ),
+      FloatingNotification.showError(
+        context,
+        '❌ 使用 $itemName 失败',
       );
     }
   }
@@ -1595,11 +1369,9 @@ class _CharacterInfoScreenState extends State<CharacterInfoScreen> with TickerPr
                 Navigator.of(context).pop();
                 final gameProvider = Provider.of<GameProvider>(context, listen: false);
                 gameProvider.unequipItem(slotIndex);
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('装备已卸载'),
-                    backgroundColor: Colors.orange,
-                  ),
+                FloatingNotification.showInfo(
+                  context,
+                  '📦 装备已卸载',
                 );
               },
               child: const Text(
@@ -1733,11 +1505,9 @@ class _CharacterInfoScreenState extends State<CharacterInfoScreen> with TickerPr
               Navigator.of(context).pop();
               final gameProvider = Provider.of<GameProvider>(context, listen: false);
               gameProvider.equipItem(item, slotIndex);
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text('已装备: ${item.name}'),
-                  backgroundColor: Colors.green,
-                ),
+              FloatingNotification.showSuccess(
+                context,
+                '✨ 已装备: ${item.name}',
               );
             },
             icon: const Icon(
@@ -2084,20 +1854,14 @@ class _CharacterInfoScreenState extends State<CharacterInfoScreen> with TickerPr
     
     // 显示装备结果
     if (equippedCount > 0) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('✨ 一键装备完成！装备了 $equippedCount 件装备'),
-          backgroundColor: Colors.green,
-          duration: const Duration(seconds: 3),
-        ),
+      FloatingNotification.showSuccess(
+        context,
+        '✨ 一键装备完成！装备了 $equippedCount 件装备',
       );
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Text('💡 没有找到可装备的装备'),
-          backgroundColor: Colors.orange,
-          duration: const Duration(seconds: 2),
-        ),
+      FloatingNotification.showWarning(
+        context,
+        '💡 没有找到可装备的装备',
       );
     }
   }

@@ -260,7 +260,7 @@ class AudioService extends ChangeNotifier {
 
   // 获取当前播放状态
   bool get isMusicPlaying {
-    return _musicPlayer?.state == PlayerState.playing ?? false;
+    return _musicPlayer != null && _musicPlayer!.state == PlayerState.playing;
   }
 
   // 切换音乐开关

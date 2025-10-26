@@ -180,7 +180,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
       
       // 🆕 延迟初始化多人功能，等待Socket连接
       debugPrint('🔍 准备初始化多人功能...');
-      Future.delayed(const Duration(seconds: 2), () {
+      Future.delayed(const Duration(seconds: 3), () {
         if (mounted) {
           _initMultiplayer();
         }
@@ -190,7 +190,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
   
   /// 初始化多人功能
   void _initMultiplayer({int retryCount = 0}) {
-    debugPrint('🔍 _initMultiplayer 方法被调用 (尝试 ${retryCount + 1}/3)');
+    debugPrint('🔍 _initMultiplayer 方法被调用 (尝试 ${retryCount + 1}/5)');
     try {
       final socketService = Provider.of<SocketService>(context, listen: false);
       final mapService = Provider.of<MapService>(context, listen: false);
@@ -200,10 +200,10 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
       
       if (!socketService.isConnected) {
         debugPrint('⚠️ Socket未连接');
-        // 如果还有重试次数，2秒后重试
-        if (retryCount < 2 && mounted) {
-          debugPrint('🔄 将在2秒后重试...');
-          Future.delayed(const Duration(seconds: 2), () {
+        // 如果还有重试次数，3秒后重试（增加到5次重试）
+        if (retryCount < 4 && mounted) {
+          debugPrint('🔄 将在3秒后重试...');
+          Future.delayed(const Duration(seconds: 3), () {
             if (mounted) {
               _initMultiplayer(retryCount: retryCount + 1);
             }

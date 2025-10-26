@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/game_provider.dart';
 import '../services/api_service.dart';
+import '../services/socket_service.dart';
 
 /// 角色创建界面（注册后创建角色名）
 class CharacterCreationScreen extends StatefulWidget {
@@ -63,14 +64,39 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
       );
       
       if (result != null && mounted) {
-        print('✅ 角色创建成功');
+        debugPrint('✅ 角色创建成功');
+        
+        // 连接Socket.IO服务器（在初始化游戏数据之前）
+        final socketService = Provider.of<SocketService>(context, listen: false);
+        final playerId = result['player']['playerId'];
+        final playerName = result['player']['name'];
+        
+        debugPrint('🔌 准备连接Socket.IO服务器...');
+        debugPrint('🔌 玩家ID: $playerId');
+        debugPrint('🔌 玩家名: $playerName');
+        
+        // 本地环境：http://localhost:3000
+        // 生产环境: https://immortal-cultivation-game-zjwa.onrender.com
+        const serverUrl = 'https://immortal-cultivation-game-zjwa.onrender.com';
+        debugPrint('🔌 服务器地址: $serverUrl');
+        
+        socketService.connect(serverUrl, playerId, playerName);
+        debugPrint('🔌 Socket.IO连接已调用: $serverUrl');
+        
+        // 等待Socket连接建立（增加到2秒）
+        await Future.delayed(const Duration(seconds: 2));
+        debugPrint('🔌 Socket连接状态: ${socketService.isConnected}');
+        
         // 注册成功，初始化游戏数据
         final gameProvider = Provider.of<GameProvider>(context, listen: false);
         await gameProvider.initializeFromCloud(result);
         
+        // 再次检查Socket状态
+        debugPrint('🔌 初始化后Socket连接状态: ${socketService.isConnected}');
+        
         // 跳转到主界面
         if (mounted) {
-          print('🚀 跳转到主界面');
+          debugPrint('🚀 跳转到主界面');
           Navigator.of(context).pushReplacementNamed('/home');
         }
       } else {
@@ -81,7 +107,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
         });
       }
     } catch (e) {
-      print('❌ 创建角色异常: $e');
+      debugPrint('❌ 创建角色异常: $e');
       String errorMsg = '创建角色失败: ';
       if (e.toString().contains('用户名已存在')) {
         errorMsg = '用户名已被占用，请返回重新选择';
