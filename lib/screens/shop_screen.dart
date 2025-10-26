@@ -36,6 +36,7 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
     return SwipeBackScaffold(
       backgroundColor: const Color(0xFF0a0a0a),
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         title: const Text(
           '修仙商店',
           style: TextStyle(
@@ -612,7 +613,7 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
   void _showPurchaseSuccessDialog(ShopItem item, PurchaseResult result) {
     FloatingNotification.showSuccess(
       context,
-      '✅ 成功购买: ${item.name}',
+      '成功购买: ${item.name}',
     );
   }
 

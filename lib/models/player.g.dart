@@ -9,6 +9,7 @@ part of 'player.dart';
 Player _$PlayerFromJson(Map<String, dynamic> json) => Player(
   name: json['name'] as String,
   level: (json['level'] as num?)?.toInt() ?? 0,
+  currentLayer: (json['currentLayer'] as num?)?.toInt() ?? 1,
   currentExp: (json['currentExp'] as num?)?.toInt() ?? 0,
   totalExp: (json['totalExp'] as num?)?.toInt() ?? 0,
   baseAttack: (json['baseAttack'] as num?)?.toDouble() ?? 10.0,
@@ -26,7 +27,12 @@ Player _$PlayerFromJson(Map<String, dynamic> json) => Player(
   learnedTechniques: (json['learnedTechniques'] as List<dynamic>?)
       ?.map((e) => LearnedTechnique.fromJson(e as Map<String, dynamic>))
       .toList(),
-)..currentLayer = (json['currentLayer'] as num).toInt();
+  totalLayersBroken: (json['totalLayersBroken'] as num?)?.toInt() ?? 0,
+  shopPurchaseCount: (json['shopPurchaseCount'] as num?)?.toInt() ?? 0,
+  itemUseCount: (json['itemUseCount'] as num?)?.toInt() ?? 0,
+  maxSpiritStones: (json['maxSpiritStones'] as num?)?.toInt() ?? 0,
+  cultivationCount: (json['cultivationCount'] as num?)?.toInt() ?? 0,
+);
 
 Map<String, dynamic> _$PlayerToJson(Player instance) => <String, dynamic>{
   'name': instance.name,
@@ -45,4 +51,9 @@ Map<String, dynamic> _$PlayerToJson(Player instance) => <String, dynamic>{
   'spiritStones': instance.spiritStones,
   'cultivationPoints': instance.cultivationPoints,
   'learnedTechniques': instance.learnedTechniques,
+  'totalLayersBroken': instance.totalLayersBroken,
+  'shopPurchaseCount': instance.shopPurchaseCount,
+  'itemUseCount': instance.itemUseCount,
+  'maxSpiritStones': instance.maxSpiritStones,
+  'cultivationCount': instance.cultivationCount,
 };

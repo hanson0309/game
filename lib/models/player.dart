@@ -34,6 +34,13 @@ class Player {
   // 功法系统
   List<LearnedTechnique> learnedTechniques;
   
+  // 成就统计数据
+  int totalLayersBroken;      // 累计突破的层数
+  int shopPurchaseCount;       // 商店购买次数
+  int itemUseCount;            // 道具使用次数
+  int maxSpiritStones;         // 历史最高灵石数
+  int cultivationCount;        // 累计修炼次数
+  
 
   Player({
     required this.name,
@@ -52,6 +59,11 @@ class Player {
     this.spiritStones = 1000,
     this.cultivationPoints = 0,
     List<LearnedTechnique>? learnedTechniques,
+    this.totalLayersBroken = 0,
+    this.shopPurchaseCount = 0,
+    this.itemUseCount = 0,
+    this.maxSpiritStones = 0,
+    this.cultivationCount = 0,
   }) : currentHealth = currentHealth ?? baseHealth * CultivationRealm.getRealmByLevel(level).attributeMultipliers['health']!,
        currentMana = currentMana ?? baseMana * CultivationRealm.getRealmByLevel(level).attributeMultipliers['mana']!,
        learnedTechniques = learnedTechniques ?? [];
@@ -218,8 +230,9 @@ class Player {
       if (currentLayer < currentRealm.layers && currentExp >= expForCurrentLayer) {
         currentExp -= expForCurrentLayer;
         currentLayer++;
+        totalLayersBroken++;  // 累计层数突破
         hasBreakthrough = true;
-        debugPrint('✨ 小境界突破！${fullRealmName}');
+        debugPrint('✨ 小境界突破！${fullRealmName} (累计突破${totalLayersBroken}层)');
         continue;
       }
       
@@ -229,6 +242,7 @@ class Player {
         currentExp -= expForCurrentLayer;
         level++;
         currentLayer = 1;  // 重置为新境界的第一层
+        totalLayersBroken++;  // 累计层数突破（境界突破也算一层）
         hasBreakthrough = true;
         debugPrint('🎉 境界突破！等级提升至 $level - ${fullRealmName}');
         continue;
@@ -236,6 +250,11 @@ class Player {
       
       // 没有更多突破，退出循环
       break;
+    }
+    
+    // 更新历史最高灵石数
+    if (spiritStones > maxSpiritStones) {
+      maxSpiritStones = spiritStones;
     }
     
     return hasBreakthrough;

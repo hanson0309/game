@@ -1272,6 +1272,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
       bottom: 80,
       right: 20,
       child: FloatingActionButton(
+        heroTag: 'test_materials_button',
         onPressed: () {
           final gameProvider = context.read<GameProvider>();
           gameProvider.addTestMaterials();

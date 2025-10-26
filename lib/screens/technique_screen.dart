@@ -34,6 +34,7 @@ class _TechniqueScreenState extends State<TechniqueScreen>
     return SwipeBackScaffold(
       backgroundColor: const Color(0xFF1a1a2e),
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         title: const Text(
           '功法秘籍',
           style: TextStyle(

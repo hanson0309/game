@@ -330,6 +330,7 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         title: const Text('工会'),
         bottom: TabBar(
           controller: _tabController,

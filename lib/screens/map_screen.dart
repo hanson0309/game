@@ -740,6 +740,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
           right: 20,
           top: 100,
           child: FloatingActionButton.small(
+            heroTag: 'map_area_button',
             onPressed: () {
               setState(() {
                 _showAreaSelection = true;
@@ -757,6 +758,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
           right: 20,
           top: 160,
           child: FloatingActionButton.small(
+            heroTag: 'map_center_button',
             onPressed: () => _centerMapOnPlayer(mapState.playerPosition, area),
             backgroundColor: Colors.blue.withOpacity(0.8),
             child: const Icon(Icons.my_location, color: Colors.white),

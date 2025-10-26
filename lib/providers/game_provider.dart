@@ -25,6 +25,22 @@ class GameProvider extends ChangeNotifier {
   int _cultivationCount = 0; // 修炼次数计数器
   int _onlineTimeSeconds = 0; // 在线时长（秒）
   
+  // 每日计数器
+  int _dailyCultivationCount = 0;
+  int _dailyShopPurchases = 0;
+  int _dailyItemUses = 0;
+  int _todayOnlineMinutes = 0;
+  DateTime? _lastDailyReset;
+  
+  // 每周计数器
+  int _weeklyCultivationCount = 0;
+  int _weeklyLayersBroken = 0;
+  int _weeklyTechniquesLearned = 0;
+  int _weeklyShopPurchases = 0;
+  int _weeklyItemUses = 0;
+  int _weekOnlineMinutes = 0;
+  DateTime? _lastWeeklyReset;
+  
   // 全局装备背包
   List<EquipmentItem> _globalInventory = [];
   
@@ -57,6 +73,38 @@ class GameProvider extends ChangeNotifier {
     _battleService!.onBattleWon = _onBattleWon;
     // 设置战斗结束回调
     _battleService!.onBattleEnd = _onBattleEnd;
+  }
+
+  // 检查并重置每日计数器
+  void _checkAndResetDailyCounters() {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    
+    if (_lastDailyReset == null || _lastDailyReset!.isBefore(today)) {
+      _dailyCultivationCount = 0;
+      _dailyShopPurchases = 0;
+      _dailyItemUses = 0;
+      _todayOnlineMinutes = 0;
+      _lastDailyReset = today;
+      debugPrint('🔄 每日计数器已重置');
+    }
+  }
+
+  // 检查并重置每周计数器
+  void _checkAndResetWeeklyCounters() {
+    final now = DateTime.now();
+    final weekStart = DateTime(now.year, now.month, now.day - (now.weekday - 1));
+    
+    if (_lastWeeklyReset == null || _lastWeeklyReset!.isBefore(weekStart)) {
+      _weeklyCultivationCount = 0;
+      _weeklyLayersBroken = 0;
+      _weeklyTechniquesLearned = 0;
+      _weeklyShopPurchases = 0;
+      _weeklyItemUses = 0;
+      _weekOnlineMinutes = 0;
+      _lastWeeklyReset = weekStart;
+      debugPrint('🔄 每周计数器已重置');
+    }
   }
 
   // 战斗胜利回调
@@ -140,6 +188,9 @@ class GameProvider extends ChangeNotifier {
   bool learnTechnique(String techniqueId, {bool skipCostCheck = false}) {
     if (_player == null) return false;
     
+    // 检查并重置计数器
+    _checkAndResetWeeklyCounters();
+    
     debugPrint('🔍 尝试学习功法: $techniqueId, skipCostCheck: $skipCostCheck');
     debugPrint('🔍 当前已学功法数量: ${_player!.learnedTechniques.length}');
     
@@ -154,9 +205,13 @@ class GameProvider extends ChangeNotifier {
         }
       });
       
+      // 更新每周功法学习计数
+      _weeklyTechniquesLearned++;
+      
       // 更新成就和任务进度
       _achievementService?.checkAndUpdateAchievements(_player!);
       _taskService?.updateTaskProgress('technique_count', _player!.learnedTechniques.length);
+      _taskService?.updateTaskProgress('technique_learn_week', _weeklyTechniquesLearned);
       
       // 标记数据已变化，触发云端同步
       _markPlayerDataChanged();
@@ -584,18 +639,34 @@ class GameProvider extends ChangeNotifier {
   void manualTrain() {
     if (_player == null) return;
     
+    // 检查并重置计数器
+    _checkAndResetDailyCounters();
+    _checkAndResetWeeklyCounters();
+    
     final oldLevel = _player!.level;
+    final oldLayer = _player!.currentLayer;
     final baseExpGained = _player!.trainOnce();
     // 应用功法加成
     final actualExpGained = (baseExpGained * _player!.expBonusMultiplier).round();
     
+    // 更新修炼计数
+    _player!.cultivationCount++;
+    _dailyCultivationCount++;
+    _weeklyCultivationCount++;
+    
     // 标记数据已变化
     _markPlayerDataChanged();
     
-    // 检查是否升级了
-    if (_player!.level > oldLevel) {
+    // 检查是否突破了
+    if (_player!.level > oldLevel || _player!.currentLayer > oldLayer) {
       // 播放升级音效
       AudioService().playLevelUpSound();
+      
+      // 如果层数突破了
+      if (_player!.currentLayer != oldLayer || _player!.level > oldLevel) {
+        _weeklyLayersBroken++;
+      }
+      
       debugPrint('🎉 境界突破！当前境界: ${_player!.fullRealmName}');
       
       // 同步玩家数据到云端
@@ -612,9 +683,16 @@ class GameProvider extends ChangeNotifier {
     // 更新成就进度
     _achievementService?.checkAndUpdateAchievements(_player!);
     
-    // 更新任务进度
-    _taskService?.addTaskProgress('cultivation_count', 1);
+    // 更新任务进度 - 修炼相关
+    _taskService?.updateTaskProgress('cultivation_count', _player!.cultivationCount);
+    _taskService?.updateTaskProgress('cultivation_today', _dailyCultivationCount);
+    _taskService?.updateTaskProgress('cultivation_week', _weeklyCultivationCount);
+    
+    // 更新任务进度 - 境界相关
     _taskService?.updateTaskProgress('level_reach', _player!.level);
+    _taskService?.updateTaskProgress('layer_reach', _player!.currentLayer);
+    _taskService?.updateTaskProgress('total_layers', _player!.totalLayersBroken);
+    _taskService?.updateTaskProgress('layers_week', _weeklyLayersBroken);
     
     _saveGameData();
     notifyListeners();
@@ -693,10 +771,24 @@ class GameProvider extends ChangeNotifier {
       if (_player != null) {
         tickCount++;
         
-        // 更新在线时长
+        // 检查并重置计数器
+        _checkAndResetDailyCounters();
+        _checkAndResetWeeklyCounters();
+        
+        // 更新在线时长（秒）
         _onlineTimeSeconds++;
-        // 每秒更新在线时长任务进度
-        _taskService?.updateTaskProgress('online_time', _onlineTimeSeconds);
+        
+        // 每60秒更新一次在线分钟数
+        if (_onlineTimeSeconds % 60 == 0) {
+          final onlineMinutes = _onlineTimeSeconds ~/ 60;
+          _todayOnlineMinutes++;
+          _weekOnlineMinutes++;
+          
+          // 更新任务进度
+          _taskService?.updateTaskProgress('online_time', onlineMinutes);
+          _taskService?.updateTaskProgress('online_today', _todayOnlineMinutes);
+          _taskService?.updateTaskProgress('online_week', _weekOnlineMinutes);
+        }
         
         // 检查是否在战斗中，如果在战斗中则暂停自动回复
         final isInBattle = _battleService?.isInBattle ?? false;
@@ -1123,15 +1215,26 @@ class GameProvider extends ChangeNotifier {
 
   // 从商店购买装备
   void purchaseEquipmentFromShop(String itemName, String description, int itemId, Map<String, dynamic>? shopData) {
+    // 检查并重置计数器
+    _checkAndResetDailyCounters();
+    _checkAndResetWeeklyCounters();
+    
     final equipment = EquipmentItem.fromShopData(itemName, description, itemId, shopData);
     addEquipmentToInventory(equipment);
     debugPrint('🎒 装备已添加到背包: ${equipment.name}, 攻击+${equipment.attackBonus}, 防御+${equipment.defenseBonus}');
     debugPrint('🎒 当前背包装备数量: ${_globalInventory.length}');
     
-    // 更新成就和任务进度
+    // 更新购买计数
     if (_player != null) {
+      _player!.shopPurchaseCount++;
+      _dailyShopPurchases++;
+      _weeklyShopPurchases++;
+      
+      // 更新成就和任务进度
       _achievementService?.checkAndUpdateAchievements(_player!);
-      _taskService?.updateTaskProgress('equipment_purchased', _globalInventory.length);
+      _taskService?.updateTaskProgress('shop_purchase', _player!.shopPurchaseCount);
+      _taskService?.updateTaskProgress('shop_purchase_today', _dailyShopPurchases);
+      _taskService?.updateTaskProgress('shop_purchase_week', _weeklyShopPurchases);
     }
     
     notifyListeners();
@@ -1139,11 +1242,27 @@ class GameProvider extends ChangeNotifier {
 
   // 从商店购买道具
   void purchaseItemFromShop(String itemName, int quantity) {
+    // 检查并重置计数器
+    _checkAndResetDailyCounters();
+    _checkAndResetWeeklyCounters();
+    
     final oldCount = _itemInventory[itemName] ?? 0;
     addItemToInventory(itemName, quantity);
     final newCount = _itemInventory[itemName] ?? 0;
     debugPrint('🎒 道具购买: $itemName 数量从 $oldCount 增加到 $newCount (添加了 $quantity 个)');
     debugPrint('🎒 当前道具背包: $_itemInventory');
+    
+    // 更新购买计数
+    if (_player != null) {
+      _player!.shopPurchaseCount++;
+      _dailyShopPurchases++;
+      _weeklyShopPurchases++;
+      
+      // 更新任务进度
+      _taskService?.updateTaskProgress('shop_purchase', _player!.shopPurchaseCount);
+      _taskService?.updateTaskProgress('shop_purchase_today', _dailyShopPurchases);
+      _taskService?.updateTaskProgress('shop_purchase_week', _weeklyShopPurchases);
+    }
     
     _markPlayerDataChanged(); // 标记数据已变化，触发云端同步
     notifyListeners();
@@ -1161,6 +1280,7 @@ class GameProvider extends ChangeNotifier {
   }
 
   // 使用道具
+    // 使用道具
   bool useItem(String itemName) {
     if ((_itemInventory[itemName] ?? 0) <= 0) {
       return false;
@@ -1168,7 +1288,13 @@ class GameProvider extends ChangeNotifier {
 
     if (_player == null) return false;
 
+    // 检查并重置计数器
+    _checkAndResetDailyCounters();
+    _checkAndResetWeeklyCounters();
+
     bool used = false;
+    bool isPotionUse = false; // 是否是丹药使用（不是材料消耗）
+    
     switch (itemName) {
       case '疗伤丹':
         final healAmount = 100.0;
@@ -1176,6 +1302,7 @@ class GameProvider extends ChangeNotifier {
         _player!.currentHealth = (_player!.currentHealth + healAmount).clamp(0.0, _player!.actualMaxHealth + equipmentHealthBonus);
         debugPrint('💊 使用疗伤丹: ${oldHealth.toInt()} -> ${_player!.currentHealth.toInt()}');
         used = true;
+        isPotionUse = true;
         break;
       case '回灵丹':
         final manaAmount = 80.0;
@@ -1183,6 +1310,7 @@ class GameProvider extends ChangeNotifier {
         _player!.currentMana = (_player!.currentMana + manaAmount).clamp(0.0, _player!.actualMaxMana + equipmentManaBonus);
         debugPrint('💊 使用回灵丹: ${oldMana.toInt()} -> ${_player!.currentMana.toInt()}');
         used = true;
+        isPotionUse = true;
         break;
       case '经验丹':
         final expAmount = 50;
@@ -1196,16 +1324,18 @@ class GameProvider extends ChangeNotifier {
           debugPrint('🎉 升级到 ${_player!.level} 级！');
         }
         used = true;
+        isPotionUse = true;
         break;
-      // 制作材料 - 只消耗不产生效果
+      // 制作材料 - 只消耗不产生效果，不算丹药使用
       case '灵草':
       case '血莲':
       case '蓝晶':
       case '铁矿':
       case '钢材':
       case '魔晶':
-        debugPrint('🔨 消耗制作材料: $itemName');
+        debugPrint('🔨 消耗制作材料: $itemName（不计入丹药使用）');
         used = true;
+        isPotionUse = false; // 材料消耗不算丹药使用
         break;
     }
 
@@ -1214,13 +1344,31 @@ class GameProvider extends ChangeNotifier {
       if (_itemInventory[itemName]! <= 0) {
         _itemInventory.remove(itemName);
       }
+      
+      // 只有丹药使用才更新计数和任务进度
+      if (isPotionUse) {
+        // 更新道具使用计数
+        _player!.itemUseCount++;
+        _dailyItemUses++;
+        _weeklyItemUses++;
+        
+        debugPrint('💊 丹药使用追踪: 累计${_player!.itemUseCount}次, 今日${_dailyItemUses}次, 本周${_weeklyItemUses}次');
+        
+        // 更新成就进度
+        _achievementService?.checkAndUpdateAchievements(_player!);
+        
+        // 更新任务进度
+        _taskService?.updateTaskProgress('item_use', _player!.itemUseCount);
+        _taskService?.updateTaskProgress('item_use_today', _dailyItemUses);
+        _taskService?.updateTaskProgress('item_use_week', _weeklyItemUses);
+      }
+      
       _saveGameData();
       notifyListeners();
     }
 
     return used;
   }
-
   // 获取道具数量
   int getItemCount(String itemName) {
     return _itemInventory[itemName] ?? 0;
