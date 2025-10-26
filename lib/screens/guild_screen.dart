@@ -516,55 +516,63 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
                                   ),
                                 ),
                                 const SizedBox(width: 12),
-                                guild.isFull
+                                // 如果玩家已经加入工会，显示"已加入"标签
+                                _myGuild != null
                                     ? const Chip(
-                                        label: Text('已满'),
-                                        backgroundColor: Colors.grey,
+                                        label: Text('已加入'),
+                                        backgroundColor: Colors.green,
                                       )
-                                    : Column(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          SizedBox(
-                                            width: 70,
-                                            height: 30,
-                                            child: TextButton(
-                                              onPressed: () => _joinGuild(guild),
-                                              style: TextButton.styleFrom(
-                                                padding: EdgeInsets.zero,
-                                                backgroundColor: Colors.transparent,
-                                                shape: RoundedRectangleBorder(
-                                                  borderRadius: BorderRadius.circular(20),
-                                                  side: BorderSide(
-                                                    color: Theme.of(context).primaryColor.withOpacity(0.3),
-                                                    width: 1,
+                                    // 如果工会已满，显示"已满"标签
+                                    : guild.isFull
+                                        ? const Chip(
+                                            label: Text('已满'),
+                                            backgroundColor: Colors.grey,
+                                          )
+                                        // 否则显示"加入"和"申请"按钮
+                                        : Column(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              SizedBox(
+                                                width: 70,
+                                                height: 30,
+                                                child: TextButton(
+                                                  onPressed: () => _joinGuild(guild),
+                                                  style: TextButton.styleFrom(
+                                                    padding: EdgeInsets.zero,
+                                                    backgroundColor: Colors.transparent,
+                                                    shape: RoundedRectangleBorder(
+                                                      borderRadius: BorderRadius.circular(20),
+                                                      side: BorderSide(
+                                                        color: Theme.of(context).primaryColor.withOpacity(0.3),
+                                                        width: 1,
+                                                      ),
+                                                    ),
                                                   ),
+                                                  child: const Text('加入', style: TextStyle(fontSize: 12)),
                                                 ),
                                               ),
-                                              child: const Text('加入', style: TextStyle(fontSize: 12)),
-                                            ),
-                                          ),
-                                          const SizedBox(height: 6),
-                                          SizedBox(
-                                            width: 70,
-                                            height: 30,
-                                            child: TextButton(
-                                              onPressed: () => _applyToGuild(guild),
-                                              style: TextButton.styleFrom(
-                                                padding: EdgeInsets.zero,
-                                                backgroundColor: Colors.transparent,
-                                                shape: RoundedRectangleBorder(
-                                                  borderRadius: BorderRadius.circular(20),
-                                                  side: BorderSide(
-                                                    color: Theme.of(context).primaryColor.withOpacity(0.3),
-                                                    width: 1,
+                                              const SizedBox(height: 6),
+                                              SizedBox(
+                                                width: 70,
+                                                height: 30,
+                                                child: TextButton(
+                                                  onPressed: () => _applyToGuild(guild),
+                                                  style: TextButton.styleFrom(
+                                                    padding: EdgeInsets.zero,
+                                                    backgroundColor: Colors.transparent,
+                                                    shape: RoundedRectangleBorder(
+                                                      borderRadius: BorderRadius.circular(20),
+                                                      side: BorderSide(
+                                                        color: Theme.of(context).primaryColor.withOpacity(0.3),
+                                                        width: 1,
+                                                      ),
+                                                    ),
                                                   ),
+                                                  child: const Text('申请', style: TextStyle(fontSize: 12)),
                                                 ),
                                               ),
-                                              child: const Text('申请', style: TextStyle(fontSize: 12)),
-                                            ),
+                                            ],
                                           ),
-                                        ],
-                                      ),
                               ],
                             ),
                           ),
