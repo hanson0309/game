@@ -8,16 +8,20 @@
 ## 🎮 游戏特色
 
 ### 核心系统
-- **修仙境界系统**：从凡人到永恒主宰，24个完整境界，涵盖凡人、修士、仙人、神灵四大阶段
+- **修仙境界系统**：从凡人到永恒主宰，24个完整境界，177层修仙之路
 - **自动修炼**：智能挂机系统，支持离线收益和自动经验获取
 - **功法系统**：学习和升级各种功法，包含修炼、战斗、辅助三大类型
-- **🆕 地图探索系统**：实时地图探索，支持摇杆控制和自动巡逻
-- **🆕 智能战斗系统**：地图中自动遭遇敌人，支持手动和自动战斗模式
-- **战斗系统**：回合制战斗，支持技能释放和状态效果
+- **🆕 智能追踪系统**：完整的游戏行为追踪，支持成就和任务进度自动更新
+- **🆕 道具批量系统**：支持批量使用和批量购买道具，最多10个
+- **🆕 每日/周常重置**：任务系统支持每日0点和每周一0点自动重置
+- **🆕 云端智能同步**：检测到数据变化后30秒自动同步到云端
+- **地图探索系统**：实时地图探索，支持摇杆控制和自动巡逻
+- **智能战斗系统**：地图中自动遭遇敌人，支持手动和自动战斗模式
+- **装备系统**：8个装备槽位，完整的装备背包和属性加成系统
 - **任务系统**：日常任务、主线任务、周常任务和成就任务
 - **成就系统**：丰富的成就体系，记录修仙历程
-- **商店系统**：多种商店类型，购买装备、功法和道具
-- **现代化角色界面**：全新设计的角色信息展示界面，突出人物形象
+- **商店系统**：5个专业商店，支持批量购买和费用预览
+- **自动回复系统**：非战斗状态下自动恢复生命值(0.5%/秒)和法力值(1%/秒)
 - **音效系统**：沉浸式的音效和背景音乐
 
 ### 游戏内容
@@ -242,6 +246,46 @@ assets/
   - 辅助技能：提供被动效果和属性加成
 - **功法效果**：每个功法都有独特的效果和升级路径
 
+### 🆕 智能追踪系统
+- **修炼追踪**：自动追踪累计修炼次数、今日修炼次数、本周修炼次数
+- **境界追踪**：追踪当前境界等级、层数、累计突破层数、本周突破层数
+- **功法追踪**：追踪已学功法数量、本周学习功法数量
+- **商店追踪**：追踪累计购买次数、今日购买次数、本周购买次数
+- **道具追踪**：追踪累计使用道具次数、今日使用次数、本周使用次数
+- **在线追踪**：追踪累计在线时长、今日在线时长、本周在线时长
+- **自动重置**：每日计数器每天0点重置，每周计数器每周一0点重置
+
+### 🆕 道具批量系统
+- **批量使用**：支持一次使用多个相同道具（1-10个）
+- **效果预览**：实时显示使用道具的总效果
+- **美化界面**：渐变背景、发光边框、滑条选择
+- **批量购买**：商店支持批量购买道具（最多10个）
+- **费用预览**：实时显示总费用和剩余灵石
+- **智能限制**：根据灵石自动计算最大购买数量
+- **材料区分**：制作材料消耗不计入"丹药使用"任务
+
+### 🆕 云端智能同步
+- **智能检测**：自动检测玩家数据变化
+- **延迟同步**：检测到变化后30秒自动同步到云端
+- **批量更新**：一次性同步所有变化的数据
+- **离线队列**：离线时缓存更新，联网后自动同步
+- **跨设备支持**：支持多设备数据同步
+- **详细日志**：完整的同步日志，方便调试
+
+### 装备系统
+- **8个装备槽位**：武器、头盔、衣服、裤子、鞋子、护手、项链、戒指
+- **装备背包**：独立的装备背包系统
+- **属性加成**：装备提供攻击、防御、生命、法力加成
+- **装备强化**：支持装备强化等级系统
+- **装备品质**：普通、稀有、史诗、传说等品质系统
+
+### 自动回复系统
+- **生命回复**：非战斗状态下每秒恢复0.5%最大生命值
+- **法力回复**：非战斗状态下每秒恢复1%最大法力值
+- **战斗暂停**：战斗中暂停自动回复
+- **装备加成**：回复计算包含装备提供的最大值加成
+- **实时更新**：UI实时反映血条蓝条的变化
+
 ### 🆕 地图探索系统 (全新功能)
 - **实时地图探索**：3倍屏幕大小的大地图，支持自由探索和缩放浏览
 - **多区域设计**：新手森林、黑暗山谷、远古遗迹等不同难度和主题的区域
@@ -312,27 +356,27 @@ assets/
 
 ## 📈 开发进度
 
-### 已完成功能 ✅
+### 已实现功能 ✅
 - **核心架构**：完整的游戏架构设计和状态管理
-- **数据模型**：所有游戏数据模型和JSON序列化
-- **主界面系统**：YinianGameScreen主界面和导航
-- **完整境界系统**：24个修仙境界，从凡人到永恒主宰的完整体系
+- **完整境界系统**：24个修仙境界，177层修仙之路
 - **修炼系统**：自动修炼、经验获取、境界突破
-- **角色系统**：角色属性、等级、境界管理，支持自动回复
+- **角色系统**：角色属性、等级、境界管理
 - **功法系统**：功法学习、升级、分类管理
-- **🆕 地图探索系统**：实时地图探索，摇杆控制，自动巡逻
-- **🆕 智能战斗系统**：地图中自动遭遇敌人，无缝战斗切换
-- **🆕 多区域探索**：新手森林、黑暗山谷、远古遗迹等多个区域
-- **🆕 摇杆控制**：专业级360度摇杆控制系统
-- **🆕 敌人AI系统**：敌人智能移动、动态生成和重生机制
-- **战斗系统**：回合制战斗、技能释放、状态效果
-- **任务系统**：多类型任务、进度追踪、奖励发放
+- **装备系统**：8个装备槽位、装备背包、属性加成
+- **地图探索系统**：实时地图探索，摇杆控制，自动巡逻
+- **智能战斗系统**：地图中自动遭遇敌人，无缝战斗切换
+- **🆕 智能追踪系统**：完整的游戏行为追踪，支持成就和任务自动更新
+- **🆕 道具批量系统**：支持批量使用（1-10个）和批量购买道具
+- **🆕 每日/周常重置**：任务计数器每日0点、每周一0点自动重置
+- **🆕 云端智能同步**：数据变化后30秒自动同步到云端
+- **🆕 自动回复机制**：生命值0.5%/秒，法力值1%/秒自动恢复
+- **🆕 材料系统区分**：制作材料消耗不计入丹药使用任务
+- **任务系统**：多类型任务、进度追踪、奖励发放、自动重置
 - **成就系统**：成就分类、进度显示、奖励机制
-- **商店系统**：多商店类型、商品管理、购买系统
+- **商店系统**：5个专业商店、批量购买、费用预览
 - **统计系统**：游戏数据统计和展示
 - **音效系统**：背景音乐和音效管理
-- **设置系统**：游戏设置和数据管理
-- **数据持久化**：完整的游戏存档系统
+- **数据持久化**：完整的游戏存档系统和云端同步
 
 ### 技术特色 🌟
 - **模块化架构**：清晰的代码组织和模块分离
@@ -471,16 +515,20 @@ A complete cultivation-themed idle game developed with Flutter, supporting Web, 
 ## 🎮 Game Features
 
 ### Core Systems
-- **Cultivation Realm System**: From mortal to Eternal Sovereign, 24 complete realms covering four major stages: Mortal, Cultivator, Immortal, and Divine
+- **Cultivation Realm System**: From mortal to Eternal Sovereign, 24 complete realms, 177-layer cultivation path
 - **Auto Cultivation**: Intelligent idle system with offline benefits and automatic experience gain
 - **Technique System**: Learn and upgrade various techniques including cultivation, combat, and auxiliary types
-- **🆕 Map Exploration System**: Real-time map exploration with joystick control and auto patrol
-- **🆕 Intelligent Combat System**: Auto encounter enemies in maps with manual and auto combat modes
-- **Combat System**: Turn-based combat with skill casting and status effects
+- **🆕 Intelligent Tracking System**: Complete game behavior tracking, supporting automatic achievement and quest progress updates
+- **🆕 Item Batch System**: Support batch use and batch purchase of items, up to 10 at once
+- **🆕 Daily/Weekly Reset**: Quest system supports automatic reset at midnight daily and Monday weekly
+- **🆕 Cloud Smart Sync**: Automatically sync to cloud 30 seconds after detecting data changes
+- **Map Exploration System**: Real-time map exploration with joystick control and auto patrol
+- **Intelligent Combat System**: Auto encounter enemies in maps with manual and auto combat modes
+- **Equipment System**: 8 equipment slots with complete equipment inventory and attribute bonus system
 - **Quest System**: Daily quests, main quests, weekly quests and achievement quests
 - **Achievement System**: Rich achievement system recording your cultivation journey
-- **Shop System**: Multiple shop types for purchasing equipment, techniques and items
-- **Modern Character Interface**: Newly designed character information display interface highlighting character image
+- **Shop System**: 5 professional shops supporting batch purchase and cost preview
+- **Auto Recovery System**: Automatically recover HP (0.5%/sec) and Mana (1%/sec) outside combat
 - **Audio System**: Immersive sound effects and background music
 
 ### Game Content
@@ -678,6 +726,46 @@ assets/
   - Auxiliary Skills: Provide passive effects and attribute bonuses
 - **Technique Effects**: Each technique has unique effects and upgrade paths
 
+### 🆕 Intelligent Tracking System
+- **Cultivation Tracking**: Auto track total cultivation count, today's cultivation count, this week's cultivation count
+- **Realm Tracking**: Track current realm level, layer, total layers broken through, layers broken this week
+- **Technique Tracking**: Track learned technique count, techniques learned this week
+- **Shop Tracking**: Track total purchase count, today's purchases, this week's purchases
+- **Item Tracking**: Track total item use count, today's item uses, this week's item uses
+- **Online Tracking**: Track total online time, today's online time, this week's online time
+- **Auto Reset**: Daily counters reset at midnight, weekly counters reset on Monday
+
+### 🆕 Item Batch System
+- **Batch Use**: Support using multiple same items at once (1-10)
+- **Effect Preview**: Real-time display of total item use effects
+- **Beautiful Interface**: Gradient background, glowing borders, slider selection
+- **Batch Purchase**: Shop supports batch purchase of items (up to 10)
+- **Cost Preview**: Real-time display of total cost and remaining spirit stones
+- **Smart Limits**: Auto calculate max purchase quantity based on spirit stones
+- **Material Distinction**: Crafting material consumption doesn't count towards "Potion Use" quests
+
+### 🆕 Cloud Smart Sync
+- **Smart Detection**: Auto detect player data changes
+- **Delayed Sync**: Auto sync to cloud 30 seconds after detecting changes
+- **Batch Update**: Sync all changed data at once
+- **Offline Queue**: Cache updates when offline, auto sync when online
+- **Cross-device Support**: Support multi-device data synchronization
+- **Detailed Logs**: Complete sync logs for debugging
+
+### Equipment System
+- **8 Equipment Slots**: Weapon, Helmet, Armor, Pants, Boots, Gloves, Necklace, Ring
+- **Equipment Inventory**: Independent equipment inventory system
+- **Attribute Bonuses**: Equipment provides attack, defense, HP, mana bonuses
+- **Equipment Enhancement**: Support equipment enhancement level system
+- **Equipment Quality**: Common, rare, epic, legendary quality tiers
+
+### Auto Recovery System
+- **HP Recovery**: Recover 0.5% max HP per second outside combat
+- **Mana Recovery**: Recover 1% max mana per second outside combat
+- **Combat Pause**: Pause auto recovery during combat
+- **Equipment Bonus**: Recovery calculation includes max values from equipment
+- **Real-time Update**: UI reflects HP/mana bar changes in real-time
+
 ### 🆕 Map Exploration System (New Feature)
 - **Real-time Map Exploration**: 3x screen size large map supporting free exploration and zoom browsing
 - **Multi-area Design**: Different difficulty and themed areas like Newbie Forest, Dark Valley, Ancient Ruins
@@ -750,25 +838,25 @@ assets/
 
 ### Completed Features ✅
 - **Core Architecture**: Complete game architecture design and state management
-- **Data Models**: All game data models and JSON serialization
-- **Main Interface System**: YinianGameScreen main interface and navigation
-- **Complete Realm System**: 24 cultivation realms from mortal to Eternal Sovereign
+- **Complete Realm System**: 24 cultivation realms, 177-layer cultivation path
 - **Cultivation System**: Auto cultivation, experience gain, realm breakthrough
-- **Character System**: Character attributes, level, realm management with auto recovery
+- **Character System**: Character attributes, level, realm management
 - **Technique System**: Technique learning, upgrading, category management
-- **🆕 Map Exploration System**: Real-time map exploration, joystick control, auto patrol
-- **🆕 Intelligent Combat System**: Auto encounter enemies in map, seamless combat transition
-- **🆕 Multi-area Exploration**: Multiple areas like Newbie Forest, Dark Valley, Ancient Ruins
-- **🆕 Joystick Control**: Professional 360-degree joystick control system
-- **🆕 Enemy AI System**: Intelligent enemy movement, dynamic generation and respawn mechanism
-- **Combat System**: Turn-based combat, skill casting, status effects
-- **Quest System**: Multi-type quests, progress tracking, reward distribution
+- **Equipment System**: 8 equipment slots, equipment inventory, attribute bonuses
+- **Map Exploration System**: Real-time map exploration, joystick control, auto patrol
+- **Intelligent Combat System**: Auto encounter enemies in map, seamless combat transition
+- **🆕 Intelligent Tracking System**: Complete game behavior tracking, supporting automatic achievement and quest updates
+- **🆕 Item Batch System**: Support batch use (1-10) and batch purchase of items
+- **🆕 Daily/Weekly Reset**: Quest counters auto reset at midnight daily and Monday weekly
+- **🆕 Cloud Smart Sync**: Auto sync to cloud 30 seconds after data changes
+- **🆕 Auto Recovery Mechanism**: HP 0.5%/sec, Mana 1%/sec auto recovery
+- **🆕 Material System Distinction**: Crafting material consumption doesn't count towards potion use quests
+- **Quest System**: Multi-type quests, progress tracking, reward distribution, auto reset
 - **Achievement System**: Achievement categories, progress display, reward mechanism
-- **Shop System**: Multi-shop types, item management, purchase system
+- **Shop System**: 5 professional shops, batch purchase, cost preview
 - **Statistics System**: Game data statistics and display
 - **Audio System**: Background music and sound effect management
-- **Settings System**: Game settings and data management
-- **Data Persistence**: Complete game save system
+- **Data Persistence**: Complete game save system and cloud synchronization
 
 ### Technical Features 🌟
 - **Modular Architecture**: Clear code organization and module separation
