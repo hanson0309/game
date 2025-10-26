@@ -105,6 +105,7 @@ async function getPlayerInfo(req, res) {
       playerId: player.playerId,
       name: player.name,
       level: player.level || 1,
+      currentLayer: player.currentLayer || 1,  // 返回当前层数
       power: player.power || 0,
       guildId: player.guildId || null,
       createdAt: player.createdAt,
@@ -123,7 +124,7 @@ async function getPlayerInfo(req, res) {
     };
 
     console.log(`✅ 获取玩家完整信息: ${player.name} (${playerId})`);
-    console.log(`   - 等级: ${playerData.level}, 经验: ${playerData.currentExp}/${playerData.totalExp}`);
+    console.log(`   - 境界: 等级${playerData.level}第${player.currentLayer || 1}层, 经验: ${playerData.currentExp}/${playerData.totalExp}`);
     console.log(`   - 灵石: ${playerData.spiritStones}, 装备: ${playerData.equipment.length}件`);
     console.log(`   - 道具种类: ${Object.keys(playerData.items).length}`);
     console.log(`   - 功法数量: ${playerData.learnedTechniques.length}`);

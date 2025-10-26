@@ -356,6 +356,7 @@ class GameProvider extends ChangeNotifier {
         _player = Player(
           name: player['name'] ?? playerData['name'],
           level: player['level'] ?? 1,
+          currentLayer: player['currentLayer'] ?? 1,  // 读取当前层数
           currentExp: player['currentExp'] ?? 0,
           totalExp: player['totalExp'] ?? 100,
           spiritStones: player['spiritStones'] ?? 0,
@@ -595,7 +596,7 @@ class GameProvider extends ChangeNotifier {
     if (_player!.level > oldLevel) {
       // 播放升级音效
       AudioService().playLevelUpSound();
-      debugPrint('🎉 境界突破！当前境界: ${_player!.currentRealm.name}');
+      debugPrint('🎉 境界突破！当前境界: ${_player!.fullRealmName}');
       
       // 同步玩家数据到云端
       _syncPlayerDataToCloud();
@@ -647,7 +648,7 @@ class GameProvider extends ChangeNotifier {
         if (_player!.level > oldLevel) {
           // 播放升级音效
           AudioService().playLevelUpSound();
-          debugPrint('🎉 自动修炼境界突破！当前境界: ${_player!.currentRealm.name}');
+          debugPrint('🎉 自动修炼境界突破！当前境界: ${_player!.fullRealmName}');
           
           // 同步玩家数据到云端
           _syncPlayerDataToCloud();
@@ -925,6 +926,7 @@ class GameProvider extends ChangeNotifier {
         // 玩家基础数据
         'name': _player!.name,
         'level': _player!.level,
+        'currentLayer': _player!.currentLayer,  // 保存当前层数
         'currentExp': _player!.currentExp,
         'totalExp': _player!.totalExp,
         'spiritStones': _player!.spiritStones,
@@ -961,6 +963,7 @@ class GameProvider extends ChangeNotifier {
         // 玩家基础数据
         'name': _player!.name,
         'level': _player!.level,
+        'currentLayer': _player!.currentLayer,  // 保存当前层数
         'currentExp': _player!.currentExp,
         'totalExp': _player!.totalExp,
         'spiritStones': _player!.spiritStones,

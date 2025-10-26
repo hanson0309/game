@@ -96,7 +96,7 @@ class _CharacterInfoScreenState extends State<CharacterInfoScreen> with TickerPr
                           const SizedBox(width: 8),
                           // 等级信息
                           Text(
-                            '${player.currentRealm.name} ${((player.currentExp / player.currentRealm.maxExp) * 100).toStringAsFixed(1)}%',
+                            '${player.fullRealmName} ${(player.levelProgress * 100).toStringAsFixed(1)}%',
                             style: const TextStyle(
                               color: Colors.cyan,
                               fontSize: 16,
@@ -1676,7 +1676,7 @@ class _CharacterInfoScreenState extends State<CharacterInfoScreen> with TickerPr
             ),
           ),
           const SizedBox(height: 12),
-          _buildAttributeRow('当前经验', '${player.currentExp}/${player.currentRealm.maxExp}', Colors.yellow, Icons.star),
+          _buildAttributeRow('当前层经验', '${player.currentExp}/${player.expForCurrentLayer}', Colors.yellow, Icons.star),
           _buildAttributeRow('总经验', player.totalExp.toString(), Colors.orange, Icons.trending_up),
           _buildAttributeRow('修炼点', player.cultivationPoints.toString(), Colors.purple, Icons.auto_awesome),
           const SizedBox(height: 12),

@@ -13,6 +13,7 @@ class ApiService {
   
   // 生产环境：使用 Render 云端地址
   // 注意：Render 免费服务在不活动时会休眠，首次连接可能需要 30-50 秒唤醒
+  //https://immortal-cultivation-game-zjwa.onrender.com
   static const String baseUrl = 'https://immortal-cultivation-game-zjwa.onrender.com';
   
   // 超时时间（秒）- 考虑到 Render 服务唤醒时间

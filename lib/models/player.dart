@@ -9,6 +9,7 @@ part 'player.g.dart';
 class Player {
   String name;
   int level;
+  int currentLayer;  // 当前境界的层数（1开始）
   int currentExp;
   int totalExp;
   
@@ -37,6 +38,7 @@ class Player {
   Player({
     required this.name,
     this.level = 0,
+    this.currentLayer = 1,
     this.currentExp = 0,
     this.totalExp = 0,
     this.baseAttack = 10.0,
@@ -60,6 +62,9 @@ class Player {
   // 获取当前境界
   CultivationRealm get currentRealm => CultivationRealm.getRealmByLevel(level);
 
+  // 获取完整境界名称（包含层数）
+  String get fullRealmName => currentRealm.getLayerName(currentLayer);
+
   // 获取下一境界
   CultivationRealm? get nextRealm {
     if (level + 1 < CultivationRealm.realms.length) {
@@ -67,6 +72,12 @@ class Player {
     }
     return null;
   }
+  
+  // 获取当前层需要的经验
+  int get expForCurrentLayer => currentRealm.expPerLayer;
+  
+  // 获取当前境界剩余层数
+  int get remainingLayers => currentRealm.layers - currentLayer;
 
   // 计算实际属性（基础属性 * 境界加成 * 功法加成）
   double get actualAttack {
@@ -95,10 +106,18 @@ class Player {
     return currentRealm.maxExp - currentExp;
   }
 
-  // 获取升级进度百分比
+  // 获取当前层的升级进度百分比
   double get levelProgress {
+    if (expForCurrentLayer == 0) return 1.0;
+    return (currentExp / expForCurrentLayer).clamp(0.0, 1.0);
+  }
+  
+  // 获取整个境界的进度百分比（用于统计）
+  double get realmProgress {
     if (currentRealm.maxExp == 0) return 1.0;
-    return currentExp / currentRealm.maxExp;
+    final totalExpInRealm = (currentLayer - 1) * expForCurrentLayer + currentExp;
+    final totalExpNeeded = currentRealm.layers * expForCurrentLayer;
+    return (totalExpInRealm / totalExpNeeded).clamp(0.0, 1.0);
   }
 
   // 添加经验值
@@ -106,23 +125,47 @@ class Player {
     currentExp += exp;
     totalExp += exp;
     
-    // 检查是否可以升级
-    if (currentExp >= currentRealm.maxExp && nextRealm != null) {
-      return levelUp();
+    // 检查是否可以突破层数或境界
+    bool hasBreakthrough = false;
+    
+    // 循环检查是否可以连续突破
+    while (true) {
+      // 先检查是否可以突破当前层
+      if (currentLayer < currentRealm.layers && currentExp >= expForCurrentLayer) {
+        currentExp -= expForCurrentLayer;
+        currentLayer++;
+        hasBreakthrough = true;
+        debugPrint('✨ 小境界突破！${fullRealmName}');
+        continue;
+      }
+      
+      // 如果已经是当前境界的最高层，检查是否可以突破到下一境界
+      if (currentLayer >= currentRealm.layers && currentExp >= currentRealm.maxExp && nextRealm != null) {
+        currentExp -= currentRealm.maxExp;
+        level++;
+        currentLayer = 1;  // 重置为新境界的第一层
+        hasBreakthrough = true;
+        debugPrint('🎉 境界突破！等级提升至 $level - ${fullRealmName}');
+        continue;
+      }
+      
+      // 没有更多突破，退出循环
+      break;
     }
-    return false;
+    
+    return hasBreakthrough;
   }
 
-  // 升级
+  // 境界突破（保留向后兼容）
   bool levelUp() {
     if (nextRealm == null) return false;
+    if (currentLayer < currentRealm.layers) return false;  // 必须先突破完所有层
     
     currentExp -= currentRealm.maxExp;
     level++;
+    currentLayer = 1;
     
-    // 升级后不再自动恢复满血满蓝，让玩家自己决定何时恢复
-    // 这样可以保持战斗后的真实状态
-    debugPrint('🎉 境界突破！等级提升至 $level');
+    debugPrint('🎉 境界突破！等级提升至 $level - ${fullRealmName}');
     
     return true;
   }

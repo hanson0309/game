@@ -101,7 +101,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
             Icons.person,
             [
               _buildStatRow('角色名称', player.name, Colors.white),
-              _buildStatRow('当前境界', player.currentRealm.name, _getRealmColor(player.level)),
+              _buildStatRow('当前境界', player.fullRealmName, _getRealmColor(player.level)),
               _buildStatRow('总战力', _formatNumber(totalPower), Colors.orange),
               _buildStatRow('灵石', _formatNumber(player.spiritStones), Colors.amber),
               _buildStatRow('修炼点', _formatNumber(player.cultivationPoints), Colors.cyan),
@@ -154,7 +154,6 @@ class _StatisticsScreenState extends State<StatisticsScreen>
   }
 
   Widget _buildCultivationTab(player) {
-    final currentRealm = player.currentRealm;
     final nextRealm = player.nextRealm;
     
     return SingleChildScrollView(
@@ -166,12 +165,13 @@ class _StatisticsScreenState extends State<StatisticsScreen>
             '境界修炼',
             Icons.self_improvement,
             [
-              _buildStatRow('当前境界', currentRealm.name, _getRealmColor(player.level)),
+              _buildStatRow('当前境界', player.fullRealmName, _getRealmColor(player.level)),
+              _buildStatRow('当前层数', '第${player.currentLayer}层 / 共${player.currentRealm.layers}层', Colors.cyan),
               if (nextRealm != null) 
                 _buildStatRow('下一境界', nextRealm.name, _getRealmColor(player.level + 1)),
-              _buildProgressRow('突破进度', player.levelProgress, Colors.orange),
-              _buildStatRow('当前经验', _formatNumber(player.currentExp), Colors.yellow),
-              _buildStatRow('境界上限', _formatNumber(currentRealm.maxExp), Colors.grey),
+              _buildProgressRow('当前层进度', player.levelProgress, Colors.orange),
+              _buildStatRow('当前层经验', '${_formatNumber(player.currentExp)} / ${_formatNumber(player.expForCurrentLayer)}', Colors.yellow),
+              _buildProgressRow('整体境界进度', player.realmProgress, Colors.blue),
             ],
           ),
           

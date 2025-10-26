@@ -26,11 +26,12 @@ Player _$PlayerFromJson(Map<String, dynamic> json) => Player(
   learnedTechniques: (json['learnedTechniques'] as List<dynamic>?)
       ?.map((e) => LearnedTechnique.fromJson(e as Map<String, dynamic>))
       .toList(),
-);
+)..currentLayer = (json['currentLayer'] as num).toInt();
 
 Map<String, dynamic> _$PlayerToJson(Player instance) => <String, dynamic>{
   'name': instance.name,
   'level': instance.level,
+  'currentLayer': instance.currentLayer,
   'currentExp': instance.currentExp,
   'totalExp': instance.totalExp,
   'baseAttack': instance.baseAttack,

@@ -480,7 +480,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                   children: [
                     // 白色描边
                     Text(
-                      '${player.currentRealm.name}',
+                      player.fullRealmName,
                       style: GoogleFonts.stick(
                         fontSize: 40,
                         fontWeight: FontWeight.bold,
@@ -492,7 +492,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                     ),
                     // 内部填充色
                     Text(
-                      '${player.currentRealm.name}',
+                      player.fullRealmName,
                       style: GoogleFonts.stick(
                         color: const Color.fromARGB(255, 7, 114, 255),
                         fontWeight: FontWeight.bold,
