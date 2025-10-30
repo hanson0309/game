@@ -13,6 +13,7 @@ const playerRoutes = require('./routes/playerRoutes');
 const guildRoutes = require('./routes/guildRoutes');
 const taskRoutes = require('./routes/taskRoutes');
 const achievementRoutes = require('./routes/achievementRoutes');
+const worldBossRoutes = require('./routes/worldBossRoutes');
 
 const app = express();
 const server = http.createServer(app);
@@ -55,6 +56,7 @@ app.get('/', (req, res) => {
       guild: '/api/guild',
       tasks: '/api/tasks',
       achievements: '/api/achievements',
+      worldBoss: '/api/world-boss',
     }
   });
 });
@@ -65,6 +67,7 @@ app.use('/api/player', playerRoutes);
 app.use('/api/guild', guildRoutes);
 app.use('/api/tasks', taskRoutes);
 app.use('/api/achievements', achievementRoutes);
+app.use('/api/world-boss', worldBossRoutes);
 
 // 404 处理
 app.use((req, res) => {
@@ -97,6 +100,10 @@ async function startServer() {
 
     // 连接数据库
     await connectDB(process.env.MONGODB_URI);
+    
+    // 初始化世界BOSS
+    const { initializeWorldBoss } = require('./controllers/worldBossController');
+    await initializeWorldBoss();
     
     // 初始化Socket.IO处理器
     initializeSocketHandlers(io);

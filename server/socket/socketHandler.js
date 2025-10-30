@@ -1,5 +1,6 @@
 const { v4: uuidv4 } = require('uuid');
 const { getCollection } = require('../config/database');
+const { attackBoss, getCurrentBossBattle } = require('../controllers/worldBossController');
 
 /**
  * Socket.IO 事件处理器
@@ -301,6 +302,168 @@ function initializeSocketHandlers(io) {
       }
     });
 
+    // ==================== 世界BOSS系统 ====================
+
+    /**
+     * 加入世界BOSS战斗
+     */
+    socket.on('join_world_boss', async (data) => {
+      try {
+        const { playerId, playerName, level } = data;
+        
+        console.log(`🐉 ${playerName} 加入世界BOSS战斗`);
+        
+        if (!playerId || !playerName) {
+          socket.emit('error', { message: '缺少必要参数' });
+          return;
+        }
+
+        // 加入世界BOSS房间
+        socket.join('world_boss');
+        
+        // 保存信息到socket对象
+        socket.playerId = playerId;
+        socket.playerName = playerName;
+        socket.playerLevel = level || 1;
+
+        // 更新在线用户
+        let user = onlineUsers.get(playerId);
+        if (!user) {
+          user = {
+            socketId: socket.id,
+            playerId: playerId,
+            playerName,
+            guildId: socket.guildId || null,
+            mapId: null,
+            position: null,
+            level: level || 1,
+          };
+          onlineUsers.set(playerId, user);
+        }
+
+        // 发送当前BOSS状态
+        const currentBattle = getCurrentBossBattle();
+        socket.emit('boss_state_update', { battle: currentBattle });
+
+        console.log(`✅ ${playerName} 已加入世界BOSS战斗`);
+
+      } catch (error) {
+        console.error('❌ 加入世界BOSS失败:', error);
+        socket.emit('error', { message: '加入世界BOSS失败' });
+      }
+    });
+
+    /**
+     * 攻击世界BOSS
+     */
+    socket.on('attack_world_boss', async (data) => {
+      try {
+        const { damage } = data;
+        const { playerId, playerName, playerLevel } = socket;
+
+        if (!playerId || !playerName || !damage) {
+          console.log(`⚠️ 攻击BOSS参数不完整`);
+          return;
+        }
+
+        console.log(`⚔️ ${playerName} 攻击BOSS，造成 ${damage} 伤害`);
+
+        // 处理攻击
+        const result = await attackBoss(playerId, playerName, playerLevel || 1, damage);
+
+        if (!result.success) {
+          socket.emit('error', { message: result.error });
+          return;
+        }
+
+        // 广播攻击事件给所有玩家
+        io.to('world_boss').emit('player_attack_boss', {
+          playerId,
+          playerName,
+          damage,
+        });
+
+        // 广播BOSS状态更新
+        io.to('world_boss').emit('boss_state_update', {
+          battle: result.battle,
+        });
+
+        // 如果BOSS被击败
+        if (result.bossDefeated) {
+          console.log(`🎉 世界BOSS被击败！`);
+          
+          // 计算每个玩家的奖励
+          const battle = result.battle;
+          const rewards = {};
+          
+          // 按伤害排名分配奖励
+          const sortedRecords = [...battle.damageRecords].sort((a, b) => b.totalDamage - a.totalDamage);
+          
+          sortedRecords.forEach((record, index) => {
+            const rank = index + 1;
+            let multiplier = 1.0;
+            
+            if (rank === 1) multiplier = 2.0;
+            else if (rank === 2) multiplier = 1.5;
+            else if (rank === 3) multiplier = 1.3;
+            
+            const damagePercent = record.totalDamage / battle.boss.maxHealth;
+            const contributionBonus = Math.min(damagePercent * 0.5, 0.5);
+            
+            rewards[record.playerId] = {
+              playerId: record.playerId,
+              playerName: record.playerName,
+              rank,
+              exp: Math.floor(battle.boss.rewards.exp * multiplier * (1 + contributionBonus)),
+              spiritStones: Math.floor(battle.boss.rewards.spiritStones * multiplier * (1 + contributionBonus)),
+              items: generateRandomItems(battle.boss.rewards.items, rank),
+            };
+          });
+          
+          // 向每个玩家发送他们的奖励
+          sortedRecords.forEach((record) => {
+            const playerReward = rewards[record.playerId];
+            const playerSocket = Array.from(io.sockets.sockets.values()).find(
+              s => s.playerId === record.playerId
+            );
+            
+            if (playerSocket) {
+              playerSocket.emit('boss_defeated', {
+                rewards: playerReward,
+                topDamagers: sortedRecords.slice(0, 10).map(r => ({
+                  playerId: r.playerId,
+                  playerName: r.playerName,
+                  level: r.level,
+                  totalDamage: r.totalDamage,
+                  hitCount: r.hitCount,
+                })),
+              });
+            }
+          });
+        }
+
+      } catch (error) {
+        console.error('❌ 攻击BOSS失败:', error);
+        socket.emit('error', { message: '攻击失败' });
+      }
+    });
+
+    /**
+     * 离开世界BOSS战斗
+     */
+    socket.on('leave_world_boss', () => {
+      try {
+        const { playerName } = socket;
+        
+        if (playerName) {
+          socket.leave('world_boss');
+          console.log(`👋 ${playerName} 离开世界BOSS战斗`);
+        }
+      } catch (error) {
+        console.error('❌ 离开世界BOSS失败:', error);
+      }
+    });
+
     // ==================== 连接管理 ====================
 
     /**
@@ -362,6 +525,34 @@ function initializeSocketHandlers(io) {
   }, 60000); // 每分钟输出一次
 
   console.log('✅ Socket.IO 处理器初始化完成');
+}
+
+/**
+ * 生成随机物品
+ */
+function generateRandomItems(baseCount, rank) {
+  const items = [];
+  const itemPool = [
+    '神龙之鳞',
+    '魔界精华',
+    '凤凰羽毛',
+    '远古符文',
+    '传说装备碎片',
+    '高级经验丹',
+    '灵石袋',
+  ];
+  
+  let count = baseCount;
+  if (rank === 1) count += 3;
+  else if (rank === 2) count += 2;
+  else if (rank === 3) count += 1;
+  
+  for (let i = 0; i < count; i++) {
+    const randomItem = itemPool[Math.floor(Math.random() * itemPool.length)];
+    items.push(randomItem);
+  }
+  
+  return items;
 }
 
 module.exports = { initializeSocketHandlers };

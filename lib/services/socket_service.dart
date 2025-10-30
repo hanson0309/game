@@ -23,6 +23,11 @@ class SocketService extends ChangeNotifier {
   Function(Map<String, dynamic>)? onPlayerMoved;
   Function(Map<String, dynamic>)? onMapPlayers; // 🆕 地图中已有玩家列表
   
+  // 世界BOSS相关回调
+  Function(Map<String, dynamic>)? onBossStateUpdate;
+  Function(Map<String, dynamic>)? onPlayerAttackBoss;
+  Function(Map<String, dynamic>)? onBossDefeated;
+  
   bool get isConnected => _isConnected;
   String? get currentGuildId => _currentGuildId;
   
@@ -200,6 +205,26 @@ class SocketService extends ChangeNotifier {
       onMapPlayers?.call(Map<String, dynamic>.from(data));
     });
     
+    // ==================== 世界BOSS事件 ====================
+    
+    // BOSS状态更新
+    _socket!.on('boss_state_update', (data) {
+      debugPrint('🐉 BOSS状态更新');
+      onBossStateUpdate?.call(Map<String, dynamic>.from(data));
+    });
+    
+    // 玩家攻击BOSS
+    _socket!.on('player_attack_boss', (data) {
+      debugPrint('⚔️ 玩家攻击BOSS: ${data['playerName']}');
+      onPlayerAttackBoss?.call(Map<String, dynamic>.from(data));
+    });
+    
+    // BOSS被击败
+    _socket!.on('boss_defeated', (data) {
+      debugPrint('🎉 BOSS被击败！');
+      onBossDefeated?.call(Map<String, dynamic>.from(data));
+    });
+    
     // 错误消息
     _socket!.on('error', (data) {
       debugPrint('❌ Socket错误: ${data['message']}');
@@ -312,6 +337,46 @@ class SocketService extends ChangeNotifier {
     });
     
     debugPrint('👋 离开地图: $mapId');
+  }
+  
+  // ==================== 世界BOSS功能 ====================
+  
+  /// 加入世界BOSS战斗
+  void joinWorldBoss(String playerId, String playerName, int level) {
+    if (_socket == null || !_isConnected) {
+      debugPrint('⚠️ Socket未连接，无法加入世界BOSS');
+      return;
+    }
+    
+    _socket!.emit('join_world_boss', {
+      'playerId': playerId,
+      'playerName': playerName,
+      'level': level,
+    });
+    
+    debugPrint('📨 发送加入世界BOSS请求');
+  }
+  
+  /// 攻击世界BOSS
+  void attackWorldBoss(int damage) {
+    if (_socket == null || !_isConnected) {
+      return;
+    }
+    
+    _socket!.emit('attack_world_boss', {
+      'damage': damage,
+    });
+  }
+  
+  /// 离开世界BOSS战斗
+  void leaveWorldBoss() {
+    if (_socket == null || !_isConnected) {
+      return;
+    }
+    
+    _socket!.emit('leave_world_boss', {});
+    
+    debugPrint('👋 离开世界BOSS战斗');
   }
   
   /// 断开连接

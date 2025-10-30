@@ -12,6 +12,7 @@ import 'settings_screen.dart';
 import 'character_info_screen.dart';
 import '../screens/map_screen.dart';
 import '../screens/guild_screen.dart';
+import '../screens/world_boss_screen.dart';
 import '../services/audio_service.dart';
 import '../services/task_service.dart';
 import '../services/achievement_service.dart';
@@ -844,6 +845,35 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                             ),
                           );
                         },
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Divider(color: Colors.grey.withOpacity(0.3), height: 1),
+              // 世界BOSS按钮
+              InkWell(
+                onTap: () {
+                  setState(() {
+                    _isMoreMenuExpanded = false;
+                  });
+                  _navigateToScreen(const WorldBossScreen());
+                },
+                child: Container(
+                  width: 140,
+                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                  child: const Row(
+                    children: [
+                      SizedBox(
+                        width: 20,
+                        child: Icon(Icons.pets, color: Colors.red, size: 20),
+                      ),
+                      SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          '世界BOSS',
+                          style: TextStyle(color: Colors.red, fontSize: 16, fontWeight: FontWeight.bold),
+                        ),
                       ),
                     ],
                   ),
