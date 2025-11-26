@@ -222,7 +222,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
       socketService.onPlayerJoinedMap = (data) {
         debugPrint('👥 玩家加入: ${data['playerName']}');
         mapService.updateOnlinePlayer(OnlinePlayer.fromJson(data));
-        debugPrint('📊 当前在线玩家数: ${mapService.onlinePlayers.length}');
+        //debugPrint('📊 当前在线玩家数: ${mapService.onlinePlayers.length}');
       };
       
       // 监听其他玩家离开
@@ -233,17 +233,17 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
       
       // 监听其他玩家移动
       socketService.onPlayerMoved = (data) {
-        debugPrint('📍 收到玩家移动: ${data['playerName']}, playerId=${data['playerId']}');
+        //debugPrint('📍 收到玩家移动: ${data['playerName']}, playerId=${data['playerId']}');
         final pos = data['position'];
         final x = (pos['x'] as num).toDouble();
         final y = (pos['y'] as num).toDouble();
-        debugPrint('   位置: ($x, $y)');
+        //debugPrint('   位置: ($x, $y)');
         mapService.updatePlayerPosition(
           data['playerId'],
           x,
           y,
         );
-        debugPrint('📊 当前在线玩家数: ${mapService.onlinePlayers.length}');
+        //debugPrint('📊 当前在线玩家数: ${mapService.onlinePlayers.length}');
       };
       
       // 🆕 监听地图中已有的玩家列表
@@ -254,7 +254,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
           debugPrint('   添加玩家: ${playerData['playerName']} at ${playerData['position']}');
           mapService.updateOnlinePlayer(OnlinePlayer.fromJson(playerData));
         }
-        debugPrint('📊 当前在线玩家数: ${mapService.onlinePlayers.length}');
+        //debugPrint('📊 当前在线玩家数: ${mapService.onlinePlayers.length}');
       };
       
       // 加入地图房间

@@ -11,6 +11,49 @@ function initializeSocketHandlers(io) {
   // 在线用户统计
   const onlineUsers = new Map(); // playerId -> { socketId, playerName, guildId, mapId }
 
+  // 世界Boss状态（简单内存实现）
+  const worldBoss = {
+    bossId: 'world_boss_1',
+    name: '上古魔龙',
+    level: 10,
+    maxHp: 500000,
+    currentHp: 500000,
+    status: 'alive', // alive / dead
+    nextRespawnAt: null,
+  };
+
+  // 玩家伤害统计: playerId -> { name, damage }
+  const bossDamage = new Map();
+
+  function getBossStatePayload() {
+    const ranking = Array.from(bossDamage.entries())
+      .map(([playerId, info]) => ({
+        playerId,
+        name: info.name,
+        damage: info.damage,
+      }))
+      .sort((a, b) => b.damage - a.damage)
+      .map((entry, index) => ({
+        ...entry,
+        rank: index + 1,
+      }));
+
+    return {
+      bossId: worldBoss.bossId,
+      name: worldBoss.name,
+      level: worldBoss.level,
+      currentHp: worldBoss.currentHp,
+      maxHp: worldBoss.maxHp,
+      status: worldBoss.status,
+      nextRespawnAt: worldBoss.nextRespawnAt,
+      ranking,
+    };
+  }
+
+  function broadcastBossState() {
+    io.to('world_boss_room').emit('boss_state', getBossStatePayload());
+  }
+
   io.on('connection', (socket) => {
     console.log(`✅ 新连接: ${socket.id}`);
 
@@ -246,7 +289,7 @@ function initializeSocketHandlers(io) {
         const { mapId, position } = data;
         const { playerId, playerName } = socket;
 
-        console.log(`📍 收到移动事件: mapId=${mapId}, playerId=${playerId}, position=`, position);
+        //console.log(`📍 收到移动事件: mapId=${mapId}, playerId=${playerId}, position=`, position);
 
         if (!mapId || !position || !playerId) {
           console.log(`⚠️ 移动事件参数不完整: mapId=${mapId}, playerId=${playerId}, position=${position}`);
@@ -261,7 +304,7 @@ function initializeSocketHandlers(io) {
           user.position = position;
         }
 
-        console.log(`📡 ${playerName} 移动到: (${position.x.toFixed(1)}, ${position.y.toFixed(1)})`);
+        //console.log(`📡 ${playerName} 移动到: (${position.x.toFixed(1)}, ${position.y.toFixed(1)})`);
 
         // 广播给地图中的其他玩家
         socket.to(`map_${mapId}`).emit('player_moved', {
@@ -270,7 +313,7 @@ function initializeSocketHandlers(io) {
           position,
         });
 
-        console.log(`✅ 已广播移动给地图 ${mapId} 的其他玩家`);
+        //console.log(`✅ 已广播移动给地图 ${mapId} 的其他玩家`);
 
       } catch (error) {
         console.error('❌ 玩家移动失败:', error);
@@ -298,6 +341,153 @@ function initializeSocketHandlers(io) {
         }
       } catch (error) {
         console.error('❌ 离开地图失败:', error);
+      }
+    });
+
+    // ==================== 世界Boss系统 ====================
+
+    // 加入世界Boss房间
+    socket.on('join_boss_room', (data) => {
+      try {
+        const { playerId, playerName, level } = data || {};
+
+        if (!playerId || !playerName) {
+          socket.emit('error', { message: '缺少必要参数' });
+          return;
+        }
+
+        socket.join('world_boss_room');
+
+        // 保存玩家信息，方便后续使用
+        socket.playerId = socket.playerId || playerId;
+        socket.playerName = socket.playerName || playerName;
+        socket.level = socket.level || level || 1;
+
+        let user = onlineUsers.get(playerId);
+        if (!user) {
+          user = {
+            socketId: socket.id,
+            playerId,
+            playerName,
+            guildId: socket.guildId || null,
+            mapId: socket.mapId || null,
+            position: socket.position || null,
+            level: socket.level || 1,
+          };
+          onlineUsers.set(playerId, user);
+        } else {
+          user.socketId = socket.id;
+          user.playerName = playerName;
+          user.level = socket.level || user.level || 1;
+        }
+
+        // 将当前Boss状态发送给新加入的玩家
+        socket.emit('boss_state', getBossStatePayload());
+        console.log(`🐲 玩家 ${playerName} 加入世界Boss房间`);
+      } catch (error) {
+        console.error('❌ 加入世界Boss房间失败:', error);
+        socket.emit('error', { message: '加入世界Boss失败' });
+      }
+    });
+
+    // 离开世界Boss房间
+    socket.on('leave_boss_room', () => {
+      try {
+        socket.leave('world_boss_room');
+        console.log(`🐲 玩家 ${socket.playerName || '未知'} 离开世界Boss房间`);
+      } catch (error) {
+        console.error('❌ 离开世界Boss房间失败:', error);
+      }
+    });
+
+    // 攻击世界Boss
+    socket.on('attack_boss', (data) => {
+      try {
+        if (worldBoss.status !== 'alive' || worldBoss.currentHp <= 0) {
+          return;
+        }
+
+        const playerId = socket.playerId || (data && data.playerId);
+        const playerName = socket.playerName || (data && data.playerName) || '未知玩家';
+        const level = socket.level || (data && data.level) || 1;
+
+        if (!playerId) {
+          socket.emit('error', { message: '无法识别玩家身份，攻击失败' });
+          return;
+        }
+
+        // 简单伤害公式：基础值 + 等级加成 + 随机浮动
+        const baseDamage = 100 + level * 10;
+        const randomFactor = 0.8 + Math.random() * 0.4;
+        const damage = Math.max(1, Math.round(baseDamage * randomFactor));
+
+        worldBoss.currentHp = Math.max(0, worldBoss.currentHp - damage);
+
+        let info = bossDamage.get(playerId);
+        if (!info) {
+          info = { name: playerName, damage: 0 };
+        }
+        info.damage += damage;
+        bossDamage.set(playerId, info);
+
+        //console.log(`⚔️ ${playerName} 对世界Boss造成 ${damage} 点伤害，剩余HP: ${worldBoss.currentHp}/${worldBoss.maxHp}`);
+
+        // Boss被击杀
+        if (worldBoss.currentHp <= 0 && worldBoss.status === 'alive') {
+          worldBoss.currentHp = 0;
+          worldBoss.status = 'dead';
+          const respawnDelayMs = 10 * 60 * 1000; // 10分钟重生
+          worldBoss.nextRespawnAt = Date.now() + respawnDelayMs;
+
+          const statePayload = getBossStatePayload();
+          io.to('world_boss_room').emit('boss_defeated', statePayload);
+
+          const ranking = statePayload.ranking || [];
+          const totalDamage = ranking.reduce((sum, entry) => sum + (entry.damage || 0), 0) || 1;
+          const baseStones = 5000;
+          const baseExp = 20000;
+
+          // 按伤害占比分配奖励
+          ranking.forEach((entry) => {
+            const user = onlineUsers.get(entry.playerId);
+            if (!user || !user.socketId) return;
+
+            const ratio = entry.damage / totalDamage;
+            const stones = Math.max(1, Math.round(baseStones * ratio));
+            const exp = Math.max(1, Math.round(baseExp * ratio));
+
+            io.to(user.socketId).emit('boss_reward', {
+              bossId: worldBoss.bossId,
+              playerId: entry.playerId,
+              rewards: {
+                spiritStones: stones,
+                exp,
+              },
+            });
+          });
+
+          console.log('🧾 世界Boss战斗结束，奖励已发放，等待重生...');
+
+          // 10分钟后重生
+          setTimeout(() => {
+            try {
+              worldBoss.currentHp = worldBoss.maxHp;
+              worldBoss.status = 'alive';
+              worldBoss.nextRespawnAt = null;
+              bossDamage.clear();
+              io.to('world_boss_room').emit('boss_respawned', getBossStatePayload());
+              console.log('🐲 世界Boss已重生');
+            } catch (error) {
+              console.error('❌ 重生世界Boss失败:', error);
+            }
+          }, respawnDelayMs);
+        } else {
+          // 正常战斗中，广播最新状态
+          broadcastBossState();
+        }
+      } catch (error) {
+        console.error('❌ 攻击世界Boss失败:', error);
+        socket.emit('error', { message: '攻击Boss失败' });
       }
     });
 
@@ -355,6 +545,41 @@ function initializeSocketHandlers(io) {
       console.error('❌ Socket错误:', error);
     });
   });
+
+  // 世界Boss简单AI：定期对房间中的随机玩家发起攻击
+  setInterval(() => {
+    try {
+      if (worldBoss.status !== 'alive') return;
+
+      const room = io.sockets.adapter.rooms.get('world_boss_room');
+      if (!room || room.size === 0) {
+        return;
+      }
+
+      const socketIds = Array.from(room);
+      const targetSocketId = socketIds[Math.floor(Math.random() * socketIds.length)];
+      const targetSocket = io.sockets.sockets.get(targetSocketId);
+      if (!targetSocket) return;
+
+      const targetId = targetSocket.playerId || targetSocket.playerName;
+      if (!targetId) return;
+
+      const damage = Math.floor(200 + Math.random() * 200);
+
+      io.to('world_boss_room').emit('boss_attack', {
+        targets: [
+          {
+            playerId: targetId,
+            damage,
+          },
+        ],
+        skillName: '龙息',
+        timestamp: Date.now(),
+      });
+    } catch (error) {
+      console.error('❌ 世界Boss攻击玩家失败:', error);
+    }
+  }, 5000);
 
   // 定期清理统计信息
   setInterval(() => {

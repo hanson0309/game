@@ -213,7 +213,7 @@ class MapService extends ChangeNotifier {
     });
 
     notifyListeners();
-    debugPrint('🤖 开始自动探索');
+    //debugPrint('🤖 开始自动探索');
   }
 
   // 停止自动探索
@@ -223,7 +223,7 @@ class MapService extends ChangeNotifier {
     _autoExploreTimer = null;
     _stopSmoothMove();
     notifyListeners();
-    debugPrint('🤖 停止自动探索');
+    //debugPrint('🤖 停止自动探索');
   }
 
   // 执行自动探索步骤
@@ -871,7 +871,7 @@ class MapService extends ChangeNotifier {
     final player = _onlinePlayers[playerId];
     if (player != null) {
       _onlinePlayers[playerId] = player.copyWithPosition(x, y);
-      debugPrint('✅ 更新玩家位置成功: $playerId, 当前列表大小: ${_onlinePlayers.length}');
+      //debugPrint('✅ 更新玩家位置成功: $playerId, 当前列表大小: ${_onlinePlayers.length}');
       notifyListeners();
     } else {
       debugPrint('⚠️ 未找到玩家: $playerId, 当前列表: ${_onlinePlayers.keys.toList()}');

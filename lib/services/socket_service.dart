@@ -23,6 +23,13 @@ class SocketService extends ChangeNotifier {
   Function(Map<String, dynamic>)? onPlayerMoved;
   Function(Map<String, dynamic>)? onMapPlayers; // 🆕 地图中已有玩家列表
   
+  // 世界Boss相关回调
+  Function(Map<String, dynamic>)? onBossState;
+  Function(Map<String, dynamic>)? onBossDefeated;
+  Function(Map<String, dynamic>)? onBossRespawned;
+  Function(Map<String, dynamic>)? onBossAttack;
+  Function(Map<String, dynamic>)? onBossReward;
+  
   bool get isConnected => _isConnected;
   String? get currentGuildId => _currentGuildId;
   
@@ -200,6 +207,28 @@ class SocketService extends ChangeNotifier {
       onMapPlayers?.call(Map<String, dynamic>.from(data));
     });
     
+    // ==================== 世界Boss事件 ====================
+
+    _socket!.on('boss_state', (data) {
+      onBossState?.call(Map<String, dynamic>.from(data));
+    });
+
+    _socket!.on('boss_defeated', (data) {
+      onBossDefeated?.call(Map<String, dynamic>.from(data));
+    });
+
+    _socket!.on('boss_respawned', (data) {
+      onBossRespawned?.call(Map<String, dynamic>.from(data));
+    });
+
+    _socket!.on('boss_attack', (data) {
+      onBossAttack?.call(Map<String, dynamic>.from(data));
+    });
+
+    _socket!.on('boss_reward', (data) {
+      onBossReward?.call(Map<String, dynamic>.from(data));
+    });
+    
     // 错误消息
     _socket!.on('error', (data) {
       debugPrint('❌ Socket错误: ${data['message']}');
@@ -266,6 +295,46 @@ class SocketService extends ChangeNotifier {
     if (_socket != null && _isConnected) {
       _socket!.emit('ping');
     }
+  }
+  
+  // ==================== 世界Boss功能 ====================
+
+  /// 加入世界Boss房间
+  void joinBossRoom(String playerId, String playerName, int level) {
+    if (_socket == null || !_isConnected) {
+      debugPrint('⚠️ Socket未连接，无法进入世界Boss房间');
+      return;
+    }
+
+    _socket!.emit('join_boss_room', {
+      'playerId': playerId,
+      'playerName': playerName,
+      'level': level,
+    });
+
+    debugPrint('📨 发送加入世界Boss房间请求: $playerName (等级: $level)');
+  }
+
+  /// 离开世界Boss房间
+  void leaveBossRoom() {
+    if (_socket == null || !_isConnected) {
+      return;
+    }
+
+    _socket!.emit('leave_boss_room', {});
+    debugPrint('👋 离开世界Boss房间');
+  }
+
+  /// 攻击世界Boss
+  void attackBoss({String skillId = 'basic_attack'}) {
+    if (_socket == null || !_isConnected) {
+      debugPrint('⚠️ Socket未连接，无法攻击Boss');
+      return;
+    }
+
+    _socket!.emit('attack_boss', {
+      'skillId': skillId,
+    });
   }
   
   // ==================== 地图多人功能（预留）====================
