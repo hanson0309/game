@@ -3,9 +3,40 @@
  * 解决 Vercel Hobby 套餐 12 函数限制
  */
 
-const { getCollection } = require('./_lib/db');
+const { MongoClient } = require('mongodb');
 const { v4: uuidv4 } = require('uuid');
 const bcrypt = require('bcryptjs');
+
+// MongoDB 连接缓存（Serverless 优化）
+let cachedClient = null;
+let cachedDb = null;
+
+async function getDb() {
+  if (cachedDb) return cachedDb;
+
+  const uri = process.env.MONGODB_URI;
+  if (!uri) {
+    throw new Error('Missing MONGODB_URI environment variable');
+  }
+
+  if (!cachedClient) {
+    cachedClient = new MongoClient(uri, {
+      maxPoolSize: 10,
+      minPoolSize: 0,
+      serverSelectionTimeoutMS: 10000,
+      socketTimeoutMS: 45000,
+    });
+    await cachedClient.connect();
+  }
+
+  cachedDb = cachedClient.db('xiuxian_game');
+  return cachedDb;
+}
+
+async function getCollection(name) {
+  const db = await getDb();
+  return db.collection(name);
+}
 
 // 响应辅助函数
 function sendJson(res, status, body) {
