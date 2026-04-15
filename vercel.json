@@ -1,11 +1,5 @@
 {
   "version": 2,
-  "functions": {
-    "api/**/*.js": {
-      "runtime": "@vercel/node@3",
-      "maxDuration": 10
-    }
-  },
   "rewrites": [
     { "source": "/api/account/register", "destination": "/api/account/register" },
     { "source": "/api/account/login", "destination": "/api/account/login" },
