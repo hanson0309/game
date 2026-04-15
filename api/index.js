@@ -274,8 +274,8 @@ async function guildCreate(req, res) {
   return sendJson(res, 200, { success: true, message: '工会创建成功', guild: newGuild });
 }
 
-async function guildSearch(req, res, query) {
-  const { keyword, page = 1, limit = 10 } = query;
+async function guildSearch(req, res) {
+  const { keyword, page = 1, limit = 10 } = req.query || {};
   const guildsCollection = await getCollection('guilds');
 
   let dbQuery = {};
@@ -291,8 +291,8 @@ async function guildSearch(req, res, query) {
   });
 }
 
-async function guildRanking(req, res, query) {
-  const { type = 'power', limit = 50 } = query;
+async function guildRanking(req, res) {
+  const { type = 'power', limit = 50 } = req.query || {};
   const guildsCollection = await getCollection('guilds');
 
   let sortField = 'stats.totalPower';
