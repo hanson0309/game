@@ -1,0 +1,41 @@
+{
+  "version": 2,
+  "functions": {
+    "api/**/*.js": {
+      "runtime": "@vercel/node@3",
+      "maxDuration": 10
+    }
+  },
+  "rewrites": [
+    { "source": "/api/account/register", "destination": "/api/account/register" },
+    { "source": "/api/account/login", "destination": "/api/account/login" },
+    { "source": "/api/account/change-password", "destination": "/api/account/change-password" },
+    { "source": "/api/player/register", "destination": "/api/player/register" },
+    { "source": "/api/player/:playerId/batch-update", "destination": "/api/player/[playerId]/batch-update" },
+    { "source": "/api/player/:playerId", "destination": "/api/player/[playerId]" },
+    { "source": "/api/guild/create", "destination": "/api/guild/create" },
+    { "source": "/api/guild/search", "destination": "/api/guild/search" },
+    { "source": "/api/guild/ranking", "destination": "/api/guild/ranking" },
+    { "source": "/api/guild/:guildId/contribution-ranking", "destination": "/api/guild/[guildId]/contribution-ranking" },
+    { "source": "/api/guild/:guildId/chat/send", "destination": "/api/guild/[guildId]/chat/send" },
+    { "source": "/api/guild/:guildId/chat/messages", "destination": "/api/guild/[guildId]/chat/messages" },
+    { "source": "/api/guild/:guildId/treasury", "destination": "/api/guild/[guildId]/treasury" },
+    { "source": "/api/guild/:guildId/donate", "destination": "/api/guild/[guildId]/donate" },
+    { "source": "/api/guild/:guildId/announcement", "destination": "/api/guild/[guildId]/announcement" },
+    { "source": "/api/guild/:guildId/demote", "destination": "/api/guild/[guildId]/demote" },
+    { "source": "/api/guild/:guildId/promote", "destination": "/api/guild/[guildId]/promote" },
+    { "source": "/api/guild/:guildId/kick", "destination": "/api/guild/[guildId]/kick" },
+    { "source": "/api/guild/:guildId/leave", "destination": "/api/guild/[guildId]/leave" },
+    { "source": "/api/guild/:guildId/join", "destination": "/api/guild/[guildId]/join" },
+    { "source": "/api/guild/:guildId", "destination": "/api/guild/[guildId]" },
+    { "source": "/api/tasks/:playerId/claim", "destination": "/api/tasks/[playerId]/claim" },
+    { "source": "/api/tasks/:playerId/activate", "destination": "/api/tasks/[playerId]/activate" },
+    { "source": "/api/tasks/:playerId/refresh", "destination": "/api/tasks/[playerId]/refresh" },
+    { "source": "/api/tasks/:playerId/progress", "destination": "/api/tasks/[playerId]" },
+    { "source": "/api/tasks/:playerId", "destination": "/api/tasks/[playerId]" },
+    { "source": "/api/achievements/:playerId/claim", "destination": "/api/achievements/[playerId]/claim" },
+    { "source": "/api/achievements/:playerId/check", "destination": "/api/achievements/[playerId]/check" },
+    { "source": "/api/achievements/:playerId/progress", "destination": "/api/achievements/[playerId]" },
+    { "source": "/api/achievements/:playerId", "destination": "/api/achievements/[playerId]" }
+  ]
+}

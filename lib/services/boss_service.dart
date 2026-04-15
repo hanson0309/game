@@ -122,6 +122,15 @@ class BossService extends ChangeNotifier {
       return;
     }
 
+    if (!_isInBossRoom) {
+      return;
+    }
+
+    // 如果玩家当前未开启自动攻击，则视为未参与战斗，忽略Boss攻击
+    if (!_isAutoAttacking) {
+      return;
+    }
+
     final myId = player.name;
     final targets = data['targets'];
     if (targets is List) {

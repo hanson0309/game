@@ -123,6 +123,16 @@ class _BossRoomScreenState extends State<BossRoomScreen> {
               ],
             ),
             const SizedBox(height: 8),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: Image.asset(
+                'assets/images/boss/boss1.png',
+                height: 180,
+                width: double.infinity,
+                fit: BoxFit.cover,
+              ),
+            ),
+            const SizedBox(height: 8),
             LinearProgressIndicator(
               value: hpPercent > 0 ? hpPercent : 0.0,
             ),

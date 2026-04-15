@@ -77,7 +77,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
         
         // 本地环境：http://localhost:3000
         // 生产环境: https://immortal-cultivation-game-zjwa.onrender.com
-        const serverUrl = 'https://immortal-cultivation-game-zjwa.onrender.com';
+        final serverUrl = ApiService.socketUrl;
         debugPrint('🔌 服务器地址: $serverUrl');
         
         socketService.connect(serverUrl, playerId, playerName);

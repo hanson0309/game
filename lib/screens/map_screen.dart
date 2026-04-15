@@ -484,6 +484,15 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
         _cachedSocketService!.onPlayerJoinedMap = null;
         _cachedSocketService!.onPlayerLeftMap = null;
         _cachedSocketService!.onPlayerMoved = null;
+
+        // 离开地图区域并清理地图相关回调，防止后台继续战斗扣血
+        _cachedMapService!.exitArea();
+        _cachedMapService!.onPlayerTakeDamage = null;
+        _cachedMapService!.onPlayerAttack = null;
+        _cachedMapService!.onEnemyAttack = null;
+        _cachedMapService!.onMaterialDrop = null;
+        _cachedMapService!.onRewardGained = null;
+        _cachedMapService!.onPlayerPositionChanged = null;
       }
     } catch (e) {
       debugPrint('清理多人功能失败: $e');

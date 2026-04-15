@@ -64,7 +64,7 @@ class _LoginScreenState extends State<LoginScreen> {
           
           // 本地环境：http://localhost:3000
           // 生产环境: https://immortal-cultivation-game-zjwa.onrender.com
-          const serverUrl = 'https://immortal-cultivation-game-zjwa.onrender.com';
+          final serverUrl = ApiService.socketUrl;
           socketService.connect(serverUrl, playerId, playerName);
           print('🔌 Socket.IO连接已初始化: $serverUrl');
         }

@@ -11,13 +11,15 @@ class ApiService {
   // 开发环境：使用 localhost
   // static const String baseUrl = 'http://localhost:3000';
   
-  // 生产环境：使用 Render 云端地址
-  // 注意：Render 免费服务在不活动时会休眠，首次连接可能需要 30-50 秒唤醒
-  //https://immortal-cultivation-game-zjwa.onrender.com
-  static const String baseUrl = 'https://immortal-cultivation-game-zjwa.onrender.com';
+  // 生产环境：HTTP API 已迁移到 Vercel
+  // TODO: 部署到 Vercel 后，把这里替换成你的 Vercel 域名（例如 https://xxx.vercel.app）
+  static const String baseUrl = 'https://YOUR_VERCEL_DOMAIN.vercel.app';
+
+  // Socket.IO 仍使用 Render（免费服务可能会休眠）
+  static const String socketUrl = 'https://immortal-cultivation-game-zjwa.onrender.com';
   
-  // 超时时间（秒）- 考虑到 Render 服务唤醒时间
-  static const int timeoutSeconds = 60;
+  // 超时时间（秒）- Vercel 通常不需要等待唤醒
+  static const int timeoutSeconds = 20;
   
   // 单例模式
   static final ApiService _instance = ApiService._internal();
