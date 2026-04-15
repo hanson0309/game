@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../providers/game_provider.dart';
+import '../services/socket_service.dart';
+import '../services/api_service.dart';
 import 'login_screen.dart';
 import 'yinian_game_screen.dart';
 
@@ -21,6 +23,13 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   Future<void> _checkRegistration() async {
+    // 启动时预连接 Socket（避免登录时的冷启动等待）
+    if (mounted) {
+      debugPrint('🔌 [Splash] 启动时预连接 Socket...');
+      final socketService = Provider.of<SocketService>(context, listen: false);
+      socketService.preconnect(ApiService.socketUrl);
+    }
+
     // 等待一小段时间显示启动画面
     await Future.delayed(const Duration(seconds: 2));
 

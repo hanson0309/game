@@ -12,7 +12,7 @@ class ApiService {
   // static const String baseUrl = 'http://localhost:3000';
   
   // 生产环境：HTTP API 已迁移到 Vercel
-  static const String baseUrl = 'https://xiuxian-etkorr7ft-hanson0309s-projects.vercel.app';
+  static const String baseUrl = 'https://xiuxian-d3bun3tcs-hanson0309s-projects.vercel.app';
 
   // Socket.IO 仍使用 Render（免费服务可能会休眠）
   static const String socketUrl = 'https://immortal-cultivation-game-zjwa.onrender.com';

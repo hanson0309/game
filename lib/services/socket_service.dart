@@ -33,12 +33,46 @@ class SocketService extends ChangeNotifier {
   bool get isConnected => _isConnected;
   String? get currentGuildId => _currentGuildId;
   
-  /// 连接到Socket.IO服务器
-  void connect(String serverUrl, String playerId, String playerName) {
-    // 如果已经连接到同一个服务器，跳过
-    if (_socket != null && _isConnected) {
-      debugPrint('⚠️ Socket已连接，跳过重复连接');
+  /// 预连接Socket.IO服务器（启动时调用，用于避免冷启动）
+  /// 不带玩家信息，只建立基础连接
+  void preconnect(String serverUrl) {
+    if (_socket != null) {
+      debugPrint('⚠️ Socket已有实例，跳过预连接');
       return;
+    }
+
+    debugPrint('🔌 [预连接] 正在连接Socket.IO服务器: $serverUrl');
+
+    try {
+      _socket = IO.io(serverUrl, <String, dynamic>{
+        'transports': ['websocket'],
+        'autoConnect': false,
+        'reconnection': true,
+        'reconnectionDelay': 1000,
+        'reconnectionDelayMax': 5000,
+        'reconnectionAttempts': 5,
+      });
+
+      _setupEventHandlers();
+      _socket!.connect();
+      debugPrint('✅ [预连接] Socket.connect() 已调用');
+    } catch (e) {
+      debugPrint('❌ [预连接] 创建Socket失败: $e');
+    }
+  }
+
+  /// 连接到Socket.IO服务器（登录后调用，带玩家信息）
+  void connect(String serverUrl, String playerId, String playerName) {
+    // 如果已经连接且是同一个玩家，跳过
+    if (_socket != null && _isConnected && _currentPlayerId == playerId) {
+      debugPrint('⚠️ Socket已连接且玩家相同，跳过重复连接');
+      return;
+    }
+
+    // 如果已有预连接，先断开再重新连接（带上玩家信息）
+    if (_socket != null && _isConnected && _currentPlayerId == null) {
+      debugPrint('🔄 检测到预连接，正在重新连接带上玩家信息...');
+      disconnect();
     }
     
     // 如果有旧连接，先断开
