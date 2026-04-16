@@ -9,11 +9,18 @@ class BattleService extends ChangeNotifier {
   final List<BattleSkill> _playerSkills = [];
   final List<Enemy> _enemyTemplates = [];
   
+  // 攻击冷却追踪（攻速系统）
+  DateTime _lastPlayerAttackTime = DateTime.now();
+  final Map<String, DateTime> _lastEnemyAttackTimes = {}; // enemyId -> lastAttackTime
+  
   // 敌人动作回调
   Function(BattleAction)? onEnemyAction;
   
   // 玩家动作回调
   Function(BattleAction)? onPlayerAction;
+  
+  // 战斗日志回调
+  Function(String log)? onBattleLog;
   
   // 战斗胜利回调
   Function()? onBattleWon;
@@ -108,7 +115,7 @@ class BattleService extends ChangeNotifier {
         maxMana: 20,
         attack: 25,
         defense: 10,
-        speed: 15,
+        speed: 90, // 攻速 0.9 (约1.1秒攻击一次)
         skillIds: ['bite', 'howl'],
         rewards: {'exp': 15, 'spiritStones': 5},
         dropItems: ['wolf_fang', 'wolf_pelt', 'cloth_boots', 'cloth_gloves', 'bronze_ring'],
@@ -124,7 +131,7 @@ class BattleService extends ChangeNotifier {
         maxMana: 30,
         attack: 30,
         defense: 15,
-        speed: 20,
+        speed: 85, // 攻速 0.85
         skillIds: ['stab', 'poison_dart'],
         rewards: {'exp': 25, 'spiritStones': 8},
         dropItems: ['goblin_dagger', 'poison_sac', 'leather_belt', 'cloth_hat', 'jade_necklace'],
@@ -141,7 +148,7 @@ class BattleService extends ChangeNotifier {
         maxMana: 50,
         attack: 45,
         defense: 35,
-        speed: 8,
+        speed: 60, // 攻速 0.6 (慢速坦克)
         skillIds: ['rock_throw', 'stone_armor'],
         rewards: {'exp': 60, 'spiritStones': 20},
         dropItems: ['stone_core', 'earth_crystal', 'iron_gauntlets', 'iron_helmet', 'wind_boots'],
@@ -157,7 +164,7 @@ class BattleService extends ChangeNotifier {
         maxMana: 80,
         attack: 65,
         defense: 20,
-        speed: 35,
+        speed: 110, // 攻速 1.1 (快速刺客)
         skillIds: ['shadow_strike', 'vanish', 'poison_blade'],
         rewards: {'exp': 100, 'spiritStones': 35},
         dropItems: ['shadow_essence', 'cursed_blade', 'spirit_ring', 'ruby_gem', 'power_rune'],
@@ -174,7 +181,7 @@ class BattleService extends ChangeNotifier {
         maxMana: 200,
         attack: 120,
         defense: 60,
-        speed: 25,
+        speed: 80, // 攻速 0.8 (重型龙族)
         skillIds: ['fire_breath', 'dragon_roar', 'flame_shield'],
         rewards: {'exp': 500, 'spiritStones': 200},
         dropItems: ['dragon_scale', 'fire_crystal', 'dragon_heart', 'dragon_ring', 'phoenix_necklace', 'dragon_crown', 'sapphire_gem'],
@@ -185,16 +192,43 @@ class BattleService extends ChangeNotifier {
   // 开始战斗
   BattleData startBattle(Player player, List<String> enemyIds) {
     final enemies = <Enemy>[];
+    _lastEnemyAttackTimes.clear();
+    _lastPlayerAttackTime = DateTime.now();
     
     for (final enemyId in enemyIds) {
-      final template = _enemyTemplates.firstWhere(
-        (e) => e.id == enemyId,
-        orElse: () => _enemyTemplates.first,
-      );
+      // 安全查找敌人模板
+      Enemy template;
+      try {
+        template = _enemyTemplates.firstWhere(
+          (e) => e.id == enemyId,
+        );
+      } catch (e) {
+        // 找不到指定ID，使用第一个可用模板或创建默认敌人
+        if (_enemyTemplates.isNotEmpty) {
+          template = _enemyTemplates.first;
+        } else {
+          // 创建默认敌人（防止空列表崩溃）
+          template = Enemy(
+            id: 'default_enemy',
+            name: '普通怪物',
+            description: '一个普通怪物',
+            type: EnemyType.beast,
+            level: 1,
+            maxHealth: 50,
+            maxMana: 10,
+            attack: 10,
+            defense: 5,
+            speed: 10,
+            skillIds: [],
+            rewards: {'exp': 5, 'spiritStones': 2},
+            dropItems: [],
+          );
+        }
+      }
       
-      // 创建敌人副本
-      enemies.add(Enemy(
-        id: template.id,
+      // 创建敌人副本，使用唯一ID
+      final enemy = Enemy(
+        id: '${template.id}_${DateTime.now().millisecondsSinceEpoch}_$enemyId',
         name: template.name,
         description: template.description,
         type: template.type,
@@ -208,7 +242,9 @@ class BattleService extends ChangeNotifier {
         rewards: template.rewards,
         dropItems: template.dropItems,
         imagePath: template.imagePath,
-      ));
+      );
+      enemies.add(enemy);
+      _lastEnemyAttackTimes[enemy.id] = DateTime.now();
     }
     
     _currentBattle = BattleData(
@@ -218,8 +254,8 @@ class BattleService extends ChangeNotifier {
       state: BattleState.playerTurn,
     );
     
-    _currentBattle!.addLog('战斗开始！');
-    _currentBattle!.addLog('面对敌人: ${enemies.map((e) => e.name).join(', ')}');
+    _addBattleLog('战斗开始！');
+    _addBattleLog('面对敌人: ${enemies.map((e) => e.name).join(', ')}');
     
     // 只有在用户已经交互过的情况下才播放战斗音乐
     final audioService = AudioService();
@@ -234,9 +270,17 @@ class BattleService extends ChangeNotifier {
     return _currentBattle!;
   }
 
-  // 执行玩家动作
+  // 执行玩家动作（攻速系统：实时战斗，不限制回合）
   void executePlayerAction(BattleAction action) {
-    if (_currentBattle == null || _currentBattle!.state != BattleState.playerTurn) {
+    debugPrint('🎯 executePlayerAction: type=${action.type}, state=${_currentBattle?.state}');
+    if (_currentBattle == null) {
+      debugPrint('❌ executePlayerAction: _currentBattle is null');
+      return;
+    }
+    // 允许在 preparing 或 playerTurn 状态下攻击（攻速系统实时战斗）
+    if (_currentBattle!.state != BattleState.preparing && 
+        _currentBattle!.state != BattleState.playerTurn) {
+      debugPrint('❌ executePlayerAction: 状态不允许攻击 (state=${_currentBattle!.state})');
       return;
     }
     
@@ -266,17 +310,8 @@ class BattleService extends ChangeNotifier {
       return;
     }
     
-    // 切换到敌人回合
-    battle.state = BattleState.enemyTurn;
-    battle.currentTurn++;
-    debugPrint('⚔️ 切换到敌人回合，回合数: ${battle.currentTurn}');
-    
-    // 延迟执行敌人回合
-    Future.delayed(const Duration(milliseconds: 1000), () {
-      debugPrint('⚔️ 开始执行敌人回合');
-      _executeEnemyTurn();
-    });
-    
+    // 攻速系统：不切换回合，保持实时战斗状态
+    // 敌人由 MapService._processBattleTurn 根据各自攻速控制
     notifyListeners();
   }
 
@@ -285,10 +320,13 @@ class BattleService extends ChangeNotifier {
     final target = _findEnemyById(targetId);
     if (target == null || !target.isAlive) return;
     
+    // 记录攻击时间（攻速系统）
+    _recordPlayerAttack();
+    
     final damage = _calculateDamage(player.actualAttack.round(), target.actualDefense);
     final actualDamage = target.takeDamage(damage);
     
-    _currentBattle!.addLog('${player.name} 攻击 ${target.name}，造成 $actualDamage 点伤害');
+    _addBattleLog('${player.name} 攻击 ${target.name}，造成 $actualDamage 点伤害');
     
     // 通知界面玩家执行了攻击
     if (onPlayerAction != null) {
@@ -297,7 +335,7 @@ class BattleService extends ChangeNotifier {
     }
     
     if (!target.isAlive) {
-      _currentBattle!.addLog('${target.name} 被击败了！');
+      _addBattleLog('${target.name} 被击败了！');
       AudioService().playVictorySound();
     }
   }
@@ -311,7 +349,7 @@ class BattleService extends ChangeNotifier {
     
     // 检查法力值
     if (player.currentMana < skill.manaCost) {
-      _currentBattle!.addLog('法力值不足，无法使用 ${skill.name}');
+      _addBattleLog('法力值不足，无法使用 ${skill.name}');
       return;
     }
     
@@ -325,7 +363,7 @@ class BattleService extends ChangeNotifier {
           if (target != null && target.isAlive) {
             final damage = _calculateSkillDamage(skill.damage, player.actualAttack.round(), target.actualDefense);
             final actualDamage = target.takeDamage(damage);
-            _currentBattle!.addLog('${player.name} 使用 ${skill.name}，对 ${target.name} 造成 $actualDamage 点伤害');
+            _addBattleLog('${player.name} 使用 ${skill.name}，对 ${target.name} 造成 $actualDamage 点伤害');
             
             // 通知界面玩家使用了攻击技能
             if (onPlayerAction != null) {
@@ -334,7 +372,7 @@ class BattleService extends ChangeNotifier {
             }
             
             if (!target.isAlive) {
-              _currentBattle!.addLog('${target.name} 被击败了！');
+              _addBattleLog('${target.name} 被击败了！');
               AudioService().playVictorySound();
             }
           }
@@ -343,29 +381,29 @@ class BattleService extends ChangeNotifier {
         
       case SkillType.heal:
         final healAmount = player.heal(skill.healing);
-        _currentBattle!.addLog('${player.name} 使用 ${skill.name}，恢复了 $healAmount 点生命值');
+        _addBattleLog('${player.name} 使用 ${skill.name}，恢复了 $healAmount 点生命值');
         break;
         
       case SkillType.defense:
         // TODO: 实现防御技能效果
-        _currentBattle!.addLog('${player.name} 使用 ${skill.name}，提升了防御力');
+        _addBattleLog('${player.name} 使用 ${skill.name}，提升了防御力');
         break;
         
       default:
-        _currentBattle!.addLog('${player.name} 使用了 ${skill.name}');
+        _addBattleLog('${player.name} 使用了 ${skill.name}');
         break;
     }
   }
 
   // 执行玩家防御
   void _executePlayerDefend(Player player) {
-    _currentBattle!.addLog('${player.name} 进入防御姿态');
+    _addBattleLog('${player.name} 进入防御姿态');
     // TODO: 实现防御效果
   }
 
   // 执行玩家使用物品
   void _executePlayerItem(Player player, String itemId, String? targetId) {
-    _currentBattle!.addLog('${player.name} 使用了物品');
+    _addBattleLog('${player.name} 使用了物品');
     // TODO: 实现物品使用逻辑
   }
 
@@ -374,11 +412,31 @@ class BattleService extends ChangeNotifier {
     final escapeChance = Random().nextDouble();
     if (escapeChance > 0.3) { // 70%逃跑成功率
       _currentBattle!.state = BattleState.escaped;
-      _currentBattle!.addLog('成功逃脱了战斗！');
+      _addBattleLog('成功逃脱了战斗！');
       _endBattle();
     } else {
-      _currentBattle!.addLog('逃跑失败！');
+      _addBattleLog('逃跑失败！');
     }
+  }
+
+  // 公共方法：执行单个敌人攻击（用于攻速系统）
+  void executeEnemyAction(String enemyId) {
+    if (_currentBattle == null) return;
+    
+    final enemy = _findEnemyById(enemyId);
+    if (enemy == null || !enemy.isAlive) return;
+    
+    final player = _currentBattle!.player;
+    if (!player.isAlive) return;
+    
+    // 记录攻击时间
+    _recordEnemyAttack(enemyId);
+    
+    // 更新技能冷却
+    enemy.updateCooldowns();
+    
+    // AI选择动作
+    _executeEnemyAI(enemy, player);
   }
 
   // 执行敌人回合
@@ -423,7 +481,7 @@ class BattleService extends ChangeNotifier {
       // 普通攻击
       final damage = _calculateDamage(enemy.actualAttack, player.actualDefense.round());
       final actualDamage = player.takeDamage(damage);
-      _currentBattle!.addLog('${enemy.name} 攻击 ${player.name}，造成 $actualDamage 点伤害');
+      _addBattleLog('${enemy.name} 攻击 ${player.name}，造成 $actualDamage 点伤害');
       
       // 通知界面敌人执行了攻击
       if (onEnemyAction != null) {
@@ -442,7 +500,7 @@ class BattleService extends ChangeNotifier {
         // 没有可用技能，普通攻击
         final damage = _calculateDamage(enemy.actualAttack, player.actualDefense.round());
         final actualDamage = player.takeDamage(damage);
-        _currentBattle!.addLog('${enemy.name} 攻击 ${player.name}，造成 $actualDamage 点伤害');
+        _addBattleLog('${enemy.name} 攻击 ${player.name}，造成 $actualDamage 点伤害');
         
         // 通知界面敌人执行了攻击
         if (onEnemyAction != null) {
@@ -459,7 +517,7 @@ class BattleService extends ChangeNotifier {
       case 'bite':
         final damage = _calculateDamage(enemy.actualAttack + 10, player.actualDefense.round());
         final actualDamage = player.takeDamage(damage);
-        _currentBattle!.addLog('${enemy.name} 使用撕咬，对 ${player.name} 造成 $actualDamage 点伤害');
+        _addBattleLog('${enemy.name} 使用撕咬，对 ${player.name} 造成 $actualDamage 点伤害');
         enemy.setSkillCooldown(skillId, 2);
         
         // 通知界面敌人使用了技能
@@ -471,7 +529,7 @@ class BattleService extends ChangeNotifier {
       case 'fire_breath':
         final damage = _calculateDamage(enemy.actualAttack * 2, player.actualDefense.round());
         final actualDamage = player.takeDamage(damage);
-        _currentBattle!.addLog('${enemy.name} 喷出火焰，对 ${player.name} 造成 $actualDamage 点火焰伤害');
+        _addBattleLog('${enemy.name} 喷出火焰，对 ${player.name} 造成 $actualDamage 点火焰伤害');
         enemy.setSkillCooldown(skillId, 3);
         
         // 通知界面敌人使用了技能
@@ -483,16 +541,66 @@ class BattleService extends ChangeNotifier {
       default:
         final damage = _calculateDamage(enemy.actualAttack, player.actualDefense.round());
         final actualDamage = player.takeDamage(damage);
-        _currentBattle!.addLog('${enemy.name} 使用特殊攻击，对 ${player.name} 造成 $actualDamage 点伤害');
+        _addBattleLog('${enemy.name} 使用特殊攻击，对 ${player.name} 造成 $actualDamage 点伤害');
         break;
     }
   }
 
-  // 计算伤害
+  // 计算伤害 - 使用软上限公式，避免极端数值
+  // 公式: damage = attack² / (attack + defense) * randomFactor
+  // 特点: 当 attack = defense 时，伤害 ≈ attack/2
+  //       当 attack >> defense 时，伤害趋近于 attack（有上限）
+  //       当 attack << defense 时，伤害趋近于 attack²/defense（被大幅减免）
   int _calculateDamage(int attack, int defense) {
-    final baseDamage = attack - defense;
-    final randomFactor = 0.8 + (Random().nextDouble() * 0.4); // 80%-120%随机
-    return ((baseDamage * randomFactor).round()).clamp(1, attack);
+    // 软上限公式
+    final softCapDamage = (attack * attack) / (attack + defense);
+    
+    // 80%-120%随机波动
+    final randomFactor = 0.8 + (Random().nextDouble() * 0.4);
+    
+    // 确保最小伤害为1，最大伤害不超过攻击力的1.5倍（防止暴击溢出）
+    return (softCapDamage * randomFactor).round().clamp(1, (attack * 1.5).round());
+  }
+  
+  // 攻速系统：检查玩家是否可以攻击
+  bool canPlayerAttack() {
+    if (_currentBattle == null) return false;
+    final player = _currentBattle!.player;
+    final actualSpeed = player.actualAttackSpeed;
+    debugPrint('⚡ canPlayerAttack: actualSpeed=$actualSpeed, base=${player.baseAttackSpeed}');
+    if (actualSpeed <= 0) {
+      debugPrint('❌ canPlayerAttack: 攻速无效 ($actualSpeed)');
+      return false;
+    }
+    final attackInterval = Duration(milliseconds: (1000 / actualSpeed).round());
+    final timeSinceLastAttack = DateTime.now().difference(_lastPlayerAttackTime);
+    final canAttack = timeSinceLastAttack >= attackInterval;
+    debugPrint('⚡ canPlayerAttack: ${timeSinceLastAttack.inMilliseconds}ms >= ${attackInterval.inMilliseconds}ms ? $canAttack');
+    return canAttack;
+  }
+  
+  // 攻速系统：检查敌人是否可以攻击
+  bool canEnemyAttack(String enemyId) {
+    if (_currentBattle == null) return false;
+    final enemy = _findEnemyById(enemyId);
+    if (enemy == null || !enemy.isAlive) return false;
+    
+    // 敌人的攻速基于其 speed 属性（speed = 每秒攻击次数）
+    final attackSpeed = enemy.speed / 100; // speed 100 = 1.0攻速
+    final attackInterval = Duration(milliseconds: (1000 / attackSpeed).round());
+    final lastAttack = _lastEnemyAttackTimes[enemyId];
+    if (lastAttack == null) return true;
+    
+    return DateTime.now().difference(lastAttack) >= attackInterval;
+  }
+  
+  // 记录攻击时间
+  void _recordPlayerAttack() {
+    _lastPlayerAttackTime = DateTime.now();
+  }
+  
+  void _recordEnemyAttack(String enemyId) {
+    _lastEnemyAttackTimes[enemyId] = DateTime.now();
   }
 
   // 计算技能伤害
@@ -536,7 +644,7 @@ class BattleService extends ChangeNotifier {
     return false;
   }
 
-  // 计算战斗奖励
+  // 计算战斗奖励（统一掉落系统）
   void _calculateBattleRewards() {
     if (_currentBattle == null) return;
     
@@ -544,6 +652,7 @@ class BattleService extends ChangeNotifier {
     int totalExp = 0;
     int totalSpiritStones = 0;
     final droppedItems = <String>[];
+    final droppedMaterials = <String, int>{}; // 材料名称 -> 数量
     
     for (final enemy in battle.enemies) {
       if (!enemy.isAlive) {
@@ -556,6 +665,9 @@ class BattleService extends ChangeNotifier {
             droppedItems.add(itemId);
           }
         }
+        
+        // 计算材料掉落（从MapService._dropMaterials整合）
+        _calculateMaterialDrops(droppedMaterials);
       }
     }
     
@@ -563,16 +675,50 @@ class BattleService extends ChangeNotifier {
     battle.player.addExp(totalExp);
     battle.player.spiritStones += totalSpiritStones;
     
+    // 将材料转换为itemsDropped格式（用于兼容性）
+    final materialList = <String>[];
+    for (final entry in droppedMaterials.entries) {
+      for (int i = 0; i < entry.value; i++) {
+        materialList.add(entry.key);
+      }
+    }
+    
     battle.result = BattleResult(
       victory: true,
       expGained: totalExp,
       spiritStonesGained: totalSpiritStones,
-      itemsDropped: droppedItems,
+      itemsDropped: [...droppedItems, ...materialList],
+      materialsDropped: droppedMaterials, // 新增：材料掉落映射
     );
     
     battle.addLog('获得 $totalExp 经验值，$totalSpiritStones 灵石');
     if (droppedItems.isNotEmpty) {
       battle.addLog('获得物品: ${droppedItems.join(', ')}');
+    }
+    if (droppedMaterials.isNotEmpty) {
+      for (final entry in droppedMaterials.entries) {
+        battle.addLog('获得材料: ${entry.key} x${entry.value}');
+      }
+    }
+  }
+  
+  // 计算材料掉落（从MapService._dropMaterials迁移）
+  void _calculateMaterialDrops(Map<String, int> droppedMaterials) {
+    final materials = [
+      // 丹药制作材料
+      '灵草', '血莲', '蓝晶', 
+      // 武器制作材料  
+      '铁矿', '钢材', '魔晶'
+    ];
+    
+    // 每个击败的敌人都有机会掉落材料
+    // 30%概率掉落材料
+    if (Random().nextDouble() < 0.3) {
+      final materialName = materials[Random().nextInt(materials.length)];
+      final quantity = 1 + Random().nextInt(3); // 1-3个
+      
+      droppedMaterials[materialName] = (droppedMaterials[materialName] ?? 0) + quantity;
+      debugPrint('💎 掉落材料: $materialName x$quantity');
     }
   }
 
@@ -639,6 +785,17 @@ class BattleService extends ChangeNotifier {
       debugPrint('🎵 清除战斗，恢复游戏音乐');
     }
     notifyListeners();
+  }
+  
+  // 添加战斗日志（带回调转发）
+  void _addBattleLog(String log) {
+    if (_currentBattle == null) return;
+    
+    // 添加到战斗数据
+    _currentBattle!.addLog(log);
+    
+    // 触发日志回调，让外部（如MapService）可以监听
+    onBattleLog?.call(log);
   }
 
 }

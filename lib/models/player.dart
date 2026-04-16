@@ -16,6 +16,7 @@ class Player {
   // 基础属性
   double baseAttack;
   double baseDefense;
+  double baseAttackSpeed; // 攻击速度（每秒攻击次数）
   double baseHealth;
   double baseMana;
   
@@ -50,6 +51,7 @@ class Player {
     this.totalExp = 0,
     this.baseAttack = 10.0,
     this.baseDefense = 8.0,
+    this.baseAttackSpeed = 1.0, // 基础攻速：每秒1次攻击
     this.baseHealth = 100.0,
     this.baseMana = 50.0,
     double? currentHealth,
@@ -184,6 +186,14 @@ class Player {
   double get actualDefense {
     double base = baseDefense * currentRealm.attributeMultipliers['defense']! * defenseMultiplier;
     return base;
+  }
+  
+  double get actualAttackSpeed {
+    // 基础攻速 * 境界加成 * 装备/功法加成
+    // 注意：境界可能没有speed属性，使用默认值1.0
+    double speedMultiplier = currentRealm.attributeMultipliers['speed'] ?? 1.0;
+    double base = baseAttackSpeed * speedMultiplier;
+    return base * attackSpeedMultiplier;
   }
   
   double get actualMaxHealth {
@@ -448,6 +458,16 @@ class Player {
     for (final learnedTech in learnedTechniques) {
       final effects = learnedTech.getCurrentEffects();
       multiplier *= effects['health_multiplier'] ?? 1.0;
+    }
+    return multiplier;
+  }
+  
+  // 获取攻速加成
+  double get attackSpeedMultiplier {
+    double multiplier = 1.0;
+    for (final learnedTech in learnedTechniques) {
+      final effects = learnedTech.getCurrentEffects();
+      multiplier *= effects['attack_speed_multiplier'] ?? 1.0;
     }
     return multiplier;
   }

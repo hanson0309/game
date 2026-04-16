@@ -39,6 +39,11 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
   bool _isPlayerAttacking = false;
   Map<String, bool> _attackingEnemies = {}; // 记录哪些敌人正在攻击
   
+  // 战斗日志
+  final List<String> _battleLogs = []; // 战斗日志列表
+  final int _maxBattleLogs = 50; // 最大日志数量
+  bool _wasInBattle = false; // 用于检测战斗状态变化
+  
   // 飞剑特效列表
   final List<Widget> _swordEffects = [];
   
@@ -155,9 +160,22 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
       final gameProvider = Provider.of<GameProvider>(context, listen: false);
       mapService.onPlayerTakeDamage = gameProvider.playerTakeDamage;
       
+      // 设置战斗开始回调（将Player传递给MapService以启动统一战斗）
+      mapService.onBattleStartRequested = (enemies) {
+        if (gameProvider.player != null) {
+          mapService.startBattleWithPlayer(enemies, gameProvider.player!);
+        }
+      };
+      
       // 设置战斗动画回调
       mapService.onPlayerAttack = _triggerPlayerAttackAnimation;
       mapService.onEnemyAttack = _triggerEnemyAttackAnimation;
+      
+      // 设置战斗日志回调
+      mapService.onBattleLog = (log) {
+        debugPrint('📝 [战斗日志] $log');
+        _addBattleLog(log);
+      };
       
       // 设置材料掉落回调
       mapService.onMaterialDrop = _showMaterialDrop;
@@ -295,6 +313,28 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
       ..translate(translateX, translateY);
     
     _transformationController.value = matrix;
+  }
+
+  // 添加战斗日志
+  void _addBattleLog(String log) {
+    if (mounted) {
+      setState(() {
+        _battleLogs.add('[${DateTime.now().toString().substring(11, 19)}] $log');
+        // 限制日志数量，避免内存无限增长
+        if (_battleLogs.length > _maxBattleLogs) {
+          _battleLogs.removeAt(0);
+        }
+      });
+    }
+  }
+  
+  // 清除战斗日志
+  void _clearBattleLogs() {
+    if (mounted) {
+      setState(() {
+        _battleLogs.clear();
+      });
+    }
   }
 
   // 触发玩家攻击动画
@@ -519,6 +559,15 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
     return SwipeBackScaffold(
       body: Consumer<MapService>(
         builder: (context, mapService, child) {
+          // 检测战斗状态变化，进入新战斗时清除旧日志（延迟到构建完成后执行）
+          if (mapService.isInBattle && !_wasInBattle) {
+            // 新战斗开始，使用 addPostFrameCallback 避免在构建阶段调用 setState
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              _clearBattleLogs();
+            });
+          }
+          _wasInBattle = mapService.isInBattle;
+          
           if (_showAreaSelection || mapService.currentMapState == null) {
             return _buildAreaSelection(mapService);
           }
@@ -941,7 +990,91 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
               },
             ),
           ),
+          
+          // 战斗日志面板（战斗时显示）
+          if (mapService.isInBattle && _battleLogs.isNotEmpty)
+            Positioned(
+              left: 16,
+              right: 16,
+              bottom: 120, // 在底部控制按钮上方
+              child: _buildBattleLogPanel(),
+            ),
       ],
+    );
+  }
+
+  // 构建战斗日志面板
+  Widget _buildBattleLogPanel() {
+    return Container(
+      height: 120,
+      decoration: BoxDecoration(
+        color: Colors.black.withOpacity(0.7),
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(
+          color: Colors.amber.withOpacity(0.5),
+          width: 1,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // 标题栏
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            decoration: BoxDecoration(
+              color: Colors.amber.withOpacity(0.2),
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(8),
+              ),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Text(
+                  '战斗日志',
+                  style: TextStyle(
+                    color: Colors.amber,
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                GestureDetector(
+                  onTap: _clearBattleLogs,
+                  child: const Icon(
+                    Icons.clear_all,
+                    color: Colors.amber,
+                    size: 16,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          // 日志列表
+          Expanded(
+            child: ListView.builder(
+              padding: const EdgeInsets.all(8),
+              reverse: true, // 最新的在底部
+              itemCount: _battleLogs.length,
+              itemBuilder: (context, index) {
+                final log = _battleLogs[_battleLogs.length - 1 - index];
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 2),
+                  child: Text(
+                    log,
+                    style: const TextStyle(
+                      color: Colors.white70,
+                      fontSize: 11,
+                      height: 1.3,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
     );
   }
 

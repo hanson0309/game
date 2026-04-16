@@ -322,6 +322,7 @@ class BattleResult {
   final int expGained;
   final int spiritStonesGained;
   final List<String> itemsDropped;
+  final Map<String, int> materialsDropped; // 材料掉落：<名称, 数量>
   final Map<String, dynamic> statistics;
 
   BattleResult({
@@ -329,6 +330,7 @@ class BattleResult {
     this.expGained = 0,
     this.spiritStonesGained = 0,
     this.itemsDropped = const [],
+    this.materialsDropped = const {},
     this.statistics = const {},
   });
 
