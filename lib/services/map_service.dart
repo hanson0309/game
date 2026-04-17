@@ -38,6 +38,7 @@ class MapService extends ChangeNotifier {
   List<MapEnemy> _battleEnemies = [];
   Timer? _battleTimer;
   double _escapeRange = 300.0;
+  bool _battleTriggerPending = false; // 防止重复触发战斗
   
   // 当前战斗的敌人ID列表（用于BattleService）
   List<String> _currentBattleEnemyIds = [];
@@ -300,6 +301,11 @@ class MapService extends ChangeNotifier {
       return;
     }
 
+    // 如果战斗触发待处理，不要重复触发
+    if (_battleTriggerPending) {
+      return;
+    }
+
     final battleRange = _calculateBattleRange(playerLevel, 1);
     debugPrint('🔍 战斗范围: $battleRange, 玩家等级: $playerLevel, 地图缩放: $_mapScale');
 
@@ -317,6 +323,7 @@ class MapService extends ChangeNotifier {
     debugPrint('🔍 检查战斗触发: 附近敌人数=${nearbyEnemies.length}, 总敌人数=${_currentMapState!.enemies.length}, 存活敌人数=${_currentMapState!.enemies.where((e) => e.isAlive).length}');
 
     if (nearbyEnemies.isNotEmpty) {
+      _battleTriggerPending = true; // 设置标志防止重复触发
       debugPrint('🎯 检测到附近敌人: ${nearbyEnemies.length}个，准备触发战斗');
       debugPrint('🎯 onBattleStartRequested 回调是否存在: ${onBattleStartRequested != null}');
       // 需要Player对象来开始战斗
@@ -334,6 +341,7 @@ class MapService extends ChangeNotifier {
 
     debugPrint('🎯 _startBattle 被调用，敌人数量: ${enemies.length}');
     _isInBattle = true;
+    _battleTriggerPending = false; // 重置触发标志
     _battleEnemies = enemies;
     _currentBattleEnemyIds = enemies.map((e) => e.enemyId).toList();
     debugPrint('🎯 敌人ID列表: $_currentBattleEnemyIds');
@@ -421,6 +429,7 @@ class MapService extends ChangeNotifier {
     if (_isDisposed) return;
 
     _isInBattle = false;
+    _battleTriggerPending = false; // 重置触发标志
     _battleTimer?.cancel();
     _battleTimer = null;
 
