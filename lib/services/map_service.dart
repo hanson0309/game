@@ -131,6 +131,8 @@ class MapService extends ChangeNotifier {
 
   // 进入地图区域
   void enterArea(String areaId, {MapPosition? startPosition}) {
+    if (_isDisposed) return;
+
     final area = MapArea.predefinedAreas.firstWhere(
       (a) => a.id == areaId,
       orElse: () => MapArea.predefinedAreas.first,
@@ -150,10 +152,10 @@ class MapService extends ChangeNotifier {
 
     // 生成初始敌人
     _generateInitialEnemies(area);
-    
+
     // 启动敌人生成定时器
     _startEnemySpawnTimer(area);
-    
+
     // 启动敌人复活定时器
     _startEnemyRespawnTimer(area);
 
@@ -174,13 +176,15 @@ class MapService extends ChangeNotifier {
   void exitArea() {
     _stopAllTimers();
     _currentMapState = null;
-    notifyListeners();
+    if (!_isDisposed) {
+      notifyListeners();
+    }
     debugPrint('🗺️ 离开地图区域');
   }
 
   // 移动玩家位置
   void movePlayer(MapPosition newPosition, {bool isManual = false, int playerLevel = 1}) {
-    if (_currentMapState == null) return;
+    if (_currentMapState == null || _isDisposed) return;
 
     final area = _getCurrentArea();
     if (area == null) return;
@@ -216,7 +220,7 @@ class MapService extends ChangeNotifier {
 
   // 开始自动探索
   void startAutoExplore() {
-    if (_currentMapState == null || _isAutoExploring) return;
+    if (_currentMapState == null || _isAutoExploring || _isDisposed) return;
 
     _isAutoExploring = true;
     _isManualControl = false; // 重置手动控制标志
@@ -234,7 +238,9 @@ class MapService extends ChangeNotifier {
     _autoExploreTimer?.cancel();
     _autoExploreTimer = null;
     _stopSmoothMove();
-    notifyListeners();
+    if (!_isDisposed) {
+      notifyListeners();
+    }
     //debugPrint('🤖 停止自动探索');
   }
 
@@ -324,6 +330,8 @@ class MapService extends ChangeNotifier {
 
   // 开始战斗 - 使用简化的BattleService
   void _startBattle(List<MapEnemy> enemies, Player player) {
+    if (_isDisposed) return;
+
     debugPrint('🎯 _startBattle 被调用，敌人数量: ${enemies.length}');
     _isInBattle = true;
     _battleEnemies = enemies;
@@ -363,7 +371,9 @@ class MapService extends ChangeNotifier {
     debugPrint('🎯 调用 BattleService.startBattle');
     _battleService.startBattle(player, _currentBattleEnemyIds);
 
-    notifyListeners();
+    if (!_isDisposed) {
+      notifyListeners();
+    }
     debugPrint('⚔️ MapService 战斗初始化完成');
   }
   
@@ -374,6 +384,8 @@ class MapService extends ChangeNotifier {
 
   // 同步敌人血量到地图显示
   void _syncEnemyHealth(String enemyId, int damage) {
+    if (_isDisposed) return;
+
     // 找到对应的地图敌人并更新血量
     for (int i = 0; i < _battleEnemies.length; i++) {
       if (_battleEnemies[i].enemyId.contains(enemyId.split('_')[0])) {
@@ -406,6 +418,8 @@ class MapService extends ChangeNotifier {
 
   // 处理战斗结束
   void _handleBattleEnd() {
+    if (_isDisposed) return;
+
     _isInBattle = false;
     _battleTimer?.cancel();
     _battleTimer = null;
@@ -432,7 +446,7 @@ class MapService extends ChangeNotifier {
     _battleEnemies.clear();
     _currentBattleEnemyIds.clear();
 
-    if (!_isAutoExploring) {
+    if (!_isAutoExploring && !_isDisposed) {
       startAutoExplore();
     }
 
@@ -527,7 +541,7 @@ class MapService extends ChangeNotifier {
 
   // 生成新敌人
   void _spawnNewEnemies(MapArea area) {
-    if (_currentMapState == null) return;
+    if (_currentMapState == null || _isDisposed) return;
 
     final currentAliveCount = _currentMapState!.enemies.where((e) => e.isAlive).length;
     if (currentAliveCount >= area.maxEnemyCount) return;
@@ -548,16 +562,16 @@ class MapService extends ChangeNotifier {
 
   // 复活死亡敌人
   void _respawnDeadEnemies(MapArea area) {
-    if (_currentMapState == null) return;
+    if (_currentMapState == null || _isDisposed) return;
 
     final now = DateTime.now();
     final respawnDelay = const Duration(minutes: 2); // 2分钟后复活
 
     final updatedEnemies = _currentMapState!.enemies.map((enemy) {
-      if (!enemy.isAlive && 
-          enemy.lastRespawnTime != null && 
+      if (!enemy.isAlive &&
+          enemy.lastRespawnTime != null &&
           now.difference(enemy.lastRespawnTime!) >= respawnDelay) {
-        
+
         // 重新生成位置
         final newPosition = MapPosition(
           x: _random.nextDouble() * area.width,
@@ -574,7 +588,7 @@ class MapService extends ChangeNotifier {
       return enemy;
     }).toList();
 
-    final respawnedCount = updatedEnemies.where((e) => e.isAlive).length - 
+    final respawnedCount = updatedEnemies.where((e) => e.isAlive).length -
                           _currentMapState!.enemies.where((e) => e.isAlive).length;
 
     if (respawnedCount > 0) {
@@ -633,8 +647,8 @@ class MapService extends ChangeNotifier {
 
   // 执行敌人平滑移动
   void _performEnemySmoothMove() {
-    if (_currentMapState == null || _enemyTargets.isEmpty) return;
-    
+    if (_currentMapState == null || _enemyTargets.isEmpty || _isDisposed) return;
+
     // 战斗时停止敌人移动
     if (_isInBattle) return;
 
@@ -646,10 +660,10 @@ class MapService extends ChangeNotifier {
 
       final targetPos = _enemyTargets[enemy.id]!;
       final currentPos = enemy.position;
-      
+
       // 计算到目标的距离
       final distance = currentPos.distanceTo(targetPos);
-      
+
       // 如果已经很接近目标，停止移动
       if (distance <= 2.0) {
         _enemyTargets.remove(enemy.id);
@@ -658,10 +672,10 @@ class MapService extends ChangeNotifier {
 
       // 计算移动方向
       final direction = _getDirectionToTarget(targetPos, currentPos);
-      
+
       // 敌人移动速度比玩家慢一些
       final enemyMoveSpeed = 1.8;
-      
+
       // 计算新位置
       final newPosition = MapPosition(
         x: currentPos.x + direction.x * enemyMoveSpeed,
@@ -800,18 +814,21 @@ class MapService extends ChangeNotifier {
   
   /// 添加或更新在线玩家
   void updateOnlinePlayer(OnlinePlayer player) {
+    if (_isDisposed) return;
     _onlinePlayers[player.playerId] = player;
     notifyListeners();
   }
-  
+
   /// 移除在线玩家
   void removeOnlinePlayer(String playerId) {
+    if (_isDisposed) return;
     _onlinePlayers.remove(playerId);
     notifyListeners();
   }
-  
+
   /// 更新玩家位置
   void updatePlayerPosition(String playerId, double x, double y) {
+    if (_isDisposed) return;
     final player = _onlinePlayers[playerId];
     if (player != null) {
       _onlinePlayers[playerId] = player.copyWithPosition(x, y);
@@ -821,9 +838,10 @@ class MapService extends ChangeNotifier {
       debugPrint('⚠️ 未找到玩家: $playerId, 当前列表: ${_onlinePlayers.keys.toList()}');
     }
   }
-  
+
   /// 清空所有在线玩家
   void clearOnlinePlayers() {
+    if (_isDisposed) return;
     _onlinePlayers.clear();
     notifyListeners();
   }
