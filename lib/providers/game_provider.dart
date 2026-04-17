@@ -10,7 +10,6 @@ import '../services/audio_service.dart';
 import '../services/task_service.dart';
 import '../services/battle_service.dart';
 import '../services/api_service.dart';
-import '../models/battle.dart';
 
 class GameProvider extends ChangeNotifier {
   Player? _player;
@@ -69,10 +68,7 @@ class GameProvider extends ChangeNotifier {
   // 设置战斗服务
   void setBattleService(BattleService battleService) {
     _battleService = battleService;
-    // 设置战斗胜利回调
-    _battleService!.onBattleWon = _onBattleWon;
-    // 设置战斗结束回调
-    _battleService!.onBattleEnd = _onBattleEnd;
+    // 战斗结束回调已在BattleService中设置
   }
 
   // 检查并重置每日计数器
@@ -108,60 +104,20 @@ class GameProvider extends ChangeNotifier {
   }
 
   // 战斗胜利回调
-  void _onBattleWon() {
+  // 战斗胜利回调（简化版）
+  void onBattleWon() {
     if (_player == null) return;
-    
+
     debugPrint('🏆 战斗胜利！更新成就和任务进度');
-    
+
     // 更新成就进度
     _achievementService?.onBattleWon();
     if (_player != null) {
       _achievementService?.checkAndUpdateAchievements(_player!);
     }
-    
+
     // 更新任务进度
     _taskService?.addTaskProgress('battle_count', 1);
-  }
-
-  // 战斗结束回调
-  void _onBattleEnd(BattleData battleData) {
-    if (_player == null) return;
-    
-    debugPrint('⚔️ 战斗结束，同步战斗数据');
-    debugPrint('🩸 战斗后生命值: ${_player!.currentHealth}/${_player!.actualMaxHealth}');
-    debugPrint('🩸 战斗数据中的生命值: ${battleData.player.currentHealth}/${battleData.player.actualMaxHealth}');
-    
-    // 强制同步战斗数据，确保生命值正确
-    if (battleData.player.currentHealth != _player!.currentHealth) {
-      debugPrint('🔄 检测到生命值不同步，强制同步');
-      _player!.currentHealth = battleData.player.currentHealth;
-    }
-    
-    // 由于战斗中使用的是同一个Player对象，生命值等已经是最新的
-    // 这里主要处理掉落物品和保存数据
-    
-    // 如果战斗胜利，处理掉落物品
-    if (battleData.state == BattleState.victory && battleData.result != null) {
-      final result = battleData.result!;
-      
-      // 添加掉落物品到背包
-      for (final itemName in result.itemsDropped) {
-        // 创建装备物品并添加到背包
-        final equipment = _createEquipmentFromDrop(itemName);
-        if (equipment != null) {
-          addEquipmentToInventory(equipment);
-          debugPrint('🎒 战斗掉落装备已添加: ${equipment.name}');
-        }
-      }
-      
-      debugPrint('💰 战斗奖励: 经验+${result.expGained}, 灵石+${result.spiritStonesGained}');
-      if (result.itemsDropped.isNotEmpty) {
-        debugPrint('🎁 掉落物品: ${result.itemsDropped.join(', ')}');
-      }
-    }
-    
-    _saveGameData();
-    notifyListeners();
   }
 
   // 从掉落物品名称创建装备

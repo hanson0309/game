@@ -232,18 +232,46 @@ class Enemy {
   // 添加增益效果
   void addBuff(String buffType, int value, int duration) {
     buffs[buffType] = value;
-    // TODO: 实现持续时间逻辑
+    // 设置buff持续时间（回合数）
+    if (duration > 0) {
+      skillCooldowns['buff_$buffType'] = duration;
+    }
   }
 
   // 添加减益效果
   void addDebuff(String debuffType, int value, int duration) {
     debuffs[debuffType] = value;
-    // TODO: 实现持续时间逻辑
+    // 设置debuff持续时间（回合数）
+    if (duration > 0) {
+      skillCooldowns['debuff_$debuffType'] = duration;
+    }
   }
 
-  // 更新技能冷却
+  // 更新技能冷却和buff/debuff持续时间
   void updateCooldowns() {
     skillCooldowns.updateAll((key, value) => (value - 1).clamp(0, 999));
+
+    // 移除过期的buff/debuff
+    final expiredBuffs = <String>[];
+    final expiredDebuffs = <String>[];
+
+    skillCooldowns.forEach((key, value) {
+      if (value <= 0) {
+        if (key.startsWith('buff_')) {
+          expiredBuffs.add(key.substring(5));
+        } else if (key.startsWith('debuff_')) {
+          expiredDebuffs.add(key.substring(7));
+        }
+      }
+    });
+
+    for (final buffType in expiredBuffs) {
+      buffs.remove(buffType);
+    }
+    for (final debuffType in expiredDebuffs) {
+      debuffs.remove(debuffType);
+    }
+
     skillCooldowns.removeWhere((key, value) => value <= 0);
   }
 

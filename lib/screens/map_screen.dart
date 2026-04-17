@@ -7,7 +7,6 @@ import '../services/map_service.dart';
 import '../services/socket_service.dart';
 import '../providers/game_provider.dart';
 import '../widgets/swipe_back_wrapper.dart';
-import '../widgets/battle_effects.dart';
 
 class MapScreen extends StatefulWidget {
   const MapScreen({super.key});
@@ -72,81 +71,81 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
-    
+
     _transformationController = TransformationController();
-    
+
     _playerAnimationController = AnimationController(
       duration: const Duration(seconds: 2),
       vsync: this,
     )..repeat(reverse: true);
-    
+
     _enemyAnimationController = AnimationController(
       duration: const Duration(milliseconds: 1500),
       vsync: this,
     )..repeat(reverse: true);
-    
+
     _playerPulseAnimation = Tween<double>(begin: 0.8, end: 1.2).animate(
       CurvedAnimation(parent: _playerAnimationController, curve: Curves.easeInOut),
     );
-    
+
     // 初始化战斗动画控制器
     _battleAnimationController = AnimationController(
       duration: const Duration(milliseconds: 300),
       vsync: this,
     );
-    
+
     _playerAttackAnimation = Tween<double>(begin: 1.0, end: 1.3).animate(
       CurvedAnimation(parent: _battleAnimationController, curve: Curves.elasticOut),
     );
-    
+
     _enemyAttackAnimation = Tween<double>(begin: 1.0, end: 1.2).animate(
       CurvedAnimation(parent: _battleAnimationController, curve: Curves.easeOut),
     );
-    
+
     // 初始化经验漂浮动画控制器
     _expFloatController = AnimationController(
       duration: const Duration(milliseconds: 1500),
       vsync: this,
     );
-    
+
     _expFloatAnimation = Tween<double>(begin: 0, end: -60).animate(
       CurvedAnimation(parent: _expFloatController, curve: Curves.easeOut),
     );
-    
+
     _expFadeAnimation = Tween<double>(begin: 1.0, end: 0.0).animate(
       CurvedAnimation(
         parent: _expFloatController,
         curve: const Interval(0.6, 1.0, curve: Curves.easeIn),
       ),
     );
-    
+
     // 初始化灵石漂浮动画控制器
     _stoneFloatController = AnimationController(
       duration: const Duration(milliseconds: 1500),
       vsync: this,
     );
-    
+
     _stoneFloatAnimation = Tween<double>(begin: 0, end: -60).animate(
       CurvedAnimation(parent: _stoneFloatController, curve: Curves.easeOut),
     );
-    
+
     _stoneFadeAnimation = Tween<double>(begin: 1.0, end: 0.0).animate(
       CurvedAnimation(
         parent: _stoneFloatController,
         curve: const Interval(0.6, 1.0, curve: Curves.easeIn),
       ),
     );
-    
+
     // 初始化材料漂浮动画控制器
     _materialFloatController = AnimationController(
       duration: const Duration(milliseconds: 1500),
       vsync: this,
     );
-    
+
     _materialFloatAnimation = Tween<double>(begin: 0, end: -60).animate(
       CurvedAnimation(parent: _materialFloatController, curve: Curves.easeOut),
     );
-    
+
     _materialFadeAnimation = Tween<double>(begin: 1.0, end: 0.0).animate(
       CurvedAnimation(
         parent: _materialFloatController,
@@ -156,46 +155,15 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
 
     // 设置玩家受伤回调
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      _setupMapServiceCallbacks();
+
       final mapService = Provider.of<MapService>(context, listen: false);
-      final gameProvider = Provider.of<GameProvider>(context, listen: false);
-      mapService.onPlayerTakeDamage = gameProvider.playerTakeDamage;
-      
-      // 设置战斗开始回调（将Player传递给MapService以启动统一战斗）
-      mapService.onBattleStartRequested = (enemies) {
-        if (gameProvider.player != null) {
-          mapService.startBattleWithPlayer(enemies, gameProvider.player!);
-        }
-      };
-      
-      // 设置战斗动画回调
-      mapService.onPlayerAttack = _triggerPlayerAttackAnimation;
-      mapService.onEnemyAttack = _triggerEnemyAttackAnimation;
-      
-      // 设置战斗日志回调
-      mapService.onBattleLog = (log) {
-        debugPrint('📝 [战斗日志] $log');
-        _addBattleLog(log);
-      };
-      
-      // 设置材料掉落回调
-      mapService.onMaterialDrop = _showMaterialDrop;
-      
-      // 设置奖励获得回调（用于漂浮动画）
-      mapService.onRewardGained = _showRewardFloatingText;
-      
-      // 🆕 设置玩家位置变化回调（用于多人同步）
-      mapService.onPlayerPositionChanged = _syncPlayerPosition;
-      
-      // 设置屏幕信息用于自适应攻击距离
-      final screenSize = MediaQuery.of(context).size;
-      final devicePixelRatio = MediaQuery.of(context).devicePixelRatio;
-      mapService.setScreenInfo(screenSize.width, screenSize.height, devicePixelRatio);
-      
+
       // 自动进入默认地图区域（新手森林）
       if (mapService.currentMapState == null) {
         mapService.enterArea('newbie_forest');
       }
-      
+
       // 🆕 延迟初始化多人功能，等待Socket连接
       debugPrint('🔍 准备初始化多人功能...');
       Future.delayed(const Duration(seconds: 3), () {
@@ -204,6 +172,51 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
         }
       });
     });
+  }
+
+  // 设置MapService回调（每次进入地图时都需要调用）
+  void _setupMapServiceCallbacks() {
+    final mapService = Provider.of<MapService>(context, listen: false);
+    final gameProvider = Provider.of<GameProvider>(context, listen: false);
+
+    debugPrint('🔧 设置MapService回调');
+
+    mapService.onPlayerTakeDamage = gameProvider.playerTakeDamage;
+
+    // 设置战斗开始回调（将Player传递给MapService以启动统一战斗）
+    mapService.onBattleStartRequested = (enemies) {
+      debugPrint('🎯 map_screen: onBattleStartRequested 回调被触发，敌人数量: ${enemies.length}');
+      if (gameProvider.player != null) {
+        debugPrint('🎯 map_screen: 玩家存在，调用 startBattleWithPlayer');
+        mapService.startBattleWithPlayer(enemies, gameProvider.player!);
+      } else {
+        debugPrint('❌ map_screen: 玩家不存在！');
+      }
+    };
+
+    // 设置战斗动画回调
+    mapService.onPlayerAttack = _triggerPlayerAttackAnimation;
+    mapService.onEnemyAttack = _triggerEnemyAttackAnimation;
+
+    // 设置战斗日志回调
+    mapService.onBattleLog = (log) {
+      debugPrint('📝 [战斗日志] $log');
+      _addBattleLog(log);
+    };
+
+    // 设置材料掉落回调
+    mapService.onMaterialDrop = _showMaterialDrop;
+
+    // 设置奖励获得回调（用于漂浮动画）
+    mapService.onRewardGained = _showRewardFloatingText;
+
+    // 🆕 设置玩家位置变化回调（用于多人同步）
+    mapService.onPlayerPositionChanged = _syncPlayerPosition;
+
+    // 设置屏幕信息用于自适应攻击距离
+    final screenSize = MediaQuery.of(context).size;
+    final devicePixelRatio = MediaQuery.of(context).devicePixelRatio;
+    mapService.setScreenInfo(screenSize.width, screenSize.height, devicePixelRatio);
   }
   
   /// 初始化多人功能
@@ -399,17 +412,18 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
       
       // 获取当前地图缩放比例
       final currentScale = _transformationController.value.getMaxScaleOnAxis();
-      
-      // 创建飞剑特效 - 从玩家圆圈中心点发出，不受地图缩放影响
+
+      // 创建飞剑特效 - 暂时禁用
+      // TODO: 重新实现战斗特效
+      /*
       setState(() {
         _swordEffects.add(
           FlyingSwordEffect(
             key: UniqueKey(),
             startPosition: Offset(playerCenterX, playerCenterY),
             endPosition: Offset(enemyX, enemyY),
-            mapScale: currentScale, // 传入地图缩放比例
+            mapScale: currentScale,
             onComplete: () {
-              // 特效完成后移除 - 移除第一个（最早的）特效
               if (mounted && _swordEffects.isNotEmpty) {
                 setState(() {
                   _swordEffects.removeAt(0);
@@ -419,6 +433,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
           ),
         );
       });
+      */
     }
   }
 
@@ -644,6 +659,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
             _showAreaSelection = false;
             _hasInitialCentered = false; // 重置居中标志，新地图需要重新居中
           });
+          _setupMapServiceCallbacks(); // 重新设置回调
           mapService.enterArea(area.id);
         },
         borderRadius: BorderRadius.circular(8),

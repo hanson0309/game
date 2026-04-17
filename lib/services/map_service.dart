@@ -5,7 +5,6 @@ import 'package:flutter/widgets.dart';
 import '../models/map_area.dart';
 import '../models/online_player.dart';
 import '../models/player.dart';
-import '../models/battle.dart';
 import 'battle_service.dart';
 
 class MapService extends ChangeNotifier {
@@ -14,6 +13,7 @@ class MapService extends ChangeNotifier {
   Timer? _enemyRespawnTimer;
   final BattleService _battleService;
   final Random _random = Random();
+  bool _isDisposed = false; // 标记是否已被 dispose
 
   // 自动战斗相关
   bool _isAutoExploring = false;
@@ -26,6 +26,7 @@ class MapService extends ChangeNotifier {
   Timer? _smoothMoveTimer;
   MapPosition? _targetPosition;
   double _moveSpeed = 4.0; // 每次移动的像素数
+  int _currentPlayerLevel = 1; // 存储当前玩家等级
 
   // 敌人移动相关
   Timer? _enemyMoveTimer;
@@ -184,6 +185,9 @@ class MapService extends ChangeNotifier {
     final area = _getCurrentArea();
     if (area == null) return;
 
+    // 更新玩家等级
+    _currentPlayerLevel = playerLevel;
+
     // 如果是手动控制，停止平滑移动
     if (isManual) {
       _isManualControl = true;
@@ -205,7 +209,7 @@ class MapService extends ChangeNotifier {
     onPlayerPositionChanged?.call(clampedPosition);
 
     // 检查是否触发战斗
-    _checkForBattleTrigger(area, playerLevel: playerLevel);
+    _checkForBattleTrigger(area, playerLevel: _currentPlayerLevel);
 
     notifyListeners();
   }
@@ -290,123 +294,103 @@ class MapService extends ChangeNotifier {
       return;
     }
 
+    final battleRange = _calculateBattleRange(playerLevel, 1);
+    debugPrint('🔍 战斗范围: $battleRange, 玩家等级: $playerLevel, 地图缩放: $_mapScale');
+
     final nearbyEnemies = _currentMapState!.enemies.where((enemy) {
       if (!enemy.isAlive) return false;
       final distance = _currentMapState!.playerPosition.distanceTo(enemy.position);
-      final battleRange = _calculateBattleRange(playerLevel, enemy.level);
-      return distance <= battleRange;
+      final enemyBattleRange = _calculateBattleRange(playerLevel, enemy.level);
+      final isInRange = distance <= enemyBattleRange;
+      if (distance < 500) { // 只记录距离较近的敌人
+        debugPrint('🔍 敌人 ${enemy.enemyId}: 距离=$distance, 战斗范围=$enemyBattleRange, 在范围内=$isInRange');
+      }
+      return isInRange;
     }).toList();
 
+    debugPrint('🔍 检查战斗触发: 附近敌人数=${nearbyEnemies.length}, 总敌人数=${_currentMapState!.enemies.length}, 存活敌人数=${_currentMapState!.enemies.where((e) => e.isAlive).length}');
+
     if (nearbyEnemies.isNotEmpty) {
+      debugPrint('🎯 检测到附近敌人: ${nearbyEnemies.length}个，准备触发战斗');
+      debugPrint('🎯 onBattleStartRequested 回调是否存在: ${onBattleStartRequested != null}');
       // 需要Player对象来开始战斗
       // 使用 addPostFrameCallback 避免在构建阶段触发战斗
       WidgetsBinding.instance.addPostFrameCallback((_) {
+        debugPrint('🎯 PostFrameCallback 执行，调用 onBattleStartRequested 回调');
         onBattleStartRequested?.call(nearbyEnemies);
       });
     }
   }
 
-  // 开始战斗 - 现在使用BattleService进行统一战斗
+  // 开始战斗 - 使用简化的BattleService
   void _startBattle(List<MapEnemy> enemies, Player player) {
+    debugPrint('🎯 _startBattle 被调用，敌人数量: ${enemies.length}');
     _isInBattle = true;
     _battleEnemies = enemies;
     _currentBattleEnemyIds = enemies.map((e) => e.enemyId).toList();
-    
+    debugPrint('🎯 敌人ID列表: $_currentBattleEnemyIds');
+
     // 停止自动探索
     stopAutoExplore();
-    
-    // 设置BattleService回调（将BattleService事件转发到MapService回调）
-    _battleService.onPlayerAction = (action) {
-      if (action.type == BattleActionType.attack || action.type == BattleActionType.skill) {
-        onPlayerAttack?.call();
-        
-        // 更新敌人血量显示（从BattleService同步）
-        if (_currentBattle != null) {
-          _syncEnemyHealthFromBattle();
-        }
-      }
+
+    // 设置BattleService回调
+    _battleService.onPlayerDamaged = (damage) {
+      debugPrint('🩸 玩家受到 $damage 点伤害');
+      onPlayerTakeDamage?.call(damage.toDouble());
     };
-    
-    _battleService.onEnemyAction = (action) {
-      if (action.type == BattleActionType.attack || action.type == BattleActionType.skill) {
-        final enemyId = action.targetId;
-        if (enemyId != null) {
-          onEnemyAttack?.call(enemyId);
-        }
-        
-        // 玩家受伤 - 通过回调通知GameProvider
-        if (action.damage != null && action.damage! > 0) {
-          onPlayerTakeDamage?.call(action.damage!.toDouble());
-        }
-      }
+
+    _battleService.onEnemyDamaged = (enemyId, damage) {
+      debugPrint('⚔️ 敌人 $enemyId 受到 $damage 点伤害');
+      // 更新地图上敌人的血量显示
+      _syncEnemyHealth(enemyId, damage);
     };
-    
-    // 设置战斗日志回调
-    _battleService.onBattleLog = (log) {
-      onBattleLog?.call(log);
+
+    _battleService.onBattleWon = (exp, gold) {
+      debugPrint('🎉 战斗胜利！经验: $exp, 金币: $gold');
+      onRewardGained?.call(exp, gold);
     };
-    
-    _battleService.onBattleEnd = (battleData) {
-      _handleBattleEnd(battleData);
+
+    _battleService.onBattleStart = () {
+      debugPrint('⚔️ BattleService 战斗开始回调');
     };
-    
+
+    _battleService.onBattleEnd = () {
+      debugPrint('⚔️ BattleService 战斗结束回调');
+      _handleBattleEnd();
+    };
+
     // 使用BattleService开始战斗
+    debugPrint('🎯 调用 BattleService.startBattle');
     _battleService.startBattle(player, _currentBattleEnemyIds);
-    
-    // 启动战斗回合定时器（100ms tick，支持攻速系统）
-    _battleTimer = Timer.periodic(const Duration(milliseconds: 100), (timer) {
-      _processBattleTurn(player);
-    });
-    
+
     notifyListeners();
-    debugPrint('⚔️ 开始战斗（统一战斗系统），敌人数量: ${enemies.length}');
+    debugPrint('⚔️ MapService 战斗初始化完成');
   }
   
   // 公共方法：外部通过回调传入Player后开始战斗
   void startBattleWithPlayer(List<MapEnemy> enemies, Player player) {
     _startBattle(enemies, player);
   }
-  
-  // 从BattleService同步敌人血量到MapEnemy显示
-  void _syncEnemyHealthFromBattle() {
-    if (_battleService.currentBattle == null) return;
-    
-    final battleEnemies = _battleService.currentBattle!.enemies;
-    for (final battleEnemy in battleEnemies) {
-      final mapEnemyIndex = _battleEnemies.indexWhere((e) => e.enemyId == battleEnemy.id);
-      if (mapEnemyIndex != -1) {
-        _battleEnemies[mapEnemyIndex] = _battleEnemies[mapEnemyIndex].copyWith(
-          currentHealth: battleEnemy.currentHealth.toDouble(),
-        );
-        
-        // 同步到地图状态
-        final updatedEnemies = _currentMapState!.enemies.map((e) {
-          if (e.id == _battleEnemies[mapEnemyIndex].id) {
-            return e.copyWith(currentHealth: battleEnemy.currentHealth.toDouble());
-          }
-          return e;
-        }).toList();
-        
-        _currentMapState = _currentMapState!.copyWith(
-          enemies: updatedEnemies,
-          lastUpdate: DateTime.now(),
-        );
+
+  // 同步敌人血量到地图显示
+  void _syncEnemyHealth(String enemyId, int damage) {
+    // 找到对应的地图敌人并更新血量
+    for (int i = 0; i < _battleEnemies.length; i++) {
+      if (_battleEnemies[i].enemyId.contains(enemyId.split('_')[0])) {
+        final newHealth = (_battleEnemies[i].currentHealth - damage).clamp(0.0, _battleEnemies[i].maxHealth);
+        _battleEnemies[i] = _battleEnemies[i].copyWith(currentHealth: newHealth);
+        break;
       }
     }
     notifyListeners();
   }
-  
-  // 获取当前BattleData（用于UI访问战斗状态）
-  BattleData? get _currentBattle => _battleService.currentBattle;
 
   // 检查战斗结束条件
   void _checkBattleEnd() {
     if (!_isInBattle || _currentMapState == null) return;
 
-    // 战斗结束（胜利/失败）现在由BattleService回调处理
-    // 这里只处理逃跑条件 - 玩家距离所有敌人都超过逃跑范围
+    // 检查逃跑条件
     final playerPos = _currentMapState!.playerPosition;
-    // 逃跑范围也要根据地图缩放调整
     final adjustedEscapeRange = _escapeRange * _mapScale;
     final canEscape = _battleEnemies.every((enemy) {
       final distance = playerPos.distanceTo(enemy.position);
@@ -414,24 +398,20 @@ class MapService extends ChangeNotifier {
     });
 
     if (canEscape) {
-      // 逃跑成功 - 通知BattleService
-      if (_battleService.currentBattle != null) {
-        _battleService.currentBattle!.state = BattleState.escaped;
-      }
-      _handleBattleEnd(_battleService.currentBattle!);
+      _battleService.clearBattle();
+      _handleBattleEnd();
+      debugPrint('🏃 逃跑成功！');
     }
   }
 
-  // 处理BattleService的战斗结束回调
-  void _handleBattleEnd(BattleData battleData) {
-    final victory = battleData.state == BattleState.victory;
-    
+  // 处理战斗结束
+  void _handleBattleEnd() {
     _isInBattle = false;
     _battleTimer?.cancel();
     _battleTimer = null;
-    
-    if (victory) {
-      // 将战斗敌人标记为死亡
+
+    // 将战斗敌人标记为死亡
+    if (_currentMapState != null) {
       final updatedEnemies = _currentMapState!.enemies.map((enemy) {
         if (_battleEnemies.any((be) => be.id == enemy.id)) {
           return enemy.copyWith(
@@ -447,100 +427,17 @@ class MapService extends ChangeNotifier {
         enemies: updatedEnemies,
         lastUpdate: DateTime.now(),
       );
-      
-      // 使用BattleService的掉落和奖励（已包含材料掉落）
-      if (battleData.result != null) {
-        _grantBattleRewardsFromResult(battleData.result!);
-      }
-      
-      debugPrint('🎉 战斗胜利！(统一战斗系统)');
-    } else if (battleData.state == BattleState.escaped) {
-      debugPrint('🏃 逃跑成功！');
-    } else if (battleData.state == BattleState.defeat) {
-      debugPrint('💀 战斗失败...');
     }
-    
+
     _battleEnemies.clear();
     _currentBattleEnemyIds.clear();
-    
-    // 清除BattleService回调
-    _battleService.onPlayerAction = null;
-    _battleService.onEnemyAction = null;
-    _battleService.onBattleEnd = null;
-    _battleService.clearBattle();
-    
-    // 战斗结束后重新启动自动探索
+
     if (!_isAutoExploring) {
       startAutoExplore();
     }
-    
+
     notifyListeners();
   }
-  
-  // 从BattleService的战斗结果发放奖励（统一掉落系统）
-  void _grantBattleRewardsFromResult(BattleResult result) {
-    // 经验值和灵石通过回调通知UI显示
-    if (result.expGained > 0 || result.spiritStonesGained > 0) {
-      onRewardGained?.call(result.expGained, result.spiritStonesGained);
-    }
-    
-    // 掉落物品（装备等）
-    for (final itemName in result.itemsDropped) {
-      onMaterialDrop?.call(itemName, 1);
-    }
-    
-    // 材料掉落（从BattleService materialsDropped）
-    for (final entry in result.materialsDropped.entries) {
-      onMaterialDrop?.call(entry.key, entry.value);
-    }
-  }
-
-  // 处理战斗回合 - 使用攻速系统的连续战斗
-  // 每100ms检查一次，根据攻速决定是否执行攻击
-  void _processBattleTurn(Player player) {
-    if (!_isInBattle || _currentMapState == null) {
-      debugPrint('❌ _processBattleTurn: 不在战斗中或地图状态为空');
-      return;
-    }
-    
-    if (_battleService.currentBattle != null) {
-      final battle = _battleService.currentBattle!;
-      debugPrint('⚡ _processBattleTurn: player.alive=${player.isAlive}, enemies=${battle.aliveEnemies.length}');
-      
-      // ===== 玩家攻击（基于攻速） =====
-      final canAttack = _battleService.canPlayerAttack();
-      debugPrint('⚡ _processBattleTurn: canPlayerAttack=$canAttack');
-      if (player.isAlive && canAttack) {
-        // 找到最近的活着的敌人
-        final aliveEnemies = battle.aliveEnemies;
-        debugPrint('⚡ _processBattleTurn: aliveEnemies=${aliveEnemies.length}');
-        if (aliveEnemies.isNotEmpty) {
-          final target = aliveEnemies.first;
-          debugPrint('🗡️ _processBattleTurn: 玩家攻击 ${target.name}');
-          _battleService.executePlayerAction(BattleAction.attack(target.id));
-        }
-      }
-      
-      // ===== 敌人攻击（基于各自攻速） =====
-      for (final enemy in battle.aliveEnemies) {
-        if (_battleService.canEnemyAttack(enemy.id)) {
-          // 敌人执行攻击
-          _battleService.executeEnemyAction(enemy.id);
-        }
-      }
-      
-      // 检查战斗结束（由BattleService回调处理）
-      if (battle.isBattleOver) {
-        _checkBattleEnd();
-      }
-      
-      // 同步敌人血量显示
-      _syncEnemyHealthFromBattle();
-    }
-  }
-  
-  // 玩家攻击和敌人攻击现在由BattleService处理
-  // _playerAttack() 和 _enemiesAttackPlayer() 已移除 - 使用BattleService的统一战斗逻辑
 
   // 生成初始敌人
   void _generateInitialEnemies(MapArea area) {
@@ -574,21 +471,21 @@ class MapService extends ChangeNotifier {
         y: _random.nextDouble() * area.height,
       );
       attempts++;
-    } while (attempts < 10 && _currentMapState != null && 
+    } while (attempts < 10 && _currentMapState != null &&
              _currentMapState!.playerPosition.distanceTo(position) < area.enemyDetectionRange * 2);
 
-    // 创建对应的战斗敌人
-    final battleEnemies = _battleService.getEnemiesByArea(area.id);
-    final battleEnemy = battleEnemies.isNotEmpty 
-        ? battleEnemies[_random.nextInt(battleEnemies.length)]
-        : null;
+    // 根据区域选择敌人模板ID
+    final enemyTemplates = _getEnemyTemplatesForArea(area.id);
+    final enemyId = enemyTemplates.isNotEmpty
+        ? enemyTemplates[_random.nextInt(enemyTemplates.length)]
+        : 'wild_wolf';
 
     // 根据等级计算血量：基础50 + 等级*20
     final maxHealth = 50.0 + level * 20.0;
-    
+
     return MapEnemy(
       id: 'map_enemy_${area.id}_$index',
-      enemyId: battleEnemy?.id ?? 'default_enemy',
+      enemyId: enemyId,
       position: position,
       level: level,
       type: enemyType,
@@ -596,6 +493,22 @@ class MapService extends ChangeNotifier {
       currentHealth: maxHealth,
       maxHealth: maxHealth,
     );
+  }
+
+  // 根据区域获取敌人模板ID列表
+  List<String> _getEnemyTemplatesForArea(String areaId) {
+    switch (areaId) {
+      case 'newbie_village':
+        return ['wild_wolf', 'forest_goblin'];
+      case 'dark_forest':
+        return ['forest_goblin', 'stone_golem'];
+      case 'spirit_cave':
+        return ['stone_golem', 'shadow_assassin'];
+      case 'ancient_ruins':
+        return ['shadow_assassin', 'fire_dragon'];
+      default:
+        return ['wild_wolf'];
+    }
   }
 
   // 启动敌人生成定时器
@@ -792,6 +705,9 @@ class MapService extends ChangeNotifier {
 
   // 执行平滑移动步骤
   void _performSmoothMoveStep() {
+    // 防止在 disposed 后执行
+    if (_isDisposed) return;
+    
     if (_currentMapState == null || _targetPosition == null) {
       _stopSmoothMove();
       return;
@@ -931,6 +847,7 @@ class MapService extends ChangeNotifier {
 
   @override
   void dispose() {
+    _isDisposed = true;
     _stopAllTimers();
     super.dispose();
   }
