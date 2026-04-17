@@ -7,6 +7,7 @@ import '../services/map_service.dart';
 import '../services/socket_service.dart';
 import '../providers/game_provider.dart';
 import '../widgets/swipe_back_wrapper.dart';
+import '../widgets/battle_effects.dart';
 
 class MapScreen extends StatefulWidget {
   const MapScreen({super.key});
@@ -413,9 +414,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
       // 获取当前地图缩放比例
       final currentScale = _transformationController.value.getMaxScaleOnAxis();
 
-      // 创建飞剑特效 - 暂时禁用
-      // TODO: 重新实现战斗特效
-      /*
+      // 创建飞剑特效
       setState(() {
         _swordEffects.add(
           FlyingSwordEffect(
@@ -433,7 +432,6 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
           ),
         );
       });
-      */
     }
   }
 
