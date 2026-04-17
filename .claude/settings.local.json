@@ -6,7 +6,9 @@
       "Bash(flutter run *)",
       "Bash(tasklist)",
       "Bash(flutter devices *)",
-      "Bash(nc localhost *)"
+      "Bash(nc localhost *)",
+      "Bash(git add *)",
+      "Bash(grep -E \"\\\\.\\(dart|g\\\\.dart\\)$\")"
     ]
   }
 }

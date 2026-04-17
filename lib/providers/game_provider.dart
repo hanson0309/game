@@ -8,7 +8,6 @@ import '../models/equipment_item.dart';
 import '../services/achievement_service.dart';
 import '../services/audio_service.dart';
 import '../services/task_service.dart';
-import '../services/battle_service.dart';
 import '../services/api_service.dart';
 
 class GameProvider extends ChangeNotifier {
@@ -20,10 +19,9 @@ class GameProvider extends ChangeNotifier {
   List<Map<String, dynamic>> _offlineQueue = []; // 离线更新队列
   AchievementService? _achievementService;
   TaskService? _taskService;
-  BattleService? _battleService;
   int _cultivationCount = 0; // 修炼次数计数器
   int _onlineTimeSeconds = 0; // 在线时长（秒）
-  
+
   // 每日计数器
   int _dailyCultivationCount = 0;
   int _dailyShopPurchases = 0;
@@ -63,12 +61,6 @@ class GameProvider extends ChangeNotifier {
   // 设置任务服务
   void setTaskService(TaskService taskService) {
     _taskService = taskService;
-  }
-
-  // 设置战斗服务
-  void setBattleService(BattleService battleService) {
-    _battleService = battleService;
-    // 战斗结束回调已在BattleService中设置
   }
 
   // 检查并重置每日计数器
@@ -745,45 +737,36 @@ class GameProvider extends ChangeNotifier {
           _taskService?.updateTaskProgress('online_today', _todayOnlineMinutes);
           _taskService?.updateTaskProgress('online_week', _weekOnlineMinutes);
         }
-        
-        // 检查是否在战斗中，如果在战斗中则暂停自动回复
-        final isInBattle = _battleService?.isInBattle ?? false;
+
+        // 自动回复生命值和法力值
         bool needsUpdate = false;
-        
-        if (!isInBattle) {
-          // 只在非战斗状态下自动恢复少量生命值和法力值（包含装备加成）
-          final totalMaxHealth = _player!.actualMaxHealth + equipmentHealthBonus;
-          final totalMaxMana = _player!.actualMaxMana + equipmentManaBonus;
-          
-          // 添加安全检查，防止异常大的数值
-          final safeMaxHealth = totalMaxHealth.clamp(1, 1000000); // 限制最大生命值范围
-          final safeMaxMana = totalMaxMana.clamp(1, 1000000); // 限制最大法力值范围
-          
-          if (_player!.currentHealth < safeMaxHealth) {
-            final healthRestore = safeMaxHealth * 0.005; // 每秒恢复0.5%最大生命值
-            final oldHealth = _player!.currentHealth;
-            _player!.currentHealth = (_player!.currentHealth + healthRestore).clamp(0.0, safeMaxHealth).toDouble();
-            needsUpdate = true;
-            // 只在生命值显著变化时输出调试信息（每100点输出一次）
-            if ((_player!.currentHealth - oldHealth) > 0 && (_player!.currentHealth.toInt() % 100 == 0 || _player!.currentHealth >= safeMaxHealth)) {
-              debugPrint('🩸 自动回复生命值: ${_player!.currentHealth.toStringAsFixed(1)}/${safeMaxHealth.toStringAsFixed(1)}');
-            }
-          }
-          if (_player!.currentMana < safeMaxMana) {
-            final manaRestore = safeMaxMana * 0.01; // 每秒恢复1%最大法力值
-            final oldMana = _player!.currentMana;
-            _player!.currentMana = (_player!.currentMana + manaRestore).clamp(0.0, safeMaxMana).toDouble();
-            needsUpdate = true;
-            // 只在法力值显著变化时输出调试信息（每50点输出一次）
-            if ((_player!.currentMana - oldMana) > 0 && (_player!.currentMana.toInt() % 50 == 0 || _player!.currentMana >= safeMaxMana)) {
-              debugPrint('💙 自动回复法力值: ${_player!.currentMana.toStringAsFixed(1)}/${safeMaxMana.toStringAsFixed(1)}');
-            }
-          }
-        } else {
-          // 战斗中暂停自动回复，但仍然通知UI更新以显示战斗中的生命值变化
+
+        // 只在非战斗状态下自动恢复少量生命值和法力值（包含装备加成）
+        final totalMaxHealth = _player!.actualMaxHealth + equipmentHealthBonus;
+        final totalMaxMana = _player!.actualMaxMana + equipmentManaBonus;
+
+        // 添加安全检查，防止异常大的数值
+        final safeMaxHealth = totalMaxHealth.clamp(1, 1000000); // 限制最大生命值范围
+        final safeMaxMana = totalMaxMana.clamp(1, 1000000); // 限制最大法力值范围
+
+        if (_player!.currentHealth < safeMaxHealth) {
+          final healthRestore = safeMaxHealth * 0.005; // 每秒恢复0.5%最大生命值
+          final oldHealth = _player!.currentHealth;
+          _player!.currentHealth = (_player!.currentHealth + healthRestore).clamp(0.0, safeMaxHealth).toDouble();
           needsUpdate = true;
-          if (tickCount % 5 == 0) { // 每5秒输出一次，避免日志过多
-            debugPrint('⚔️ 战斗中，暂停自动回复 - 当前生命值: ${_player!.currentHealth}/${_player!.actualMaxHealth}');
+          // 只在生命值显著变化时输出调试信息（每100点输出一次）
+          if ((_player!.currentHealth - oldHealth) > 0 && (_player!.currentHealth.toInt() % 100 == 0 || _player!.currentHealth >= safeMaxHealth)) {
+            debugPrint('🩸 自动回复生命值: ${_player!.currentHealth.toStringAsFixed(1)}/${safeMaxHealth.toStringAsFixed(1)}');
+          }
+        }
+        if (_player!.currentMana < safeMaxMana) {
+          final manaRestore = safeMaxMana * 0.01; // 每秒恢复1%最大法力值
+          final oldMana = _player!.currentMana;
+          _player!.currentMana = (_player!.currentMana + manaRestore).clamp(0.0, safeMaxMana).toDouble();
+          needsUpdate = true;
+          // 只在法力值显著变化时输出调试信息（每50点输出一次）
+          if ((_player!.currentMana - oldMana) > 0 && (_player!.currentMana.toInt() % 50 == 0 || _player!.currentMana >= safeMaxMana)) {
+            debugPrint('💙 自动回复法力值: ${_player!.currentMana.toStringAsFixed(1)}/${safeMaxMana.toStringAsFixed(1)}');
           }
         }
         

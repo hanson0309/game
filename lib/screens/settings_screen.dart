@@ -4,7 +4,6 @@ import 'package:provider/provider.dart';
 import '../services/audio_service.dart';
 import '../providers/game_provider.dart';
 import '../services/socket_service.dart';
-import '../services/map_service.dart';
 import '../widgets/swipe_back_wrapper.dart';
 import '../widgets/floating_notification.dart';
 
@@ -338,11 +337,7 @@ class SettingsScreen extends StatelessWidget {
                 // 停止背景音乐
                 final audioService = Provider.of<AudioService>(context, listen: false);
                 await audioService.stopBackgroundMusic();
-                
-                // 停止地图服务的所有定时器
-                final mapService = Provider.of<MapService>(context, listen: false);
-                mapService.exitArea(); // 停止所有地图相关的定时器
-                
+
                 // 断开Socket连接
                 final socketService = Provider.of<SocketService>(context, listen: false);
                 socketService.disconnect();

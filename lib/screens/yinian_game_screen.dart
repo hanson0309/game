@@ -10,7 +10,6 @@ import '../screens/achievement_screen.dart';
 import 'shop_screen.dart';
 import 'settings_screen.dart';
 import 'character_info_screen.dart';
-import '../screens/map_screen.dart';
 import '../screens/guild_screen.dart';
 import 'boss_room_screen.dart';
 import '../services/audio_service.dart';
@@ -187,9 +186,8 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                         _buildMainGameArea(),         // 0 - 修炼（主页）
                         const CharacterInfoScreen(),  // 1 - 人物
                         const TechniqueScreen(),      // 2 - 功法
-                        const MapScreen(),            // 3 - 战斗
-                        const GuildScreen(),          // 4 - 工会
-                        const ShopScreen(),           // 5 - 商店
+                        const GuildScreen(),          // 3 - 工会
+                        const ShopScreen(),           // 4 - 商店
                       ],
                     ),
                   ),
@@ -670,9 +668,8 @@ class _YinianGameScreenState extends State<YinianGameScreen>
           _buildNavItem(Icons.self_improvement, '修炼', 0),
           _buildNavItem(Icons.person, '人物', 1),
           _buildNavItem(Icons.book, '功法', 2),
-          _buildNavItem(Icons.sports_martial_arts, '战斗', 3),
-          _buildNavItem(Icons.groups, '工会', 4),
-          _buildNavItem(Icons.store, '商店', 5),
+          _buildNavItem(Icons.groups, '工会', 3),
+          _buildNavItem(Icons.store, '商店', 4),
         ],
       ),
     );
