@@ -16,6 +16,7 @@ class LootDrop {
   final int? amount; // 灵石或经验丹数量
   final EquipmentItem? equipment; // 装备
   final DateTime createdAt;
+  bool isBeingCollected; // 是否正在被收集（播放飞向玩家动画）
 
   LootDrop({
     required this.id,
@@ -23,6 +24,7 @@ class LootDrop {
     required this.type,
     this.amount,
     this.equipment,
+    this.isBeingCollected = false,
   }) : createdAt = DateTime.now();
 }
 
@@ -132,8 +134,8 @@ class MapService extends ChangeNotifier {
   static const double enemyMinRangeSq = enemyMinRange * enemyMinRange; // 10000
   static const double enemyMaxRange = 140.0;
   static const double enemyMaxRangeSq = enemyMaxRange * enemyMaxRange; // 19600
-  static const double lootPickupRange = 100.0;
-  static const double lootPickupRangeSq = lootPickupRange * lootPickupRange; // 10000
+  static const double lootPickupRange = 200.0;
+  static const double lootPickupRangeSq = lootPickupRange * lootPickupRange; // 40000
 
   MapArea? _currentArea;
   Position _playerPosition = Position(x: 400, y: 300);
@@ -160,9 +162,7 @@ class MapService extends ChangeNotifier {
   bool _playerDead = false;
   int _respawnCountdown = 0;
   Timer? _respawnTimer;
-  double _screenWidth = 400.0;
-  double _screenHeight = 900.0;
-  bool _needsNotify = false; // 标记是否需要通知UI更新
+  bool _stateChanged = false; // 标记状态是否改变
 
   // 战利品拾取回调
   Function(String itemName, int amount)? onItemPickup;
@@ -182,11 +182,6 @@ class MapService extends ChangeNotifier {
   String? get inCombatWithEnemyId => _inCombatWithEnemyId;
   bool get playerDead => _playerDead;
   int get respawnCountdown => _respawnCountdown;
-
-  void setScreenSize(double width, double height) {
-    _screenWidth = width;
-    _screenHeight = height;
-  }
 
   void setPlayer(Player player) {
     _player = player;
@@ -261,12 +256,19 @@ class MapService extends ChangeNotifier {
       final now = DateTime.now();
       final dt = now.difference(_lastUpdate).inMilliseconds / 1000.0;
       _lastUpdate = now;
+
+      _stateChanged = false; // 重置状态标记
+
       _updateEnemies(dt);
       _updatePatrol();
       _updateCombat(dt);
       _updateEnemyAttacks(dt);
       _checkLootPickup();
-      notifyListeners();
+
+      // 只在状态真正改变时才通知UI
+      if (_stateChanged) {
+        notifyListeners();
+      }
     });
 
     _spawnTimer = Timer.periodic(
@@ -379,24 +381,29 @@ class MapService extends ChangeNotifier {
   void _updateEnemies(double dt) {
     if (_currentArea == null) return;
 
+    bool enemyMoved = false;
     for (final enemy in _enemies) {
       if (enemy.isDead) continue;
 
       final distanceToPlayer = enemy.position.distanceTo(_playerPosition);
-      const detectionRange = 40000.0; // 200 * 200
-      const attackRangeMin = 10000.0; // 100 * 100
-      const attackRangeMax = 19600.0; // 140 * 140
+      const detectionRange = detectionRangeSq;
 
       // 在检测范围内追击玩家
       if (distanceToPlayer < detectionRange) {
         final actualDistance = sqrt(distanceToPlayer);
-        // 只有在攻击范围外才移动
-        if (actualDistance < 100 || actualDistance > 140) {
+        // 只有在攻击范围外才移动（使用常量定义的范围）
+        if (actualDistance < enemyMinRange || actualDistance > enemyMaxRange) {
           _moveEnemyTowards(enemy, _playerPosition, dt);
+          enemyMoved = true;
         }
       } else {
         _patrolEnemy(enemy, dt);
+        enemyMoved = true;
       }
+    }
+
+    if (enemyMoved) {
+      _stateChanged = true;
     }
   }
 
@@ -535,6 +542,7 @@ class MapService extends ChangeNotifier {
       target: closest.position,
     );
     _attackEffects.add(effect);
+    _stateChanged = true; // 添加了攻击特效
 
     // 保存敌人引用
     final targetEnemy = closest;
@@ -554,11 +562,13 @@ class MapService extends ChangeNotifier {
       // 标记战斗中的敌人，用于震动效果
       _inCombatWithEnemyId = targetEnemy.id;
       _playerShaking = true;
+      _stateChanged = true;
       notifyListeners();
 
       // 延迟取消震动
       Future.delayed(const Duration(milliseconds: 200), () {
         _playerShaking = false;
+        _stateChanged = true;
         notifyListeners();
       });
 
@@ -579,10 +589,12 @@ class MapService extends ChangeNotifier {
         // 1.5秒后移除特效
         Future.delayed(const Duration(milliseconds: 1500), () {
           _deathEffects.removeWhere((e) => e.id == deathEffect.id);
+          _stateChanged = true;
           notifyListeners();
         });
 
         _enemies.remove(targetEnemy);
+        _stateChanged = true;
       }
 
       // 移除特效
@@ -949,6 +961,7 @@ class MapService extends ChangeNotifier {
       position: enemy.position,
       type: 'spirit_stone',
       amount: spiritStones,
+      isBeingCollected: true, // 立即开始收集动画
     ));
 
     // 50%几率掉经验丹
@@ -959,6 +972,7 @@ class MapService extends ChangeNotifier {
         position: Position(x: enemy.position.x + 30, y: enemy.position.y),
         type: 'exp_pill',
         amount: expPills,
+        isBeingCollected: true, // 立即开始收集动画
       ));
     }
 
@@ -970,6 +984,7 @@ class MapService extends ChangeNotifier {
         position: Position(x: enemy.position.x - 30, y: enemy.position.y),
         type: 'equipment',
         equipment: equipment,
+        isBeingCollected: true, // 立即开始收集动画
       ));
     }
 
@@ -1029,37 +1044,38 @@ class MapService extends ChangeNotifier {
     }
   }
 
-  // 检查并自动拾取战利品
+  // 检查并自动拾取战利品（已废弃，现在击杀后立即收集）
   void _checkLootPickup() {
-    if (_player == null) return;
+    // 不再需要检查距离，战利品在生成时就已经标记为isBeingCollected
+  }
 
-    final pickupRange = 10000.0; // 100 * 100
-    final lootsToRemove = <String>[];
+  // 完成战利品收集（动画结束后调用）
+  void completeLootCollection(String lootId) {
+    final lootIndex = _lootDrops.indexWhere((l) => l.id == lootId);
+    if (lootIndex == -1) return;
 
-    for (final loot in _lootDrops) {
-      final distance = loot.position.distanceTo(_playerPosition);
-      if (distance < pickupRange) {
-        switch (loot.type) {
-          case 'spirit_stone':
-            _player!.spiritStones += loot.amount!;
-            debugPrint('💰 拾取 ${loot.amount} 灵石');
-            break;
-          case 'exp_pill':
-            onItemPickup?.call('经验丹', loot.amount!);
-            debugPrint('💊 拾取 ${loot.amount} 个经验丹');
-            break;
-          case 'equipment':
-            onEquipmentPickup?.call(loot.equipment!);
-            debugPrint('⚔️ 拾取装备: ${loot.equipment!.name}');
-            break;
-        }
-        lootsToRemove.add(loot.id);
-      }
+    final loot = _lootDrops[lootIndex];
+
+    // 添加到玩家背包
+    switch (loot.type) {
+      case 'spirit_stone':
+        _player!.spiritStones += loot.amount!;
+        debugPrint('💰 拾取 ${loot.amount} 灵石');
+        break;
+      case 'exp_pill':
+        onItemPickup?.call('经验丹', loot.amount!);
+        debugPrint('💊 拾取 ${loot.amount} 个经验丹');
+        break;
+      case 'equipment':
+        onEquipmentPickup?.call(loot.equipment!);
+        debugPrint('⚔️ 拾取装备: ${loot.equipment!.name}');
+        break;
     }
 
-    if (lootsToRemove.isNotEmpty) {
-      _lootDrops.removeWhere((l) => lootsToRemove.contains(l.id));
-    }
+    // 移除战利品
+    _lootDrops.removeAt(lootIndex);
+    _stateChanged = true;
+    notifyListeners();
   }
 
   // 拾取战利品（供外部调用）

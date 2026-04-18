@@ -114,26 +114,6 @@ class GameProvider extends ChangeNotifier {
     _taskService?.addTaskProgress('battle_count', 1);
   }
 
-  // 从掉落物品名称创建装备
-  EquipmentItem? _createEquipmentFromDrop(String itemName) {
-    // 根据物品名称创建对应的装备
-    switch (itemName) {
-      case '铁剑':
-        return EquipmentItem('铁剑', '攻击力 +15', Icons.flash_on, Colors.grey, 1, attackBonus: 15);
-      case '钢剑':
-        return EquipmentItem('钢剑', '攻击力 +25', Icons.flash_on, Colors.blue, 2, attackBonus: 25);
-      case '皮甲':
-        return EquipmentItem('皮甲', '防御力 +12', Icons.shield, Colors.brown, 2, defenseBonus: 12);
-      case '铁甲':
-        return EquipmentItem('铁甲', '防御力 +20', Icons.shield, Colors.grey, 3, defenseBonus: 20);
-      case '法师袍':
-        return EquipmentItem('法师袍', '法力值 +30', Icons.auto_awesome, Colors.purple, 3, manaBonus: 30);
-      default:
-        // 默认创建一个通用装备
-        return EquipmentItem(itemName, '神秘装备', Icons.help, Colors.orange, 1, attackBonus: 5);
-    }
-  }
-
   // 学习功法
   bool learnTechnique(String techniqueId, {bool skipCostCheck = false}) {
     if (_player == null) return false;

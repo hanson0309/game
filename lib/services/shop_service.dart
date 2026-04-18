@@ -729,34 +729,6 @@ class ShopService extends ChangeNotifier {
     }
   }
 
-  // 给予物品给玩家
-  Map<String, dynamic> _giveItemToPlayer(ShopItem item, Player player, int quantity) {
-    final itemData = item.itemData ?? {};
-    
-    switch (item.type) {
-      case ShopItemType.equipment:
-        // TODO: 实现装备给予逻辑
-        return {'type': 'equipment', 'data': itemData, 'quantity': quantity};
-        
-      case ShopItemType.technique:
-        // TODO: 实现功法给予逻辑
-        return {'type': 'technique', 'data': itemData, 'quantity': quantity};
-        
-      case ShopItemType.consumable:
-        // 消耗品直接使用效果
-        _applyConsumableEffect(itemData, player, quantity);
-        return {'type': 'consumable', 'data': itemData, 'quantity': quantity};
-        
-      case ShopItemType.material:
-        // TODO: 实现材料给予逻辑
-        return {'type': 'material', 'data': itemData, 'quantity': quantity};
-        
-      case ShopItemType.special:
-        // TODO: 实现特殊物品给予逻辑
-        return {'type': 'special', 'data': itemData, 'quantity': quantity};
-    }
-  }
-
   // 应用消耗品效果
   void _applyConsumableEffect(Map<String, dynamic> itemData, Player player, int quantity) {
     if (itemData.containsKey('healAmount')) {

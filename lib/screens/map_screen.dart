@@ -8,6 +8,7 @@ import '../widgets/fireball_effect.dart';
 import '../widgets/dark_energy_effect.dart';
 import '../widgets/death_effect.dart';
 import '../widgets/skill_effects.dart';
+import '../widgets/loot_collection_effect.dart';
 import '../models/skill.dart';
 
 class MapScreen extends StatefulWidget {
@@ -85,9 +86,6 @@ class _MapScreenState extends State<MapScreen> {
   Widget _buildMapView(MapService mapService, GameProvider gameProvider) {
     final area = mapService.currentArea!;
     final screenSize = MediaQuery.of(context).size;
-
-    // 更新 MapService 的屏幕尺寸
-    mapService.setScreenSize(screenSize.width, screenSize.height);
 
     // 限制相机位置在地图范围内（不显示图片外的区域）
     final minCameraX = 0.0;
@@ -378,6 +376,20 @@ class _MapScreenState extends State<MapScreen> {
                           default:
                             icon = Icons.star;
                             color = Colors.white;
+                        }
+
+                        // 如果正在被收集，显示飞向玩家的动画
+                        if (loot.isBeingCollected) {
+                          return LootCollectionEffect(
+                            key: ValueKey(loot.id),
+                            startPosition: Offset(loot.position.x, loot.position.y),
+                            targetPosition: Offset(mapService.playerPosition.x, mapService.playerPosition.y),
+                            icon: icon,
+                            color: color,
+                            onComplete: () {
+                              mapService.completeLootCollection(loot.id);
+                            },
+                          );
                         }
 
                         // 计算战利品到玩家的距离
