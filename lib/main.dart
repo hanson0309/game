@@ -7,6 +7,8 @@ import 'services/task_service.dart';
 import 'services/shop_service.dart';
 import 'services/socket_service.dart';
 import 'services/boss_service.dart';
+import 'services/battle_service.dart';
+import 'services/map_service.dart';
 import 'screens/splash_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/yinian_game_screen.dart';
@@ -27,16 +29,15 @@ class XiuXianApp extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => TaskService()..initializeTasks()),
         ChangeNotifierProvider(create: (context) => ShopService()..initializeShops()),
         ChangeNotifierProvider(create: (context) => BossService()),
+        ChangeNotifierProvider(create: (context) => BattleService()),
         ChangeNotifierProvider(create: (context) {
-          // 初始化Socket.IO服务
           final socketService = SocketService();
-          // 在登录后连接，这里先创建实例
           return socketService;
         }),
+        ChangeNotifierProvider(create: (context) => MapService()),
         ChangeNotifierProxyProvider2<AchievementService, TaskService, GameProvider>(
           create: (context) {
             final gameProvider = GameProvider();
-            // 不要在这里初始化，让SplashScreen或注册页面来决定何时初始化
             return gameProvider;
           },
           update: (context, achievementService, taskService, gameProvider) {

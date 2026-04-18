@@ -12,6 +12,7 @@ import 'settings_screen.dart';
 import 'character_info_screen.dart';
 import '../screens/guild_screen.dart';
 import 'boss_room_screen.dart';
+import 'map_screen.dart';
 import '../services/audio_service.dart';
 import '../services/task_service.dart';
 import '../services/achievement_service.dart';
@@ -162,47 +163,54 @@ class _YinianGameScreenState extends State<YinianGameScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage(ImageAssets.cultivationChamber),
-            fit: BoxFit.cover,
-          ),
-        ),
-        child: SafeArea(
-          child: Stack(
-            children: [
-              // 主要内容区域
-              Column(
-                children: [
-                  // 顶部资源栏 - 只在修炼页面显示
-                  if (_currentPageIndex == 0) _buildTopBar(),
-                  
-                  // 主游戏区域 - 使用 IndexedStack 实现页面切换
-                  Expanded(
-                    child: IndexedStack(
-                      index: _currentPageIndex,
-                      children: [
-                        _buildMainGameArea(),         // 0 - 修炼（主页）
-                        const CharacterInfoScreen(),  // 1 - 人物
-                        const TechniqueScreen(),      // 2 - 功法
-                        const GuildScreen(),          // 3 - 工会
-                        const ShopScreen(),           // 4 - 商店
-                      ],
-                    ),
-                  ),
-                  
-                  // 底部导航栏
-                  _buildBottomNavigation(),
-                ],
+      body: Stack(
+        children: [
+          // 全屏背景图（不受SafeArea限制）
+          if (_currentPageIndex == 0)
+            Positioned.fill(
+              child: Image.asset(
+                ImageAssets.cultivationChamber,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) => const SizedBox.shrink(),
               ),
-              
-              // 展开的更多菜单（任务和成就）
-              if (_isMoreMenuExpanded)
-                _buildExpandedMoreMenu(),
-            ],
+            ),
+
+          // UI内容（受SafeArea保护）
+          SafeArea(
+            child: Stack(
+              children: [
+                Column(
+                  children: [
+                    // 顶部资源栏 - 只在修炼页面显示
+                    if (_currentPageIndex == 0) _buildTopBar(),
+
+                    // 主游戏区域 - 使用 IndexedStack 实现页面切换
+                    Expanded(
+                      child: IndexedStack(
+                        index: _currentPageIndex,
+                        children: [
+                          _buildMainGameArea(),              // 0 - 修炼（主页）
+                          const CharacterInfoScreen(),      // 1 - 人物
+                          const TechniqueScreen(),          // 2 - 功法
+                          const GuildScreen(),              // 3 - 工会
+                          const ShopScreen(),               // 4 - 商店
+                          const MapScreen(),                // 5 - 战斗
+                        ],
+                      ),
+                    ),
+
+                    // 底部导航栏
+                    _buildBottomNavigation(),
+                  ],
+                ),
+
+                // 展开的更多菜单（任务和成就）
+                if (_isMoreMenuExpanded)
+                  _buildExpandedMoreMenu(),
+              ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
@@ -670,6 +678,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
           _buildNavItem(Icons.book, '功法', 2),
           _buildNavItem(Icons.groups, '工会', 3),
           _buildNavItem(Icons.store, '商店', 4),
+          _buildNavItem(Icons.explore, '战斗', 5),
         ],
       ),
     );

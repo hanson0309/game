@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../providers/game_provider.dart';
 import '../services/api_service.dart';
 import '../services/socket_service.dart';
@@ -20,6 +21,28 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _isLoading = false;
   String? _errorMessage;
   bool _obscurePassword = true;
+  bool _autoLoginAttempted = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadSavedCredentials();
+  }
+
+  Future<void> _loadSavedCredentials() async {
+    final prefs = await SharedPreferences.getInstance();
+    final savedUsername = prefs.getString('saved_username');
+    final savedPassword = prefs.getString('saved_password');
+    if (savedUsername != null && savedPassword != null) {
+      _usernameController.text = savedUsername;
+      _passwordController.text = savedPassword;
+      // 自动登录
+      if (!_autoLoginAttempted && mounted) {
+        _autoLoginAttempted = true;
+        _login();
+      }
+    }
+  }
 
   @override
   void dispose() {
@@ -51,6 +74,10 @@ class _LoginScreenState extends State<LoginScreen> {
       final result = await _apiService.login(username, password);
       
       if (result != null && mounted) {
+        // 保存账号密码以便下次自动登录
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setString('saved_username', username);
+        await prefs.setString('saved_password', password);
         print('✅ 登录成功');
         // 登录成功，加载玩家数据
         final gameProvider = Provider.of<GameProvider>(context, listen: false);
@@ -356,6 +383,22 @@ class _LoginScreenState extends State<LoginScreen> {
                                 ),
                         ),
                         const SizedBox(height: 16),
+                        
+                        // 快捷登录按钮
+                        TextButton.icon(
+                          onPressed: _isLoading ? null : () {
+                            _usernameController.text = 'hs1234';
+                            _passwordController.text = '111111';
+                            setState(() {});
+                          },
+                          icon: const Icon(Icons.flash_on, color: Colors.amber, size: 20),
+                          label: const Text(
+                            '快捷登录',
+                            style: TextStyle(color: Colors.amber, fontSize: 16),
+                          ),
+                        ),
+                        
+                        const SizedBox(height: 8),
                         
                         // 注册按钮
                         OutlinedButton(

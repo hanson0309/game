@@ -34,6 +34,9 @@ class Player {
   
   // 功法系统
   List<LearnedTechnique> learnedTechniques;
+
+  // 已学习的技能ID列表
+  List<String> learnedSkills;
   
   // 成就统计数据
   int totalLayersBroken;      // 累计突破的层数
@@ -61,6 +64,7 @@ class Player {
     this.spiritStones = 1000,
     this.cultivationPoints = 0,
     List<LearnedTechnique>? learnedTechniques,
+    List<String>? learnedSkills,
     this.totalLayersBroken = 0,
     this.shopPurchaseCount = 0,
     this.itemUseCount = 0,
@@ -68,7 +72,8 @@ class Player {
     this.cultivationCount = 0,
   }) : currentHealth = currentHealth ?? baseHealth * CultivationRealm.getRealmByLevel(level).attributeMultipliers['health']!,
        currentMana = currentMana ?? baseMana * CultivationRealm.getRealmByLevel(level).attributeMultipliers['mana']!,
-       learnedTechniques = learnedTechniques ?? [];
+       learnedTechniques = learnedTechniques ?? [],
+       learnedSkills = learnedSkills ?? [];
 
   factory Player.fromJson(Map<String, dynamic> json) => _$PlayerFromJson(json);
   Map<String, dynamic> toJson() => _$PlayerToJson(this);
@@ -352,18 +357,55 @@ class Player {
   bool learnTechnique(String techniqueId, {bool skipCostCheck = false}) {
     // 检查是否已经学会
     if (hasLearnedTechnique(techniqueId)) return false;
-    
+
     final technique = Technique.getTechniqueById(techniqueId);
     if (technique == null) return false;
-    
+
     // 如果不跳过费用检查，则检查是否有足够的修炼点
     if (!skipCostCheck) {
       if (cultivationPoints < technique.baseCost) return false;
       cultivationPoints -= technique.baseCost;
     }
-    
+
     learnedTechniques.add(LearnedTechnique(techniqueId: techniqueId));
+
+    // 映射功法ID到技能ID（所有类型的功法都可能对应战斗技能）
+    _addSkillFromTechnique(techniqueId);
+
     return true;
+  }
+
+  // 从功法ID添加对应的战斗技能
+  void _addSkillFromTechnique(String techniqueId) {
+    String? skillId;
+    switch (techniqueId) {
+      case 'qi_gathering':
+        skillId = 'thunder_breath'; // 聚气诀 -> 聚气诀战斗技能
+        break;
+      case 'spirit_strike':
+        skillId = 'spirit_strike'; // 灵力冲击
+        break;
+      case 'flame_burst':
+        skillId = 'flame_burst'; // 烈焰爆发
+        break;
+      case 'meditation':
+        skillId = 'meditation'; // 冥想术
+        break;
+      case 'iron_body':
+        skillId = 'iron_body'; // 金刚不坏身
+        break;
+    }
+
+    if (skillId != null && !learnedSkills.contains(skillId)) {
+      learnedSkills.add(skillId);
+    }
+  }
+
+  // 同步已学习的功法到技能列表（用于修复旧数据）
+  void syncLearnedSkills() {
+    for (final learnedTech in learnedTechniques) {
+      _addSkillFromTechnique(learnedTech.techniqueId);
+    }
   }
   
   // 检查是否已学会功法

@@ -8,7 +8,19 @@
       "Bash(flutter devices *)",
       "Bash(nc localhost *)",
       "Bash(git add *)",
-      "Bash(grep -E \"\\\\.\\(dart|g\\\\.dart\\)$\")"
+      "Bash(grep -E \"\\\\.\\(dart|g\\\\.dart\\)$\")",
+      "Bash(dart run *)",
+      "Bash(flutter build *)",
+      "Bash(pkill -f \"flutter run\")",
+      "Bash(flutter clean *)",
+      "Bash(killall dart *)",
+      "Bash(tee /tmp/flutter_debug.log)",
+      "Bash(xargs grep *)",
+      "Bash(dart analyze *)",
+      "Bash(flutter doctor *)",
+      "Bash(flutter config *)",
+      "Bash(set CMAKE_GENERATOR=\"Visual Studio 18 2026\")",
+      "Bash(where cmake *)"
     ]
   }
 }
