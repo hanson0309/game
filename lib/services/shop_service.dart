@@ -3,7 +3,8 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/shop.dart';
 import '../models/player.dart';
-import 'audio_service.dart';
+import '../services/audio_service.dart';
+import '../utils/game_icons.dart';
 
 class ShopService extends ChangeNotifier {
   List<Shop> _shops = [];
@@ -40,6 +41,7 @@ class ShopService extends ChangeNotifier {
         prices: [
           ItemPrice(currency: CurrencyType.spiritStones, amount: 100),
         ],
+        iconPath: GameIcons.getIconPath('木剑'),
         itemData: {
           'equipmentType': 'weapon',
           'attack': 10,
@@ -58,6 +60,7 @@ class ShopService extends ChangeNotifier {
         prices: [
           ItemPrice(currency: CurrencyType.spiritStones, amount: 500),
         ],
+        iconPath: GameIcons.getIconPath('铁剑'),
         itemData: {
           'equipmentType': 'weapon',
           'attack': 25,
@@ -69,6 +72,45 @@ class ShopService extends ChangeNotifier {
       ),
 
       ShopItem(
+        id: 'cloth_armor',
+        name: '布甲',
+        description: '简单的布制护甲，提供基础防护',
+        type: ShopItemType.equipment,
+        rarity: ItemRarity.common,
+        prices: [
+          ItemPrice(currency: CurrencyType.spiritStones, amount: 150),
+        ],
+        iconPath: GameIcons.getIconPath('布甲'),
+        itemData: {
+          'equipmentType': 'armor',
+          'defense': 8,
+          'durability': 150,
+        },
+        maxStock: 4,
+        refreshHours: 24,
+      ),
+
+      ShopItem(
+        id: 'leather_armor',
+        name: '皮甲',
+        description: '皮革护甲，轻便且坚韧',
+        type: ShopItemType.equipment,
+        rarity: ItemRarity.common,
+        prices: [
+          ItemPrice(currency: CurrencyType.spiritStones, amount: 400),
+        ],
+        iconPath: GameIcons.getIconPath('皮甲'),
+        itemData: {
+          'equipmentType': 'armor',
+          'defense': 15,
+          'durability': 250,
+        },
+        maxStock: 3,
+        refreshHours: 24,
+        playerLevelRequired: 1,
+      ),
+
+      ShopItem(
         id: 'steel_armor',
         name: '钢甲',
         description: '坚固的钢制护甲，提供良好的防护',
@@ -77,6 +119,7 @@ class ShopService extends ChangeNotifier {
         prices: [
           ItemPrice(currency: CurrencyType.spiritStones, amount: 800),
         ],
+        iconPath: GameIcons.getIconPath('钢甲'),
         itemData: {
           'equipmentType': 'armor',
           'defense': 20,
@@ -193,6 +236,7 @@ class ShopService extends ChangeNotifier {
         prices: [
           ItemPrice(currency: CurrencyType.spiritStones, amount: 50),
         ],
+        iconPath: GameIcons.getIconPath('疗伤丹'),
         itemData: {
           'healAmount': 100,
           'stackable': true,
@@ -210,6 +254,7 @@ class ShopService extends ChangeNotifier {
         prices: [
           ItemPrice(currency: CurrencyType.spiritStones, amount: 60),
         ],
+        iconPath: GameIcons.getIconPath('回灵丹'),
         itemData: {
           'manaAmount': 50,
           'stackable': true,
@@ -227,6 +272,7 @@ class ShopService extends ChangeNotifier {
         prices: [
           ItemPrice(currency: CurrencyType.spiritStones, amount: 300),
         ],
+        iconPath: GameIcons.getIconPath('经验丹'),
         itemData: {
           'expAmount': 500,
           'stackable': true,
@@ -246,6 +292,7 @@ class ShopService extends ChangeNotifier {
         prices: [
           ItemPrice(currency: CurrencyType.spiritStones, amount: 150),
         ],
+        iconPath: GameIcons.getIconPath('青铜戒指'),
         itemData: {
           'equipmentType': 'ring',
           'mana': 20,
@@ -263,6 +310,7 @@ class ShopService extends ChangeNotifier {
         prices: [
           ItemPrice(currency: CurrencyType.spiritStones, amount: 1200),
         ],
+        iconPath: GameIcons.getIconPath('灵力戒指'),
         itemData: {
           'equipmentType': 'ring',
           'mana': 60,
@@ -283,6 +331,7 @@ class ShopService extends ChangeNotifier {
         prices: [
           ItemPrice(currency: CurrencyType.spiritStones, amount: 400),
         ],
+        iconPath: GameIcons.getIconPath('玉石项链'),
         itemData: {
           'equipmentType': 'necklace',
           'defense': 15,
@@ -303,6 +352,7 @@ class ShopService extends ChangeNotifier {
         prices: [
           ItemPrice(currency: CurrencyType.spiritStones, amount: 120),
         ],
+        iconPath: GameIcons.getIconPath('布靴'),
         itemData: {
           'equipmentType': 'boots',
           'defense': 5,
@@ -320,6 +370,7 @@ class ShopService extends ChangeNotifier {
         prices: [
           ItemPrice(currency: CurrencyType.spiritStones, amount: 1000),
         ],
+        iconPath: GameIcons.getIconPath('疾风靴'),
         itemData: {
           'equipmentType': 'boots',
           'defense': 25,
@@ -340,6 +391,7 @@ class ShopService extends ChangeNotifier {
         prices: [
           ItemPrice(currency: CurrencyType.spiritStones, amount: 180),
         ],
+        iconPath: GameIcons.getIconPath('皮革腰带'),
         itemData: {
           'equipmentType': 'belt',
           'defense': 8,
@@ -359,6 +411,7 @@ class ShopService extends ChangeNotifier {
         prices: [
           ItemPrice(currency: CurrencyType.spiritStones, amount: 100),
         ],
+        iconPath: GameIcons.getIconPath('布手套'),
         itemData: {
           'equipmentType': 'gloves',
           'attack': 5,
@@ -377,6 +430,7 @@ class ShopService extends ChangeNotifier {
         prices: [
           ItemPrice(currency: CurrencyType.spiritStones, amount: 600),
         ],
+        iconPath: GameIcons.getIconPath('铁制护手'),
         itemData: {
           'equipmentType': 'gloves',
           'attack': 18,
@@ -397,6 +451,7 @@ class ShopService extends ChangeNotifier {
         prices: [
           ItemPrice(currency: CurrencyType.spiritStones, amount: 130),
         ],
+        iconPath: GameIcons.getIconPath('布帽'),
         itemData: {
           'equipmentType': 'helmet',
           'defense': 6,
@@ -415,6 +470,7 @@ class ShopService extends ChangeNotifier {
         prices: [
           ItemPrice(currency: CurrencyType.spiritStones, amount: 700),
         ],
+        iconPath: GameIcons.getIconPath('铁盔'),
         itemData: {
           'equipmentType': 'helmet',
           'defense': 22,
@@ -435,6 +491,7 @@ class ShopService extends ChangeNotifier {
         prices: [
           ItemPrice(currency: CurrencyType.spiritStones, amount: 1500),
         ],
+        iconPath: GameIcons.getIconPath('力量符文'),
         itemData: {
           'equipmentType': 'rune',
           'attack': 45,
@@ -455,6 +512,7 @@ class ShopService extends ChangeNotifier {
         prices: [
           ItemPrice(currency: CurrencyType.spiritStones, amount: 1300),
         ],
+        iconPath: GameIcons.getIconPath('红宝石'),
         itemData: {
           'equipmentType': 'gem',
           'attack': 35,
@@ -474,6 +532,7 @@ class ShopService extends ChangeNotifier {
         prices: [
           ItemPrice(currency: CurrencyType.spiritStones, amount: 1300),
         ],
+        iconPath: GameIcons.getIconPath('蓝宝石'),
         itemData: {
           'equipmentType': 'gem',
           'defense': 30,
@@ -513,6 +572,7 @@ class ShopService extends ChangeNotifier {
         type: ShopType.general,
         itemIds: [
           'wooden_sword',
+          'cloth_armor',
           'healing_pill',
           'spirit_pill',
           'basic_cultivation_manual',
@@ -533,6 +593,7 @@ class ShopService extends ChangeNotifier {
         itemIds: [
           'wooden_sword',
           'iron_sword',
+          'leather_armor',
           'steel_armor',
           'iron_gauntlets',
           'iron_helmet',

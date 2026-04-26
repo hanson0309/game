@@ -28,7 +28,8 @@
       "Bash(xargs wc *)",
       "Bash(identify assets/images/enemies/1.png)",
       "WebSearch",
-      "Bash(npx skills *)"
+      "Bash(npx skills *)",
+      "Bash(flutter test *)"
     ]
   }
 }

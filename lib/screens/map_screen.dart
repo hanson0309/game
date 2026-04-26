@@ -11,6 +11,7 @@ import '../widgets/map_enemy_sprite.dart';
 import '../widgets/stable_character_animator.dart';
 import '../models/skill.dart';
 import '../theme/app_theme.dart';
+import '../utils/game_icons.dart';
 
 class MapScreen extends StatefulWidget {
   const MapScreen({super.key});
@@ -311,18 +312,23 @@ class _MapScreenState extends State<MapScreen> {
                       (loot) {
                         IconData icon;
                         Color color;
+                        String? iconPath;
+
                         switch (loot.type) {
                           case 'spirit_stone':
                             icon = Icons.monetization_on;
                             color = Colors.amber;
+                            iconPath = GameIcons.getIconPath('灵石');
                             break;
                           case 'exp_pill':
                             icon = Icons.medication;
                             color = Colors.purple;
+                            iconPath = GameIcons.getIconPath('经验丹');
                             break;
                           case 'equipment':
-                            icon = loot.equipment!.icon;
+                            icon = loot.equipment!.icon ?? Icons.shield;
                             color = loot.equipment!.color;
+                            iconPath = loot.equipment!.iconPath;
                             break;
                           default:
                             icon = Icons.star;
@@ -337,6 +343,7 @@ class _MapScreenState extends State<MapScreen> {
                             targetPosition: Offset(mapService.playerPosition.x, mapService.playerPosition.y),
                             icon: icon,
                             color: color,
+                            iconPath: iconPath,
                             onComplete: () {
                               mapService.completeLootCollection(loot.id);
                             },
@@ -362,7 +369,7 @@ class _MapScreenState extends State<MapScreen> {
                                     width: 40,
                                     height: 40,
                                     decoration: BoxDecoration(
-                                      color: color.withOpacity(0.8),
+                                      color: iconPath != null ? Colors.transparent : color.withOpacity(0.8),
                                       shape: BoxShape.circle,
                                       border: Border.all(
                                         color: isNearby ? Colors.white : Colors.white.withOpacity(0.5),
@@ -376,7 +383,19 @@ class _MapScreenState extends State<MapScreen> {
                                         ),
                                       ],
                                     ),
-                                    child: Icon(icon, color: Colors.white, size: 24),
+                                    child: iconPath != null
+                                        ? ClipOval(
+                                            child: Image.asset(
+                                              iconPath,
+                                              width: 40,
+                                              height: 40,
+                                              fit: BoxFit.cover,
+                                              errorBuilder: (context, error, stackTrace) {
+                                                return Icon(icon, color: Colors.white, size: 24);
+                                              },
+                                            ),
+                                          )
+                                        : Icon(icon, color: Colors.white, size: 24),
                                   ),
                                 ),
                               );

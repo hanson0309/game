@@ -155,11 +155,28 @@ class EquipmentPanel extends StatelessWidget {
                   onTap: () => _handleSlotTap(context, slotIndex),
                   child: Center(
                     child: equippedItem != null
-                        ? Icon(
-                            equippedItem.icon,
-                            color: equippedItem.color,
-                            size: 24,
-                          )
+                        ? (equippedItem.iconPath != null
+                            ? ClipRRect(
+                                borderRadius: BorderRadius.circular(8),
+                                child: Image.asset(
+                                  equippedItem.iconPath!,
+                                  width: 40,
+                                  height: 40,
+                                  fit: BoxFit.contain,
+                                  errorBuilder: (context, error, stackTrace) {
+                                    return Icon(
+                                      equippedItem.icon ?? Icons.shield,
+                                      color: equippedItem.color,
+                                      size: 24,
+                                    );
+                                  },
+                                ),
+                              )
+                            : Icon(
+                                equippedItem.icon ?? Icons.shield,
+                                color: equippedItem.color,
+                                size: 24,
+                              ))
                         : Icon(
                             Icons.add,
                             color: Colors.white.withValues(alpha: 0.5),
@@ -208,11 +225,28 @@ class EquipmentPanel extends StatelessWidget {
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(
-                item.icon,
-                color: item.color,
-                size: 48,
-              ),
+              item.iconPath != null
+                  ? ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: Image.asset(
+                        item.iconPath!,
+                        width: 64,
+                        height: 64,
+                        fit: BoxFit.contain,
+                        errorBuilder: (context, error, stackTrace) {
+                          return Icon(
+                            item.icon ?? Icons.shield,
+                            color: item.color,
+                            size: 48,
+                          );
+                        },
+                      ),
+                    )
+                  : Icon(
+                      item.icon ?? Icons.shield,
+                      color: item.color,
+                      size: 48,
+                    ),
               const SizedBox(height: 16),
               Text(
                 item.description,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/player.dart';
 import '../providers/game_provider.dart';
 import '../theme/app_theme.dart';
+import '../utils/game_icons.dart';
 import 'common/stat_row.dart';
 import 'common/app_progress_bar.dart';
 
@@ -58,6 +59,7 @@ class CharacterStatsPanel extends StatelessWidget {
             gameProvider.equipmentAttackBonus.toDouble(),
             AppColors.flameRed,
             Icons.local_fire_department,
+            GameIcons.getAttributeIcon('attack'),
           ),
           _buildEnhancedAttributeRow(
             '防御力',
@@ -65,6 +67,7 @@ class CharacterStatsPanel extends StatelessWidget {
             gameProvider.equipmentDefenseBonus.toDouble(),
             AppColors.spiritBlue,
             Icons.shield,
+            GameIcons.getAttributeIcon('defense'),
           ),
           _buildEnhancedAttributeRow(
             '生命值',
@@ -72,6 +75,7 @@ class CharacterStatsPanel extends StatelessWidget {
             gameProvider.equipmentHealthBonus.toDouble(),
             AppColors.jadeGreen,
             Icons.favorite,
+            GameIcons.getAttributeIcon('health'),
           ),
           _buildEnhancedAttributeRow(
             '法力值',
@@ -79,6 +83,7 @@ class CharacterStatsPanel extends StatelessWidget {
             gameProvider.equipmentManaBonus.toDouble(),
             AppColors.spiritBlue,
             Icons.auto_awesome,
+            GameIcons.getAttributeIcon('mana'),
           ),
         ],
       ),
@@ -180,6 +185,7 @@ class CharacterStatsPanel extends StatelessWidget {
     double equipmentBonus,
     Color valueColor,
     IconData icon,
+    String? iconPath,
   ) {
     final totalValue = baseValue + equipmentBonus;
     final bonusText = equipmentBonus > 0 ? '+${equipmentBonus.toStringAsFixed(0)}' : null;
@@ -188,6 +194,7 @@ class CharacterStatsPanel extends StatelessWidget {
       label: label,
       value: totalValue.toStringAsFixed(0),
       icon: icon,
+      iconPath: iconPath,
       iconColor: valueColor,
       valueColor: valueColor,
       bonus: bonusText,

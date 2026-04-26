@@ -6,6 +6,7 @@ class LootCollectionEffect extends StatefulWidget {
   final Offset targetPosition;
   final IconData icon;
   final Color color;
+  final String? iconPath;
   final VoidCallback onComplete;
 
   const LootCollectionEffect({
@@ -14,6 +15,7 @@ class LootCollectionEffect extends StatefulWidget {
     required this.targetPosition,
     required this.icon,
     required this.color,
+    this.iconPath,
     required this.onComplete,
   });
 
@@ -92,7 +94,7 @@ class _LootCollectionEffectState extends State<LootCollectionEffect>
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: widget.color.withOpacity(0.9),
+                  color: widget.iconPath != null ? Colors.transparent : widget.color.withOpacity(0.9),
                   shape: BoxShape.circle,
                   border: Border.all(
                     color: Colors.white,
@@ -106,11 +108,27 @@ class _LootCollectionEffectState extends State<LootCollectionEffect>
                     ),
                   ],
                 ),
-                child: Icon(
-                  widget.icon,
-                  color: Colors.white,
-                  size: 24,
-                ),
+                child: widget.iconPath != null
+                    ? ClipOval(
+                        child: Image.asset(
+                          widget.iconPath!,
+                          width: 40,
+                          height: 40,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) {
+                            return Icon(
+                              widget.icon,
+                              color: Colors.white,
+                              size: 24,
+                            );
+                          },
+                        ),
+                      )
+                    : Icon(
+                        widget.icon,
+                        color: Colors.white,
+                        size: 24,
+                      ),
               ),
             ),
           ),

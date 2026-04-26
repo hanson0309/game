@@ -5,6 +5,7 @@ import '../providers/game_provider.dart';
 import '../widgets/floating_notification.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common/app_button.dart';
+import '../utils/game_icons.dart';
 
 class InventoryDialog extends StatelessWidget {
   const InventoryDialog({super.key});
@@ -204,11 +205,28 @@ class _GroupedEquipmentItem extends StatelessWidget {
                               width: 1,
                             ),
                           ),
-                          child: Icon(
-                            _getEquipmentIcon(item),
-                            color: _getEquipmentColor(item),
-                            size: 24,
-                          ),
+                          child: item.iconPath != null
+                              ? ClipRRect(
+                                  borderRadius: BorderRadius.circular(AppRadius.sm),
+                                  child: Image.asset(
+                                    item.iconPath!,
+                                    width: 50,
+                                    height: 50,
+                                    fit: BoxFit.contain,
+                                    errorBuilder: (context, error, stackTrace) {
+                                      return Icon(
+                                        _getEquipmentIcon(item),
+                                        color: _getEquipmentColor(item),
+                                        size: 24,
+                                      );
+                                    },
+                                  ),
+                                )
+                              : Icon(
+                                  _getEquipmentIcon(item),
+                                  color: _getEquipmentColor(item),
+                                  size: 24,
+                                ),
                         ),
                         if (count > 1)
                           Positioned(
@@ -488,6 +506,10 @@ class _InventoryItem extends StatelessWidget {
     String description;
     IconData icon;
     Color color;
+    String? iconPath;
+
+    // 尝试从 GameIcons 获取图片路径
+    iconPath = GameIcons.getIconPath(itemName);
 
     switch (itemName) {
       case '疗伤丹':
@@ -504,6 +526,11 @@ class _InventoryItem extends StatelessWidget {
         description = '获得50点经验';
         icon = Icons.star;
         color = AppColors.goldPrimary;
+        break;
+      case '造气丹':
+        description = '恢复灵力';
+        icon = Icons.auto_awesome;
+        color = AppColors.rarityEpic;
         break;
       case '灵石':
         description = '修炼货币';
@@ -574,7 +601,20 @@ class _InventoryItem extends StatelessWidget {
                     width: 2,
                   ),
                 ),
-                child: Icon(icon, color: color, size: 28),
+                child: iconPath != null
+                    ? ClipRRect(
+                        borderRadius: BorderRadius.circular(AppRadius.md),
+                        child: Image.asset(
+                          iconPath,
+                          width: 50,
+                          height: 50,
+                          fit: BoxFit.contain,
+                          errorBuilder: (context, error, stackTrace) {
+                            return Icon(icon, color: color, size: 28);
+                          },
+                        ),
+                      )
+                    : Icon(icon, color: color, size: 28),
               ),
               SizedBox(width: AppSpacing.md),
               Expanded(

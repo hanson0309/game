@@ -96,7 +96,6 @@ flutter:
     - assets/images/boss/
     - assets/images/
     - assets/images/characters/
-    - assets/images/characters/skin/
     - assets/images/characters/map_character/
     - assets/images/enemies/
     - assets/images/backgrounds/
@@ -104,6 +103,12 @@ flutter:
     - assets/audio/
     - assets/audio/sfx/
     - assets/audio/music/
+    - assets/equipment/weapons/
+    - assets/equipment/armor/
+    - assets/items/consumables/
+    - assets/items/materials/
+    - assets/attributes/
+    - assets/skills/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

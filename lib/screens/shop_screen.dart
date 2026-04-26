@@ -224,27 +224,62 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
               // 商品标题和图标
               Row(
                 children: [
-                  Container(
-                    width: 48,
-                    height: 48,
-                    decoration: BoxDecoration(
-                      gradient: RadialGradient(
-                        colors: [
-                          rarityColor.withValues(alpha: 0.6),
-                          rarityColor.withValues(alpha: 0.2),
-                        ],
-                      ),
-                      borderRadius: BorderRadius.circular(AppRadius.md),
-                      boxShadow: [
-                        BoxShadow(
-                          color: _getRarityColor(item.rarity).withValues(alpha: 0.3),
-                          blurRadius: 8,
-                          spreadRadius: 2,
+                  // 商品图标 - 如果有图片就直接显示，否则显示带背景的类型图标
+                  item.iconPath != null
+                      ? ClipRRect(
+                          borderRadius: BorderRadius.circular(AppRadius.md),
+                          child: Image.asset(
+                            item.iconPath!,
+                            width: 48,
+                            height: 48,
+                            fit: BoxFit.contain,
+                            errorBuilder: (context, error, stackTrace) {
+                              // 图片加载失败时显示带背景的类型图标
+                              return Container(
+                                width: 48,
+                                height: 48,
+                                decoration: BoxDecoration(
+                                  gradient: RadialGradient(
+                                    colors: [
+                                      rarityColor.withValues(alpha: 0.6),
+                                      rarityColor.withValues(alpha: 0.2),
+                                    ],
+                                  ),
+                                  borderRadius: BorderRadius.circular(AppRadius.md),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: _getRarityColor(item.rarity).withValues(alpha: 0.3),
+                                      blurRadius: 8,
+                                      spreadRadius: 2,
+                                    ),
+                                  ],
+                                ),
+                                child: _buildItemTypeIcon(item.type),
+                              );
+                            },
+                          ),
+                        )
+                      : Container(
+                          width: 48,
+                          height: 48,
+                          decoration: BoxDecoration(
+                            gradient: RadialGradient(
+                              colors: [
+                                rarityColor.withValues(alpha: 0.6),
+                                rarityColor.withValues(alpha: 0.2),
+                              ],
+                            ),
+                            borderRadius: BorderRadius.circular(AppRadius.md),
+                            boxShadow: [
+                              BoxShadow(
+                                color: _getRarityColor(item.rarity).withValues(alpha: 0.3),
+                                blurRadius: 8,
+                                spreadRadius: 2,
+                              ),
+                            ],
+                          ),
+                          child: _buildItemTypeIcon(item.type),
                         ),
-                      ],
-                    ),
-                    child: _buildItemTypeIcon(item.type),
-                  ),
                   AppSpacing.hGapSm,
                   Expanded(
                     child: Column(

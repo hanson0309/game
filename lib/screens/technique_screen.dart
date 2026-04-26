@@ -8,6 +8,7 @@ import '../widgets/floating_notification.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common/app_card.dart';
 import '../widgets/common/app_button.dart';
+import '../utils/game_icons.dart';
 
 class TechniqueScreen extends StatefulWidget {
   const TechniqueScreen({super.key});
@@ -132,24 +133,55 @@ class _TechniqueScreenState extends State<TechniqueScreen>
           children: [
             Row(
               children: [
-                Container(
-                  width: 48,
-                  height: 48,
-                  decoration: BoxDecoration(
-                    gradient: RadialGradient(
-                      colors: [
-                        rarityColor.withValues(alpha: 0.6),
-                        rarityColor.withValues(alpha: 0.2),
-                      ],
-                    ),
-                    borderRadius: AppRadius.radiusSm,
-                  ),
-                  child: Icon(
-                    _getTechniqueIcon(technique.type),
-                    color: rarityColor,
-                    size: 28,
-                  ),
-                ),
+                // 功法图标 - 如果有图片直接显示，否则显示带背景的图标
+                GameIcons.getIconPath(technique.name) != null
+                    ? ClipRRect(
+                        borderRadius: AppRadius.radiusSm,
+                        child: Image.asset(
+                          GameIcons.getIconPath(technique.name)!,
+                          width: 64,
+                          height: 64,
+                          fit: BoxFit.contain,
+                          errorBuilder: (context, error, stackTrace) {
+                            return Container(
+                              width: 64,
+                              height: 64,
+                              decoration: BoxDecoration(
+                                gradient: RadialGradient(
+                                  colors: [
+                                    rarityColor.withValues(alpha: 0.6),
+                                    rarityColor.withValues(alpha: 0.2),
+                                  ],
+                                ),
+                                borderRadius: AppRadius.radiusSm,
+                              ),
+                              child: Icon(
+                                _getTechniqueIcon(technique.type),
+                                color: rarityColor,
+                                size: 32,
+                              ),
+                            );
+                          },
+                        ),
+                      )
+                    : Container(
+                        width: 64,
+                        height: 64,
+                        decoration: BoxDecoration(
+                          gradient: RadialGradient(
+                            colors: [
+                              rarityColor.withValues(alpha: 0.6),
+                              rarityColor.withValues(alpha: 0.2),
+                            ],
+                          ),
+                          borderRadius: AppRadius.radiusSm,
+                        ),
+                        child: Icon(
+                          _getTechniqueIcon(technique.type),
+                          color: rarityColor,
+                          size: 32,
+                        ),
+                      ),
                 AppSpacing.hGapMd,
                 Expanded(
                   child: Column(
@@ -274,24 +306,55 @@ class _TechniqueScreenState extends State<TechniqueScreen>
           children: [
             Row(
               children: [
-                Container(
-                  width: 48,
-                  height: 48,
-                  decoration: BoxDecoration(
-                    gradient: RadialGradient(
-                      colors: [
-                        rarityColor.withValues(alpha: 0.6),
-                        rarityColor.withValues(alpha: 0.2),
-                      ],
-                    ),
-                    borderRadius: AppRadius.radiusSm,
-                  ),
-                  child: Icon(
-                    _getTechniqueIcon(technique.type),
-                    color: rarityColor,
-                    size: 28,
-                  ),
-                ),
+                // 功法图标 - 如果有图片直接显示，否则显示带背景的图标
+                GameIcons.getIconPath(technique.name) != null
+                    ? ClipRRect(
+                        borderRadius: AppRadius.radiusSm,
+                        child: Image.asset(
+                          GameIcons.getIconPath(technique.name)!,
+                          width: 64,
+                          height: 64,
+                          fit: BoxFit.contain,
+                          errorBuilder: (context, error, stackTrace) {
+                            return Container(
+                              width: 64,
+                              height: 64,
+                              decoration: BoxDecoration(
+                                gradient: RadialGradient(
+                                  colors: [
+                                    rarityColor.withValues(alpha: 0.6),
+                                    rarityColor.withValues(alpha: 0.2),
+                                  ],
+                                ),
+                                borderRadius: AppRadius.radiusSm,
+                              ),
+                              child: Icon(
+                                _getTechniqueIcon(technique.type),
+                                color: rarityColor,
+                                size: 32,
+                              ),
+                            );
+                          },
+                        ),
+                      )
+                    : Container(
+                        width: 64,
+                        height: 64,
+                        decoration: BoxDecoration(
+                          gradient: RadialGradient(
+                            colors: [
+                              rarityColor.withValues(alpha: 0.6),
+                              rarityColor.withValues(alpha: 0.2),
+                            ],
+                          ),
+                          borderRadius: AppRadius.radiusSm,
+                        ),
+                        child: Icon(
+                          _getTechniqueIcon(technique.type),
+                          color: rarityColor,
+                          size: 32,
+                        ),
+                      ),
                 AppSpacing.hGapMd,
                 Expanded(
                   child: Column(

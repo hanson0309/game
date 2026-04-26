@@ -7,6 +7,7 @@ class StatRow extends StatelessWidget {
   final String label;
   final String value;
   final IconData? icon;
+  final String? iconPath; // 新增：图片路径
   final Color? iconColor;
   final Color? valueColor;
   final String? bonus;
@@ -17,6 +18,7 @@ class StatRow extends StatelessWidget {
     required this.label,
     required this.value,
     this.icon,
+    this.iconPath,
     this.iconColor,
     this.valueColor,
     this.bonus,
@@ -31,7 +33,25 @@ class StatRow extends StatelessWidget {
           padding: AppSpacing.verticalSm,
           child: Row(
             children: [
-              if (icon != null) ...[
+              if (iconPath != null) ...[
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(4),
+                  child: Image.asset(
+                    iconPath!,
+                    width: 20,
+                    height: 20,
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) {
+                      return Icon(
+                        icon ?? Icons.star,
+                        color: iconColor ?? AppColors.goldPrimary,
+                        size: 20,
+                      );
+                    },
+                  ),
+                ),
+                AppSpacing.hGapSm,
+              ] else if (icon != null) ...[
                 Icon(
                   icon,
                   color: iconColor ?? AppColors.goldPrimary,
