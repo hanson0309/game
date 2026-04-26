@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../providers/game_provider.dart';
 import '../services/socket_service.dart';
 import '../services/api_service.dart';
+import '../theme/app_theme.dart';
 import 'login_screen.dart';
 import 'yinian_game_screen.dart';
 
@@ -67,9 +68,9 @@ class _SplashScreenState extends State<SplashScreen> {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Colors.purple.shade900,
-              Colors.blue.shade900,
-              Colors.black,
+              AppColors.primaryMid.withValues(alpha: 0.8),
+              AppColors.primaryDark.withValues(alpha: 0.9),
+              AppColors.primaryDark,
             ],
           ),
         ),
@@ -79,51 +80,55 @@ class _SplashScreenState extends State<SplashScreen> {
             children: [
               // 游戏图标
               Container(
-                padding: const EdgeInsets.all(20),
+                padding: EdgeInsets.all(AppSpacing.lg),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
                     colors: [
-                      Colors.amber.withOpacity(0.3),
+                      AppColors.goldPrimary.withValues(alpha: 0.3),
                       Colors.transparent,
                     ],
                   ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.goldPrimary.withValues(alpha: 0.5),
+                      blurRadius: 40,
+                      spreadRadius: 10,
+                    ),
+                  ],
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.auto_awesome,
                   size: 100,
-                  color: Colors.amber,
+                  color: AppColors.goldPrimary,
                 ),
               ),
-              const SizedBox(height: 30),
-              
+              SizedBox(height: AppSpacing.xl),
+
               // 游戏标题
-              const Text(
+              Text(
                 '修仙之路',
-                style: TextStyle(
+                style: AppTextStyles.h1.copyWith(
                   fontSize: 48,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
                   shadows: [
                     Shadow(
-                      color: Colors.amber,
+                      color: AppColors.goldPrimary,
                       blurRadius: 20,
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 60),
-              
+              SizedBox(height: AppSpacing.xxl),
+
               // 加载指示器
-              const CircularProgressIndicator(
-                valueColor: AlwaysStoppedAnimation<Color>(Colors.amber),
+              CircularProgressIndicator(
+                valueColor: AlwaysStoppedAnimation<Color>(AppColors.goldPrimary),
               ),
-              const SizedBox(height: 20),
+              SizedBox(height: AppSpacing.lg),
               Text(
                 '正在启动...',
-                style: TextStyle(
-                  color: Colors.white.withOpacity(0.7),
-                  fontSize: 16,
+                style: AppTextStyles.body.copyWith(
+                  color: AppColors.textSecondary,
                 ),
               ),
             ],

@@ -8,6 +8,11 @@ import '../services/audio_service.dart';
 import '../providers/game_provider.dart';
 import '../widgets/swipe_back_wrapper.dart';
 import '../widgets/floating_notification.dart';
+import '../theme/app_theme.dart';
+import '../widgets/common/app_card.dart';
+import '../widgets/common/app_button.dart';
+import '../widgets/common/rarity_badge.dart';
+import '../widgets/common/stat_row.dart';
 
 class ShopScreen extends StatefulWidget {
   const ShopScreen({super.key});
@@ -34,25 +39,22 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return SwipeBackScaffold(
-      backgroundColor: const Color(0xFF0a0a0a),
+      backgroundColor: AppColors.primaryDark,
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        title: const Text(
+        title: Text(
           '修仙商店',
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-          ),
+          style: AppTextStyles.h2,
         ),
-        backgroundColor: const Color(0xFF1a1a1a),
+        backgroundColor: AppColors.primaryMid,
         elevation: 0,
         iconTheme: const IconThemeData(color: Colors.white),
         bottom: TabBar(
           controller: _tabController,
-          indicatorColor: const Color(0xFFe94560),
-          labelColor: Colors.white,
-          unselectedLabelColor: Colors.grey,
+          indicatorColor: AppColors.goldPrimary,
+          labelColor: AppColors.goldPrimary,
+          unselectedLabelColor: AppColors.textSecondary,
+          labelStyle: AppTextStyles.body.copyWith(fontWeight: FontWeight.bold),
           isScrollable: true,
           tabs: const [
             Tab(text: '杂货铺'),
@@ -122,43 +124,54 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
   Widget _buildShopHeader(Shop shop, Player player) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(16),
+      padding: AppSpacing.paddingMd,
       decoration: BoxDecoration(
-        color: const Color(0xFF1a1a1a),
-        border: Border(
-          bottom: BorderSide(color: Colors.grey.withOpacity(0.3)),
+        gradient: LinearGradient(
+          colors: [
+            AppColors.primaryMid.withValues(alpha: 0.8),
+            AppColors.primaryMid.withValues(alpha: 0.4),
+          ],
         ),
+        border: Border(
+          bottom: BorderSide(color: AppColors.border),
+        ),
+        boxShadow: AppShadows.small,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(
-                _getShopIcon(shop.type),
-                color: const Color(0xFFe94560),
-                size: 24,
+              Container(
+                padding: AppSpacing.paddingSm,
+                decoration: BoxDecoration(
+                  gradient: RadialGradient(
+                    colors: [
+                      AppColors.goldPrimary.withValues(alpha: 0.3),
+                      AppColors.goldPrimary.withValues(alpha: 0.1),
+                    ],
+                  ),
+                  borderRadius: BorderRadius.circular(AppRadius.full),
+                ),
+                child: Icon(
+                  _getShopIcon(shop.type),
+                  color: AppColors.goldPrimary,
+                  size: 24,
+                ),
               ),
-              const SizedBox(width: 8),
+              AppSpacing.hGapSm,
               Text(
                 shop.name,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: AppTextStyles.h3,
               ),
               const Spacer(),
               _buildCurrencyDisplay(player),
             ],
           ),
-          const SizedBox(height: 4),
+          AppSpacing.gapXs,
           Text(
             shop.description,
-            style: TextStyle(
-              color: Colors.grey[400],
-              fontSize: 14,
-            ),
+            style: AppTextStyles.caption,
           ),
         ],
       ),
@@ -166,15 +179,29 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
   }
 
   Widget _buildCurrencyDisplay(Player player) {
-    return Row(
-      children: [
-        const Icon(Icons.diamond, color: Colors.blue, size: 16),
-        const SizedBox(width: 4),
-        Text(
-          '${player.spiritStones}',
-          style: const TextStyle(color: Colors.white, fontSize: 14),
+    return Container(
+      padding: AppSpacing.paddingSm,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            AppColors.goldPrimary.withValues(alpha: 0.2),
+            AppColors.goldPrimary.withValues(alpha: 0.1),
+          ],
         ),
-      ],
+        borderRadius: BorderRadius.circular(AppRadius.md),
+        border: Border.all(color: AppColors.goldPrimary.withValues(alpha: 0.3)),
+        boxShadow: AppShadows.goldGlow,
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.diamond, color: AppColors.goldPrimary, size: 16),
+          AppSpacing.hGapXs,
+          Text(
+            '${player.spiritStones}',
+            style: AppTextStyles.numberMedium.copyWith(color: AppColors.goldPrimary),
+          ),
+        ],
+      ),
     );
   }
 
@@ -182,111 +209,125 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
     final player = gameProvider.player!;
     final price = item.cheapestPrice;
     final canAfford = price != null && _canPlayerAfford(player, price);
-    
+    final rarityColor = _getRarityColor(item.rarity);
+
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: const Color(0xFF1a1a1a),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: item.rarityColor.withOpacity(0.5),
-          width: 2,
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // 商品标题和稀有度
-          Row(
+      margin: EdgeInsets.only(bottom: AppSpacing.md),
+      child: RarityCard(
+        rarity: _getRarityText(item.rarity),
+        showGlow: true,
+        child: Padding(
+          padding: AppSpacing.paddingMd,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        _buildItemTypeIcon(item.type),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            item.name,
-                            style: TextStyle(
-                              color: item.rarityColor,
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
+              // 商品标题和图标
+              Row(
+                children: [
+                  Container(
+                    width: 48,
+                    height: 48,
+                    decoration: BoxDecoration(
+                      gradient: RadialGradient(
+                        colors: [
+                          rarityColor.withValues(alpha: 0.6),
+                          rarityColor.withValues(alpha: 0.2),
+                        ],
+                      ),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
+                      boxShadow: [
+                        BoxShadow(
+                          color: _getRarityColor(item.rarity).withValues(alpha: 0.3),
+                          blurRadius: 8,
+                          spreadRadius: 2,
                         ),
                       ],
                     ),
-                    const SizedBox(height: 4),
-                    Text(
-                      item.description,
-                      style: TextStyle(
-                        color: Colors.grey[400],
-                        fontSize: 14,
+                    child: _buildItemTypeIcon(item.type),
+                  ),
+                  AppSpacing.hGapSm,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          item.name,
+                          style: AppTextStyles.getRarityStyle(_getRarityText(item.rarity)),
+                        ),
+                        AppSpacing.gapXs,
+                        Text(
+                          item.description,
+                          style: AppTextStyles.caption,
+                        ),
+                      ],
+                    ),
+                  ),
+                  RarityBadge(
+                    rarity: _getRarityText(item.rarity),
+                    size: RarityBadgeSize.medium,
+                  ),
+                ],
+              ),
+
+              AppSpacing.gapMd,
+
+              // 商品属性
+              if (item.itemData != null)
+                _buildItemStats(item.itemData!),
+
+              AppSpacing.gapMd,
+
+              // 价格和购买按钮
+              Row(
+                children: [
+                    if (price != null) ...[
+                    Container(
+                      padding: AppSpacing.paddingSm,
+                      decoration: BoxDecoration(
+                        color: AppColors.primaryMid.withValues(alpha: 0.5),
+                        borderRadius: BorderRadius.circular(AppRadius.md),
+                        border: Border.all(
+                          color: _getCurrencyColor(price.currency).withValues(alpha: 0.3),
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            _getCurrencyIcon(price.currency),
+                            color: _getCurrencyColor(price.currency),
+                            size: 20,
+                          ),
+                          AppSpacing.hGapXs,
+                            Text(
+                              price.displayText,
+                              style: AppTextStyles.numberMedium.copyWith(
+                                color: canAfford ? AppColors.textPrimary : AppColors.danger,
+                              ),
+                            ),
+                        ],
                       ),
                     ),
                   ],
-                ),
-              ),
-              _buildRarityBadge(item.rarity),
-            ],
-          ),
-
-          const SizedBox(height: 12),
-
-          // 商品属性
-          if (item.itemData != null)
-            _buildItemStats(item.itemData!),
-
-          const SizedBox(height: 12),
-
-          // 价格和购买按钮
-          Row(
-            children: [
-              if (price != null) ...[
-                Icon(
-                  _getCurrencyIcon(price.currency),
-                  color: _getCurrencyColor(price.currency),
-                  size: 20,
-                ),
-                const SizedBox(width: 4),
-                Text(
-                  price.displayText,
-                  style: TextStyle(
-                    color: canAfford ? Colors.white : Colors.red,
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
+                  const Spacer(),
+                  AppButton(
+                    text: canAfford ? '购买' : '买不起',
+                    type: canAfford ? AppButtonType.primary : AppButtonType.secondary,
+                    size: AppButtonSize.small,
+                    onPressed: canAfford
+                        ? () {
+                            if (item.type == ShopItemType.consumable) {
+                              _showBatchPurchaseDialog(item, shopService, gameProvider);
+                            } else {
+                              _purchaseItem(item, shopService, gameProvider);
+                            }
+                          }
+                        : null,
                   ),
-                ),
-              ],
-              const Spacer(),
-              ElevatedButton(
-                onPressed: canAfford 
-                    ? () {
-                        if (item.type == ShopItemType.consumable) {
-                          // 道具类型显示批量购买对话框
-                          _showBatchPurchaseDialog(item, shopService, gameProvider);
-                        } else {
-                          // 装备类型直接购买
-                          _purchaseItem(item, shopService, gameProvider);
-                        }
-                      }
-                    : null,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: canAfford 
-                      ? const Color(0xFFe94560) 
-                      : Colors.grey,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                ),
-                child: Text(canAfford ? '购买' : '买不起'),
+                ],
               ),
             ],
           ),
-        ],
+        ),
       ),
     );
   }
@@ -294,109 +335,100 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
   Widget _buildItemTypeIcon(ShopItemType type) {
     IconData icon;
     Color color;
-    
+
     switch (type) {
       case ShopItemType.equipment:
         icon = Icons.shield;
-        color = Colors.orange;
+        color = AppColors.rarityEpic;
         break;
       case ShopItemType.technique:
         icon = Icons.book;
-        color = Colors.purple;
+        color = AppColors.rarityLegendary;
         break;
       case ShopItemType.consumable:
         icon = Icons.local_pharmacy;
-        color = Colors.green;
+        color = AppColors.jadeGreen;
         break;
       case ShopItemType.material:
         icon = Icons.build;
-        color = Colors.brown;
+        color = AppColors.textSecondary;
         break;
       case ShopItemType.special:
         icon = Icons.star;
-        color = Colors.yellow;
+        color = AppColors.goldPrimary;
         break;
     }
 
-    return Icon(icon, color: color, size: 20);
+    return Icon(icon, color: color, size: 24);
   }
 
-  Widget _buildRarityBadge(ItemRarity rarity) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(
-        color: _getRarityColor(rarity).withOpacity(0.2),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: _getRarityColor(rarity)),
-      ),
-      child: Text(
-        _getRarityText(rarity),
-        style: TextStyle(
-          color: _getRarityColor(rarity),
-          fontSize: 12,
-          fontWeight: FontWeight.bold,
-        ),
-      ),
-    );
-  }
 
   Widget _buildItemStats(Map<String, dynamic> itemData) {
     final stats = <Widget>[];
-    
+
     itemData.forEach((key, value) {
       String displayKey = key;
       String displayValue = value.toString();
-      
+      IconData? icon;
+      Color? iconColor;
+
       switch (key) {
         case 'attack':
           displayKey = '攻击力';
+          icon = Icons.flash_on;
+          iconColor = AppColors.flameRed;
           break;
         case 'defense':
           displayKey = '防御力';
+          icon = Icons.shield;
+          iconColor = AppColors.spiritBlue;
           break;
         case 'durability':
           displayKey = '耐久度';
+          icon = Icons.favorite;
+          iconColor = AppColors.jadeGreen;
           break;
         case 'healAmount':
           displayKey = '恢复生命';
+          icon = Icons.healing;
+          iconColor = AppColors.jadeGreen;
           break;
         case 'manaAmount':
           displayKey = '恢复法力';
+          icon = Icons.water_drop;
+          iconColor = AppColors.spiritBlue;
           break;
         case 'expAmount':
           displayKey = '经验值';
+          icon = Icons.star;
+          iconColor = AppColors.goldPrimary;
           break;
         case 'expBonus':
           displayKey = '经验加成';
           displayValue = '${(double.parse(value.toString()) * 100).round()}%';
+          icon = Icons.trending_up;
+          iconColor = AppColors.goldPrimary;
           break;
         case 'attackBonus':
           displayKey = '攻击加成';
           displayValue = '${(double.parse(value.toString()) * 100).round()}%';
+          icon = Icons.add_circle;
+          iconColor = AppColors.flameRed;
           break;
       }
-      
-      if (displayKey != key) {
+
+      if (displayKey != key && icon != null) {
         stats.add(
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 2),
-            child: Row(
-              children: [
-                Text(
-                  '$displayKey: ',
-                  style: TextStyle(color: Colors.grey[400], fontSize: 12),
-                ),
-                Text(
-                  displayValue,
-                  style: const TextStyle(color: Colors.white, fontSize: 12),
-                ),
-              ],
-            ),
+          StatRow(
+            label: displayKey,
+            value: displayValue,
+            icon: icon,
+            iconColor: iconColor!,
           ),
         );
       }
     });
-    
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: stats,
@@ -404,30 +436,50 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
   }
 
   Widget _buildLockedShop(Shop shop) {
+    final realmColor = AppColors.getRealmColor(shop.playerLevelRequired);
+
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Icon(
-            Icons.lock,
-            size: 64,
-            color: Colors.grey,
-          ),
-          const SizedBox(height: 16),
-          Text(
-            '${shop.name}已锁定',
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
+          Container(
+            padding: AppSpacing.paddingXl,
+            decoration: const BoxDecoration(
+              gradient: RadialGradient(
+                colors: [
+                  Colors.transparent,
+                  Colors.transparent,
+                ],
+              ),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
+              Icons.lock,
+              size: 64,
+              color: AppColors.textSecondary,
             ),
           ),
-          const SizedBox(height: 8),
+          AppSpacing.gapMd,
           Text(
-            '需要达到${_getLevelName(shop.playerLevelRequired)}才能解锁',
-            style: TextStyle(
-              color: Colors.grey[400],
-              fontSize: 14,
+            '${shop.name}已锁定',
+            style: AppTextStyles.h3,
+          ),
+          AppSpacing.gapSm,
+          Container(
+            padding: AppSpacing.paddingSm,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  realmColor.withValues(alpha: 0.2),
+                  realmColor.withValues(alpha: 0.1),
+                ],
+              ),
+              borderRadius: BorderRadius.circular(AppRadius.md),
+              border: Border.all(color: realmColor.withValues(alpha: 0.3)),
+            ),
+            child: Text(
+              '需要达到${_getLevelName(shop.playerLevelRequired)}才能解锁',
+              style: AppTextStyles.body.copyWith(color: realmColor),
             ),
           ),
         ],
@@ -443,16 +495,13 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
           Icon(
             Icons.store,
             size: 64,
-            color: Colors.grey[600],
+            color: AppColors.textSecondary,
           ),
-          const SizedBox(height: 16),
+          AppSpacing.gapMd,
           Text(
             message,
             textAlign: TextAlign.center,
-            style: TextStyle(
-              color: Colors.grey[400],
-              fontSize: 16,
-            ),
+            style: AppTextStyles.body,
           ),
         ],
       ),
@@ -491,28 +540,28 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
   Color _getCurrencyColor(CurrencyType currency) {
     switch (currency) {
       case CurrencyType.spiritStones:
-        return Colors.blue;
+        return AppColors.goldPrimary;
       case CurrencyType.jadePearls:
-        return Colors.green;
+        return AppColors.jadeGreen;
       case CurrencyType.contribution:
-        return Colors.purple;
+        return AppColors.rarityEpic;
     }
   }
 
   Color _getRarityColor(ItemRarity rarity) {
     switch (rarity) {
       case ItemRarity.common:
-        return Colors.grey;
+        return AppColors.rarityCommon;
       case ItemRarity.uncommon:
-        return Colors.green;
+        return AppColors.rarityUncommon;
       case ItemRarity.rare:
-        return Colors.blue;
+        return AppColors.rarityRare;
       case ItemRarity.epic:
-        return Colors.purple;
+        return AppColors.rarityEpic;
       case ItemRarity.legendary:
-        return Colors.orange;
+        return AppColors.rarityLegendary;
       case ItemRarity.mythic:
-        return Colors.red;
+        return AppColors.rarityMythic;
     }
   }
 
@@ -658,115 +707,101 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
               child: Container(
                 width: 320,
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
+                  gradient: LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                     colors: [
-                      Color(0xFF2a2a3a),
-                      Color(0xFF1a1a2a),
+                      AppColors.primaryMid.withValues(alpha: 0.95),
+                      AppColors.primaryDark.withValues(alpha: 0.95),
                     ],
                   ),
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: AppRadius.dialog,
                   border: Border.all(
-                    color: const Color(0xFFe94560).withOpacity(0.3),
+                    color: AppColors.goldPrimary.withValues(alpha: 0.3),
                     width: 2,
                   ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: const Color(0xFFe94560).withOpacity(0.2),
-                      blurRadius: 20,
-                      spreadRadius: 2,
-                    ),
-                  ],
+                  boxShadow: AppShadows.goldGlow,
                 ),
                 child: Padding(
-                  padding: const EdgeInsets.all(24),
+                  padding: AppSpacing.paddingLg,
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       // 标题区域
                       Container(
-                        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 20),
+                        padding: AppSpacing.paddingMd,
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
-                            colors: [const Color(0xFFe94560).withOpacity(0.2), Colors.purple.withOpacity(0.2)],
+                            colors: [
+                              AppColors.goldPrimary.withValues(alpha: 0.2),
+                              AppColors.goldPrimary.withValues(alpha: 0.1),
+                            ],
                           ),
-                          borderRadius: BorderRadius.circular(15),
-                          border: Border.all(color: const Color(0xFFe94560).withOpacity(0.3)),
+                          borderRadius: AppRadius.card,
+                          border: Border.all(color: AppColors.goldPrimary.withValues(alpha: 0.3)),
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             _buildItemTypeIcon(item.type),
-                            const SizedBox(width: 8),
+                            AppSpacing.hGapSm,
                             Text(
                               '购买 ${item.name}',
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 18,
-                                fontWeight: FontWeight.bold,
-                              ),
+                              style: AppTextStyles.h3,
                             ),
                           ],
                         ),
                       ),
-                      const SizedBox(height: 20),
-                      
+                      AppSpacing.gapMd,
+
                       // 当前灵石显示
                       Container(
-                        padding: const EdgeInsets.all(12),
+                        padding: AppSpacing.paddingMd,
                         decoration: BoxDecoration(
-                          color: Colors.black.withOpacity(0.3),
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(color: Colors.white.withOpacity(0.1)),
+                          color: AppColors.primaryMid.withValues(alpha: 0.5),
+                          borderRadius: BorderRadius.circular(AppRadius.md),
+                          border: Border.all(color: AppColors.border),
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const Icon(Icons.diamond, color: Colors.amber, size: 20),
-                            const SizedBox(width: 8),
+                            Icon(Icons.diamond, color: AppColors.goldPrimary, size: 20),
+                            AppSpacing.hGapSm,
                             Text(
                               '当前灵石: ${gameProvider.player!.spiritStones}',
-                              style: const TextStyle(
-                                color: Colors.white70,
-                                fontSize: 16,
-                              ),
+                              style: AppTextStyles.body,
                             ),
                           ],
                         ),
                       ),
-                      const SizedBox(height: 20),
-                      
+                      AppSpacing.gapMd,
+
                       // 购买数量选择
                       Container(
-                        padding: const EdgeInsets.all(16),
+                        padding: AppSpacing.paddingMd,
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
                             colors: [
-                              const Color(0xFFe94560).withOpacity(0.1),
-                              Colors.purple.withOpacity(0.1),
+                              AppColors.goldPrimary.withValues(alpha: 0.1),
+                              AppColors.goldPrimary.withValues(alpha: 0.05),
                             ],
                           ),
-                          borderRadius: BorderRadius.circular(15),
-                          border: Border.all(color: const Color(0xFFe94560).withOpacity(0.2)),
+                          borderRadius: AppRadius.card,
+                          border: Border.all(color: AppColors.goldPrimary.withValues(alpha: 0.2)),
                         ),
                         child: Column(
                           children: [
                             Text(
                               '购买数量: $selectedCount',
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 18,
-                                fontWeight: FontWeight.bold,
-                              ),
+                              style: AppTextStyles.h3,
                             ),
-                            const SizedBox(height: 15),
+                            AppSpacing.gapSm,
                             SliderTheme(
                               data: SliderTheme.of(context).copyWith(
-                                activeTrackColor: const Color(0xFFe94560),
-                                inactiveTrackColor: Colors.grey.withOpacity(0.3),
-                                thumbColor: const Color(0xFFe94560),
-                                overlayColor: const Color(0xFFe94560).withOpacity(0.2),
+                                activeTrackColor: AppColors.goldPrimary,
+                                inactiveTrackColor: AppColors.textSecondary.withValues(alpha: 0.3),
+                                thumbColor: AppColors.goldPrimary,
+                                overlayColor: AppColors.goldPrimary.withValues(alpha: 0.2),
                                 thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 12),
                                 trackHeight: 6,
                               ),
@@ -785,114 +820,65 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
                           ],
                         ),
                       ),
-                      const SizedBox(height: 20),
-                      
+                      AppSpacing.gapMd,
+
                       // 费用预览
                       Container(
-                        padding: const EdgeInsets.all(16),
+                        padding: AppSpacing.paddingMd,
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
                             colors: [
-                              Colors.amber.withOpacity(0.1),
-                              Colors.orange.withOpacity(0.05),
+                              AppColors.goldPrimary.withValues(alpha: 0.2),
+                              AppColors.goldPrimary.withValues(alpha: 0.1),
                             ],
                           ),
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: Colors.amber.withOpacity(0.3)),
+                          borderRadius: BorderRadius.circular(AppRadius.md),
+                          border: Border.all(color: AppColors.goldPrimary.withValues(alpha: 0.3)),
+                          boxShadow: AppShadows.goldGlow,
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.diamond,
-                              color: Colors.amber,
+                              color: AppColors.goldPrimary,
                               size: 20,
                             ),
-                            const SizedBox(width: 8),
+                            AppSpacing.hGapSm,
                             Text(
                               '总费用: $totalCost 灵石',
-                              style: TextStyle(
-                                color: canAfford ? Colors.amber : Colors.red,
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
+                              style: AppTextStyles.numberMedium.copyWith(
+                                color: canAfford ? AppColors.goldPrimary : AppColors.danger,
                               ),
                             ),
                           ],
                         ),
                       ),
-                      const SizedBox(height: 24),
-                      
+                      AppSpacing.gapLg,
+
                       // 按钮区域
                       Row(
                         children: [
                           Expanded(
-                            child: Container(
-                              height: 50,
-                              decoration: BoxDecoration(
-                                gradient: LinearGradient(
-                                  colors: [Colors.grey.withOpacity(0.3), Colors.grey.withOpacity(0.1)],
-                                ),
-                                borderRadius: BorderRadius.circular(25),
-                                border: Border.all(color: Colors.grey.withOpacity(0.3)),
-                              ),
-                              child: TextButton(
-                                onPressed: () {
-                                  Navigator.of(context).pop();
-                                },
-                                style: TextButton.styleFrom(
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(25),
-                                  ),
-                                ),
-                                child: const Text(
-                                  '取消',
-                                  style: TextStyle(
-                                    color: Colors.white70,
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
+                            child: AppButton(
+                              text: '取消',
+                              type: AppButtonType.secondary,
+                              onPressed: () {
+                                Navigator.of(context).pop();
+                              },
                             ),
                           ),
-                          const SizedBox(width: 16),
+                          AppSpacing.hGapMd,
                           Expanded(
-                            child: Container(
-                              height: 50,
-                              decoration: BoxDecoration(
-                                gradient: canAfford 
-                                    ? const LinearGradient(colors: [Color(0xFFe94560), Colors.purple])
-                                    : LinearGradient(colors: [Colors.grey, Colors.grey.shade600]),
-                                borderRadius: BorderRadius.circular(25),
-                                boxShadow: canAfford ? [
-                                  BoxShadow(
-                                    color: const Color(0xFFe94560).withOpacity(0.3),
-                                    blurRadius: 10,
-                                    spreadRadius: 1,
-                                  ),
-                                ] : null,
-                              ),
-                              child: ElevatedButton(
-                                onPressed: canAfford ? () {
-                                  Navigator.of(context).pop();
-                                  _purchaseItemWithQuantity(item, shopService, gameProvider, selectedCount);
-                                } : null,
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: Colors.transparent,
-                                  shadowColor: Colors.transparent,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(25),
-                                  ),
-                                ),
-                                child: Text(
-                                  canAfford ? '确定购买' : '灵石不足',
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
+                            child: AppButton(
+                              text: canAfford ? '确定购买' : '灵石不足',
+                              type: AppButtonType.primary,
+                              onPressed: canAfford
+                                  ? () {
+                                      Navigator.of(context).pop();
+                                      _purchaseItemWithQuantity(item, shopService, gameProvider, selectedCount);
+                                    }
+                                  : null,
                             ),
                           ),
                         ],

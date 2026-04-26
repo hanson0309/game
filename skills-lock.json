@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "skills": {
+    "ai-image-generation": {
+      "source": "infsh-skills/skills",
+      "sourceType": "github",
+      "computedHash": "f8d877eea404c258a064c62667b9a56aa3d98ab7ac30114eed66837046745761"
+    }
+  }
+}

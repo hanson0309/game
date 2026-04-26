@@ -19,6 +19,7 @@ import '../services/achievement_service.dart';
 import '../models/equipment_item.dart';
 import '../test_cloud_sync.dart';
 import '../widgets/floating_notification.dart';
+import '../theme/app_theme.dart';
 
 class YinianGameScreen extends StatefulWidget {
   const YinianGameScreen({super.key});
@@ -665,10 +666,16 @@ class _YinianGameScreenState extends State<YinianGameScreen>
     return Container(
       height: 60,
       decoration: BoxDecoration(
-        color: Colors.black.withOpacity(0.9),
-        border: Border(
-          top: BorderSide(color: Colors.grey.withOpacity(0.5)),
+        gradient: LinearGradient(
+          colors: [
+            AppColors.primaryMid.withValues(alpha: 0.95),
+            AppColors.primaryDark.withValues(alpha: 0.95),
+          ],
         ),
+        border: Border(
+          top: BorderSide(color: AppColors.border),
+        ),
+        boxShadow: AppShadows.medium,
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -696,23 +703,22 @@ class _YinianGameScreenState extends State<YinianGameScreen>
             _isMoreMenuExpanded = false; // 切换页面时关闭下拉菜单
           });
         },
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: AppRadius.button,
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          padding: AppSpacing.paddingSm,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
                 icon,
-                color: isSelected ? const Color(0xFFe94560) : Colors.white,
+                color: isSelected ? AppColors.goldPrimary : AppColors.textPrimary,
                 size: 24,
               ),
-              const SizedBox(height: 2),
+              AppSpacing.gapXs,
               Text(
                 label,
-                style: TextStyle(
-                  color: isSelected ? const Color(0xFFe94560) : Colors.white,
-                  fontSize: 10,
+                style: AppTextStyles.small.copyWith(
+                  color: isSelected ? AppColors.goldPrimary : AppColors.textPrimary,
                   fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                 ),
               ),

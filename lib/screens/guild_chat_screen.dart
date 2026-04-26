@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../services/api_service.dart';
 import '../services/socket_service.dart';
 import '../models/guild.dart';
+import '../theme/app_theme.dart';
 
 /// 工会聊天界面
 class GuildChatScreen extends StatefulWidget {
@@ -80,7 +81,10 @@ class _GuildChatScreenState extends State<GuildChatScreen> {
     _socketService!.onError = (error) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(error)),
+          SnackBar(
+            content: Text(error, style: AppTextStyles.body),
+            backgroundColor: AppColors.flameRed,
+          ),
         );
       }
     };
@@ -170,7 +174,10 @@ class _GuildChatScreenState extends State<GuildChatScreen> {
       } else {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('发送失败，请重试')),
+            SnackBar(
+              content: Text('发送失败，请重试', style: AppTextStyles.body),
+              backgroundColor: AppColors.flameRed,
+            ),
           );
         }
       }
@@ -211,26 +218,32 @@ class _GuildChatScreenState extends State<GuildChatScreen> {
       appBar: AppBar(
         title: Row(
           children: [
-            Text('${widget.guild.name} - 聊天'),
-            const SizedBox(width: 8),
+            Text('${widget.guild.name} - 聊天', style: AppTextStyles.h3),
+            SizedBox(width: AppSpacing.xs),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+              padding: EdgeInsets.symmetric(
+                horizontal: AppSpacing.xs,
+                vertical: 2,
+              ),
               decoration: BoxDecoration(
                 color: _useRealtime && _socketService?.isConnected == true
-                    ? Colors.green
-                    : Colors.orange,
-                borderRadius: BorderRadius.circular(12),
+                    ? AppColors.jadeGreen
+                    : AppColors.goldPrimary,
+                borderRadius: AppRadius.label,
               ),
               child: Text(
                 _useRealtime && _socketService?.isConnected == true
                     ? '实时'
                     : '轮询',
-                style: const TextStyle(fontSize: 10),
+                style: AppTextStyles.small.copyWith(
+                  color: AppColors.textPrimary,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
           ],
         ),
-        backgroundColor: Colors.purple.shade900,
+        backgroundColor: AppColors.primaryMid,
       ),
       body: Container(
         decoration: BoxDecoration(
@@ -238,8 +251,8 @@ class _GuildChatScreenState extends State<GuildChatScreen> {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Colors.purple.shade900.withOpacity(0.3),
-              Colors.black,
+              AppColors.primaryMid.withValues(alpha: 0.3),
+              AppColors.primaryDark,
             ],
           ),
         ),
@@ -257,22 +270,20 @@ class _GuildChatScreenState extends State<GuildChatScreen> {
                               Icon(
                                 Icons.chat_bubble_outline,
                                 size: 64,
-                                color: Colors.white.withOpacity(0.3),
+                                color: AppColors.textSecondary.withValues(alpha: 0.5),
                               ),
-                              const SizedBox(height: 16),
+                              SizedBox(height: AppSpacing.md),
                               Text(
                                 '暂无聊天记录',
-                                style: TextStyle(
-                                  color: Colors.white.withOpacity(0.5),
-                                  fontSize: 16,
+                                style: AppTextStyles.body.copyWith(
+                                  color: AppColors.textSecondary,
                                 ),
                               ),
-                              const SizedBox(height: 8),
+                              SizedBox(height: AppSpacing.xs),
                               Text(
                                 '发送第一条消息吧！',
-                                style: TextStyle(
-                                  color: Colors.white.withOpacity(0.3),
-                                  fontSize: 14,
+                                style: AppTextStyles.caption.copyWith(
+                                  color: AppColors.textSecondary.withValues(alpha: 0.7),
                                 ),
                               ),
                             ],
@@ -282,7 +293,7 @@ class _GuildChatScreenState extends State<GuildChatScreen> {
                           onRefresh: () => _loadMessages(),
                           child: ListView.builder(
                             controller: _scrollController,
-                            padding: const EdgeInsets.all(16),
+                            padding: EdgeInsets.all(AppSpacing.md),
                             itemCount: _messages.length,
                             itemBuilder: (context, index) {
                               final message = _messages[index];
@@ -294,12 +305,12 @@ class _GuildChatScreenState extends State<GuildChatScreen> {
             
             // 输入区域
             Container(
-              padding: const EdgeInsets.all(16),
+              padding: EdgeInsets.all(AppSpacing.md),
               decoration: BoxDecoration(
-                color: Colors.black.withOpacity(0.5),
+                color: AppColors.primaryDark.withValues(alpha: 0.8),
                 border: Border(
                   top: BorderSide(
-                    color: Colors.purple.withOpacity(0.3),
+                    color: AppColors.goldPrimary.withValues(alpha: 0.3),
                     width: 1,
                   ),
                 ),
@@ -311,37 +322,40 @@ class _GuildChatScreenState extends State<GuildChatScreen> {
                       controller: _messageController,
                       enabled: !_isSending,
                       maxLength: 200,
-                      style: const TextStyle(color: Colors.white),
+                      style: AppTextStyles.body,
                       decoration: InputDecoration(
                         hintText: '输入消息...',
-                        hintStyle: TextStyle(
-                          color: Colors.white.withOpacity(0.3),
+                        hintStyle: AppTextStyles.body.copyWith(
+                          color: AppColors.textSecondary.withValues(alpha: 0.5),
                         ),
                         filled: true,
-                        fillColor: Colors.white.withOpacity(0.1),
+                        fillColor: AppColors.primaryMid.withValues(alpha: 0.5),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(24),
                           borderSide: BorderSide.none,
                         ),
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 20,
-                          vertical: 12,
+                        contentPadding: EdgeInsets.symmetric(
+                          horizontal: AppSpacing.lg,
+                          vertical: AppSpacing.sm,
                         ),
                         counterText: '',
                       ),
                       onSubmitted: (_) => _sendMessage(),
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  SizedBox(width: AppSpacing.sm),
                   Container(
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
-                        colors: [Colors.purple, Colors.blue],
+                        colors: [
+                          AppColors.goldPrimary,
+                          AppColors.goldLight,
+                        ],
                       ),
                       shape: BoxShape.circle,
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.purple.withOpacity(0.5),
+                          color: AppColors.goldPrimary.withValues(alpha: 0.5),
                           blurRadius: 8,
                           spreadRadius: 1,
                         ),
@@ -350,17 +364,17 @@ class _GuildChatScreenState extends State<GuildChatScreen> {
                     child: IconButton(
                       onPressed: _isSending ? null : _sendMessage,
                       icon: _isSending
-                          ? const SizedBox(
+                          ? SizedBox(
                               width: 20,
                               height: 20,
                               child: CircularProgressIndicator(
                                 strokeWidth: 2,
                                 valueColor: AlwaysStoppedAnimation<Color>(
-                                  Colors.white,
+                                  AppColors.primaryDark,
                                 ),
                               ),
                             )
-                          : const Icon(Icons.send, color: Colors.white),
+                          : Icon(Icons.send, color: AppColors.primaryDark),
                     ),
                   ),
                 ],
@@ -379,7 +393,7 @@ class _GuildChatScreenState extends State<GuildChatScreen> {
     final timeStr = _formatTime(timestamp);
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: 16),
+      padding: EdgeInsets.only(bottom: AppSpacing.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -387,57 +401,52 @@ class _GuildChatScreenState extends State<GuildChatScreen> {
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 4,
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppSpacing.sm,
+                  vertical: AppSpacing.xs,
                 ),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      Colors.purple.withOpacity(0.3),
-                      Colors.blue.withOpacity(0.3),
+                      AppColors.goldPrimary.withValues(alpha: 0.3),
+                      AppColors.goldLight.withValues(alpha: 0.3),
                     ],
                   ),
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: AppRadius.label,
                 ),
                 child: Text(
                   playerName,
-                  style: const TextStyle(
-                    color: Colors.white,
+                  style: AppTextStyles.body.copyWith(
+                    color: AppColors.goldPrimary,
                     fontWeight: FontWeight.bold,
-                    fontSize: 14,
                   ),
                 ),
               ),
-              const SizedBox(width: 8),
+              SizedBox(width: AppSpacing.xs),
               Text(
                 timeStr,
-                style: TextStyle(
-                  color: Colors.white.withOpacity(0.5),
-                  fontSize: 12,
+                style: AppTextStyles.caption.copyWith(
+                  color: AppColors.textSecondary,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 8),
-          
+          SizedBox(height: AppSpacing.xs),
+
           // 消息内容
           Container(
-            padding: const EdgeInsets.all(12),
+            padding: EdgeInsets.all(AppSpacing.sm),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(12),
+              color: AppColors.primaryMid.withValues(alpha: 0.5),
+              borderRadius: AppRadius.card,
               border: Border.all(
-                color: Colors.purple.withOpacity(0.2),
+                color: AppColors.goldPrimary.withValues(alpha: 0.2),
                 width: 1,
               ),
             ),
             child: Text(
               content,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 15,
-              ),
+              style: AppTextStyles.body,
             ),
           ),
         ],

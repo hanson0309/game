@@ -20,7 +20,15 @@
       "Bash(flutter doctor *)",
       "Bash(flutter config *)",
       "Bash(set CMAKE_GENERATOR=\"Visual Studio 18 2026\")",
-      "Bash(where cmake *)"
+      "Bash(where cmake *)",
+      "Bash(grep -E \"\\\\.md$|theme|DESIGN\")",
+      "Bash(grep -E \"pubspec|analysis|\\\\.md$|\\\\.yaml$|\\\\.json$\")",
+      "Bash(git restore *)",
+      "Bash(grep -E \"\\\\.dart$\")",
+      "Bash(xargs wc *)",
+      "Bash(identify assets/images/enemies/1.png)",
+      "WebSearch",
+      "Bash(npx skills *)"
     ]
   }
 }

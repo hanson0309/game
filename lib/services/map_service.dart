@@ -80,6 +80,9 @@ class MapEnemy {
   final double maxHealth;
   final double attack;
   final double defense;
+  bool isAttacking; // 是否正在攻击
+  bool isHurt; // 是否受伤
+  DateTime? lastAnimationChange; // 上次动画状态改变时间
 
   MapEnemy({
     required this.id,
@@ -92,6 +95,9 @@ class MapEnemy {
     double? maxHealth,
     double? attack,
     double? defense,
+    this.isAttacking = false,
+    this.isHurt = false,
+    this.lastAnimationChange,
   })  : maxHealth = maxHealth ?? template.baseHealth,
         attack = attack ?? template.baseAttack,
         defense = defense ?? template.baseDefense,
@@ -122,20 +128,38 @@ class ActiveBuff {
 }
 
 class MapService extends ChangeNotifier {
-  // 常量定义
-  static const double playerRadius = 50.0;
-  static const double enemyRadius = 45.0;
+  // 距离常量定义（像素单位）
+  static const double playerRadius = 35.0; // 玩家碰撞半径
+  static const double enemyRadius = 30.0; // 敌人碰撞半径
   static const double healthBarOffset = 63.0;
-  static const double attackRange = 160.0;
-  static const double attackRangeSq = attackRange * attackRange; // 25600
-  static const double detectionRange = 200.0;
-  static const double detectionRangeSq = detectionRange * detectionRange; // 40000
-  static const double enemyMinRange = 100.0;
-  static const double enemyMinRangeSq = enemyMinRange * enemyMinRange; // 10000
-  static const double enemyMaxRange = 140.0;
-  static const double enemyMaxRangeSq = enemyMaxRange * enemyMaxRange; // 19600
+
+  // 战斗距离设计
+  static const double playerAttackRange = 90.0; // 玩家攻击距离（更近）
+  static const double playerAttackRangeSq = playerAttackRange * playerAttackRange; // 8100
+
+  static const double enemyDetectionRange = 250.0; // 敌人发现玩家距离
+  static const double enemyDetectionRangeSq = enemyDetectionRange * enemyDetectionRange; // 62500
+
+  static const double enemyAttackRange = 90.0; // 敌人攻击距离（更近，与玩家相同）
+  static const double enemyAttackRangeSq = enemyAttackRange * enemyAttackRange; // 8100
+
+  static const double enemyIdealDistance = 80.0; // 敌人理想保持距离
+  static const double enemyIdealDistanceSq = enemyIdealDistance * enemyIdealDistance; // 6400
+
+  static const double enemyMinDistance = 60.0; // 敌人最小距离（太近会后退）
+  static const double enemyMinDistanceSq = enemyMinDistance * enemyMinDistance; // 10000
+
+  static const double enemyMaxDistance = 170.0; // 敌人最大距离（太远会靠近）
+  static const double enemyMaxDistanceSq = enemyMaxDistance * enemyMaxDistance; // 28900
+
   static const double lootPickupRange = 200.0;
   static const double lootPickupRangeSq = lootPickupRange * lootPickupRange; // 40000
+
+  // AI行为参数
+  static const double enemyMoveSpeed = 100.0; // 敌人移动速度（像素/秒）
+  static const double enemyPatrolSpeed = 60.0; // 敌人巡逻速度
+  static const double enemyChaseSpeed = 120.0; // 敌人追击速度
+  static const double enemyRetreatSpeed = 110.0; // 敌人后退速度
 
   MapArea? _currentArea;
   Position _playerPosition = Position(x: 400, y: 300);
@@ -164,6 +188,13 @@ class MapService extends ChangeNotifier {
   Timer? _respawnTimer;
   bool _stateChanged = false; // 标记状态是否改变
 
+  // 玩家动画状态
+  bool _isPlayerMoving = false;
+  bool _isPlayerAttacking = false;
+  DateTime? _playerAttackAnimStart;
+  bool _isPlayerHurt = false;
+  DateTime? _playerHurtAnimStart;
+
   // 战利品拾取回调
   Function(String itemName, int amount)? onItemPickup;
   Function(EquipmentItem equipment)? onEquipmentPickup;
@@ -182,6 +213,9 @@ class MapService extends ChangeNotifier {
   String? get inCombatWithEnemyId => _inCombatWithEnemyId;
   bool get playerDead => _playerDead;
   int get respawnCountdown => _respawnCountdown;
+  bool get isPlayerMoving => _isPlayerMoving;
+  bool get isPlayerAttacking => _isPlayerAttacking;
+  bool get isPlayerHurt => _isPlayerHurt;
 
   void setPlayer(Player player) {
     _player = player;
@@ -224,6 +258,14 @@ class MapService extends ChangeNotifier {
     _manualMove = manual;
     if (manual) {
       _lastManualMoveTime = DateTime.now();
+    }
+
+    // 检测是否在移动（但攻击或受伤时不算移动）
+    if (!_isPlayerAttacking && !_isPlayerHurt) {
+      _isPlayerMoving = (dx.abs() > 0.1 || dy.abs() > 0.1);
+    } else {
+      // 攻击或受伤时强制停止移动动画
+      _isPlayerMoving = false;
     }
 
     // 使用常量
@@ -361,9 +403,7 @@ class MapService extends ChangeNotifier {
       return Position(x: 400, y: 300);
     }
 
-    // 敌人圆圈半径为45，确保生成位置在地图内
-    const enemyRadius = 45.0;
-    final minDistance = 300.0;
+    final minDistance = 400.0; // 增加最小生成距离，避免刚进入就遇敌
     Position position;
     int attempts = 0;
 
@@ -385,18 +425,24 @@ class MapService extends ChangeNotifier {
     for (final enemy in _enemies) {
       if (enemy.isDead) continue;
 
-      final distanceToPlayer = enemy.position.distanceTo(_playerPosition);
-      const detectionRange = detectionRangeSq;
+      final distanceSqToPlayer = enemy.position.distanceTo(_playerPosition);
+      final actualDistance = sqrt(distanceSqToPlayer);
 
-      // 在检测范围内追击玩家
-      if (distanceToPlayer < detectionRange) {
-        final actualDistance = sqrt(distanceToPlayer);
-        // 只有在攻击范围外才移动（使用常量定义的范围）
-        if (actualDistance < enemyMinRange || actualDistance > enemyMaxRange) {
-          _moveEnemyTowards(enemy, _playerPosition, dt);
+      // 敌人AI状态机
+      if (actualDistance <= enemyDetectionRange) {
+        // 在检测范围内 - 战斗模式
+        if (actualDistance < enemyMinDistance) {
+          // 太近了，后退保持距离
+          _moveEnemyAway(enemy, _playerPosition, dt);
+          enemyMoved = true;
+        } else if (actualDistance > enemyMaxDistance) {
+          // 太远了，追击靠近
+          _moveEnemyTowards(enemy, _playerPosition, dt, enemyChaseSpeed);
           enemyMoved = true;
         }
+        // 在理想距离范围内（100-170），保持位置不动，准备攻击
       } else {
+        // 超出检测范围 - 巡逻模式
         _patrolEnemy(enemy, dt);
         enemyMoved = true;
       }
@@ -407,32 +453,38 @@ class MapService extends ChangeNotifier {
     }
   }
 
-  void _moveEnemyTowards(MapEnemy enemy, Position target, double dt) {
+  void _moveEnemyTowards(MapEnemy enemy, Position target, double dt, double speed) {
     final dx = target.x - enemy.position.x;
     final dy = target.y - enemy.position.y;
     final distance = sqrt(dx * dx + dy * dy);
 
-    const attackRange = 140.0; // 攻击距离（玩家外圈50 + 敌人外圈45 + 间隙45）
-    const minRange = 100.0; // 最小距离，太近会后退
-
-    if (distance < minRange) {
-      // 太近了，后退
-      const speed = 90.0;
-      final step = speed * dt;
-      enemy.position.x -= (dx / distance) * step;
-      enemy.position.y -= (dy / distance) * step;
-    } else if (distance > attackRange) {
-      // 太远了，靠近
-      const speed = 90.0;
-      final step = (speed * dt).clamp(0.0, distance - attackRange);
+    if (distance > 0) {
+      final step = (speed * dt).clamp(0.0, distance);
       enemy.position.x += (dx / distance) * step;
       enemy.position.y += (dy / distance) * step;
     }
-    // 在 minRange 和 attackRange 之间，保持不动
 
-    // 限制敌人在地图边界内（敌人圆圈半径45）
+    // 限制敌人在地图边界内
     if (_currentArea != null) {
-      const enemyRadius = 45.0;
+      enemy.position.x = enemy.position.x.clamp(enemyRadius, _currentArea!.width - enemyRadius);
+      enemy.position.y = enemy.position.y.clamp(enemyRadius, _currentArea!.height - enemyRadius);
+    }
+  }
+
+  void _moveEnemyAway(MapEnemy enemy, Position target, double dt) {
+    final dx = target.x - enemy.position.x;
+    final dy = target.y - enemy.position.y;
+    final distance = sqrt(dx * dx + dy * dy);
+
+    if (distance > 0) {
+      // 后退方向与目标相反
+      final step = enemyRetreatSpeed * dt;
+      enemy.position.x -= (dx / distance) * step;
+      enemy.position.y -= (dy / distance) * step;
+    }
+
+    // 限制敌人在地图边界内
+    if (_currentArea != null) {
       enemy.position.x = enemy.position.x.clamp(enemyRadius, _currentArea!.width - enemyRadius);
       enemy.position.y = enemy.position.y.clamp(enemyRadius, _currentArea!.height - enemyRadius);
     }
@@ -441,16 +493,17 @@ class MapService extends ChangeNotifier {
   void _patrolEnemy(MapEnemy enemy, double dt) {
     enemy.patrolTimer += dt;
 
+    // 每3-5秒随机选择新的巡逻点
     if (enemy.patrolTimer >= 3.0 || enemy.targetPosition == null) {
       enemy.targetPosition = Position(
-        x: enemy.position.x + (_random.nextDouble() - 0.5) * 100,
-        y: enemy.position.y + (_random.nextDouble() - 0.5) * 100,
+        x: enemy.position.x + (_random.nextDouble() - 0.5) * 150,
+        y: enemy.position.y + (_random.nextDouble() - 0.5) * 150,
       );
       enemy.patrolTimer = 0;
     }
 
     if (enemy.targetPosition != null) {
-      _moveEnemyTowards(enemy, enemy.targetPosition!, dt);
+      _moveEnemyTowards(enemy, enemy.targetPosition!, dt, enemyPatrolSpeed);
     }
   }
 
@@ -464,18 +517,42 @@ class MapService extends ChangeNotifier {
       return;
     }
 
-    // 自动巡逻：遇敌就停下，但继续战斗（不跑点）
-    const aggroRange = 140.0;
+    // 自动巡逻：检测范围内有敌人，移动到攻击范围
+    MapEnemy? nearestEnemy;
+    double nearestDistance = double.infinity;
+
     for (final enemy in _enemies) {
       if (enemy.isDead) continue;
-      final distance = sqrt(enemy.position.distanceTo(_playerPosition));
-      if (distance <= aggroRange) {
-        _patrolTarget = null;
-        // 遇敌后停止巡逻，让战斗系统接管
-        return;
+      final distanceSq = enemy.position.distanceTo(_playerPosition);
+      final distance = sqrt(distanceSq);
+
+      if (distance <= enemyDetectionRange && distance < nearestDistance) {
+        nearestEnemy = enemy;
+        nearestDistance = distance;
       }
     }
 
+    // 如果发现敌人，移动到攻击范围
+    if (nearestEnemy != null) {
+      // 如果已经在攻击范围内，停止移动
+      if (nearestDistance <= playerAttackRange) {
+        _patrolTarget = null;
+        return;
+      }
+
+      // 否则继续靠近敌人
+      final dx = nearestEnemy.position.x - _playerPosition.x;
+      final dy = nearestEnemy.position.y - _playerPosition.y;
+      final distance = sqrt(dx * dx + dy * dy);
+
+      if (distance > 0) {
+        final speed = 4.0;
+        movePlayer((dx / distance) * speed, (dy / distance) * speed);
+      }
+      return;
+    }
+
+    // 没有敌人，继续巡逻
     if (_patrolTarget == null || _playerPosition.distanceTo(_patrolTarget!) < 100) {
       _patrolTarget = Position(
         x: _random.nextDouble() * _currentArea!.width,
@@ -515,19 +592,44 @@ class MapService extends ChangeNotifier {
   void _updateCombat(double dt) {
     if (_currentArea == null || _player == null || _playerDead) return;
 
+    // 检查攻击动画是否结束（攻击动画持续1000ms）
+    if (_isPlayerAttacking && _playerAttackAnimStart != null) {
+      final animDuration = DateTime.now().difference(_playerAttackAnimStart!).inMilliseconds;
+      if (animDuration >= 1000) {
+        _isPlayerAttacking = false;
+        _playerAttackAnimStart = null;
+        _stateChanged = true;
+      }
+    }
+
+    // 检查受伤动画是否结束（受伤动画持续800ms）
+    if (_isPlayerHurt && _playerHurtAnimStart != null) {
+      final animDuration = DateTime.now().difference(_playerHurtAnimStart!).inMilliseconds;
+      if (animDuration >= 800) {
+        _isPlayerHurt = false;
+        _playerHurtAnimStart = null;
+        _stateChanged = true;
+      }
+    }
+
     // 使用带buff加成的攻击速度
     final attackInterval = (1.0 / _currentAttackSpeed.clamp(0.2, 10.0));
-    final canAttack = DateTime.now().difference(_lastPlayerAttack).inMilliseconds / 1000.0 >= attackInterval;
+
+    // 确保攻击间隔至少为1秒，让动画有时间播放完
+    final minAttackInterval = 1.0; // 1000ms，与动画时长一致
+    final effectiveAttackInterval = attackInterval < minAttackInterval ? minAttackInterval : attackInterval;
+
+    final canAttack = DateTime.now().difference(_lastPlayerAttack).inMilliseconds / 1000.0 >= effectiveAttackInterval;
     if (!canAttack) return;
 
-    // 攻击范围：覆盖敌人的保持距离范围
-    const attackRangeSq = 25600.0; // 160 * 160，大于敌人的最大保持距离140
+    // 玩家攻击范围
     MapEnemy? closest;
     double closestDist = double.infinity;
     for (final enemy in _enemies) {
       if (enemy.isDead) continue;
       final d = enemy.position.distanceTo(_playerPosition);
-      if (d <= attackRangeSq && d < closestDist) {
+
+      if (d <= playerAttackRangeSq && d < closestDist) {
         closest = enemy;
         closestDist = d;
       }
@@ -535,23 +637,18 @@ class MapService extends ChangeNotifier {
 
     if (closest == null) return;
 
-    // 创建火球特效
-    final effect = AttackEffect(
-      id: 'attack_${DateTime.now().millisecondsSinceEpoch}',
-      start: _playerPosition,
-      target: closest.position,
-    );
-    _attackEffects.add(effect);
-    _stateChanged = true; // 添加了攻击特效
+    // 触发攻击动画
+    _isPlayerAttacking = true;
+    _playerAttackAnimStart = DateTime.now();
+    _stateChanged = true;
 
-    // 保存敌人引用
     final targetEnemy = closest;
 
-    // 延迟伤害，等火球飞到目标
-    Future.delayed(const Duration(milliseconds: 300), () {
+    // 延迟伤害，等攻击动画播放到第二帧（500ms后，挥剑时）
+    Future.delayed(const Duration(milliseconds: 500), () {
       if (targetEnemy.isDead) return;
 
-      // 百分比伤害公式：根据攻防比决定每次扣血比例(5%-20%)，保证5-20回合（使用带buff加成的攻击力）
+      // 百分比伤害公式
       final atk = _currentAttack;
       final def = targetEnemy.defense;
       final atkDefRatio = atk / (atk + def);
@@ -559,13 +656,21 @@ class MapService extends ChangeNotifier {
       final dmg = targetEnemy.maxHealth * dmgPercent;
       targetEnemy.currentHealth = (targetEnemy.currentHealth - dmg).clamp(0.0, targetEnemy.maxHealth);
 
-      // 标记战斗中的敌人，用于震动效果
+      // 触发敌人受伤动画
+      targetEnemy.isHurt = true;
+      targetEnemy.lastAnimationChange = DateTime.now();
+
       _inCombatWithEnemyId = targetEnemy.id;
       _playerShaking = true;
       _stateChanged = true;
       notifyListeners();
 
-      // 延迟取消震动
+      Future.delayed(const Duration(milliseconds: 400), () {
+        targetEnemy.isHurt = false;
+        _stateChanged = true;
+        notifyListeners();
+      });
+
       Future.delayed(const Duration(milliseconds: 200), () {
         _playerShaking = false;
         _stateChanged = true;
@@ -576,17 +681,14 @@ class MapService extends ChangeNotifier {
         targetEnemy.isDead = true;
         _inCombatWithEnemyId = null;
 
-        // 创建击倒特效
         final deathEffect = DeathEffectData(
           id: 'death_${DateTime.now().millisecondsSinceEpoch}',
           position: targetEnemy.position,
         );
         _deathEffects.add(deathEffect);
 
-        // 生成战利品
         _generateLoot(targetEnemy);
 
-        // 1.5秒后移除特效
         Future.delayed(const Duration(milliseconds: 1500), () {
           _deathEffects.removeWhere((e) => e.id == deathEffect.id);
           _stateChanged = true;
@@ -597,8 +699,6 @@ class MapService extends ChangeNotifier {
         _stateChanged = true;
       }
 
-      // 移除特效
-      _attackEffects.removeWhere((e) => e.id == effect.id);
       notifyListeners();
     });
 
@@ -608,20 +708,23 @@ class MapService extends ChangeNotifier {
   void _updateEnemyAttacks(double dt) {
     if (_currentArea == null || _player == null || _playerDead) return;
 
-    const attackRangeSq = 25600.0; // 160 * 160
-    // 使用带buff加成的攻击速度
-    final playerAttackInterval = (1.0 / _currentAttackSpeed.clamp(0.2, 10.0));
+    // 敌人攻击间隔至少1.5秒，比玩家慢一些
+    const minEnemyAttackInterval = 1.5;
 
     for (final enemy in _enemies) {
       if (enemy.isDead) continue;
 
       final distance = enemy.position.distanceTo(_playerPosition);
-      if (distance > attackRangeSq) continue;
+      if (distance > enemyAttackRangeSq) continue;
 
-      // 检查是否可以攻击（使用和玩家相同的攻击间隔）
+      // 检查是否可以攻击
       final lastAttack = _lastEnemyAttack[enemy.id] ?? DateTime.fromMillisecondsSinceEpoch(0);
       final timeSinceLastAttack = DateTime.now().difference(lastAttack).inMilliseconds / 1000.0;
-      if (timeSinceLastAttack < playerAttackInterval) continue;
+      if (timeSinceLastAttack < minEnemyAttackInterval) continue;
+
+      // 触发敌人攻击动画
+      enemy.isAttacking = true;
+      enemy.lastAnimationChange = DateTime.now();
 
       // 创建敌人攻击特效
       final effect = AttackEffect(
@@ -632,12 +735,25 @@ class MapService extends ChangeNotifier {
       );
       _attackEffects.add(effect);
       _lastEnemyAttack[enemy.id] = DateTime.now();
+      _stateChanged = true;
+      notifyListeners();
+
+      // 300ms后取消攻击状态
+      Future.delayed(const Duration(milliseconds: 300), () {
+        enemy.isAttacking = false;
+        _stateChanged = true;
+        notifyListeners();
+      });
 
       // 延迟伤害
       Future.delayed(const Duration(milliseconds: 400), () {
         if (_player == null || _playerDead) return;
 
-        // 敌人伤害计算（使用带buff加成的防御力和最大生命值）
+        // 触发玩家受伤动画
+        _isPlayerHurt = true;
+        _playerHurtAnimStart = DateTime.now();
+
+        // 敌人伤害计算
         final enemyAtk = enemy.attack;
         final playerDef = _currentDefense;
         final atkDefRatio = enemyAtk / (enemyAtk + playerDef);
@@ -645,12 +761,10 @@ class MapService extends ChangeNotifier {
         final dmg = _currentMaxHealth * dmgPercent;
         _player!.currentHealth = (_player!.currentHealth - dmg).clamp(0.0, _currentMaxHealth);
 
-        // 检查玩家是否死亡
         if (_player!.currentHealth <= 0) {
           _handlePlayerDeath();
         }
 
-        // 移除特效
         _attackEffects.removeWhere((e) => e.id == effect.id);
         notifyListeners();
       });
@@ -755,12 +869,11 @@ class MapService extends ChangeNotifier {
     // 找到最近的敌人
     MapEnemy? closest;
     double closestDist = double.infinity;
-    const attackRangeSq = 25600.0;
 
     for (final enemy in _enemies) {
       if (enemy.isDead) continue;
       final d = enemy.position.distanceTo(_playerPosition);
-      if (d <= attackRangeSq && d < closestDist) {
+      if (d <= playerAttackRangeSq && d < closestDist) {
         closest = enemy;
         closestDist = d;
       }
@@ -783,7 +896,7 @@ class MapService extends ChangeNotifier {
     Future.delayed(Duration(milliseconds: skill.element == 'fire' ? 600 : 400), () {
       if (targetEnemy.isDead) return;
 
-      // 计算伤害（使用带buff加成的攻击力）
+      // 计算伤害
       final baseDamage = _currentAttack * skill.damageMultiplier;
       final def = targetEnemy.defense;
       final atkDefRatio = baseDamage / (baseDamage + def);
@@ -801,7 +914,6 @@ class MapService extends ChangeNotifier {
         );
         _deathEffects.add(deathEffect);
 
-        // 生成战利品
         _generateLoot(targetEnemy);
 
         Future.delayed(const Duration(milliseconds: 1500), () {
@@ -828,7 +940,7 @@ class MapService extends ChangeNotifier {
     );
     _skillEffects.add(effect);
 
-    // 恢复生命值（使用带buff加成的最大生命值）
+    // 恢复生命值
     final healAmount = _currentMaxHealth * skill.healAmount!;
     _player!.currentHealth = (_player!.currentHealth + healAmount).clamp(0.0, _currentMaxHealth);
 

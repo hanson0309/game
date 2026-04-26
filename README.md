@@ -145,9 +145,12 @@ lib/
 │   ├── cultivation_realm.dart  # 修仙境界系统
 │   ├── technique.dart          # 功法系统 - 学习、升级
 │   ├── enemy.dart              # 敌人模型 - 战斗属性
-│   ├── battle.dart             # 战斗数据模型
+│   ├── equipment_item.dart     # 装备物品模型
+│   ├── skill.dart              # 技能模型
+│   ├── guild.dart              # 公会模型
+│   ├── online_player.dart      # 在线玩家模型
+│   ├── position.dart           # 位置模型
 │   ├── 🆕 map_area.dart        # 地图区域模型
-│   ├── 🆕 map_state.dart       # 地图状态模型
 │   ├── achievement.dart        # 成就系统模型
 │   ├── task.dart               # 任务系统模型
 │   └── shop.dart               # 商店系统模型
@@ -156,16 +159,26 @@ lib/
 ├── screens/                     # 游戏界面
 │   ├── yinian_game_screen.dart # 主界面 - 修炼、导航
 │   ├── character_info_screen.dart # 角色信息界面 - 属性展示
+│   ├── character_creation_screen.dart # 角色创建界面
 │   ├── 🆕 map_screen.dart      # 地图探索界面 - 摇杆控制、实时战斗
 │   ├── technique_screen.dart   # 功法管理界面
-│   ├── battle_screen.dart      # 战斗界面
 │   ├── shop_screen.dart        # 商店界面
 │   ├── task_screen.dart        # 任务界面
 │   ├── achievement_screen.dart # 成就界面
 │   ├── statistics_screen.dart  # 统计界面
-│   └── settings_screen.dart    # 设置界面
+│   ├── settings_screen.dart    # 设置界面
+│   ├── guild_screen.dart       # 公会界面
+│   ├── guild_detail_screen.dart # 公会详情界面
+│   ├── guild_chat_screen.dart  # 公会聊天界面
+│   ├── boss_room_screen.dart   # Boss房间界面
+│   ├── login_screen.dart       # 登录界面
+│   ├── register_screen.dart    # 注册界面
+│   └── splash_screen.dart      # 启动屏幕
 ├── services/                    # 业务逻辑服务
+│   ├── api_service.dart        # API服务 - 后端通信
+│   ├── socket_service.dart     # Socket服务 - 实时通信
 │   ├── battle_service.dart     # 战斗系统服务
+│   ├── boss_service.dart       # Boss系统服务
 │   ├── 🆕 map_service.dart     # 地图系统服务 - 探索、敌人管理
 │   ├── achievement_service.dart # 成就系统服务
 │   ├── task_service.dart       # 任务系统服务
@@ -173,11 +186,21 @@ lib/
 │   ├── audio_service.dart      # 音效系统服务
 │   └── ai_task_generator.dart  # AI任务生成器
 ├── widgets/                     # UI组件
-│   ├── player_info_panel.dart  # 玩家信息面板
-│   ├── cultivation_panel.dart  # 修炼面板
-│   ├── action_buttons.dart     # 操作按钮组
+│   ├── character_avatar.dart   # 角色头像
+│   ├── character_stats_panel.dart # 角色属性面板
+│   ├── equipment_panel.dart    # 装备面板
+│   ├── health_mana_bar.dart    # 血条蓝条
+│   ├── inventory_dialog.dart   # 背包对话框
+│   ├── item_usage_dialog.dart  # 道具使用对话框
 │   ├── technique_card.dart     # 功法卡片
-│   └── swipe_back_wrapper.dart # 滑动返回组件
+│   ├── floating_notification.dart # 浮动通知
+│   ├── 🆕 joystick.dart        # 摇杆控制组件
+│   ├── swipe_back_wrapper.dart # 滑动返回组件
+│   ├── skill_effects.dart      # 技能特效
+│   ├── fireball_effect.dart    # 火球特效
+│   ├── dark_energy_effect.dart # 暗能量特效
+│   ├── death_effect.dart       # 死亡特效
+│   └── loot_collection_effect.dart # 战利品收集特效
 └── utils/                       # 工具类
     └── image_assets.dart       # 图片资源管理
 ```

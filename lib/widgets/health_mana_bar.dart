@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../models/player.dart';
 import '../providers/game_provider.dart';
+import '../theme/app_theme.dart';
+import 'common/app_progress_bar.dart';
 
 class HealthManaBar extends StatelessWidget {
   final Player player;
@@ -15,16 +17,17 @@ class HealthManaBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+      padding: AppSpacing.cardPadding,
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            Colors.black.withValues(alpha: 0.6),
-            Colors.black.withValues(alpha: 0.3),
+            AppColors.primaryMid.withValues(alpha: 0.8),
+            AppColors.primaryMid.withValues(alpha: 0.4),
           ],
         ),
-        borderRadius: BorderRadius.circular(15),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+        borderRadius: AppRadius.card,
+        border: Border.all(color: AppColors.border),
+        boxShadow: AppShadows.small,
       ),
       child: Column(
         children: [
@@ -32,18 +35,16 @@ class HealthManaBar extends StatelessWidget {
             '生命',
             player.currentHealth,
             player.actualMaxHealth,
-            Colors.red,
-            Colors.red.withValues(alpha: 0.2),
             Icons.favorite,
+            AppProgressBarType.health,
           ),
-          const SizedBox(height: 8),
+          AppSpacing.gapSm,
           _buildBar(
             '法力',
             player.currentMana,
             player.actualMaxMana,
-            Colors.blue,
-            Colors.blue.withValues(alpha: 0.2),
             Icons.water_drop,
+            AppProgressBarType.mana,
           ),
         ],
       ),
@@ -54,14 +55,18 @@ class HealthManaBar extends StatelessWidget {
     String label,
     double current,
     double max,
-    Color color,
-    Color backgroundColor,
     IconData icon,
+    AppProgressBarType type,
   ) {
+    final progress = max > 0 ? current / max : 0.0;
+    final color = type == AppProgressBarType.health
+        ? AppColors.jadeGreen
+        : AppColors.spiritBlue;
+
     return Row(
       children: [
         Icon(icon, color: color, size: 20),
-        const SizedBox(width: 8),
+        AppSpacing.hGapSm,
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -71,45 +76,20 @@ class HealthManaBar extends StatelessWidget {
                 children: [
                   Text(
                     label,
-                    style: const TextStyle(
-                      color: Colors.white70,
-                      fontSize: 12,
-                    ),
+                    style: AppTextStyles.caption,
                   ),
                   Text(
                     '${current.toInt()}/${max.toInt()}',
-                    style: TextStyle(
-                      color: color,
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: AppTextStyles.numberSmall.copyWith(color: color),
                   ),
                 ],
               ),
               const SizedBox(height: 4),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(10),
-                child: Stack(
-                  children: [
-                    Container(
-                      height: 8,
-                      decoration: BoxDecoration(
-                        color: backgroundColor,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                    ),
-                    FractionallySizedBox(
-                      widthFactor: (current / max).clamp(0.0, 1.0),
-                      child: Container(
-                        height: 8,
-                        decoration: BoxDecoration(
-                          color: color,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+              AppProgressBar(
+                value: progress,
+                height: 8,
+                type: type,
+                showGlow: true,
               ),
             ],
           ),

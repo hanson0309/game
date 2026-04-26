@@ -5,6 +5,9 @@ import '../models/technique.dart';
 import '../providers/game_provider.dart';
 import '../widgets/swipe_back_wrapper.dart';
 import '../widgets/floating_notification.dart';
+import '../theme/app_theme.dart';
+import '../widgets/common/app_card.dart';
+import '../widgets/common/app_button.dart';
 
 class TechniqueScreen extends StatefulWidget {
   const TechniqueScreen({super.key});
@@ -32,25 +35,23 @@ class _TechniqueScreenState extends State<TechniqueScreen>
   @override
   Widget build(BuildContext context) {
     return SwipeBackScaffold(
-      backgroundColor: const Color(0xFF1a1a2e),
+      backgroundColor: AppColors.primaryDark,
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        title: const Text(
+        title: Text(
           '功法秘籍',
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-          ),
+          style: AppTextStyles.h1.copyWith(fontSize: 24),
         ),
-        backgroundColor: const Color(0xFF16213e),
+        backgroundColor: AppColors.primaryMid,
         elevation: 0,
         iconTheme: const IconThemeData(color: Colors.white),
         bottom: TabBar(
           controller: _tabController,
-          indicatorColor: const Color(0xFFe94560),
-          labelColor: Colors.white,
-          unselectedLabelColor: Colors.white70,
+          indicatorColor: AppColors.goldPrimary,
+          labelColor: AppColors.goldPrimary,
+          unselectedLabelColor: AppColors.textSecondary,
+          labelStyle: AppTextStyles.tab,
+          unselectedLabelStyle: AppTextStyles.tab,
           tabs: const [
             Tab(text: '已学功法'),
             Tab(text: '可学功法'),
@@ -61,7 +62,7 @@ class _TechniqueScreenState extends State<TechniqueScreen>
       body: Consumer<GameProvider>(
         builder: (context, gameProvider, child) {
           final player = gameProvider.player!;
-          
+
           return TabBarView(
             controller: _tabController,
             children: [
@@ -77,30 +78,24 @@ class _TechniqueScreenState extends State<TechniqueScreen>
 
   Widget _buildLearnedTechniques(player) {
     if (player.learnedTechniques.isEmpty) {
-      return const Center(
+      return Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(
               Icons.book_outlined,
               size: 64,
-              color: Colors.white54,
+              color: AppColors.textTertiary,
             ),
-            SizedBox(height: 16),
+            AppSpacing.gapMd,
             Text(
               '还没有学会任何功法',
-              style: TextStyle(
-                fontSize: 18,
-                color: Colors.white54,
-              ),
+              style: AppTextStyles.h3.copyWith(color: AppColors.textSecondary),
             ),
-            SizedBox(height: 8),
+            AppSpacing.gapSm,
             Text(
               '去功法商店学习一些基础功法吧！',
-              style: TextStyle(
-                fontSize: 14,
-                color: Colors.white38,
-              ),
+              style: AppTextStyles.caption,
             ),
           ],
         ),
@@ -108,7 +103,7 @@ class _TechniqueScreenState extends State<TechniqueScreen>
     }
 
     return ListView.builder(
-      padding: const EdgeInsets.all(16),
+      padding: AppSpacing.pagePadding,
       itemCount: player.learnedTechniques.length,
       itemBuilder: (context, index) {
         final learnedTech = player.learnedTechniques[index];
@@ -116,40 +111,112 @@ class _TechniqueScreenState extends State<TechniqueScreen>
           (t) => t.id == learnedTech.techniqueId,
           orElse: () => Technique.availableTechniques.first,
         );
-        return Card(
-          color: const Color(0xFF2a2a3e),
-          child: ListTile(
-            title: Text(technique.name, style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
-            subtitle: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+        return _buildTechniqueCard(technique, learnedTech);
+      },
+    );
+  }
+
+  Widget _buildTechniqueCard(Technique technique, LearnedTechnique? learnedTech) {
+    final rarityColor = _getTechniqueRarityColor(technique.rarity);
+    final isLearned = learnedTech != null;
+    final canUpgrade = isLearned && learnedTech.level < technique.maxLevel;
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: RarityCard(
+        rarity: _getTechniqueRarityName(technique.rarity),
+        showGlow: true,
+        onTap: () => _showTechniqueDetails(technique),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
               children: [
-                Text(
-                  technique.description,
-                  style: const TextStyle(color: Colors.white70, fontSize: 14),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
+                Container(
+                  width: 48,
+                  height: 48,
+                  decoration: BoxDecoration(
+                    gradient: RadialGradient(
+                      colors: [
+                        rarityColor.withValues(alpha: 0.6),
+                        rarityColor.withValues(alpha: 0.2),
+                      ],
+                    ),
+                    borderRadius: AppRadius.radiusSm,
+                  ),
+                  child: Icon(
+                    _getTechniqueIcon(technique.type),
+                    color: rarityColor,
+                    size: 28,
+                  ),
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  '等级: ${learnedTech.level}/${technique.maxLevel} | ${_getTechniqueRarityName(technique.rarity)}',
-                  style: const TextStyle(color: Colors.green, fontSize: 12),
+                AppSpacing.hGapMd,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        technique.name,
+                        style: AppTextStyles.h3.copyWith(color: rarityColor),
+                      ),
+                      AppSpacing.gapXs,
+                      Text(
+                        technique.description,
+                        style: AppTextStyles.caption,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
-            trailing: learnedTech.level < technique.maxLevel 
-                ? ElevatedButton(
-                    onPressed: () => _upgradeTechnique(technique.id),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF4CAF50),
-                      foregroundColor: Colors.white,
+            if (isLearned) ...[
+              AppSpacing.gapMd,
+              Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '等级: ${learnedTech.level}/${technique.maxLevel}',
+                          style: AppTextStyles.bodySmall.copyWith(
+                            color: AppColors.goldPrimary,
+                          ),
+                        ),
+                        AppSpacing.gapXs,
+                        LinearProgressIndicator(
+                          value: learnedTech.level / technique.maxLevel,
+                          backgroundColor: AppColors.primaryLight,
+                          valueColor: AlwaysStoppedAnimation<Color>(
+                            AppColors.goldPrimary,
+                          ),
+                          minHeight: 4,
+                        ),
+                      ],
                     ),
-                    child: const Text('升级'),
-                  )
-                : const Icon(Icons.check_circle, color: Colors.green),
-            onTap: () => _showTechniqueDetails(technique),
-          ),
-        );
-      },
+                  ),
+                  AppSpacing.hGapMd,
+                  if (canUpgrade)
+                    AppButton(
+                      text: '升级',
+                      type: AppButtonType.primary,
+                      size: AppButtonSize.small,
+                      onPressed: () => _upgradeTechnique(technique.id),
+                    )
+                  else
+                    Icon(
+                      Icons.check_circle,
+                      color: AppColors.success,
+                      size: 24,
+                    ),
+                ],
+              ),
+            ],
+          ],
+        ),
+      ),
     );
   }
 
@@ -159,31 +226,24 @@ class _TechniqueScreenState extends State<TechniqueScreen>
         .toList();
 
     if (availableTechniques.isEmpty) {
-      return const Center(
+      return Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(
               Icons.check_circle,
               size: 64,
-              color: Colors.green,
+              color: AppColors.success,
             ),
-            SizedBox(height: 16),
+            AppSpacing.gapMd,
             Text(
               '已学会所有功法！',
-              style: TextStyle(
-                fontSize: 18,
-                color: Colors.green,
-                fontWeight: FontWeight.bold,
-              ),
+              style: AppTextStyles.h3.copyWith(color: AppColors.success),
             ),
-            SizedBox(height: 8),
+            AppSpacing.gapSm,
             Text(
               '你已经掌握了所有的功法秘籍',
-              style: TextStyle(
-                fontSize: 14,
-                color: Colors.white70,
-              ),
+              style: AppTextStyles.caption,
             ),
           ],
         ),
@@ -191,42 +251,95 @@ class _TechniqueScreenState extends State<TechniqueScreen>
     }
 
     return ListView.builder(
-      padding: const EdgeInsets.all(16),
+      padding: AppSpacing.pagePadding,
       itemCount: availableTechniques.length,
       itemBuilder: (context, index) {
         final technique = availableTechniques[index];
-        return Card(
-          color: const Color(0xFF2a2a3e),
-          child: ListTile(
-            title: Text(technique.name, style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
-            subtitle: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+        return _buildAvailableTechniqueCard(technique);
+      },
+    );
+  }
+
+  Widget _buildAvailableTechniqueCard(Technique technique) {
+    final rarityColor = _getTechniqueRarityColor(technique.rarity);
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: RarityCard(
+        rarity: _getTechniqueRarityName(technique.rarity),
+        showGlow: true,
+        onTap: () => _showTechniqueDetails(technique),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
               children: [
-                Text(
-                  technique.description,
-                  style: const TextStyle(color: Colors.white70, fontSize: 14),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
+                Container(
+                  width: 48,
+                  height: 48,
+                  decoration: BoxDecoration(
+                    gradient: RadialGradient(
+                      colors: [
+                        rarityColor.withValues(alpha: 0.6),
+                        rarityColor.withValues(alpha: 0.2),
+                      ],
+                    ),
+                    borderRadius: AppRadius.radiusSm,
+                  ),
+                  child: Icon(
+                    _getTechniqueIcon(technique.type),
+                    color: rarityColor,
+                    size: 28,
+                  ),
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  '消耗: ${technique.baseCost} 修炼点 | ${_getTechniqueRarityName(technique.rarity)}',
-                  style: const TextStyle(color: Colors.orange, fontSize: 12),
+                AppSpacing.hGapMd,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        technique.name,
+                        style: AppTextStyles.h3.copyWith(color: rarityColor),
+                      ),
+                      AppSpacing.gapXs,
+                      Text(
+                        technique.description,
+                        style: AppTextStyles.caption,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
-            trailing: ElevatedButton(
-              onPressed: () => _learnTechnique(technique.id),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFe94560),
-                foregroundColor: Colors.white,
-              ),
-              child: const Text('学习'),
+            AppSpacing.gapMd,
+            Row(
+              children: [
+                Icon(
+                  Icons.auto_awesome,
+                  color: AppColors.goldPrimary,
+                  size: 16,
+                ),
+                AppSpacing.hGapXs,
+                Text(
+                  '消耗: ${technique.baseCost} 修炼点',
+                  style: AppTextStyles.bodySmall.copyWith(
+                    color: AppColors.goldPrimary,
+                  ),
+                ),
+                const Spacer(),
+                AppButton(
+                  text: '学习',
+                  type: AppButtonType.primary,
+                  size: AppButtonSize.small,
+                  onPressed: () => _learnTechnique(technique.id),
+                ),
+              ],
             ),
-            onTap: () => _showTechniqueDetails(technique),
-          ),
-        );
-      },
+          ],
+        ),
+      ),
     );
   }
 
@@ -456,6 +569,32 @@ class _TechniqueScreenState extends State<TechniqueScreen>
         return '传说';
       case TechniqueRarity.mythic:
         return '神话';
+    }
+  }
+
+  Color _getTechniqueRarityColor(TechniqueRarity rarity) {
+    switch (rarity) {
+      case TechniqueRarity.common:
+        return AppColors.rarityCommon;
+      case TechniqueRarity.rare:
+        return AppColors.rarityRare;
+      case TechniqueRarity.epic:
+        return AppColors.rarityEpic;
+      case TechniqueRarity.legendary:
+        return AppColors.rarityLegendary;
+      case TechniqueRarity.mythic:
+        return AppColors.rarityMythic;
+    }
+  }
+
+  IconData _getTechniqueIcon(TechniqueType type) {
+    switch (type) {
+      case TechniqueType.cultivation:
+        return Icons.self_improvement;
+      case TechniqueType.combat:
+        return Icons.flash_on;
+      case TechniqueType.support:
+        return Icons.healing;
     }
   }
 }

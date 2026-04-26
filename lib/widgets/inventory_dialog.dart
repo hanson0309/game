@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 import '../models/equipment_item.dart';
 import '../providers/game_provider.dart';
 import '../widgets/floating_notification.dart';
+import '../theme/app_theme.dart';
+import '../widgets/common/app_button.dart';
 
 class InventoryDialog extends StatelessWidget {
   const InventoryDialog({super.key});
@@ -21,14 +23,11 @@ class InventoryDialog extends StatelessWidget {
     return Consumer<GameProvider>(
       builder: (context, gameProvider, child) {
         return AlertDialog(
-          backgroundColor: const Color(0xFF1a1a2e),
-          title: const Text(
+          backgroundColor: AppColors.primaryMid,
+          shape: RoundedRectangleBorder(borderRadius: AppRadius.dialog),
+          title: Text(
             '背包',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-            ),
+            style: AppTextStyles.h2,
           ),
           content: SizedBox(
             width: double.maxFinite,
@@ -38,15 +37,16 @@ class InventoryDialog extends StatelessWidget {
               child: Column(
                 children: [
                   TabBar(
-                    indicatorColor: Colors.amber,
-                    labelColor: Colors.amber,
-                    unselectedLabelColor: Colors.black54,
+                    indicatorColor: AppColors.goldPrimary,
+                    labelColor: AppColors.goldPrimary,
+                    unselectedLabelColor: AppColors.textSecondary,
+                    labelStyle: AppTextStyles.body.copyWith(fontWeight: FontWeight.bold),
                     tabs: const [
                       Tab(text: '装备'),
                       Tab(text: '道具'),
                     ],
                   ),
-                  const SizedBox(height: 16),
+                  SizedBox(height: AppSpacing.md),
                   Expanded(
                     child: TabBarView(
                       children: [
@@ -60,12 +60,11 @@ class InventoryDialog extends StatelessWidget {
             ),
           ),
           actions: [
-            TextButton(
+            AppButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text(
-                '关闭',
-                style: TextStyle(color: Colors.white70),
-              ),
+              type: AppButtonType.secondary,
+              text: '关闭',
+              size: AppButtonSize.small,
             ),
           ],
         );
@@ -82,7 +81,7 @@ class _EquipmentTab extends StatelessWidget {
         if (gameProvider.globalInventory.isEmpty) {
           return Center(
             child: Container(
-              padding: const EdgeInsets.all(32),
+              padding: AppSpacing.paddingXl,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -90,39 +89,36 @@ class _EquipmentTab extends StatelessWidget {
                     width: 80,
                     height: 80,
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(40),
-                      gradient: LinearGradient(
+                      borderRadius: BorderRadius.circular(AppRadius.full),
+                      gradient: RadialGradient(
                         colors: [
-                          Colors.orange.withOpacity(0.2),
-                          Colors.orange.withOpacity(0.1),
+                          AppColors.flameRed.withValues(alpha: 0.2),
+                          AppColors.flameRed.withValues(alpha: 0.1),
                         ],
                       ),
                       border: Border.all(
-                        color: Colors.orange.withOpacity(0.3),
+                        color: AppColors.flameRed.withValues(alpha: 0.3),
                         width: 2,
                       ),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.shield_outlined,
-                      color: Colors.orange,
+                      color: AppColors.flameRed,
                       size: 40,
                     ),
                   ),
-                  const SizedBox(height: 16),
-                  const Text(
+                  SizedBox(height: AppSpacing.md),
+                  Text(
                     '暂无装备',
-                    style: TextStyle(
-                      color: Colors.white70,
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
+                    style: AppTextStyles.h3.copyWith(
+                      color: AppColors.textPrimary,
                     ),
                   ),
-                  const SizedBox(height: 8),
-                  const Text(
+                  SizedBox(height: AppSpacing.sm),
+                  Text(
                     '去商店购买一些装备吧！',
-                    style: TextStyle(
-                      color: Colors.white54,
-                      fontSize: 14,
+                    style: AppTextStyles.bodySmall.copyWith(
+                      color: AppColors.textSecondary,
                     ),
                   ),
                 ],
@@ -166,27 +162,28 @@ class _GroupedEquipmentItem extends StatelessWidget {
             equipped != null && equipped.id == equipItem.id));
 
         return Container(
-          margin: const EdgeInsets.only(bottom: 12),
+          margin: EdgeInsets.only(bottom: AppSpacing.md),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: AppRadius.card,
             gradient: LinearGradient(
               colors: [
-                const Color(0xFF2a2a3e).withOpacity(0.8),
-                const Color(0xFF1a1a2e).withOpacity(0.9),
+                AppColors.primaryMid.withValues(alpha: 0.8),
+                AppColors.primaryDark.withValues(alpha: 0.9),
               ],
             ),
             border: Border.all(
-              color: isEquipped ? Colors.green.withOpacity(0.5) : Colors.white.withOpacity(0.1),
+              color: isEquipped ? AppColors.jadeGreen.withValues(alpha: 0.5) : AppColors.border,
               width: 1,
             ),
+            boxShadow: isEquipped ? AppShadows.jadeGlow : AppShadows.small,
           ),
           child: Material(
             color: Colors.transparent,
             child: InkWell(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: AppRadius.card,
               onTap: () => _showEquipmentGroupDialog(context, items),
               child: Padding(
-                padding: const EdgeInsets.all(16),
+                padding: AppSpacing.paddingMd,
                 child: Row(
                   children: [
                     Stack(
@@ -195,15 +192,15 @@ class _GroupedEquipmentItem extends StatelessWidget {
                           width: 50,
                           height: 50,
                           decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(8),
-                            gradient: LinearGradient(
+                            borderRadius: BorderRadius.circular(AppRadius.sm),
+                            gradient: RadialGradient(
                               colors: [
-                                _getEquipmentColor(item).withOpacity(0.3),
-                                _getEquipmentColor(item).withOpacity(0.1),
+                                _getEquipmentColor(item).withValues(alpha: 0.3),
+                                _getEquipmentColor(item).withValues(alpha: 0.1),
                               ],
                             ),
                             border: Border.all(
-                              color: _getEquipmentColor(item).withOpacity(0.5),
+                              color: _getEquipmentColor(item).withValues(alpha: 0.5),
                               width: 1,
                             ),
                           ),
@@ -218,17 +215,16 @@ class _GroupedEquipmentItem extends StatelessWidget {
                             top: 2,
                             right: 2,
                             child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                              padding: EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFD4AF37),
-                                borderRadius: BorderRadius.circular(10),
-                                border: Border.all(color: const Color(0xFFB8860B), width: 1),
+                                color: AppColors.goldPrimary,
+                                borderRadius: BorderRadius.circular(AppRadius.full),
+                                border: Border.all(color: AppColors.goldLight, width: 1),
                               ),
                               child: Text(
                                 'x$count',
-                                style: const TextStyle(
-                                  color: Colors.black,
-                                  fontSize: 11,
+                                style: AppTextStyles.small.copyWith(
+                                  color: AppColors.primaryDark,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -236,7 +232,7 @@ class _GroupedEquipmentItem extends StatelessWidget {
                           ),
                       ],
                     ),
-                    const SizedBox(width: 16),
+                    SizedBox(width: AppSpacing.md),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -246,67 +242,65 @@ class _GroupedEquipmentItem extends StatelessWidget {
                               Expanded(
                                 child: Text(
                                   item.name,
-                                  style: TextStyle(
+                                  style: AppTextStyles.body.copyWith(
                                     color: _getEquipmentColor(item),
-                                    fontSize: 16,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
                               ),
                               if (isEquipped)
                                 Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                  padding: EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                                   decoration: BoxDecoration(
-                                    color: Colors.green,
-                                    borderRadius: BorderRadius.circular(4),
+                                    color: AppColors.jadeGreen,
+                                    borderRadius: BorderRadius.circular(AppRadius.xs),
                                   ),
-                                  child: const Text(
+                                  child: Text(
                                     '已装备',
-                                    style: TextStyle(
+                                    style: AppTextStyles.small.copyWith(
                                       color: Colors.white,
-                                      fontSize: 10,
                                       fontWeight: FontWeight.bold,
                                     ),
                                   ),
                                 ),
                             ],
                           ),
-                          const SizedBox(height: 4),
+                          SizedBox(height: AppSpacing.xs),
                           Row(
                             children: [
                               if (item.attackBonus > 0) ...[
-                                Icon(Icons.local_fire_department, color: Colors.red.withOpacity(0.7), size: 14),
-                                const SizedBox(width: 2),
+                                Icon(Icons.local_fire_department, color: AppColors.flameRed.withValues(alpha: 0.7), size: 14),
+                                SizedBox(width: 2),
                                 Text(
                                   '+${item.attackBonus}',
-                                  style: TextStyle(color: Colors.red.withOpacity(0.8), fontSize: 12),
+                                  style: AppTextStyles.caption.copyWith(color: AppColors.flameRed.withValues(alpha: 0.8)),
                                 ),
-                                const SizedBox(width: 8),
+                                SizedBox(width: AppSpacing.sm),
                               ],
                               if (item.defenseBonus > 0) ...[
-                                Icon(Icons.shield, color: Colors.blue.withOpacity(0.7), size: 14),
-                                const SizedBox(width: 2),
+                                Icon(Icons.shield, color: AppColors.spiritBlue.withValues(alpha: 0.7), size: 14),
+                                SizedBox(width: 2),
                                 Text(
                                   '+${item.defenseBonus}',
-                                  style: TextStyle(color: Colors.blue.withOpacity(0.8), fontSize: 12),
+                                  style: AppTextStyles.caption.copyWith(color: AppColors.spiritBlue.withValues(alpha: 0.8)),
                                 ),
-                                const SizedBox(width: 8),
+                                SizedBox(width: AppSpacing.sm),
                               ],
                               if (item.healthBonus > 0) ...[
-                                Icon(Icons.favorite, color: Colors.green.withOpacity(0.7), size: 14),
-                                const SizedBox(width: 2),
+                                Icon(Icons.favorite, color: AppColors.jadeGreen.withValues(alpha: 0.7), size: 14),
+                                SizedBox(width: 2),
                                 Text(
                                   '+${item.healthBonus}',
-                                  style: TextStyle(color: Colors.green.withOpacity(0.8), fontSize: 12),
+                                  style: AppTextStyles.caption.copyWith(color: AppColors.jadeGreen.withValues(alpha: 0.8)),
                                 ),
-                                const SizedBox(width: 8),
+                                SizedBox(width: AppSpacing.sm),
                               ],
                               if (item.manaBonus > 0) ...[
-                                Icon(Icons.auto_awesome, color: Colors.purple.withOpacity(0.7), size: 14),
-                                const SizedBox(width: 2),
+                                Icon(Icons.auto_awesome, color: AppColors.rarityEpic.withValues(alpha: 0.7), size: 14),
+                                SizedBox(width: 2),
                                 Text(
                                   '+${item.manaBonus}',
-                                  style: TextStyle(color: Colors.purple.withOpacity(0.8), fontSize: 12),
+                                  style: AppTextStyles.caption.copyWith(color: AppColors.rarityEpic.withValues(alpha: 0.8)),
                                 ),
                               ],
                             ],
@@ -331,13 +325,12 @@ class _GroupedEquipmentItem extends StatelessWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: const Color(0xFF1a1a2e),
+        backgroundColor: AppColors.primaryMid,
+        shape: RoundedRectangleBorder(borderRadius: AppRadius.dialog),
         title: Text(
           '${item.name} (x${items.length})',
-          style: TextStyle(
+          style: AppTextStyles.h3.copyWith(
             color: _getEquipmentColor(item),
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
           ),
         ),
         content: Column(
@@ -346,35 +339,37 @@ class _GroupedEquipmentItem extends StatelessWidget {
           children: [
             Text(
               '数量: ${items.length}',
-              style: const TextStyle(color: Colors.white70, fontSize: 14),
+              style: AppTextStyles.bodySmall.copyWith(color: AppColors.textPrimary),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: AppSpacing.sm),
             if (item.attackBonus > 0)
               Text(
                 '攻击力: +${item.attackBonus}',
-                style: const TextStyle(color: Colors.red, fontSize: 14),
+                style: AppTextStyles.bodySmall.copyWith(color: AppColors.flameRed),
               ),
             if (item.defenseBonus > 0)
               Text(
                 '防御力: +${item.defenseBonus}',
-                style: const TextStyle(color: Colors.blue, fontSize: 14),
+                style: AppTextStyles.bodySmall.copyWith(color: AppColors.spiritBlue),
               ),
             if (item.healthBonus > 0)
               Text(
                 '生命值: +${item.healthBonus}',
-                style: const TextStyle(color: Colors.green, fontSize: 14),
+                style: AppTextStyles.bodySmall.copyWith(color: AppColors.jadeGreen),
               ),
             if (item.manaBonus > 0)
               Text(
                 '法力值: +${item.manaBonus}',
-                style: const TextStyle(color: Colors.purple, fontSize: 14),
+                style: AppTextStyles.bodySmall.copyWith(color: AppColors.rarityEpic),
               ),
           ],
         ),
         actions: [
-          TextButton(
+          AppButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('关闭', style: TextStyle(color: Colors.white70)),
+            type: AppButtonType.secondary,
+            text: '关闭',
+            size: AppButtonSize.small,
           ),
         ],
       ),
@@ -383,13 +378,13 @@ class _GroupedEquipmentItem extends StatelessWidget {
 
   Color _getEquipmentColor(EquipmentItem item) {
     if (item.attackBonus > 20 || item.defenseBonus > 20 || item.healthBonus > 50 || item.manaBonus > 30) {
-      return Colors.purple;
+      return AppColors.rarityEpic;
     } else if (item.attackBonus > 10 || item.defenseBonus > 10 || item.healthBonus > 25 || item.manaBonus > 15) {
-      return Colors.blue;
+      return AppColors.rarityRare;
     } else if (item.attackBonus > 5 || item.defenseBonus > 5 || item.healthBonus > 10 || item.manaBonus > 5) {
-      return Colors.green;
+      return AppColors.rarityUncommon;
     } else {
-      return Colors.grey;
+      return AppColors.rarityCommon;
     }
   }
 
@@ -421,7 +416,7 @@ class _ItemsTab extends StatelessWidget {
         if (itemInventory.isEmpty) {
           return Center(
             child: Container(
-              padding: const EdgeInsets.all(32),
+              padding: AppSpacing.paddingXl,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -429,39 +424,36 @@ class _ItemsTab extends StatelessWidget {
                     width: 80,
                     height: 80,
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(40),
-                      gradient: LinearGradient(
+                      borderRadius: BorderRadius.circular(AppRadius.full),
+                      gradient: RadialGradient(
                         colors: [
-                          Colors.grey.withOpacity(0.2),
-                          Colors.grey.withOpacity(0.1),
+                          AppColors.textSecondary.withValues(alpha: 0.2),
+                          AppColors.textSecondary.withValues(alpha: 0.1),
                         ],
                       ),
                       border: Border.all(
-                        color: Colors.grey.withOpacity(0.3),
+                        color: AppColors.textSecondary.withValues(alpha: 0.3),
                         width: 2,
                       ),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.inventory_2_outlined,
-                      color: Colors.grey,
+                      color: AppColors.textSecondary,
                       size: 40,
                     ),
                   ),
-                  const SizedBox(height: 16),
-                  const Text(
+                  SizedBox(height: AppSpacing.md),
+                  Text(
                     '背包空空如也',
-                    style: TextStyle(
-                      color: Colors.white70,
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
+                    style: AppTextStyles.h3.copyWith(
+                      color: AppColors.textPrimary,
                     ),
                   ),
-                  const SizedBox(height: 8),
-                  const Text(
+                  SizedBox(height: AppSpacing.sm),
+                  Text(
                     '去商店购买一些道具吧！',
-                    style: TextStyle(
-                      color: Colors.white54,
-                      fontSize: 14,
+                    style: AppTextStyles.bodySmall.copyWith(
+                      color: AppColors.textSecondary,
                     ),
                   ),
                 ],
@@ -501,61 +493,61 @@ class _InventoryItem extends StatelessWidget {
       case '疗伤丹':
         description = '恢复100点生命值';
         icon = Icons.healing;
-        color = Colors.red;
+        color = AppColors.flameRed;
         break;
       case '回灵丹':
         description = '恢复80点法力值';
         icon = Icons.water_drop;
-        color = Colors.blue;
+        color = AppColors.spiritBlue;
         break;
       case '经验丹':
         description = '获得50点经验';
         icon = Icons.star;
-        color = Colors.yellow;
+        color = AppColors.goldPrimary;
         break;
       case '灵石':
         description = '修炼货币';
         icon = Icons.diamond;
-        color = Colors.amber;
+        color = AppColors.goldLight;
         break;
       case '功法卷轴':
         description = '学习新功法';
         icon = Icons.article;
-        color = Colors.purple;
+        color = AppColors.rarityEpic;
         break;
       case '基础修炼手册':
         description = '记录基础修炼方法的手册';
         icon = Icons.menu_book;
-        color = Colors.purple;
+        color = AppColors.rarityEpic;
         break;
       default:
         description = '神秘道具';
         icon = Icons.help;
-        color = Colors.grey;
+        color = AppColors.textSecondary;
     }
 
     return GestureDetector(
       onTap: () => _useItem(context, itemName),
       child: Container(
-        margin: const EdgeInsets.only(bottom: 12),
+        margin: EdgeInsets.only(bottom: AppSpacing.md),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: AppRadius.card,
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              color.withOpacity(0.1),
-              color.withOpacity(0.05),
-              Colors.black.withOpacity(0.1),
+              color.withValues(alpha: 0.1),
+              color.withValues(alpha: 0.05),
+              AppColors.primaryDark.withValues(alpha: 0.1),
             ],
           ),
           border: Border.all(
-            color: color.withOpacity(0.3),
+            color: color.withValues(alpha: 0.3),
             width: 2,
           ),
           boxShadow: [
             BoxShadow(
-              color: color.withOpacity(0.2),
+              color: color.withValues(alpha: 0.2),
               blurRadius: 8,
               spreadRadius: 1,
               offset: const Offset(0, 2),
@@ -563,66 +555,63 @@ class _InventoryItem extends StatelessWidget {
           ],
         ),
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: AppSpacing.paddingMd,
           child: Row(
             children: [
               Container(
                 width: 50,
                 height: 50,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  gradient: LinearGradient(
+                  borderRadius: BorderRadius.circular(AppRadius.md),
+                  gradient: RadialGradient(
                     colors: [
-                      color.withOpacity(0.3),
-                      color.withOpacity(0.1),
+                      color.withValues(alpha: 0.3),
+                      color.withValues(alpha: 0.1),
                     ],
                   ),
                   border: Border.all(
-                    color: color.withOpacity(0.5),
+                    color: color.withValues(alpha: 0.5),
                     width: 2,
                   ),
                 ),
                 child: Icon(icon, color: color, size: 28),
               ),
-              const SizedBox(width: 16),
+              SizedBox(width: AppSpacing.md),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       itemName,
-                      style: TextStyle(
+                      style: AppTextStyles.body.copyWith(
                         color: color,
-                        fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    const SizedBox(height: 4),
+                    SizedBox(height: AppSpacing.xs),
                     Text(
                       description,
-                      style: const TextStyle(
-                        color: Colors.white70,
-                        fontSize: 12,
+                      style: AppTextStyles.bodySmall.copyWith(
+                        color: AppColors.textPrimary,
                       ),
                     ),
                   ],
                 ),
               ),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                padding: EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: 6),
                 decoration: BoxDecoration(
-                  color: color.withOpacity(0.2),
-                  borderRadius: BorderRadius.circular(20),
+                  color: color.withValues(alpha: 0.2),
+                  borderRadius: BorderRadius.circular(AppRadius.full),
                   border: Border.all(
-                    color: color.withOpacity(0.4),
+                    color: color.withValues(alpha: 0.4),
                     width: 1,
                   ),
                 ),
                 child: Text(
                   'x$count',
-                  style: TextStyle(
+                  style: AppTextStyles.bodySmall.copyWith(
                     color: color,
-                    fontSize: 14,
                     fontWeight: FontWeight.bold,
                   ),
                 ),

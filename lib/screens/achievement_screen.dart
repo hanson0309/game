@@ -6,6 +6,10 @@ import '../services/audio_service.dart';
 import '../providers/game_provider.dart';
 import '../widgets/swipe_back_wrapper.dart';
 import '../widgets/floating_notification.dart';
+import '../theme/app_theme.dart';
+import '../widgets/common/app_button.dart';
+import '../widgets/common/app_progress_bar.dart';
+import '../widgets/common/rarity_badge.dart';
 
 class AchievementScreen extends StatefulWidget {
   const AchievementScreen({super.key});
@@ -33,25 +37,22 @@ class _AchievementScreenState extends State<AchievementScreen>
   @override
   Widget build(BuildContext context) {
     return SwipeBackScaffold(
-      backgroundColor: const Color(0xFF0a0a0a),
+      backgroundColor: AppColors.primaryDark,
       appBar: AppBar(
-        title: const Text(
+        title: Text(
           '成就系统',
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-          ),
+          style: AppTextStyles.h2,
         ),
-        backgroundColor: const Color(0xFF1a1a1a),
+        backgroundColor: AppColors.primaryMid,
         elevation: 0,
         iconTheme: const IconThemeData(color: Colors.white),
         bottom: TabBar(
           controller: _tabController,
           isScrollable: true,
-          labelColor: const Color(0xFFe94560),
-          unselectedLabelColor: Colors.grey,
-          indicatorColor: const Color(0xFFe94560),
+          labelColor: AppColors.goldPrimary,
+          unselectedLabelColor: AppColors.textSecondary,
+          indicatorColor: AppColors.goldPrimary,
+          labelStyle: AppTextStyles.body.copyWith(fontWeight: FontWeight.bold),
           tabs: const [
             Tab(text: '全部'),
             Tab(text: '修炼'),
@@ -91,34 +92,43 @@ class _AchievementScreenState extends State<AchievementScreen>
 
   Widget _buildStatsPanel(AchievementService achievementService) {
     final stats = achievementService.getAchievementStats();
-    final completionRate = stats['total']! > 0 
+    final completionRate = stats['total']! > 0
         ? (stats['completed']! / stats['total']! * 100).toInt()
         : 0;
 
     return Container(
-      margin: const EdgeInsets.all(16),
-      padding: const EdgeInsets.all(16),
+      margin: AppSpacing.paddingMd,
+      padding: AppSpacing.paddingMd,
       decoration: BoxDecoration(
-        color: const Color(0xFF1a1a1a),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFF333333)),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            AppColors.primaryMid.withValues(alpha: 0.8),
+            AppColors.primaryDark.withValues(alpha: 0.9),
+          ],
+        ),
+        borderRadius: AppRadius.card,
+        border: Border.all(color: AppColors.border),
+        boxShadow: AppShadows.medium,
       ),
       child: Column(
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              _buildStatItem('总成就', '${stats['total']}', Colors.blue),
-              _buildStatItem('已完成', '${stats['completed']}', Colors.green),
-              _buildStatItem('可领取', '${stats['unclaimed']}', const Color(0xFFe94560)),
-              _buildStatItem('完成度', '$completionRate%', Colors.orange),
+              _buildStatItem('总成就', '${stats['total']}', AppColors.spiritBlue),
+              _buildStatItem('已完成', '${stats['completed']}', AppColors.jadeGreen),
+              _buildStatItem('可领取', '${stats['unclaimed']}', AppColors.goldPrimary),
+              _buildStatItem('完成度', '$completionRate%', AppColors.flameRed),
             ],
           ),
-          const SizedBox(height: 12),
-          LinearProgressIndicator(
+          SizedBox(height: AppSpacing.md),
+          AppProgressBar(
             value: stats['total']! > 0 ? stats['completed']! / stats['total']! : 0,
-            backgroundColor: const Color(0xFF333333),
-            valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFFe94560)),
+            type: AppProgressBarType.exp,
+            height: 8,
+            showGlow: true,
           ),
         ],
       ),
@@ -130,18 +140,15 @@ class _AchievementScreenState extends State<AchievementScreen>
       children: [
         Text(
           value,
-          style: TextStyle(
+          style: AppTextStyles.numberLarge.copyWith(
             color: color,
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
           ),
         ),
-        const SizedBox(height: 4),
+        SizedBox(height: AppSpacing.xs),
         Text(
           label,
-          style: const TextStyle(
-            color: Colors.grey,
-            fontSize: 12,
+          style: AppTextStyles.caption.copyWith(
+            color: AppColors.textSecondary,
           ),
         ),
       ],
@@ -180,14 +187,14 @@ class _AchievementScreenState extends State<AchievementScreen>
     });
 
     return ListView.builder(
-      padding: const EdgeInsets.all(16),
+      padding: AppSpacing.paddingMd,
       itemCount: achievements.length,
       itemBuilder: (context, index) {
         final playerAchievement = achievements[index];
         final achievement = Achievement.getAchievementById(playerAchievement.achievementId);
-        
+
         if (achievement == null) return const SizedBox.shrink();
-        
+
         return _buildAchievementCard(playerAchievement, achievement);
       },
     );
@@ -198,106 +205,127 @@ class _AchievementScreenState extends State<AchievementScreen>
     final canClaimReward = isCompleted && !playerAchievement.isRewardClaimed;
 
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
+      margin: EdgeInsets.only(bottom: AppSpacing.md),
       decoration: BoxDecoration(
-        color: const Color(0xFF1a1a1a),
-        borderRadius: BorderRadius.circular(12),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            AppColors.primaryMid.withValues(alpha: 0.6),
+            AppColors.primaryDark.withValues(alpha: 0.8),
+          ],
+        ),
+        borderRadius: AppRadius.card,
         border: Border.all(
-          color: canClaimReward 
-              ? const Color(0xFFe94560) 
-              : isCompleted 
-                  ? Colors.green.withOpacity(0.5)
-                  : const Color(0xFF333333),
+          color: canClaimReward
+              ? AppColors.goldPrimary
+              : isCompleted
+                  ? AppColors.jadeGreen.withValues(alpha: 0.5)
+                  : AppColors.border,
           width: canClaimReward ? 2 : 1,
         ),
+        boxShadow: canClaimReward ? AppShadows.goldGlow : AppShadows.small,
       ),
       child: ListTile(
-        contentPadding: const EdgeInsets.all(16),
+        contentPadding: AppSpacing.paddingMd,
         leading: _buildAchievementIcon(achievement, isCompleted),
         title: Row(
           children: [
             Expanded(
               child: Text(
                 achievement.name,
-                style: TextStyle(
-                  color: isCompleted ? Colors.white : Colors.grey[400],
-                  fontSize: 16,
+                style: AppTextStyles.body.copyWith(
+                  color: isCompleted ? AppColors.textPrimary : AppColors.textSecondary,
                   fontWeight: FontWeight.bold,
                 ),
               ),
             ),
-            _buildRarityBadge(achievement.rarity),
+            RarityBadge(
+              rarity: _mapAchievementRarityToString(achievement.rarity),
+              size: RarityBadgeSize.small,
+            ),
           ],
         ),
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SizedBox(height: 4),
+            SizedBox(height: AppSpacing.xs),
             Text(
               achievement.description,
-              style: TextStyle(
-                color: Colors.grey[500],
-                fontSize: 14,
+              style: AppTextStyles.bodySmall.copyWith(
+                color: AppColors.textSecondary,
               ),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: AppSpacing.sm),
             _buildProgressBar(playerAchievement, achievement),
-            const SizedBox(height: 8),
+            SizedBox(height: AppSpacing.sm),
             _buildRewardInfo(achievement),
           ],
         ),
         trailing: canClaimReward
-            ? ElevatedButton(
+            ? AppButton(
                 onPressed: () {
                   AudioService().playCoinsSound();
                   _claimReward(playerAchievement.achievementId);
                 },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFe94560),
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                ),
-                child: const Text('领取'),
+                type: AppButtonType.primary,
+                text: '领取',
+                size: AppButtonSize.small,
               )
             : isCompleted
-                ? const Icon(Icons.check_circle, color: Colors.green)
+                ? Icon(Icons.check_circle, color: AppColors.jadeGreen)
                 : null,
       ),
     );
   }
 
   Widget _buildAchievementIcon(Achievement achievement, bool isCompleted) {
+    final rarityColor = AppColors.getRarityColor(_mapAchievementRarityToString(achievement.rarity));
+
     return Container(
       width: 50,
       height: 50,
       decoration: BoxDecoration(
-        color: _getRarityColor(achievement.rarity).withOpacity(0.2),
-        borderRadius: BorderRadius.circular(25),
+        gradient: RadialGradient(
+          colors: [
+            rarityColor.withValues(alpha: 0.3),
+            rarityColor.withValues(alpha: 0.1),
+          ],
+        ),
+        borderRadius: BorderRadius.circular(AppRadius.full),
         border: Border.all(
-          color: _getRarityColor(achievement.rarity),
+          color: rarityColor,
           width: 2,
         ),
+        boxShadow: isCompleted ? [
+          BoxShadow(
+            color: rarityColor.withValues(alpha: 0.5),
+            blurRadius: 8,
+            spreadRadius: 1,
+          ),
+        ] : null,
       ),
       child: Icon(
         _getAchievementTypeIcon(achievement.type),
-        color: isCompleted ? _getRarityColor(achievement.rarity) : Colors.grey,
+        color: isCompleted ? rarityColor : AppColors.textSecondary,
         size: 24,
       ),
     );
   }
 
   Widget _buildRarityBadge(AchievementRarity rarity) {
+    final rarityColor = AppColors.getRarityColor(_mapAchievementRarityToString(rarity));
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(
-        color: _getRarityColor(rarity).withOpacity(0.2),
+        color: rarityColor.withValues(alpha: 0.2),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: _getRarityColor(rarity)),
+        border: Border.all(color: rarityColor),
       ),
       child: Text(
         _getRarityName(rarity),
         style: TextStyle(
-          color: _getRarityColor(rarity),
+          color: rarityColor,
           fontSize: 10,
           fontWeight: FontWeight.bold,
         ),
@@ -318,29 +346,26 @@ class _AchievementScreenState extends State<AchievementScreen>
           children: [
             Text(
               '进度: $current / $target',
-              style: const TextStyle(
-                color: Colors.grey,
-                fontSize: 12,
+              style: AppTextStyles.caption.copyWith(
+                color: AppColors.textSecondary,
               ),
             ),
             Text(
               '${(progress * 100).toInt()}%',
-              style: const TextStyle(
-                color: Colors.grey,
-                fontSize: 12,
+              style: AppTextStyles.caption.copyWith(
+                color: AppColors.textSecondary,
               ),
             ),
           ],
         ),
-        const SizedBox(height: 4),
-        LinearProgressIndicator(
+        SizedBox(height: AppSpacing.xs),
+        AppProgressBar(
           value: progress,
-          backgroundColor: const Color(0xFF333333),
-          valueColor: AlwaysStoppedAnimation<Color>(
-            playerAchievement.isCompleted 
-                ? Colors.green 
-                : const Color(0xFFe94560),
-          ),
+          type: playerAchievement.isCompleted
+              ? AppProgressBarType.exp
+              : AppProgressBarType.primary,
+          height: 6,
+          showGlow: playerAchievement.isCompleted,
         ),
       ],
     );
@@ -359,23 +384,22 @@ class _AchievementScreenState extends State<AchievementScreen>
 
     return Text(
       '奖励: ${rewardTexts.join(', ')}',
-      style: const TextStyle(
-        color: Colors.orange,
-        fontSize: 12,
+      style: AppTextStyles.caption.copyWith(
+        color: AppColors.goldPrimary,
       ),
     );
   }
 
-  Color _getRarityColor(AchievementRarity rarity) {
+  String _mapAchievementRarityToString(AchievementRarity rarity) {
     switch (rarity) {
       case AchievementRarity.common:
-        return Colors.grey;
+        return '普通';
       case AchievementRarity.rare:
-        return Colors.blue;
+        return '稀有';
       case AchievementRarity.epic:
-        return Colors.purple;
+        return '史诗';
       case AchievementRarity.legendary:
-        return Colors.orange;
+        return '传说';
     }
   }
 

@@ -5,6 +5,8 @@ import '../models/achievement.dart';
 import '../services/achievement_service.dart';
 import '../providers/game_provider.dart';
 import '../widgets/swipe_back_wrapper.dart';
+import '../theme/app_theme.dart';
+import '../widgets/common/app_progress_bar.dart';
 
 class StatisticsScreen extends StatefulWidget {
   const StatisticsScreen({super.key});
@@ -32,24 +34,21 @@ class _StatisticsScreenState extends State<StatisticsScreen>
   @override
   Widget build(BuildContext context) {
     return SwipeBackScaffold(
-      backgroundColor: const Color(0xFF0a0a0a),
+      backgroundColor: AppColors.primaryDark,
       appBar: AppBar(
-        title: const Text(
+        title: Text(
           '数据统计',
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-          ),
+          style: AppTextStyles.h2,
         ),
-        backgroundColor: const Color(0xFF1a1a1a),
+        backgroundColor: AppColors.primaryMid,
         elevation: 0,
         iconTheme: const IconThemeData(color: Colors.white),
         bottom: TabBar(
           controller: _tabController,
-          labelColor: const Color(0xFFe94560),
-          unselectedLabelColor: Colors.grey,
-          indicatorColor: const Color(0xFFe94560),
+          labelColor: AppColors.goldPrimary,
+          unselectedLabelColor: AppColors.textSecondary,
+          indicatorColor: AppColors.goldPrimary,
+          labelStyle: AppTextStyles.body.copyWith(fontWeight: FontWeight.bold),
           tabs: const [
             Tab(text: '总览'),
             Tab(text: '修炼'),
@@ -62,10 +61,10 @@ class _StatisticsScreenState extends State<StatisticsScreen>
         builder: (context, gameProvider, achievementService, child) {
           final player = gameProvider.player;
           if (player == null) {
-            return const Center(
+            return Center(
               child: Text(
                 '暂无数据',
-                style: TextStyle(color: Colors.white, fontSize: 18),
+                style: AppTextStyles.body,
               ),
             );
           }
@@ -92,7 +91,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
         : 0;
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
+      padding: AppSpacing.paddingMd,
       child: Column(
         children: [
           // 角色基本信息卡片
@@ -100,52 +99,46 @@ class _StatisticsScreenState extends State<StatisticsScreen>
             '角色信息',
             Icons.person,
             [
-              _buildStatRow('角色名称', player.name, Colors.white),
-              _buildStatRow('当前境界', player.fullRealmName, _getRealmColor(player.level)),
-              _buildStatRow('总战力', _formatNumber(totalPower), Colors.orange),
-              _buildStatRow('灵石', _formatNumber(player.spiritStones), Colors.amber),
-              _buildStatRow('修炼点', _formatNumber(player.cultivationPoints), Colors.cyan),
+              _buildStatRow('角色名称', player.name, AppColors.textPrimary),
+              _buildStatRow('当前境界', player.fullRealmName, AppColors.getRealmColor(player.level)),
+              _buildStatRow('总战力', _formatNumber(totalPower), AppColors.goldPrimary),
+              _buildStatRow('灵石', _formatNumber(player.spiritStones), AppColors.goldLight),
+              _buildStatRow('修炼点', _formatNumber(player.cultivationPoints), AppColors.spiritBlue),
             ],
           ),
-          
-          const SizedBox(height: 16),
-          
+          SizedBox(height: AppSpacing.md),
           // 属性统计卡片
           _buildInfoCard(
             '属性统计',
             Icons.bar_chart,
             [
-              _buildStatRow('攻击力', _formatNumber(player.actualAttack.round()), Colors.red),
-              _buildStatRow('防御力', _formatNumber(player.actualDefense.round()), Colors.blue),
-              _buildStatRow('生命值', '${_formatNumber(player.currentHealth.round())}/${_formatNumber(player.actualMaxHealth.round())}', Colors.green),
-              _buildStatRow('法力值', '${_formatNumber(player.currentMana.round())}/${_formatNumber(player.actualMaxMana.round())}', Colors.purple),
+              _buildStatRow('攻击力', _formatNumber(player.actualAttack.round()), AppColors.flameRed),
+              _buildStatRow('防御力', _formatNumber(player.actualDefense.round()), AppColors.spiritBlue),
+              _buildStatRow('生命值', '${_formatNumber(player.currentHealth.round())}/${_formatNumber(player.actualMaxHealth.round())}', AppColors.jadeGreen),
+              _buildStatRow('法力值', '${_formatNumber(player.currentMana.round())}/${_formatNumber(player.actualMaxMana.round())}', AppColors.spiritBlue),
             ],
           ),
-          
-          const SizedBox(height: 16),
-          
+          SizedBox(height: AppSpacing.md),
           // 进度统计卡片
           _buildInfoCard(
             '进度统计',
             Icons.trending_up,
             [
-              _buildProgressRow('境界进度', player.levelProgress, Colors.orange),
-              _buildStatRow('总经验值', _formatNumber(player.totalExp), Colors.yellow),
-              _buildStatRow('当前经验', _formatNumber(player.currentExp), Colors.lime),
-              _buildStatRow('升级所需', _formatNumber(player.expToNextLevel), Colors.lightBlue),
+              _buildProgressRow('境界进度', player.levelProgress, AppColors.goldPrimary),
+              _buildStatRow('总经验值', _formatNumber(player.totalExp), AppColors.goldLight),
+              _buildStatRow('当前经验', _formatNumber(player.currentExp), AppColors.jadeGreen),
+              _buildStatRow('升级所需', _formatNumber(player.expToNextLevel), AppColors.spiritBlue),
             ],
           ),
-          
-          const SizedBox(height: 16),
-          
+          SizedBox(height: AppSpacing.md),
           // 成就统计卡片
           _buildInfoCard(
             '成就统计',
             Icons.emoji_events,
             [
-              _buildStatRow('成就完成度', '$completionRate%', Colors.orange),
-              _buildStatRow('已完成成就', '${achievementStats['completed']}/${achievementStats['total']}', Colors.green),
-              _buildStatRow('可领取奖励', '${achievementStats['unclaimed']}', const Color(0xFFe94560)),
+              _buildStatRow('成就完成度', '$completionRate%', AppColors.goldPrimary),
+              _buildStatRow('已完成成就', '${achievementStats['completed']}/${achievementStats['total']}', AppColors.jadeGreen),
+              _buildStatRow('可领取奖励', '${achievementStats['unclaimed']}', AppColors.goldPrimary),
             ],
           ),
         ],
@@ -157,7 +150,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
     final nextRealm = player.nextRealm;
     
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
+      padding: AppSpacing.paddingMd,
       child: Column(
         children: [
           // 境界进度卡片
@@ -165,52 +158,46 @@ class _StatisticsScreenState extends State<StatisticsScreen>
             '境界修炼',
             Icons.self_improvement,
             [
-              _buildStatRow('当前境界', player.fullRealmName, _getRealmColor(player.level)),
-              _buildStatRow('当前层数', '第${player.currentLayer}层 / 共${player.currentRealm.layers}层', Colors.cyan),
-              if (nextRealm != null) 
-                _buildStatRow('下一境界', nextRealm.name, _getRealmColor(player.level + 1)),
-              _buildProgressRow('当前层进度', player.levelProgress, Colors.orange),
-              _buildStatRow('当前层经验', '${_formatNumber(player.currentExp)} / ${_formatNumber(player.expForCurrentLayer)}', Colors.yellow),
-              _buildProgressRow('整体境界进度', player.realmProgress, Colors.blue),
+              _buildStatRow('当前境界', player.fullRealmName, AppColors.getRealmColor(player.level)),
+              _buildStatRow('当前层数', '第${player.currentLayer}层 / 共${player.currentRealm.layers}层', AppColors.spiritBlue),
+              if (nextRealm != null)
+                _buildStatRow('下一境界', nextRealm.name, AppColors.getRealmColor(player.level + 1)),
+              _buildProgressRow('当前层进度', player.levelProgress, AppColors.goldPrimary),
+              _buildStatRow('当前层经验', '${_formatNumber(player.currentExp)} / ${_formatNumber(player.expForCurrentLayer)}', AppColors.goldLight),
+              _buildProgressRow('整体境界进度', player.realmProgress, AppColors.spiritBlue),
             ],
           ),
-          
-          const SizedBox(height: 16),
-          
+          SizedBox(height: AppSpacing.md),
           // 修炼效率卡片
           _buildInfoCard(
             '修炼效率',
             Icons.speed,
             [
-              _buildStatRow('经验加成', '${((player.expBonusMultiplier - 1) * 100).toStringAsFixed(1)}%', Colors.green),
-              _buildStatRow('修炼速度', '${((player.cultivationSpeedMultiplier - 1) * 100).toStringAsFixed(1)}%', Colors.blue),
-              _buildStatRow('生命恢复', '${((player.healthRegenMultiplier - 1) * 100).toStringAsFixed(1)}%', Colors.red),
-              _buildStatRow('法力恢复', '${((player.manaRegenMultiplier - 1) * 100).toStringAsFixed(1)}%', Colors.purple),
+              _buildStatRow('经验加成', '${((player.expBonusMultiplier - 1) * 100).toStringAsFixed(1)}%', AppColors.jadeGreen),
+              _buildStatRow('修炼速度', '${((player.cultivationSpeedMultiplier - 1) * 100).toStringAsFixed(1)}%', AppColors.spiritBlue),
+              _buildStatRow('生命恢复', '${((player.healthRegenMultiplier - 1) * 100).toStringAsFixed(1)}%', AppColors.flameRed),
+              _buildStatRow('法力恢复', '${((player.manaRegenMultiplier - 1) * 100).toStringAsFixed(1)}%', AppColors.spiritBlue),
             ],
           ),
-          
-          const SizedBox(height: 16),
-          
+          SizedBox(height: AppSpacing.md),
           // 功法统计卡片
           _buildInfoCard(
             '功法统计',
             Icons.auto_fix_high,
             [
-              _buildStatRow('已学功法', '${player.learnedTechniques.length}', Colors.cyan),
-              _buildStatRow('总修炼次数', _formatNumber(player.cultivationPoints), Colors.orange),
+              _buildStatRow('已学功法', '${player.learnedTechniques.length}', AppColors.spiritBlue),
+              _buildStatRow('总修炼次数', _formatNumber(player.cultivationPoints), AppColors.goldPrimary),
               if (player.learnedTechniques.isNotEmpty)
-                ...player.learnedTechniques.map((lt) => 
+                ...player.learnedTechniques.map((lt) =>
                   _buildStatRow(
-                    lt.technique?.name ?? '未知功法', 
-                    '等级 ${lt.level}', 
-                    Colors.lightBlue
+                    lt.technique?.name ?? '未知功法',
+                    '等级 ${lt.level}',
+                    AppColors.spiritBlue
                   )
                 ),
             ],
           ),
-          
-          const SizedBox(height: 16),
-          
+          SizedBox(height: AppSpacing.md),
           // 境界历程卡片
           _buildRealmHistoryCard(player),
         ],
@@ -220,7 +207,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
 
   Widget _buildCombatTab(player) {
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
+      padding: AppSpacing.paddingMd,
       child: Column(
         children: [
           // 战斗属性卡片
@@ -228,31 +215,27 @@ class _StatisticsScreenState extends State<StatisticsScreen>
             '战斗属性',
             Icons.sports_martial_arts,
             [
-              _buildStatRow('总战力', _formatNumber(player.totalPower), Colors.orange),
-              _buildStatRow('攻击力', _formatNumber(player.actualAttack.round()), Colors.red),
-              _buildStatRow('防御力', _formatNumber(player.actualDefense.round()), Colors.blue),
-              _buildStatRow('暴击率', '${(player.criticalRate * 100).toStringAsFixed(1)}%', Colors.yellow),
-              _buildStatRow('暴击伤害', '${(player.criticalDamage * 100).toStringAsFixed(1)}%', Colors.orange),
+              _buildStatRow('总战力', _formatNumber(player.totalPower), AppColors.goldPrimary),
+              _buildStatRow('攻击力', _formatNumber(player.actualAttack.round()), AppColors.flameRed),
+              _buildStatRow('防御力', _formatNumber(player.actualDefense.round()), AppColors.spiritBlue),
+              _buildStatRow('暴击率', '${(player.criticalRate * 100).toStringAsFixed(1)}%', AppColors.goldLight),
+              _buildStatRow('暴击伤害', '${(player.criticalDamage * 100).toStringAsFixed(1)}%', AppColors.goldPrimary),
             ],
           ),
-          
-          const SizedBox(height: 16),
-          
+          SizedBox(height: AppSpacing.md),
           // 特殊属性卡片
           _buildInfoCard(
             '特殊属性',
             Icons.shield,
             [
-              _buildStatRow('技能伤害', '${(player.skillDamageBonus * 100).toStringAsFixed(1)}%', Colors.purple),
-              _buildStatRow('伤害减免', '${(player.damageReduction * 100).toStringAsFixed(1)}%', Colors.green),
-              _buildStatRow('闪避率', '${(player.dodgeRate * 100).toStringAsFixed(1)}%', Colors.cyan),
-              _buildStatRow('防御加成', '${((player.defenseMultiplier - 1) * 100).toStringAsFixed(1)}%', Colors.blue),
-              _buildStatRow('生命加成', '${((player.healthMultiplier - 1) * 100).toStringAsFixed(1)}%', Colors.red),
+              _buildStatRow('技能伤害', '${(player.skillDamageBonus * 100).toStringAsFixed(1)}%', AppColors.spiritBlue),
+              _buildStatRow('伤害减免', '${(player.damageReduction * 100).toStringAsFixed(1)}%', AppColors.jadeGreen),
+              _buildStatRow('闪避率', '${(player.dodgeRate * 100).toStringAsFixed(1)}%', AppColors.spiritBlue),
+              _buildStatRow('防御加成', '${((player.defenseMultiplier - 1) * 100).toStringAsFixed(1)}%', AppColors.spiritBlue),
+              _buildStatRow('生命加成', '${((player.healthMultiplier - 1) * 100).toStringAsFixed(1)}%', AppColors.flameRed),
             ],
           ),
-          
-          const SizedBox(height: 16),
-          
+          SizedBox(height: AppSpacing.md),
           // 装备统计卡片
           _buildEquipmentStatsCard(player),
         ],
@@ -265,7 +248,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
     final statsByType = achievementService.getAchievementStatsByType();
     
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
+      padding: AppSpacing.paddingMd,
       child: Column(
         children: [
           // 总体成就统计
@@ -273,40 +256,38 @@ class _StatisticsScreenState extends State<StatisticsScreen>
             '成就总览',
             Icons.emoji_events,
             [
-              _buildStatRow('总成就数', '${stats['total']}', Colors.white),
-              _buildStatRow('已完成', '${stats['completed']}', Colors.green),
-              _buildStatRow('完成率', '${stats['total']! > 0 ? (stats['completed']! / stats['total']! * 100).toInt() : 0}%', Colors.orange),
-              _buildStatRow('可领取', '${stats['unclaimed']}', const Color(0xFFe94560)),
-              _buildStatRow('已领取', '${stats['claimed']}', Colors.blue),
+              _buildStatRow('总成就数', '${stats['total']}', AppColors.textPrimary),
+              _buildStatRow('已完成', '${stats['completed']}', AppColors.jadeGreen),
+              _buildStatRow('完成率', '${stats['total']! > 0 ? (stats['completed']! / stats['total']! * 100).toInt() : 0}%', AppColors.goldPrimary),
+              _buildStatRow('可领取', '${stats['unclaimed']}', AppColors.goldPrimary),
+              _buildStatRow('已领取', '${stats['claimed']}', AppColors.spiritBlue),
             ],
           ),
-          
-          const SizedBox(height: 16),
-          
+          SizedBox(height: AppSpacing.md),
           // 分类成就统计
           ...statsByType.entries.map((entry) {
             final type = entry.key;
             final typeStats = entry.value;
             final typeName = _getAchievementTypeName(type);
             final typeIcon = _getAchievementTypeIcon(type);
-            
+
             return Padding(
               padding: const EdgeInsets.only(bottom: 16),
               child: _buildInfoCard(
                 typeName,
                 typeIcon,
                 [
-                  _buildStatRow('总数', '${typeStats['total']}', Colors.white),
-                  _buildStatRow('已完成', '${typeStats['completed']}', Colors.green),
+                  _buildStatRow('总数', '${typeStats['total']}', AppColors.textPrimary),
+                  _buildStatRow('已完成', '${typeStats['completed']}', AppColors.jadeGreen),
                   _buildProgressRow(
-                    '完成度', 
+                    '完成度',
                     typeStats['total']! > 0 ? typeStats['completed']! / typeStats['total']! : 0.0,
-                    Colors.orange
+                    AppColors.goldPrimary
                   ),
                 ],
               ),
             );
-          }).toList(),
+          }),
         ],
       ),
     );
@@ -315,30 +296,36 @@ class _StatisticsScreenState extends State<StatisticsScreen>
   Widget _buildInfoCard(String title, IconData icon, List<Widget> children) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(16),
+      padding: AppSpacing.paddingMd,
       decoration: BoxDecoration(
-        color: const Color(0xFF1a1a1a),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFF333333)),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            AppColors.primaryMid.withValues(alpha: 0.6),
+            AppColors.primaryDark.withValues(alpha: 0.8),
+          ],
+        ),
+        borderRadius: AppRadius.card,
+        border: Border.all(color: AppColors.border),
+        boxShadow: AppShadows.small,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(icon, color: const Color(0xFFe94560), size: 24),
-              const SizedBox(width: 8),
+              Icon(icon, color: AppColors.goldPrimary, size: 24),
+              SizedBox(width: AppSpacing.sm),
               Text(
                 title,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
+                style: AppTextStyles.h3.copyWith(
+                  color: AppColors.textPrimary,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 16),
+          SizedBox(height: AppSpacing.md),
           ...children,
         ],
       ),
@@ -347,19 +334,20 @@ class _StatisticsScreenState extends State<StatisticsScreen>
 
   Widget _buildStatRow(String label, String value, Color valueColor) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
+      padding: EdgeInsets.symmetric(vertical: AppSpacing.xs),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
             label,
-            style: const TextStyle(color: Colors.grey, fontSize: 14),
+            style: AppTextStyles.body.copyWith(
+              color: AppColors.textSecondary,
+            ),
           ),
           Text(
             value,
-            style: TextStyle(
+            style: AppTextStyles.body.copyWith(
               color: valueColor,
-              fontSize: 14,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -370,7 +358,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
 
   Widget _buildProgressRow(String label, double progress, Color color) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
+      padding: EdgeInsets.symmetric(vertical: AppSpacing.sm),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -379,23 +367,25 @@ class _StatisticsScreenState extends State<StatisticsScreen>
             children: [
               Text(
                 label,
-                style: const TextStyle(color: Colors.grey, fontSize: 14),
+                style: AppTextStyles.body.copyWith(
+                  color: AppColors.textSecondary,
+                ),
               ),
               Text(
                 '${(progress * 100).toInt()}%',
-                style: TextStyle(
+                style: AppTextStyles.body.copyWith(
                   color: color,
-                  fontSize: 14,
                   fontWeight: FontWeight.bold,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 8),
-          LinearProgressIndicator(
+          SizedBox(height: AppSpacing.xs),
+          AppProgressBar(
             value: progress.clamp(0.0, 1.0),
-            backgroundColor: const Color(0xFF333333),
-            valueColor: AlwaysStoppedAnimation<Color>(color),
+            type: AppProgressBarType.exp,
+            height: 6,
+            showGlow: true,
           ),
         ],
       ),
@@ -407,7 +397,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
       '境界历程',
       Icons.timeline,
       [
-        Container(
+        SizedBox(
           height: 200,
           child: ListView.builder(
             itemCount: CultivationRealm.realms.length,
@@ -420,41 +410,54 @@ class _StatisticsScreenState extends State<StatisticsScreen>
                 margin: const EdgeInsets.symmetric(vertical: 4),
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: isCurrentRealm 
-                      ? const Color(0xFFe94560).withOpacity(0.2)
-                      : isCompleted 
-                          ? Colors.green.withOpacity(0.2)
-                          : const Color(0xFF2a2a2a),
-                  borderRadius: BorderRadius.circular(8),
+                  gradient: LinearGradient(
+                    colors: isCurrentRealm
+                        ? [
+                            AppColors.goldPrimary.withValues(alpha: 0.3),
+                            AppColors.goldPrimary.withValues(alpha: 0.1),
+                          ]
+                        : isCompleted
+                            ? [
+                                AppColors.jadeGreen.withValues(alpha: 0.3),
+                                AppColors.jadeGreen.withValues(alpha: 0.1),
+                              ]
+                            : [
+                                AppColors.primaryMid.withValues(alpha: 0.3),
+                                AppColors.primaryDark.withValues(alpha: 0.5),
+                              ],
+                  ),
+                  borderRadius: BorderRadius.circular(AppRadius.sm),
                   border: Border.all(
-                    color: isCurrentRealm 
-                        ? const Color(0xFFe94560)
-                        : isCompleted 
-                            ? Colors.green
-                            : const Color(0xFF333333),
+                    color: isCurrentRealm
+                        ? AppColors.goldPrimary
+                        : isCompleted
+                            ? AppColors.jadeGreen
+                            : AppColors.border,
                   ),
                 ),
                 child: Row(
                   children: [
                     Icon(
-                      isCompleted 
+                      isCompleted
                           ? Icons.check_circle
-                          : isCurrentRealm 
+                          : isCurrentRealm
                               ? Icons.radio_button_checked
                               : Icons.radio_button_unchecked,
-                      color: isCompleted 
-                          ? Colors.green
-                          : isCurrentRealm 
-                              ? const Color(0xFFe94560)
-                              : Colors.grey,
+                      color: isCompleted
+                          ? AppColors.jadeGreen
+                          : isCurrentRealm
+                              ? AppColors.goldPrimary
+                              : AppColors.textSecondary,
                       size: 20,
                     ),
-                    const SizedBox(width: 12),
+                    SizedBox(width: AppSpacing.sm),
                     Expanded(
                       child: Text(
                         realm.name,
-                        style: TextStyle(
-                          color: isCurrentRealm || isCompleted ? Colors.white : Colors.grey,
+                        style: AppTextStyles.body.copyWith(
+                          color: isCurrentRealm || isCompleted
+                              ? AppColors.textPrimary
+                              : AppColors.textSecondary,
                           fontWeight: isCurrentRealm ? FontWeight.bold : FontWeight.normal,
                         ),
                       ),
@@ -462,9 +465,8 @@ class _StatisticsScreenState extends State<StatisticsScreen>
                     if (isCurrentRealm)
                       Text(
                         '当前',
-                        style: TextStyle(
-                          color: const Color(0xFFe94560),
-                          fontSize: 12,
+                        style: AppTextStyles.caption.copyWith(
+                          color: AppColors.goldPrimary,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -483,23 +485,17 @@ class _StatisticsScreenState extends State<StatisticsScreen>
       '装备统计',
       Icons.inventory,
       [
-        _buildStatRow('已装备', '0/0', Colors.cyan),
-        _buildStatRow('背包物品', '0', Colors.orange),
-        const SizedBox(height: 8),
-        const Text(
+        _buildStatRow('已装备', '0/0', AppColors.spiritBlue),
+        _buildStatRow('背包物品', '0', AppColors.goldPrimary),
+        SizedBox(height: AppSpacing.sm),
+        Text(
           '装备系统已禁用',
-          style: TextStyle(color: Colors.grey, fontSize: 12),
+          style: AppTextStyles.caption.copyWith(
+            color: AppColors.textSecondary,
+          ),
         ),
       ],
     );
-  }
-
-  Color _getRealmColor(int level) {
-    if (level <= 2) return Colors.grey;
-    if (level <= 5) return Colors.blue;
-    if (level <= 9) return Colors.purple;
-    if (level <= 15) return Colors.orange;
-    return Colors.red;
   }
 
 

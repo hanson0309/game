@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 import '../providers/game_provider.dart';
 import '../services/api_service.dart';
 import '../services/socket_service.dart';
+import '../theme/app_theme.dart';
+import '../widgets/common/app_button.dart';
 
 /// 角色创建界面（注册后创建角色名）
 class CharacterCreationScreen extends StatefulWidget {
@@ -135,9 +137,9 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Colors.purple.shade900,
-              Colors.blue.shade900,
-              Colors.black,
+              AppColors.primaryMid.withValues(alpha: 0.8),
+              AppColors.primaryDark.withValues(alpha: 0.9),
+              AppColors.primaryDark,
             ],
           ),
         ),
@@ -149,49 +151,53 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   // 游戏标题
-                  const Icon(
+                  Icon(
                     Icons.auto_awesome,
                     size: 80,
-                    color: Colors.amber,
+                    color: AppColors.goldPrimary,
                   ),
-                  const SizedBox(height: 16),
-                  const Text(
+                  SizedBox(height: AppSpacing.md),
+                  Text(
                     '修仙之路',
-                    style: TextStyle(
+                    style: AppTextStyles.h1.copyWith(
                       fontSize: 48,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
                       shadows: [
                         Shadow(
-                          color: Colors.amber,
+                          color: AppColors.goldPrimary,
                           blurRadius: 20,
                         ),
                       ],
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  SizedBox(height: AppSpacing.xs),
                   Text(
                     '为你的角色取个名字',
-                    style: TextStyle(
-                      fontSize: 18,
-                      color: Colors.white.withOpacity(0.7),
+                    style: AppTextStyles.body.copyWith(
+                      color: AppColors.textSecondary,
                     ),
                   ),
-                  const SizedBox(height: 60),
+                  SizedBox(height: AppSpacing.xxl * 1.5),
                   
                   // 创建角色卡片
                   Container(
-                    padding: const EdgeInsets.all(32),
+                    padding: EdgeInsets.all(AppSpacing.xl),
                     decoration: BoxDecoration(
-                      color: Colors.black.withOpacity(0.5),
-                      borderRadius: BorderRadius.circular(20),
+                      gradient: LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [
+                          AppColors.primaryMid.withValues(alpha: 0.6),
+                          AppColors.primaryDark.withValues(alpha: 0.8),
+                        ],
+                      ),
+                      borderRadius: AppRadius.card,
                       border: Border.all(
-                        color: Colors.amber.withOpacity(0.3),
+                        color: AppColors.goldPrimary.withValues(alpha: 0.3),
                         width: 2,
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.amber.withOpacity(0.2),
+                          color: AppColors.goldPrimary.withValues(alpha: 0.2),
                           blurRadius: 20,
                           spreadRadius: 2,
                         ),
@@ -201,152 +207,120 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         // 标题
-                        const Text(
+                        Text(
                           '创建角色',
                           textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 24,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.amber,
+                          style: AppTextStyles.h2.copyWith(
+                            color: AppColors.goldPrimary,
                           ),
                         ),
-                        const SizedBox(height: 8),
+                        SizedBox(height: AppSpacing.xs),
                         Text(
                           '账号：${widget.username}',
                           textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: Colors.white.withOpacity(0.6),
+                          style: AppTextStyles.caption.copyWith(
+                            color: AppColors.textSecondary,
                           ),
                         ),
-                        const SizedBox(height: 24),
+                        SizedBox(height: AppSpacing.lg),
                         
                         // 名字输入框
                         TextField(
                           controller: _nameController,
                           enabled: !_isLoading,
                           maxLength: 12,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 18,
-                          ),
+                          style: AppTextStyles.body,
                           decoration: InputDecoration(
                             labelText: '角色名字',
-                            labelStyle: TextStyle(
-                              color: Colors.amber.withOpacity(0.7),
+                            labelStyle: AppTextStyles.body.copyWith(
+                              color: AppColors.goldLight,
                             ),
                             hintText: '请输入2-12个字符',
-                            hintStyle: TextStyle(
-                              color: Colors.white.withOpacity(0.3),
+                            hintStyle: AppTextStyles.body.copyWith(
+                              color: AppColors.textSecondary.withValues(alpha: 0.5),
                             ),
-                            prefixIcon: const Icon(
+                            prefixIcon: Icon(
                               Icons.person,
-                              color: Colors.amber,
+                              color: AppColors.goldPrimary,
                             ),
                             filled: true,
-                            fillColor: Colors.white.withOpacity(0.1),
+                            fillColor: AppColors.primaryDark.withValues(alpha: 0.5),
                             border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: AppRadius.button,
                               borderSide: BorderSide(
-                                color: Colors.amber.withOpacity(0.3),
+                                color: AppColors.goldPrimary.withValues(alpha: 0.3),
                               ),
                             ),
                             enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: AppRadius.button,
                               borderSide: BorderSide(
-                                color: Colors.amber.withOpacity(0.3),
+                                color: AppColors.goldPrimary.withValues(alpha: 0.3),
                               ),
                             ),
                             focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              borderSide: const BorderSide(
-                                color: Colors.amber,
+                              borderRadius: AppRadius.button,
+                              borderSide: BorderSide(
+                                color: AppColors.goldPrimary,
                                 width: 2,
                               ),
                             ),
-                            counterStyle: TextStyle(
-                              color: Colors.white.withOpacity(0.5),
+                            counterStyle: AppTextStyles.caption.copyWith(
+                              color: AppColors.textSecondary,
                             ),
                           ),
                         ),
-                        const SizedBox(height: 8),
+                        SizedBox(height: AppSpacing.xs),
                         
                         // 错误提示
                         if (_errorMessage != null)
                           Container(
-                            padding: const EdgeInsets.all(12),
+                            padding: EdgeInsets.all(AppSpacing.sm),
                             decoration: BoxDecoration(
-                              color: Colors.red.withOpacity(0.2),
-                              borderRadius: BorderRadius.circular(8),
+                              color: AppColors.flameRed.withValues(alpha: 0.2),
+                              borderRadius: AppRadius.radiusSm,
                               border: Border.all(
-                                color: Colors.red.withOpacity(0.5),
+                                color: AppColors.flameRed.withValues(alpha: 0.5),
                               ),
                             ),
                             child: Row(
                               children: [
-                                const Icon(
+                                Icon(
                                   Icons.error_outline,
-                                  color: Colors.red,
+                                  color: AppColors.flameRed,
                                   size: 20,
                                 ),
-                                const SizedBox(width: 8),
+                                SizedBox(width: AppSpacing.xs),
                                 Expanded(
                                   child: Text(
                                     _errorMessage!,
-                                    style: const TextStyle(
-                                      color: Colors.red,
-                                      fontSize: 14,
+                                    style: AppTextStyles.caption.copyWith(
+                                      color: AppColors.flameRed,
                                     ),
                                   ),
                                 ),
                               ],
                             ),
                           ),
-                        const SizedBox(height: 24),
+                        SizedBox(height: AppSpacing.lg),
                         
                         // 创建按钮
-                        ElevatedButton(
+                        AppButton(
                           onPressed: _isLoading ? null : _createCharacter,
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.amber,
-                            foregroundColor: Colors.black,
-                            padding: const EdgeInsets.symmetric(vertical: 16),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            elevation: 8,
-                          ),
-                          child: _isLoading
-                              ? const SizedBox(
-                                  height: 24,
-                                  width: 24,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    valueColor: AlwaysStoppedAnimation<Color>(
-                                      Colors.black,
-                                    ),
-                                  ),
-                                )
-                              : const Text(
-                                  '开始修仙',
-                                  style: TextStyle(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
+                          type: AppButtonType.primary,
+                          text: '开始修仙',
+                          isLoading: _isLoading,
                         ),
                       ],
                     ),
                   ),
-                  
-                  const SizedBox(height: 40),
-                  
+
+                  SizedBox(height: AppSpacing.xxl),
+
                   // 提示文字
                   Text(
                     '角色名字创建后不可修改',
-                    style: TextStyle(
-                      color: Colors.white.withOpacity(0.5),
-                      fontSize: 14,
+                    style: AppTextStyles.caption.copyWith(
+                      color: AppColors.textSecondary,
                     ),
                   ),
                 ],

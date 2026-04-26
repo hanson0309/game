@@ -4,6 +4,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../providers/game_provider.dart';
 import '../services/api_service.dart';
 import '../services/socket_service.dart';
+import '../theme/app_theme.dart';
+import '../widgets/common/app_button.dart';
 import 'register_screen.dart';
 
 /// 登录界面
@@ -137,155 +139,139 @@ class _LoginScreenState extends State<LoginScreen> {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Colors.purple.shade900,
-              Colors.blue.shade900,
-              Colors.black,
+              AppColors.primaryDark,
+              AppColors.primaryMid,
+              AppColors.primaryDark,
             ],
           ),
         ),
         child: SafeArea(
           child: Center(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(24.0),
+              padding: AppSpacing.paddingLg,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   // 游戏标题
-                  const Icon(
+                  Icon(
                     Icons.auto_awesome,
                     size: 80,
-                    color: Colors.amber,
+                    color: AppColors.goldPrimary,
                   ),
-                  const SizedBox(height: 16),
-                  const Text(
+                  SizedBox(height: AppSpacing.md),
+                  Text(
                     '修仙之路',
-                    style: TextStyle(
-                      fontSize: 48,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                      shadows: [
-                        Shadow(
-                          color: Colors.amber,
-                          blurRadius: 20,
-                        ),
-                      ],
+                    style: AppTextStyles.h1.copyWith(
+                      shadows: AppShadows.goldGlow,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  SizedBox(height: AppSpacing.sm),
                   Text(
                     '欢迎回来，道友',
-                    style: TextStyle(
-                      fontSize: 18,
-                      color: Colors.white.withOpacity(0.7),
+                    style: AppTextStyles.h3.copyWith(
+                      color: AppColors.textSecondary,
                     ),
                   ),
-                  const SizedBox(height: 60),
-                  
+                  SizedBox(height: AppSpacing.xxl),
+
                   // 登录卡片
                   Container(
-                    padding: const EdgeInsets.all(32),
+                    padding: AppSpacing.paddingXl,
                     decoration: BoxDecoration(
-                      color: Colors.black.withOpacity(0.5),
-                      borderRadius: BorderRadius.circular(20),
+                      gradient: LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [
+                          AppColors.primaryMid.withValues(alpha: 0.8),
+                          AppColors.primaryDark.withValues(alpha: 0.9),
+                        ],
+                      ),
+                      borderRadius: AppRadius.card,
                       border: Border.all(
-                        color: Colors.amber.withOpacity(0.3),
+                        color: AppColors.goldPrimary.withValues(alpha: 0.3),
                         width: 2,
                       ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.amber.withOpacity(0.2),
-                          blurRadius: 20,
-                          spreadRadius: 2,
-                        ),
-                      ],
+                      boxShadow: AppShadows.goldGlow,
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         // 标题
-                        const Text(
+                        Text(
                           '账号登录',
                           textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 24,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.amber,
+                          style: AppTextStyles.h2.copyWith(
+                            color: AppColors.goldPrimary,
                           ),
                         ),
-                        const SizedBox(height: 24),
-                        
+                        SizedBox(height: AppSpacing.lg),
+
                         // 用户名输入框
                         TextField(
                           controller: _usernameController,
                           enabled: !_isLoading,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 16,
-                          ),
+                          style: AppTextStyles.body,
                           decoration: InputDecoration(
                             labelText: '用户名',
-                            labelStyle: TextStyle(
-                              color: Colors.amber.withOpacity(0.7),
+                            labelStyle: AppTextStyles.body.copyWith(
+                              color: AppColors.goldLight,
                             ),
                             hintText: '请输入用户名',
-                            hintStyle: TextStyle(
-                              color: Colors.white.withOpacity(0.3),
+                            hintStyle: AppTextStyles.body.copyWith(
+                              color: AppColors.textSecondary,
                             ),
-                            prefixIcon: const Icon(
+                            prefixIcon: Icon(
                               Icons.person,
-                              color: Colors.amber,
+                              color: AppColors.goldPrimary,
                             ),
                             filled: true,
-                            fillColor: Colors.white.withOpacity(0.1),
+                            fillColor: AppColors.primaryDark.withValues(alpha: 0.5),
                             border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: AppRadius.button,
                               borderSide: BorderSide(
-                                color: Colors.amber.withOpacity(0.3),
+                                color: AppColors.goldPrimary.withValues(alpha: 0.3),
                               ),
                             ),
                             enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: AppRadius.button,
                               borderSide: BorderSide(
-                                color: Colors.amber.withOpacity(0.3),
+                                color: AppColors.goldPrimary.withValues(alpha: 0.3),
                               ),
                             ),
                             focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              borderSide: const BorderSide(
-                                color: Colors.amber,
+                              borderRadius: AppRadius.button,
+                              borderSide: BorderSide(
+                                color: AppColors.goldPrimary,
                                 width: 2,
                               ),
                             ),
                           ),
                         ),
-                        const SizedBox(height: 16),
-                        
+                        SizedBox(height: AppSpacing.md),
+
                         // 密码输入框
                         TextField(
                           controller: _passwordController,
                           enabled: !_isLoading,
                           obscureText: _obscurePassword,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 16,
-                          ),
+                          style: AppTextStyles.body,
                           decoration: InputDecoration(
                             labelText: '密码',
-                            labelStyle: TextStyle(
-                              color: Colors.amber.withOpacity(0.7),
+                            labelStyle: AppTextStyles.body.copyWith(
+                              color: AppColors.goldLight,
                             ),
                             hintText: '请输入密码',
-                            hintStyle: TextStyle(
-                              color: Colors.white.withOpacity(0.3),
+                            hintStyle: AppTextStyles.body.copyWith(
+                              color: AppColors.textSecondary,
                             ),
-                            prefixIcon: const Icon(
+                            prefixIcon: Icon(
                               Icons.lock,
-                              color: Colors.amber,
+                              color: AppColors.goldPrimary,
                             ),
                             suffixIcon: IconButton(
                               icon: Icon(
                                 _obscurePassword ? Icons.visibility_off : Icons.visibility,
-                                color: Colors.amber.withOpacity(0.7),
+                                color: AppColors.goldLight,
                               ),
                               onPressed: () {
                                 setState(() {
@@ -294,114 +280,87 @@ class _LoginScreenState extends State<LoginScreen> {
                               },
                             ),
                             filled: true,
-                            fillColor: Colors.white.withOpacity(0.1),
+                            fillColor: AppColors.primaryDark.withValues(alpha: 0.5),
                             border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: AppRadius.button,
                               borderSide: BorderSide(
-                                color: Colors.amber.withOpacity(0.3),
+                                color: AppColors.goldPrimary.withValues(alpha: 0.3),
                               ),
                             ),
                             enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: AppRadius.button,
                               borderSide: BorderSide(
-                                color: Colors.amber.withOpacity(0.3),
+                                color: AppColors.goldPrimary.withValues(alpha: 0.3),
                               ),
                             ),
                             focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              borderSide: const BorderSide(
-                                color: Colors.amber,
+                              borderRadius: AppRadius.button,
+                              borderSide: BorderSide(
+                                color: AppColors.goldPrimary,
                                 width: 2,
                               ),
                             ),
                           ),
                         ),
-                        const SizedBox(height: 8),
-                        
+                        SizedBox(height: AppSpacing.sm),
+
                         // 错误提示
                         if (_errorMessage != null)
                           Container(
-                            padding: const EdgeInsets.all(12),
+                            padding: AppSpacing.paddingSm,
                             decoration: BoxDecoration(
-                              color: Colors.red.withOpacity(0.2),
-                              borderRadius: BorderRadius.circular(8),
+                              color: AppColors.flameRed.withValues(alpha: 0.2),
+                              borderRadius: AppRadius.button,
                               border: Border.all(
-                                color: Colors.red.withOpacity(0.5),
+                                color: AppColors.flameRed.withValues(alpha: 0.5),
                               ),
                             ),
                             child: Row(
                               children: [
-                                const Icon(
+                                Icon(
                                   Icons.error_outline,
-                                  color: Colors.red,
+                                  color: AppColors.flameRed,
                                   size: 20,
                                 ),
-                                const SizedBox(width: 8),
+                                SizedBox(width: AppSpacing.sm),
                                 Expanded(
                                   child: Text(
                                     _errorMessage!,
-                                    style: const TextStyle(
-                                      color: Colors.red,
-                                      fontSize: 14,
+                                    style: AppTextStyles.bodySmall.copyWith(
+                                      color: AppColors.flameRed,
                                     ),
                                   ),
                                 ),
                               ],
                             ),
                           ),
-                        const SizedBox(height: 24),
-                        
+                        SizedBox(height: AppSpacing.lg),
+
                         // 登录按钮
-                        ElevatedButton(
+                        AppButton(
                           onPressed: _isLoading ? null : _login,
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.amber,
-                            foregroundColor: Colors.black,
-                            padding: const EdgeInsets.symmetric(vertical: 16),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            elevation: 8,
-                          ),
-                          child: _isLoading
-                              ? const SizedBox(
-                                  height: 24,
-                                  width: 24,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    valueColor: AlwaysStoppedAnimation<Color>(
-                                      Colors.black,
-                                    ),
-                                  ),
-                                )
-                              : const Text(
-                                  '登录',
-                                  style: TextStyle(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
+                          type: AppButtonType.primary,
+                          text: '登录',
+                          isLoading: _isLoading,
                         ),
-                        const SizedBox(height: 16),
-                        
+                        SizedBox(height: AppSpacing.md),
+
                         // 快捷登录按钮
-                        TextButton.icon(
+                        AppButton(
                           onPressed: _isLoading ? null : () {
                             _usernameController.text = 'hs1234';
                             _passwordController.text = '111111';
                             setState(() {});
                           },
-                          icon: const Icon(Icons.flash_on, color: Colors.amber, size: 20),
-                          label: const Text(
-                            '快捷登录',
-                            style: TextStyle(color: Colors.amber, fontSize: 16),
-                          ),
+                          type: AppButtonType.ghost,
+                          text: '快捷登录',
+                          icon: Icons.flash_on,
                         ),
-                        
-                        const SizedBox(height: 8),
-                        
+
+                        SizedBox(height: AppSpacing.sm),
+
                         // 注册按钮
-                        OutlinedButton(
+                        AppButton(
                           onPressed: _isLoading ? null : () {
                             Navigator.push(
                               context,
@@ -410,37 +369,20 @@ class _LoginScreenState extends State<LoginScreen> {
                               ),
                             );
                           },
-                          style: OutlinedButton.styleFrom(
-                            foregroundColor: Colors.amber,
-                            padding: const EdgeInsets.symmetric(vertical: 16),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            side: const BorderSide(
-                              color: Colors.amber,
-                              width: 2,
-                            ),
-                          ),
-                          child: const Text(
-                            '创建新账号',
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
+                          type: AppButtonType.secondary,
+                          text: '创建新账号',
                         ),
                       ],
                     ),
                   ),
-                  
-                  const SizedBox(height: 40),
-                  
+
+                  SizedBox(height: AppSpacing.xxl),
+
                   // 提示文字
                   Text(
                     '使用账号密码登录游戏',
-                    style: TextStyle(
-                      color: Colors.white.withOpacity(0.5),
-                      fontSize: 14,
+                    style: AppTextStyles.caption.copyWith(
+                      color: AppColors.textSecondary,
                     ),
                   ),
                 ],

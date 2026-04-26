@@ -6,6 +6,9 @@ import '../services/audio_service.dart';
 import '../providers/game_provider.dart';
 import '../widgets/swipe_back_wrapper.dart';
 import '../widgets/floating_notification.dart';
+import '../theme/app_theme.dart';
+import '../widgets/common/app_button.dart';
+import '../widgets/common/app_progress_bar.dart';
 
 class TaskScreen extends StatefulWidget {
   const TaskScreen({super.key});
@@ -32,31 +35,28 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return SwipeBackScaffold(
-      backgroundColor: const Color(0xFF0a0a0a),
+      backgroundColor: AppColors.primaryDark,
       appBar: AppBar(
-        title: const Text(
+        title: Text(
           '任务中心',
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-          ),
+          style: AppTextStyles.h2,
         ),
-        backgroundColor: const Color(0xFF1a1a1a),
+        backgroundColor: AppColors.primaryMid,
         elevation: 0,
         iconTheme: const IconThemeData(color: Colors.white),
         actions: [
           IconButton(
             onPressed: () => _generateAITasks(context),
-            icon: const Icon(Icons.auto_awesome, color: Colors.yellow),
+            icon: Icon(Icons.auto_awesome, color: AppColors.goldPrimary),
             tooltip: '生成AI任务',
           ),
         ],
         bottom: TabBar(
           controller: _tabController,
-          indicatorColor: const Color(0xFFe94560),
-          labelColor: Colors.white,
-          unselectedLabelColor: Colors.grey,
+          indicatorColor: AppColors.goldPrimary,
+          labelColor: AppColors.goldPrimary,
+          unselectedLabelColor: AppColors.textSecondary,
+          labelStyle: AppTextStyles.body.copyWith(fontWeight: FontWeight.bold),
           tabs: const [
             Tab(text: '日常'),
             Tab(text: '主线'),
@@ -93,7 +93,7 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
     }
 
     return ListView.builder(
-      padding: const EdgeInsets.all(16),
+      padding: AppSpacing.paddingMd,
       itemCount: availableTasks.length,
       itemBuilder: (context, index) {
         final task = availableTasks[index];
@@ -117,7 +117,7 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
     }
 
     return ListView.builder(
-      padding: const EdgeInsets.all(16),
+      padding: AppSpacing.paddingMd,
       itemCount: allCompletedTasks.length,
       itemBuilder: (context, index) {
         final task = allCompletedTasks[index];
@@ -134,23 +134,32 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
     final canClaim = isCompleted && !isClaimed;
 
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(16),
+      margin: EdgeInsets.only(bottom: AppSpacing.md),
       decoration: BoxDecoration(
-        color: const Color(0xFF1a1a1a),
-        borderRadius: BorderRadius.circular(12),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            AppColors.primaryMid.withValues(alpha: 0.6),
+            AppColors.primaryDark.withValues(alpha: 0.8),
+          ],
+        ),
+        borderRadius: AppRadius.card,
         border: Border.all(
-          color: canClaim 
-              ? const Color(0xFFe94560) 
-              : isClaimed 
-                  ? Colors.green.withOpacity(0.5)
-                  : const Color(0xFF333333),
+          color: canClaim
+              ? AppColors.goldPrimary
+              : isClaimed
+                  ? AppColors.jadeGreen.withValues(alpha: 0.5)
+                  : AppColors.border,
           width: canClaim ? 2 : 1,
         ),
+        boxShadow: canClaim ? AppShadows.goldGlow : AppShadows.small,
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
+      child: Padding(
+        padding: AppSpacing.paddingMd,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
           // 任务标题和状态
           Row(
             children: [
@@ -161,13 +170,11 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
                     Row(
                       children: [
                         _buildTaskTypeIcon(task.type),
-                        const SizedBox(width: 8),
+                        SizedBox(width: AppSpacing.sm),
                         Expanded(
                           child: Text(
                             task.name,
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 16,
+                            style: AppTextStyles.body.copyWith(
                               fontWeight: FontWeight.bold,
                               decoration: isClaimed ? TextDecoration.lineThrough : null,
                             ),
@@ -175,12 +182,11 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 4),
+                    SizedBox(height: AppSpacing.xs),
                     Text(
                       task.description,
-                      style: TextStyle(
-                        color: Colors.grey[400],
-                        fontSize: 14,
+                      style: AppTextStyles.bodySmall.copyWith(
+                        color: AppColors.textSecondary,
                       ),
                     ),
                   ],
@@ -216,29 +222,30 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
             _buildProgressText(task, playerTask),
         ],
       ),
+      ),
     );
   }
 
   Widget _buildTaskTypeIcon(TaskType type) {
     IconData icon;
     Color color;
-    
+
     switch (type) {
       case TaskType.daily:
         icon = Icons.today;
-        color = Colors.orange;
+        color = AppColors.flameRed;
         break;
       case TaskType.main:
         icon = Icons.flag;
-        color = Colors.blue;
+        color = AppColors.spiritBlue;
         break;
       case TaskType.weekly:
         icon = Icons.calendar_today;
-        color = Colors.purple;
+        color = AppColors.rarityEpic;
         break;
       case TaskType.achievement:
         icon = Icons.emoji_events;
-        color = Colors.yellow;
+        color = AppColors.goldPrimary;
         break;
     }
 
@@ -248,19 +255,19 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
   Widget _buildStatusIcon(TaskStatus status) {
     switch (status) {
       case TaskStatus.active:
-        return const Icon(Icons.play_circle, color: Colors.blue, size: 24);
+        return Icon(Icons.play_circle, color: AppColors.spiritBlue, size: 24);
       case TaskStatus.completed:
-        return const Icon(Icons.check_circle, color: Colors.orange, size: 24);
+        return Icon(Icons.check_circle, color: AppColors.goldPrimary, size: 24);
       case TaskStatus.claimed:
-        return const Icon(Icons.check_circle, color: Colors.green, size: 24);
+        return Icon(Icons.check_circle, color: AppColors.jadeGreen, size: 24);
       case TaskStatus.locked:
-        return const Icon(Icons.lock, color: Colors.grey, size: 24);
+        return Icon(Icons.lock, color: AppColors.textSecondary, size: 24);
     }
   }
 
   Widget _buildProgressBar(Task task, PlayerTask playerTask) {
     final progress = playerTask.getProgressPercentage(task);
-    
+
     return Column(
       children: [
         Row(
@@ -268,19 +275,19 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
           children: [
             Text(
               '进度',
-              style: TextStyle(color: Colors.grey[400], fontSize: 12),
+              style: AppTextStyles.caption.copyWith(color: AppColors.textSecondary),
             ),
             Text(
               playerTask.getProgressText(task),
-              style: TextStyle(color: Colors.grey[400], fontSize: 12),
+              style: AppTextStyles.caption.copyWith(color: AppColors.textSecondary),
             ),
           ],
         ),
-        const SizedBox(height: 4),
-        LinearProgressIndicator(
+        SizedBox(height: AppSpacing.xs),
+        AppProgressBar(
           value: progress,
-          backgroundColor: Colors.grey[800],
-          valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFFe94560)),
+          type: AppProgressBarType.exp,
+          height: 6,
         ),
       ],
     );
@@ -292,16 +299,16 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
 
     final hours = remainingTime.inHours;
     final minutes = remainingTime.inMinutes % 60;
-    
+
     return Padding(
-      padding: const EdgeInsets.only(top: 8),
+      padding: EdgeInsets.only(top: AppSpacing.sm),
       child: Row(
         children: [
-          const Icon(Icons.timer, color: Colors.orange, size: 16),
-          const SizedBox(width: 4),
+          Icon(Icons.timer, color: AppColors.flameRed, size: 16),
+          SizedBox(width: AppSpacing.xs),
           Text(
-            '剩余时间: ${hours}小时${minutes}分钟',
-            style: const TextStyle(color: Colors.orange, fontSize: 12),
+            '剩余时间: $hours小时$minutes分钟',
+            style: AppTextStyles.caption.copyWith(color: AppColors.flameRed),
           ),
         ],
       ),
@@ -319,41 +326,44 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
   Widget _buildRewardChip(TaskReward reward) {
     IconData icon;
     Color color;
-    
+
     switch (reward.type) {
       case RewardType.spiritStones:
         icon = Icons.diamond;
-        color = Colors.blue;
+        color = AppColors.spiritBlue;
         break;
       case RewardType.experience:
         icon = Icons.star;
-        color = Colors.yellow;
+        color = AppColors.goldPrimary;
         break;
       case RewardType.equipment:
         icon = Icons.shield;
-        color = Colors.green;
+        color = AppColors.jadeGreen;
         break;
       case RewardType.technique:
         icon = Icons.book;
-        color = Colors.purple;
+        color = AppColors.rarityEpic;
         break;
     }
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSpacing.sm,
+        vertical: AppSpacing.xs,
+      ),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.2),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.withOpacity(0.5)),
+        color: color.withValues(alpha: 0.2),
+        borderRadius: BorderRadius.circular(AppRadius.full),
+        border: Border.all(color: color.withValues(alpha: 0.5)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(icon, color: color, size: 14),
-          const SizedBox(width: 4),
+          SizedBox(width: AppSpacing.xs),
           Text(
             reward.displayText,
-            style: TextStyle(color: color, fontSize: 12),
+            style: AppTextStyles.caption.copyWith(color: color),
           ),
         ],
       ),
@@ -361,42 +371,36 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
   }
 
   Widget _buildClaimButton(Task task, TaskService taskService, GameProvider gameProvider) {
-    return SizedBox(
+    return AppButton(
+      onPressed: () {
+        AudioService().playCoinsSound();
+        final rewards = taskService.claimTaskReward(task.id, gameProvider.player!);
+        if (rewards != null) {
+          _showRewardNotification(task, rewards);
+        }
+      },
+      type: AppButtonType.primary,
+      text: '领取奖励',
       width: double.infinity,
-      child: ElevatedButton(
-        onPressed: () {
-          AudioService().playCoinsSound();
-          final rewards = taskService.claimTaskReward(task.id, gameProvider.player!);
-          if (rewards != null) {
-            _showRewardNotification(task, rewards);
-          }
-        },
-        style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFFe94560),
-          foregroundColor: Colors.white,
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
-          ),
-        ),
-        child: const Text('领取奖励', style: TextStyle(fontWeight: FontWeight.bold)),
-      ),
     );
   }
 
   Widget _buildClaimedIndicator() {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(vertical: 12),
+      padding: EdgeInsets.symmetric(vertical: AppSpacing.md),
       decoration: BoxDecoration(
-        color: Colors.green.withOpacity(0.2),
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Colors.green.withOpacity(0.5)),
+        color: AppColors.jadeGreen.withValues(alpha: 0.2),
+        borderRadius: AppRadius.button,
+        border: Border.all(color: AppColors.jadeGreen.withValues(alpha: 0.5)),
       ),
-      child: const Text(
+      child: Text(
         '已完成',
         textAlign: TextAlign.center,
-        style: TextStyle(color: Colors.green, fontWeight: FontWeight.bold),
+        style: AppTextStyles.body.copyWith(
+          color: AppColors.jadeGreen,
+          fontWeight: FontWeight.bold,
+        ),
       ),
     );
   }
@@ -404,7 +408,7 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
   Widget _buildProgressText(Task task, PlayerTask playerTask) {
     return Text(
       '进度: ${playerTask.getProgressText(task)}',
-      style: TextStyle(color: Colors.grey[400], fontSize: 14),
+      style: AppTextStyles.bodySmall.copyWith(color: AppColors.textSecondary),
     );
   }
 
@@ -416,15 +420,14 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
           Icon(
             Icons.task_alt,
             size: 64,
-            color: Colors.grey[600],
+            color: AppColors.textSecondary.withValues(alpha: 0.5),
           ),
-          const SizedBox(height: 16),
+          SizedBox(height: AppSpacing.md),
           Text(
             message,
             textAlign: TextAlign.center,
-            style: TextStyle(
-              color: Colors.grey[400],
-              fontSize: 16,
+            style: AppTextStyles.body.copyWith(
+              color: AppColors.textSecondary,
             ),
           ),
         ],
@@ -478,65 +481,63 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
     final taskService = Provider.of<TaskService>(context, listen: false);
     final gameProvider = Provider.of<GameProvider>(context, listen: false);
     final player = gameProvider.player;
-    
+
     if (player == null) return;
 
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: const Color(0xFF1a1a1a),
-        title: const Row(
+        backgroundColor: AppColors.primaryMid,
+        shape: RoundedRectangleBorder(borderRadius: AppRadius.dialog),
+        title: Row(
           children: [
-            Icon(Icons.auto_awesome, color: Colors.yellow),
-            SizedBox(width: 8),
+            Icon(Icons.auto_awesome, color: AppColors.goldPrimary),
+            SizedBox(width: AppSpacing.sm),
             Text(
               'AI任务生成器',
-              style: TextStyle(color: Colors.white),
+              style: AppTextStyles.h3,
             ),
           ],
         ),
-        content: const Column(
+        content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               '使用AI为你生成个性化的修炼任务',
-              style: TextStyle(color: Colors.white, fontSize: 16),
+              style: AppTextStyles.body,
             ),
-            SizedBox(height: 16),
+            SizedBox(height: AppSpacing.md),
             Text(
               '• 根据你的修炼境界定制难度',
-              style: TextStyle(color: Colors.grey, fontSize: 14),
+              style: AppTextStyles.bodySmall.copyWith(color: AppColors.textSecondary),
             ),
             Text(
               '• 智能推荐适合的任务类型',
-              style: TextStyle(color: Colors.grey, fontSize: 14),
+              style: AppTextStyles.bodySmall.copyWith(color: AppColors.textSecondary),
             ),
             Text(
               '• 动态调整奖励和时间限制',
-              style: TextStyle(color: Colors.grey, fontSize: 14),
+              style: AppTextStyles.bodySmall.copyWith(color: AppColors.textSecondary),
             ),
           ],
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text(
+            child: Text(
               '取消',
-              style: TextStyle(color: Colors.grey),
+              style: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
             ),
           ),
-          ElevatedButton(
+          AppButton(
             onPressed: () {
               Navigator.of(context).pop();
               taskService.generateAITasks(player, count: 3);
               _showAITasksGeneratedDialog(context);
             },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFe94560),
-              foregroundColor: Colors.white,
-            ),
-            child: const Text('生成任务'),
+            type: AppButtonType.primary,
+            text: '生成任务',
           ),
         ],
       ),
@@ -547,28 +548,27 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: const Color(0xFF1a1a1a),
-        title: const Row(
+        backgroundColor: AppColors.primaryMid,
+        shape: RoundedRectangleBorder(borderRadius: AppRadius.dialog),
+        title: Row(
           children: [
-            Icon(Icons.check_circle, color: Colors.green),
-            SizedBox(width: 8),
+            Icon(Icons.check_circle, color: AppColors.jadeGreen),
+            SizedBox(width: AppSpacing.sm),
             Text(
               '任务生成成功！',
-              style: TextStyle(color: Colors.white),
+              style: AppTextStyles.h3,
             ),
           ],
         ),
-        content: const Text(
+        content: Text(
           '已为你生成3个个性化任务，快去完成吧！',
-          style: TextStyle(color: Colors.white),
+          style: AppTextStyles.body,
         ),
         actions: [
-          TextButton(
+          AppButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text(
-              '确定',
-              style: TextStyle(color: Color(0xFFe94560)),
-            ),
+            type: AppButtonType.primary,
+            text: '确定',
           ),
         ],
       ),

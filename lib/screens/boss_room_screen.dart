@@ -3,6 +3,9 @@ import 'package:provider/provider.dart';
 import '../services/boss_service.dart';
 import '../services/socket_service.dart';
 import '../providers/game_provider.dart';
+import '../theme/app_theme.dart';
+import '../widgets/common/app_button.dart';
+import '../widgets/common/app_progress_bar.dart';
 
 class BossRoomScreen extends StatefulWidget {
   const BossRoomScreen({super.key});
@@ -57,38 +60,56 @@ class _BossRoomScreenState extends State<BossRoomScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('世界Boss房间'),
+        title: Text('世界Boss房间', style: AppTextStyles.h2),
+        backgroundColor: AppColors.primaryMid,
       ),
-      body: Consumer2<BossService, GameProvider>(
-        builder: (context, bossService, gameProvider, child) {
-          final player = gameProvider.player;
-          if (player == null) {
-            return const Center(child: Text('请先创建或加载角色')); 
-          }
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              AppColors.primaryMid.withValues(alpha: 0.3),
+              AppColors.primaryDark,
+            ],
+          ),
+        ),
+        child: Consumer2<BossService, GameProvider>(
+          builder: (context, bossService, gameProvider, child) {
+            final player = gameProvider.player;
+            if (player == null) {
+              return Center(
+                child: Text(
+                  '请先创建或加载角色',
+                  style: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
+                ),
+              );
+            }
 
-          return Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _buildBossInfo(bossService),
-                const SizedBox(height: 16),
-                _buildPlayerInfo(player, gameProvider),
-                const SizedBox(height: 16),
-                _buildControls(bossService),
-                const SizedBox(height: 16),
-                const Text(
-                  '伤害排行',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                ),
-                const SizedBox(height: 8),
-                Expanded(
-                  child: _buildRankingList(bossService),
-                ),
-              ],
-            ),
-          );
-        },
+            return Padding(
+              padding: EdgeInsets.all(AppSpacing.md),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _buildBossInfo(bossService),
+                  SizedBox(height: AppSpacing.md),
+                  _buildPlayerInfo(player, gameProvider),
+                  SizedBox(height: AppSpacing.md),
+                  _buildControls(bossService),
+                  SizedBox(height: AppSpacing.md),
+                  Text(
+                    '伤害排行',
+                    style: AppTextStyles.h3,
+                  ),
+                  SizedBox(height: AppSpacing.xs),
+                  Expanded(
+                    child: _buildRankingList(bossService),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }
@@ -98,78 +119,124 @@ class _BossRoomScreenState extends State<BossRoomScreen> {
     final name = bossService.bossName.isNotEmpty ? bossService.bossName : '未知Boss';
 
     String statusText;
+    Color statusColor;
     if (!bossService.isBossAlive && bossService.nextRespawnAt != null) {
       statusText = '已被击败，等待刷新';
+      statusColor = AppColors.textSecondary;
     } else if (!bossService.isBossAlive) {
       statusText = 'Boss未出现';
+      statusColor = AppColors.textSecondary;
     } else {
       statusText = '战斗中';
+      statusColor = AppColors.flameRed;
     }
 
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  name,
-                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                ),
-                Text('Lv.${bossService.bossLevel}'),
-              ],
-            ),
-            const SizedBox(height: 8),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: Image.asset(
-                'assets/images/boss/boss1.png',
-                height: 180,
-                width: double.infinity,
-                fit: BoxFit.cover,
-              ),
-            ),
-            const SizedBox(height: 8),
-            LinearProgressIndicator(
-              value: hpPercent > 0 ? hpPercent : 0.0,
-            ),
-            const SizedBox(height: 4),
-            Text(
-              '${bossService.bossHp.toStringAsFixed(0)} / ${bossService.bossMaxHp.toStringAsFixed(0)}',
-              style: const TextStyle(fontSize: 12),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              statusText,
-              style: const TextStyle(fontSize: 12, color: Colors.grey),
-            ),
+    return Container(
+      padding: EdgeInsets.all(AppSpacing.lg),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            AppColors.primaryMid.withValues(alpha: 0.6),
+            AppColors.primaryDark.withValues(alpha: 0.8),
           ],
         ),
+        borderRadius: AppRadius.card,
+        border: Border.all(color: AppColors.flameRed.withValues(alpha: 0.3), width: 2),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.flameRed.withValues(alpha: 0.2),
+            blurRadius: 20,
+            spreadRadius: 2,
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                name,
+                style: AppTextStyles.h2.copyWith(color: AppColors.flameRed),
+              ),
+              Text(
+                'Lv.${bossService.bossLevel}',
+                style: AppTextStyles.body.copyWith(color: AppColors.goldPrimary),
+              ),
+            ],
+          ),
+          SizedBox(height: AppSpacing.xs),
+          ClipRRect(
+            borderRadius: AppRadius.card,
+            child: Image.asset(
+              'assets/images/boss/boss1.png',
+              height: 180,
+              width: double.infinity,
+              fit: BoxFit.cover,
+            ),
+          ),
+          SizedBox(height: AppSpacing.xs),
+          AppProgressBar(
+            value: hpPercent > 0 ? hpPercent : 0.0,
+            type: AppProgressBarType.health,
+            height: 20,
+          ),
+          SizedBox(height: AppSpacing.xs),
+          Text(
+            '${bossService.bossHp.toStringAsFixed(0)} / ${bossService.bossMaxHp.toStringAsFixed(0)}',
+            style: AppTextStyles.caption.copyWith(color: AppColors.textSecondary),
+          ),
+          SizedBox(height: AppSpacing.xs),
+          Text(
+            statusText,
+            style: AppTextStyles.caption.copyWith(
+              color: statusColor,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ],
       ),
     );
   }
 
   Widget _buildPlayerInfo(player, GameProvider gameProvider) {
     final maxHealth = player.actualMaxHealth + gameProvider.equipmentHealthBonus;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              '我的状态',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 8),
-            Text('生命: ${player.currentHealth.toStringAsFixed(0)} / ${maxHealth.toStringAsFixed(0)}'),
-            const SizedBox(height: 4),
-            Text('境界: ${player.fullRealmName}'),
+    return Container(
+      padding: EdgeInsets.all(AppSpacing.lg),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            AppColors.primaryMid.withValues(alpha: 0.6),
+            AppColors.primaryDark.withValues(alpha: 0.8),
           ],
         ),
+        borderRadius: AppRadius.card,
+        border: Border.all(color: AppColors.border),
+        boxShadow: AppShadows.small,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            '我的状态',
+            style: AppTextStyles.h3,
+          ),
+          SizedBox(height: AppSpacing.xs),
+          Text(
+            '生命: ${player.currentHealth.toStringAsFixed(0)} / ${maxHealth.toStringAsFixed(0)}',
+            style: AppTextStyles.body,
+          ),
+          SizedBox(height: AppSpacing.xs),
+          Text(
+            '境界: ${player.fullRealmName}',
+            style: AppTextStyles.body.copyWith(color: AppColors.goldPrimary),
+          ),
+        ],
       ),
     );
   }
@@ -178,32 +245,52 @@ class _BossRoomScreenState extends State<BossRoomScreen> {
     return Row(
       children: [
         Expanded(
-          child: ElevatedButton(
+          child: AppButton(
             onPressed: bossService.isBossAlive
                 ? () {
                     final socketService = context.read<SocketService>();
                     bossService.sendAttack(socketService);
                   }
                 : null,
-            child: const Text('攻击Boss'),
+            type: AppButtonType.danger,
+            text: '攻击Boss',
+            icon: Icons.flash_on,
           ),
         ),
-        const SizedBox(width: 12),
+        SizedBox(width: AppSpacing.sm),
         Expanded(
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              const Text('自动攻击'),
-              Switch(
-                value: bossService.isAutoAttacking,
-                onChanged: bossService.isBossAlive
-                    ? (_) {
-                        final socketService = context.read<SocketService>();
-                        bossService.toggleAutoAttack(socketService);
-                      }
-                    : null,
+          child: Container(
+            padding: EdgeInsets.symmetric(
+              horizontal: AppSpacing.md,
+              vertical: AppSpacing.sm,
+            ),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  AppColors.primaryMid.withValues(alpha: 0.6),
+                  AppColors.primaryDark.withValues(alpha: 0.8),
+                ],
               ),
-            ],
+              borderRadius: AppRadius.button,
+              border: Border.all(color: AppColors.border),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text('自动攻击', style: AppTextStyles.body),
+                Switch(
+                  value: bossService.isAutoAttacking,
+                  activeTrackColor: AppColors.goldPrimary.withValues(alpha: 0.5),
+                  activeThumbColor: AppColors.goldPrimary,
+                  onChanged: bossService.isBossAlive
+                      ? (_) {
+                          final socketService = context.read<SocketService>();
+                          bossService.toggleAutoAttack(socketService);
+                        }
+                      : null,
+                ),
+              ],
+            ),
           ),
         ),
       ],
@@ -213,20 +300,76 @@ class _BossRoomScreenState extends State<BossRoomScreen> {
   Widget _buildRankingList(BossService bossService) {
     final ranking = bossService.ranking;
     if (ranking.isEmpty) {
-      return const Center(
-        child: Text('暂时没有伤害数据'),
+      return Center(
+        child: Text(
+          '暂时没有伤害数据',
+          style: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
+        ),
       );
     }
 
     return ListView.separated(
       itemCount: ranking.length,
-      separatorBuilder: (_, __) => const Divider(height: 1),
+      separatorBuilder: (_, __) => Divider(height: 1, color: AppColors.border),
       itemBuilder: (context, index) {
         final entry = ranking[index];
-        return ListTile(
-          leading: Text('#${entry.rank}'),
-          title: Text(entry.name),
-          trailing: Text('${entry.damage}'),
+        final rank = entry.rank;
+
+        Color rankColor = AppColors.textSecondary;
+        if (rank == 1) {
+          rankColor = AppColors.goldPrimary;
+        } else if (rank == 2) {
+          rankColor = AppColors.textSecondary;
+        } else if (rank == 3) {
+          rankColor = AppColors.rarityUncommon;
+        }
+
+        return Container(
+          margin: EdgeInsets.only(bottom: AppSpacing.xs),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                AppColors.primaryMid.withValues(alpha: 0.4),
+                AppColors.primaryDark.withValues(alpha: 0.6),
+              ],
+            ),
+            borderRadius: AppRadius.card,
+            border: Border.all(color: AppColors.border),
+            boxShadow: rank <= 3 ? [
+              BoxShadow(
+                color: rankColor.withValues(alpha: 0.3),
+                blurRadius: 8,
+                spreadRadius: 1,
+              ),
+            ] : null,
+          ),
+          child: ListTile(
+            leading: Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: rankColor,
+                shape: BoxShape.circle,
+              ),
+              child: Center(
+                child: Text(
+                  '#$rank',
+                  style: AppTextStyles.body.copyWith(
+                    color: AppColors.textPrimary,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ),
+            title: Text(entry.name, style: AppTextStyles.body),
+            trailing: Text(
+              '${entry.damage}',
+              style: AppTextStyles.body.copyWith(
+                color: AppColors.flameRed,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
         );
       },
     );

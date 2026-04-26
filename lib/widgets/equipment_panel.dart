@@ -36,7 +36,7 @@ class EquipmentPanel extends StatelessWidget {
                       return Icon(
                         Icons.person,
                         size: 400,
-                        color: Colors.cyan.withOpacity(0.8),
+                        color: Colors.cyan.withValues(alpha: 0.8),
                       );
                     },
                   ),
@@ -49,7 +49,7 @@ class EquipmentPanel extends StatelessWidget {
             left: 0,
             top: 0,
             bottom: 0,
-            child: Container(
+            child: SizedBox(
               width: 80,
               child: _buildSideSlots(context, true),
             ),
@@ -59,7 +59,7 @@ class EquipmentPanel extends StatelessWidget {
             right: 0,
             top: 0,
             bottom: 0,
-            child: Container(
+            child: SizedBox(
               width: 80,
               child: _buildSideSlots(context, false),
             ),
@@ -68,7 +68,7 @@ class EquipmentPanel extends StatelessWidget {
           Positioned(
             right: 7,
             bottom: 20,
-            child: Container(
+            child: SizedBox(
               width: 65,
               height: 30,
               child: Consumer<GameProvider>(
@@ -76,7 +76,7 @@ class EquipmentPanel extends StatelessWidget {
                   return ElevatedButton(
                     onPressed: () => _autoEquipAll(context),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.amber.withOpacity(0.8),
+                      backgroundColor: Colors.amber.withValues(alpha: 0.8),
                       foregroundColor: Colors.black,
                       padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 1),
                       shape: RoundedRectangleBorder(
@@ -108,6 +108,9 @@ class EquipmentPanel extends StatelessWidget {
         child: Consumer<GameProvider>(
           builder: (context, gameProvider, child) {
             final equippedItem = gameProvider.equippedItems[slotIndex];
+            final rarityColor = equippedItem != null
+                ? equippedItem.color
+                : Colors.white.withValues(alpha: 0.3);
 
             return Container(
               margin: const EdgeInsets.symmetric(vertical: 8),
@@ -119,14 +122,31 @@ class EquipmentPanel extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(
-                  color: equippedItem != null
-                      ? equippedItem.color.withOpacity(0.6)
-                      : Colors.white.withOpacity(0.3),
+                  color: rarityColor.withValues(alpha: 0.6),
                   width: 2,
                 ),
-                color: equippedItem != null
-                    ? equippedItem.color.withOpacity(0.1)
-                    : Colors.black.withOpacity(0.2),
+                gradient: equippedItem != null
+                    ? LinearGradient(
+                        colors: [
+                          rarityColor.withValues(alpha: 0.2),
+                          rarityColor.withValues(alpha: 0.05),
+                        ],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      )
+                    : null,
+                color: equippedItem == null
+                    ? Colors.black.withValues(alpha: 0.3)
+                    : null,
+                boxShadow: equippedItem != null
+                    ? [
+                        BoxShadow(
+                          color: rarityColor.withValues(alpha: 0.3),
+                          blurRadius: 8,
+                          offset: const Offset(0, 2),
+                        ),
+                      ]
+                    : null,
               ),
               child: Material(
                 color: Colors.transparent,
@@ -142,7 +162,7 @@ class EquipmentPanel extends StatelessWidget {
                           )
                         : Icon(
                             Icons.add,
-                            color: Colors.white.withOpacity(0.5),
+                            color: Colors.white.withValues(alpha: 0.5),
                             size: 20,
                           ),
                   ),
@@ -249,7 +269,7 @@ class EquipmentPanel extends StatelessWidget {
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              content: Container(
+              content: SizedBox(
                 width: double.maxFinite,
                 height: 300,
                 child: Column(
@@ -295,9 +315,9 @@ class EquipmentPanel extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8),
-        color: Colors.white.withOpacity(0.05),
+        color: Colors.white.withValues(alpha: 0.05),
         border: Border.all(
-          color: item.color.withOpacity(0.3),
+          color: item.color.withValues(alpha: 0.3),
           width: 1,
         ),
       ),
@@ -308,7 +328,7 @@ class EquipmentPanel extends StatelessWidget {
             height: 40,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(6),
-              color: item.color.withOpacity(0.2),
+              color: item.color.withValues(alpha: 0.2),
             ),
             child: Icon(
               item.icon,

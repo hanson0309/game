@@ -4,12 +4,13 @@ import 'package:provider/provider.dart';
 import '../services/map_service.dart';
 import '../providers/game_provider.dart';
 import '../widgets/joystick.dart';
-import '../widgets/fireball_effect.dart';
-import '../widgets/dark_energy_effect.dart';
 import '../widgets/death_effect.dart';
 import '../widgets/skill_effects.dart';
 import '../widgets/loot_collection_effect.dart';
+import '../widgets/map_enemy_sprite.dart';
+import '../widgets/stable_character_animator.dart';
 import '../models/skill.dart';
+import '../theme/app_theme.dart';
 
 class MapScreen extends StatefulWidget {
   const MapScreen({super.key});
@@ -201,19 +202,6 @@ class _MapScreenState extends State<MapScreen> {
                         fit: BoxFit.contain,
                       ),
                     ),
-                    // 玩家范围圆圈
-                    Positioned(
-                      left: mapService.playerPosition.x - 50,
-                      top: mapService.playerPosition.y - 50,
-                      child: Container(
-                        width: 100,
-                        height: 100,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(color: Colors.cyan.withOpacity(0.4), width: 2),
-                        ),
-                      ),
-                    ),
                     Positioned(
                       left: mapService.playerPosition.x - 35,
                       top: mapService.playerPosition.y + 55,
@@ -238,26 +226,22 @@ class _MapScreenState extends State<MapScreen> {
                       ),
                     ),
                     Positioned(
-                      left: mapService.playerPosition.x - 35,
-                      top: mapService.playerPosition.y - 35,
+                      left: mapService.playerPosition.x - 50,
+                      top: mapService.playerPosition.y - 50,
                       child: _ShakeWidget(
                         shaking: mapService.playerShaking,
-                        child: Image.asset(
-                          'assets/images/characters/map_character/character1.png',
-                          width: 70,
-                          height: 70,
-                          errorBuilder: (context, error, stackTrace) {
-                            return Container(
-                              width: 50,
-                              height: 50,
-                              decoration: BoxDecoration(
-                                color: Theme.of(context).colorScheme.primary,
-                                shape: BoxShape.circle,
-                                border: Border.all(color: Colors.white, width: 3),
-                              ),
-                              child: const Icon(Icons.person, color: Colors.white, size: 30),
-                            );
-                          },
+                        child: StableCharacterAnimator(
+                          state: mapService.playerDead
+                              ? CharacterAnimState.death
+                              : mapService.isPlayerAttacking
+                                  ? CharacterAnimState.attack
+                                  : mapService.isPlayerHurt
+                                      ? CharacterAnimState.hurt
+                                      : mapService.isPlayerMoving
+                                          ? CharacterAnimState.walk
+                                          : CharacterAnimState.idle,
+                          width: 100,
+                          height: 100,
                         ),
                       ),
                     ),
@@ -266,29 +250,27 @@ class _MapScreenState extends State<MapScreen> {
                         final currentHealth = enemy.currentHealth;
                         final maxHealth = enemy.maxHealth;
                         final isBeingAttacked = mapService.inCombatWithEnemyId == enemy.id;
+                        final distanceToPlayer = sqrt(enemy.position.distanceTo(mapService.playerPosition));
 
                         return [
-                          // 敌人范围圆圈
-                          Positioned(
-                            left: enemy.position.x - 45,
-                            top: enemy.position.y - 45,
-                            child: Container(
-                              width: 90,
-                              height: 90,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                border: Border.all(
-                                  color: isBeingAttacked
-                                      ? Colors.red.withOpacity(0.6)
-                                      : Colors.red.withOpacity(0.25),
-                                  width: isBeingAttacked ? 2 : 1,
+                          // 敌人检测范围（调试用，半透明）
+                          if (distanceToPlayer <= 250)
+                            Positioned(
+                              left: enemy.position.x - 250,
+                              top: enemy.position.y - 250,
+                              child: Container(
+                                width: 500,
+                                height: 500,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  border: Border.all(color: Colors.orange.withOpacity(0.15), width: 1),
                                 ),
                               ),
                             ),
-                          ),
+                          // 血条
                           Positioned(
                             left: enemy.position.x - 30,
-                            top: enemy.position.y + 45,
+                            top: enemy.position.y + 35,
                             child: Container(
                               width: 60,
                               height: 6,
@@ -315,45 +297,14 @@ class _MapScreenState extends State<MapScreen> {
                             top: enemy.position.y - 30,
                             child: _ShakeWidget(
                               shaking: isBeingAttacked,
-                              child: Image.asset(
-                                'assets/images/enemies/敌人1.png',
-                                width: 60,
-                                height: 60,
-                                errorBuilder: (context, error, stackTrace) {
-                                  return Container(
-                                    width: 40,
-                                    height: 40,
-                                    decoration: BoxDecoration(
-                                      color: Colors.red.shade700,
-                                      shape: BoxShape.circle,
-                                      border: Border.all(color: Colors.red.shade900, width: 2),
-                                    ),
-                                    child: const Icon(Icons.bug_report, color: Colors.white, size: 24),
-                                  );
-                                },
+                              child: MapEnemySprite(
+                                enemy: enemy,
+                                isBeingAttacked: isBeingAttacked,
                               ),
                             ),
                           ),
                         ];
                       },
-                    ),
-                    // 火球特效
-                    ...mapService.attackEffects.map(
-                      (effect) => Positioned(
-                        left: 0,
-                        top: 0,
-                        child: effect.isPlayerAttack
-                            ? FireballEffect(
-                                start: Offset(effect.start.x, effect.start.y),
-                                target: Offset(effect.target.x, effect.target.y),
-                                onComplete: () {},
-                              )
-                            : DarkEnergyEffect(
-                                start: Offset(effect.start.x, effect.start.y),
-                                target: Offset(effect.target.x, effect.target.y),
-                                onComplete: () {},
-                              ),
-                      ),
                     ),
                     // 战利品
                     ...mapService.lootDrops.map(
@@ -556,57 +507,46 @@ class _MapScreenState extends State<MapScreen> {
                   },
                 ),
               ),
-            // 死亡复活倒计时（全屏覆盖）
+            // 死亡复活倒计时（轻量级提示）
             Consumer<MapService>(
               builder: (context, mapService, _) {
                 if (!mapService.playerDead) return const SizedBox.shrink();
 
                 return Positioned.fill(
                   child: Container(
-                    color: Colors.black.withOpacity(0.85),
+                    color: Colors.black.withOpacity(0.3), // 更浅的透明度
                     child: Center(
                       child: Container(
-                        padding: const EdgeInsets.all(48),
+                        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
                         decoration: BoxDecoration(
-                          color: Colors.black.withOpacity(0.9),
-                          borderRadius: BorderRadius.circular(24),
-                          border: Border.all(color: Colors.red, width: 3),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.red.withOpacity(0.5),
-                              blurRadius: 20,
-                              spreadRadius: 5,
-                            ),
-                          ],
+                          color: Colors.black.withOpacity(0.6),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(Icons.dangerous, color: Colors.red, size: 80),
-                            const SizedBox(height: 24),
                             const Text(
                               '你已死亡',
                               style: TextStyle(
                                 color: Colors.red,
-                                fontSize: 40,
+                                fontSize: 20,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
-                            const SizedBox(height: 32),
+                            const SizedBox(height: 12),
                             Text(
                               '${mapService.respawnCountdown}',
                               style: const TextStyle(
                                 color: Colors.white,
-                                fontSize: 72,
+                                fontSize: 36,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
-                            const SizedBox(height: 16),
                             const Text(
                               '秒后复活',
                               style: TextStyle(
                                 color: Colors.white70,
-                                fontSize: 24,
+                                fontSize: 14,
                               ),
                             ),
                           ],
@@ -628,17 +568,17 @@ class _MapScreenState extends State<MapScreen> {
   Color _getSkillColor(String element) {
     switch (element) {
       case 'thunder':
-        return Colors.cyan;
+        return AppColors.spiritBlue;
       case 'spirit':
-        return Colors.purple;
+        return AppColors.rarityEpic;
       case 'fire':
-        return Colors.deepOrange;
+        return AppColors.flameRed;
       case 'heal':
-        return Colors.green;
+        return AppColors.jadeGreen;
       case 'metal':
-        return Colors.amber;
+        return AppColors.goldPrimary;
       default:
-        return Colors.grey;
+        return AppColors.textSecondary;
     }
   }
 
@@ -677,56 +617,99 @@ class _MapScreenState extends State<MapScreen> {
           Positioned(
             top: 16,
             left: 16,
-            child: Card(
-              color: Colors.black.withOpacity(0.7),
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      mapService.currentArea!.name,
-                      style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      '敌人: ${mapService.enemies.length}',
-                      style: const TextStyle(color: Colors.white70, fontSize: 14),
-                    ),
-                    if (mapService.enemies.isNotEmpty)
-                      Text(
-                        '最近敌人距离: ${sqrt(mapService.enemies.map((e) => e.position.distanceTo(mapService.playerPosition)).reduce((a, b) => a < b ? a : b)).toInt()}',
-                        style: const TextStyle(color: Colors.white70, fontSize: 12),
-                      ),
+            child: Container(
+              padding: AppSpacing.paddingMd,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    AppColors.primaryMid.withValues(alpha: 0.9),
+                    AppColors.primaryDark.withValues(alpha: 0.9),
                   ],
                 ),
+                borderRadius: AppRadius.card,
+                border: Border.all(color: AppColors.border),
+                boxShadow: AppShadows.medium,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    mapService.currentArea!.name,
+                    style: AppTextStyles.h3,
+                  ),
+                  AppSpacing.gapXs,
+                  Text(
+                    '敌人: ${mapService.enemies.length}',
+                    style: AppTextStyles.caption,
+                  ),
+                  if (mapService.enemies.isNotEmpty)
+                    Text(
+                      '最近敌人距离: ${sqrt(mapService.enemies.map((e) => e.position.distanceTo(mapService.playerPosition)).reduce((a, b) => a < b ? a : b)).toInt()}',
+                      style: AppTextStyles.small,
+                    ),
+                ],
               ),
             ),
           ),
           Positioned(
             top: 16,
             right: 16,
-            child: FloatingActionButton(
-              heroTag: 'center',
-              onPressed: () => _centerOnPlayer(mapService),
-              backgroundColor: Colors.blue,
-              child: const Icon(Icons.my_location),
+            child: Container(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  colors: [
+                    AppColors.spiritBlue.withValues(alpha: 0.8),
+                    AppColors.spiritBlue.withValues(alpha: 0.6),
+                  ],
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.spiritBlue.withValues(alpha: 0.5),
+                    blurRadius: 12,
+                    spreadRadius: 2,
+                  ),
+                ],
+              ),
+              child: FloatingActionButton(
+                heroTag: 'center',
+                onPressed: () => _centerOnPlayer(mapService),
+                backgroundColor: Colors.transparent,
+                elevation: 0,
+                child: const Icon(Icons.my_location, color: Colors.white),
+              ),
             ),
           ),
           // 折叠/展开按钮
           Positioned(
             bottom: 40,
             left: 16,
-            child: FloatingActionButton(
-              heroTag: 'toggle_controls',
-              mini: true,
-              onPressed: () {
-                setState(() {
-                  _skillsExpanded = !_skillsExpanded;
-                });
-              },
-              backgroundColor: Colors.black.withOpacity(0.7),
-              child: Icon(_skillsExpanded ? Icons.keyboard_arrow_left : Icons.keyboard_arrow_right),
+            child: Container(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  colors: [
+                    AppColors.primaryMid.withValues(alpha: 0.9),
+                    AppColors.primaryDark.withValues(alpha: 0.9),
+                  ],
+                ),
+                boxShadow: AppShadows.small,
+              ),
+              child: FloatingActionButton(
+                heroTag: 'toggle_controls',
+                mini: true,
+                onPressed: () {
+                  setState(() {
+                    _skillsExpanded = !_skillsExpanded;
+                  });
+                },
+                backgroundColor: Colors.transparent,
+                elevation: 0,
+                child: Icon(
+                  _skillsExpanded ? Icons.keyboard_arrow_left : Icons.keyboard_arrow_right,
+                  color: AppColors.textPrimary,
+                ),
+              ),
             ),
           ),
           // 摇杆和技能（可折叠）
