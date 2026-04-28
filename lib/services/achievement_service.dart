@@ -280,21 +280,21 @@ class AchievementService extends ChangeNotifier {
     try {
       debugPrint('☁️ 从云端加载成就数据: $playerId');
       final data = await _apiService.getPlayerAchievements(playerId);
-      
+
       if (data != null && data['achievements'] != null) {
         final cloudAchievements = data['achievements'] as List;
-        _playerAchievements = cloudAchievements.map((achData) {
+        _playerAchievements = cloudAchievements.where((achData) => achData['id'] != null).map((achData) {
           return PlayerAchievement(
-            achievementId: achData['id'] ?? '',
+            achievementId: achData['id'] as String,
             currentProgress: achData['progress'] ?? 0,
             isCompleted: achData['unlocked'] ?? false,
             isRewardClaimed: achData['claimed'] ?? false,
-            completedAt: achData['unlockedAt'] != null 
-                ? DateTime.parse(achData['unlockedAt']) 
+            completedAt: achData['unlockedAt'] != null
+                ? DateTime.parse(achData['unlockedAt'])
                 : null,
           );
         }).toList();
-        
+
         debugPrint('✅ 从云端加载了 ${_playerAchievements.length} 个成就');
         _initializeNewAchievements();
         notifyListeners();

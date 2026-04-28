@@ -310,34 +310,8 @@ class GameProvider extends ChangeNotifier {
       await prefs.setString('cloud_player_id', playerId);
       await prefs.setString('player_name', playerData['name'] ?? '修仙者');
 
-      // 检查登录返回的数据是否完整
-      debugPrint('🔍 检查登录返回的数据完整性...');
-      debugPrint('   - learnedTechniques: ${playerData['learnedTechniques'] != null ? "有" : "无"}');
-      debugPrint('   - equipment: ${playerData['equipment'] != null ? "有" : "无"}');
-      debugPrint('   - items: ${playerData['items'] != null ? "有" : "无"}');
-
-      final hasCompleteData = playerData['learnedTechniques'] != null &&
-                              playerData['equipment'] != null &&
-                              playerData['items'] != null;
-
-      Map<String, dynamic> player;
-      if (hasCompleteData) {
-        // 登录返回的数据已经完整，直接使用
-        debugPrint('✅ 登录返回完整数据，直接使用');
-        player = playerData;
-      } else {
-        // 登录返回的数据不完整，需要获取完整数据
-        debugPrint('⚠️ 登录返回数据不完整，获取完整数据');
-        final apiService = ApiService();
-        final fullPlayerData = await apiService.getPlayerInfo(playerId);
-
-        if (fullPlayerData != null) {
-          player = fullPlayerData;
-        } else {
-          debugPrint('❌ 无法获取完整玩家数据');
-          throw Exception('无法获取完整玩家数据');
-        }
-      }
+      // 登录返回的数据已包含所有字段，直接使用
+      Map<String, dynamic> player = playerData;
 
       // 使用 fromJson 创建 Player 对象以恢复所有字段
       _player = Player.fromJson(player);
@@ -1092,7 +1066,7 @@ class GameProvider extends ChangeNotifier {
   // 添加装备到全局背包
   void addEquipmentToInventory(EquipmentItem equipment) {
     _globalInventory.add(equipment);
-    debugPrint('📦 装备添加成功: ${equipment.name}');
+    debugPrint('📦 装备添加成功: ${equipment.displayName}');
     _markPlayerDataChanged(); // 标记数据已变化，触发云端同步
     _saveGameData();
     notifyListeners();
