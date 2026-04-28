@@ -2,6 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import '../utils/game_icons.dart';
 
+// 装备类型枚举
+enum EquipmentType {
+  weapon,    // 武器
+  armor,     // 衣服/护甲
+  shoes,     // 鞋子
+  hat,       // 帽子
+  gloves,    // 护腕/手套
+  accessory, // 饰品（其他）
+}
+
 // 装备品质枚举
 enum EquipmentQuality {
   common,    // 普通（白色）15-24
@@ -24,6 +34,7 @@ class EquipmentItem {
   final double healthBonus;
   final double manaBonus;
   final EquipmentQuality quality; // 新增：装备品质
+  final EquipmentType type; // 新增：装备类型
 
   EquipmentItem(
     this.name,
@@ -37,7 +48,9 @@ class EquipmentItem {
     this.healthBonus = 0,
     this.manaBonus = 0,
     EquipmentQuality? quality,
-  }) : quality = quality ?? _calculateQuality(attackBonus, defenseBonus, healthBonus, manaBonus);
+    EquipmentType? type,
+  }) : quality = quality ?? _calculateQuality(attackBonus, defenseBonus, healthBonus, manaBonus),
+       type = type ?? _detectType(name, attackBonus, defenseBonus, manaBonus);
 
   // 根据属性值计算品质
   static EquipmentQuality _calculateQuality(double attack, double defense, double health, double mana) {
@@ -48,6 +61,48 @@ class EquipmentItem {
     if (maxValue >= 35) return EquipmentQuality.rare;
     if (maxValue >= 25) return EquipmentQuality.uncommon;
     return EquipmentQuality.common;
+  }
+
+  // 根据名称和属性检测装备类型
+  static EquipmentType _detectType(String name, double attack, double defense, double mana) {
+    // 武器类
+    if (name.contains('剑') || name.contains('刀') || name.contains('枪') ||
+        name.contains('斧') || name.contains('锤') || name.contains('弓')) {
+      return EquipmentType.weapon;
+    }
+
+    // 鞋子类
+    if (name.contains('鞋') || name.contains('靴')) {
+      return EquipmentType.shoes;
+    }
+
+    // 帽子类
+    if (name.contains('帽') || name.contains('冠') || name.contains('盔')) {
+      return EquipmentType.hat;
+    }
+
+    // 护腕/手套类
+    if (name.contains('腕') || name.contains('手套') || name.contains('护手')) {
+      return EquipmentType.gloves;
+    }
+
+    // 衣服/护甲类
+    if (name.contains('甲') || name.contains('衣') || name.contains('袍') ||
+        name.contains('盾') || name.contains('护')) {
+      return EquipmentType.armor;
+    }
+
+    // 根据属性判断
+    if (attack > defense && attack > mana) {
+      return EquipmentType.weapon;
+    } else if (defense > attack && defense > mana) {
+      return EquipmentType.armor;
+    } else if (mana > attack && mana > defense) {
+      return EquipmentType.hat;
+    }
+
+    // 默认为饰品
+    return EquipmentType.accessory;
   }
 
   // 获取品质颜色
@@ -82,8 +137,31 @@ class EquipmentItem {
     }
   }
 
+  // 获取装备类型名称
+  String get typeName {
+    switch (type) {
+      case EquipmentType.weapon:
+        return '武器';
+      case EquipmentType.armor:
+        return '护甲';
+      case EquipmentType.shoes:
+        return '鞋子';
+      case EquipmentType.hat:
+        return '帽子';
+      case EquipmentType.gloves:
+        return '护腕';
+      case EquipmentType.accessory:
+        return '饰品';
+    }
+  }
+
   // 获取显示名称（包含品质）
   String get displayName => '[$qualityName] $name';
+
+  // 计算装备总属性值（用于比较装备好坏）
+  double get totalPower {
+    return attackBonus + defenseBonus + (healthBonus / 10) + (manaBonus / 5);
+  }
 
 
   // 从商店数据创建装备项
@@ -179,6 +257,7 @@ class EquipmentItem {
       'healthBonus': healthBonus,
       'manaBonus': manaBonus,
       'quality': quality.index,
+      'type': type.index,  // 添加类型字段
     };
   }
 
@@ -212,6 +291,12 @@ class EquipmentItem {
       quality = EquipmentQuality.values[json['quality']];
     }
 
+    // 获取类型
+    EquipmentType? type;
+    if (json['type'] != null) {
+      type = EquipmentType.values[json['type']];
+    }
+
     return EquipmentItem(
       json['name'],
       json['description'],
@@ -224,6 +309,7 @@ class EquipmentItem {
       healthBonus: healthBonus.clamp(0, 100000),
       manaBonus: manaBonus.clamp(0, 100000),
       quality: quality,
+      type: type,  // 添加类型参数
     );
   }
 }

@@ -364,11 +364,28 @@ class EquipmentPanel extends StatelessWidget {
               borderRadius: BorderRadius.circular(6),
               color: item.color.withValues(alpha: 0.2),
             ),
-            child: Icon(
-              item.icon,
-              color: item.color,
-              size: 20,
-            ),
+            child: item.iconPath != null
+                ? ClipRRect(
+                    borderRadius: BorderRadius.circular(6),
+                    child: Image.asset(
+                      item.iconPath!,
+                      width: 40,
+                      height: 40,
+                      fit: BoxFit.contain,
+                      errorBuilder: (context, error, stackTrace) {
+                        return Icon(
+                          item.icon,
+                          color: item.color,
+                          size: 20,
+                        );
+                      },
+                    ),
+                  )
+                : Icon(
+                    item.icon,
+                    color: item.color,
+                    size: 20,
+                  ),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -420,67 +437,74 @@ class EquipmentPanel extends StatelessWidget {
     if (player == null) return;
 
     int equippedCount = 0;
-    List<String> equippedItems = [];
+    int replacedCount = 0;
+    List<String> messages = [];
 
-    for (final item in List.from(gameProvider.globalInventory)) {
-      bool alreadyEquipped = gameProvider.equippedItems.any((equipped) =>
-        equipped != null && equipped.id == item.id && equipped.name == item.name);
+    // 按装备类型分组
+    Map<EquipmentType, List<EquipmentItem>> itemsByType = {};
+    for (final item in gameProvider.globalInventory) {
+      itemsByType.putIfAbsent(item.type, () => []).add(item);
+    }
 
-      if (alreadyEquipped) continue;
+    // 为每个装备类型找到最好的装备
+    for (final type in EquipmentType.values) {
+      final items = itemsByType[type] ?? [];
+      if (items.isEmpty) continue;
 
-      int? targetSlot = _findBestSlotForItem(item, gameProvider);
+      // 按总属性值排序，找到最好的装备
+      items.sort((a, b) => b.totalPower.compareTo(a.totalPower));
+      final bestItem = items.first;
 
-      if (targetSlot != null) {
-        gameProvider.equipItem(item, targetSlot);
-        equippedCount++;
-        equippedItems.add(item.name);
+      // 检查该类型的装备是否已装备
+      final currentEquipped = gameProvider.equippedItems.firstWhere(
+        (equipped) => equipped?.type == type,
+        orElse: () => null,
+      );
 
-        if (equippedCount >= 8) break;
+      if (currentEquipped == null) {
+        // 该类型没有装备，找空槽位装备
+        int? emptySlot = _findEmptySlot(gameProvider);
+        if (emptySlot != null) {
+          gameProvider.equipItem(bestItem, emptySlot);
+          equippedCount++;
+          messages.add('装备 ${bestItem.typeName}: ${bestItem.name}');
+        }
+      } else if (bestItem.totalPower > currentEquipped.totalPower) {
+        // 背包里有更好的装备，替换
+        int slotIndex = gameProvider.equippedItems.indexOf(currentEquipped);
+        if (slotIndex != -1) {
+          gameProvider.equipItem(bestItem, slotIndex);
+          replacedCount++;
+          messages.add('替换 ${bestItem.typeName}: ${currentEquipped.name} → ${bestItem.name}');
+        }
       }
     }
 
-    if (equippedCount > 0) {
-      FloatingNotification.showSuccess(
-        context,
-        '✨ 一键装备完成！装备了 $equippedCount 件装备',
-      );
+    if (equippedCount > 0 || replacedCount > 0) {
+      String message = '✨ 一键装备完成！';
+      if (equippedCount > 0) message += '\n装备了 $equippedCount 件';
+      if (replacedCount > 0) message += '\n替换了 $replacedCount 件';
+
+      FloatingNotification.showSuccess(context, message);
+
+      // 打印详细信息到控制台
+      debugPrint('📦 一键装备详情:');
+      for (final msg in messages) {
+        debugPrint('   $msg');
+      }
     } else {
       FloatingNotification.showWarning(
         context,
-        '💡 没有找到可装备的装备',
+        '💡 当前装备已是最佳配置',
       );
     }
   }
 
-  int? _findBestSlotForItem(EquipmentItem item, GameProvider gameProvider) {
-    if (item.name.contains('剑') || item.name.contains('刀') || item.name.contains('枪') || item.attackBonus > 0) {
-      for (int slot in [4, 5, 6, 7]) {
-        if (gameProvider.equippedItems[slot] == null) return slot;
-      }
-    }
-
-    if (item.name.contains('甲') || item.name.contains('盾') || item.name.contains('护') || item.defenseBonus > 0) {
-      for (int slot in [0, 1, 2, 3]) {
-        if (gameProvider.equippedItems[slot] == null) return slot;
-      }
-    }
-
-    if (item.name.contains('法') || item.name.contains('帽') || item.name.contains('冠') || item.manaBonus > 0) {
-      for (int slot in [4, 5, 6, 7]) {
-        if (gameProvider.equippedItems[slot] == null) return slot;
-      }
-    }
-
-    if (item.name.contains('项链') || item.name.contains('戒指') || item.name.contains('护符') || item.healthBonus > 0) {
-      for (int slot in [0, 1, 2, 3]) {
-        if (gameProvider.equippedItems[slot] == null) return slot;
-      }
-    }
-
+  // 查找空槽位
+  int? _findEmptySlot(GameProvider gameProvider) {
     for (int slot = 0; slot < 8; slot++) {
       if (gameProvider.equippedItems[slot] == null) return slot;
     }
-
     return null;
   }
 }
