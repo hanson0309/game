@@ -5,6 +5,35 @@ import '../models/equipment_item.dart';
 import '../providers/game_provider.dart';
 import '../widgets/floating_notification.dart';
 
+// 装备槽位配置
+class EquipmentSlotConfig {
+  final int slotIndex;
+  final EquipmentType type;
+  final IconData placeholderIcon;
+  final String label;
+
+  const EquipmentSlotConfig({
+    required this.slotIndex,
+    required this.type,
+    required this.placeholderIcon,
+    required this.label,
+  });
+}
+
+// 8个装备槽位的配置
+const List<EquipmentSlotConfig> equipmentSlots = [
+  // 左侧 4 个槽位
+  EquipmentSlotConfig(slotIndex: 0, type: EquipmentType.shoes, placeholderIcon: Icons.directions_run, label: '鞋子'),
+  EquipmentSlotConfig(slotIndex: 1, type: EquipmentType.armor, placeholderIcon: Icons.shield, label: '护甲'),
+  EquipmentSlotConfig(slotIndex: 2, type: EquipmentType.accessory, placeholderIcon: Icons.circle, label: '饰品1'),
+  EquipmentSlotConfig(slotIndex: 3, type: EquipmentType.accessory, placeholderIcon: Icons.circle, label: '饰品2'),
+  // 右侧 4 个槽位
+  EquipmentSlotConfig(slotIndex: 4, type: EquipmentType.weapon, placeholderIcon: Icons.flash_on, label: '武器'),
+  EquipmentSlotConfig(slotIndex: 5, type: EquipmentType.gloves, placeholderIcon: Icons.back_hand, label: '护腕'),
+  EquipmentSlotConfig(slotIndex: 6, type: EquipmentType.hat, placeholderIcon: Icons.auto_awesome, label: '帽子'),
+  EquipmentSlotConfig(slotIndex: 7, type: EquipmentType.accessory, placeholderIcon: Icons.circle, label: '饰品3'),
+];
+
 class EquipmentPanel extends StatelessWidget {
   final Player player;
   final Animation<double> floatingAnimation;
@@ -104,6 +133,8 @@ class EquipmentPanel extends StatelessWidget {
   Widget _buildSideSlots(BuildContext context, bool isLeft) {
     List<Widget> children = List.generate(4, (index) {
       final slotIndex = isLeft ? index : index + 4;
+      final slotConfig = equipmentSlots[slotIndex];
+
       return Flexible(
         child: Consumer<GameProvider>(
           builder: (context, gameProvider, child) {
@@ -153,35 +184,49 @@ class EquipmentPanel extends StatelessWidget {
                 child: InkWell(
                   borderRadius: BorderRadius.circular(8),
                   onTap: () => _handleSlotTap(context, slotIndex),
-                  child: Center(
-                    child: equippedItem != null
-                        ? (equippedItem.iconPath != null
-                            ? ClipRRect(
-                                borderRadius: BorderRadius.circular(8),
-                                child: Image.asset(
-                                  equippedItem.iconPath!,
-                                  width: 40,
-                                  height: 40,
-                                  fit: BoxFit.contain,
-                                  errorBuilder: (context, error, stackTrace) {
-                                    return Icon(
-                                      equippedItem.icon ?? Icons.shield,
-                                      color: equippedItem.color,
-                                      size: 24,
-                                    );
-                                  },
-                                ),
-                              )
-                            : Icon(
-                                equippedItem.icon ?? Icons.shield,
-                                color: equippedItem.color,
-                                size: 24,
-                              ))
-                        : Icon(
-                            Icons.add,
-                            color: Colors.white.withValues(alpha: 0.5),
-                            size: 20,
+                  child: Stack(
+                    children: [
+                      // 背景类型提示图标
+                      if (equippedItem == null)
+                        Center(
+                          child: Icon(
+                            slotConfig.placeholderIcon,
+                            color: Colors.white.withValues(alpha: 0.2),
+                            size: 32,
                           ),
+                        ),
+                      // 装备图标
+                      Center(
+                        child: equippedItem != null
+                            ? (equippedItem.iconPath != null
+                                ? ClipRRect(
+                                    borderRadius: BorderRadius.circular(8),
+                                    child: Image.asset(
+                                      equippedItem.iconPath!,
+                                      width: 40,
+                                      height: 40,
+                                      fit: BoxFit.contain,
+                                      errorBuilder: (context, error, stackTrace) {
+                                        return Icon(
+                                          equippedItem.icon ?? Icons.shield,
+                                          color: equippedItem.color,
+                                          size: 24,
+                                        );
+                                      },
+                                    ),
+                                  )
+                                : Icon(
+                                    equippedItem.icon ?? Icons.shield,
+                                    color: equippedItem.color,
+                                    size: 24,
+                                  ))
+                            : Icon(
+                                Icons.add,
+                                color: Colors.white.withValues(alpha: 0.5),
+                                size: 20,
+                              ),
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -288,16 +333,25 @@ class EquipmentPanel extends StatelessWidget {
   }
 
   void _showEquipmentSelection(BuildContext context, int slotIndex) {
+    final slotConfig = equipmentSlots[slotIndex];
+
     showDialog(
       context: context,
       builder: (BuildContext context) {
         return Consumer<GameProvider>(
           builder: (context, gameProvider, child) {
+            // 过滤：只显示匹配槽位类型且未装备的装备
+            final availableItems = gameProvider.globalInventory
+                .where((item) =>
+                    item.type == slotConfig.type &&
+                    !gameProvider.equippedItems.contains(item))
+                .toList();
+
             return AlertDialog(
               backgroundColor: const Color(0xFF1a1a2e),
-              title: const Text(
-                '选择装备',
-                style: TextStyle(
+              title: Text(
+                '选择${slotConfig.label}',
+                style: const TextStyle(
                   color: Colors.white,
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
@@ -309,7 +363,7 @@ class EquipmentPanel extends StatelessWidget {
                 child: Column(
                   children: [
                     Text(
-                      '选择要装备的物品 - 槽位 ${slotIndex + 1}',
+                      '选择要装备的${slotConfig.label}',
                       style: const TextStyle(
                         color: Colors.cyan,
                         fontSize: 14,
@@ -317,12 +371,21 @@ class EquipmentPanel extends StatelessWidget {
                     ),
                     const SizedBox(height: 16),
                     Expanded(
-                      child: ListView(
-                        children: gameProvider.globalInventory
-                            .where((item) => !gameProvider.equippedItems.contains(item))
-                            .map((item) => _buildSelectableEquipmentItem(context, item, slotIndex))
-                            .toList(),
-                      ),
+                      child: availableItems.isEmpty
+                          ? Center(
+                              child: Text(
+                                '背包中没有可用的${slotConfig.label}',
+                                style: const TextStyle(
+                                  color: Colors.white54,
+                                  fontSize: 14,
+                                ),
+                              ),
+                            )
+                          : ListView(
+                              children: availableItems
+                                  .map((item) => _buildSelectableEquipmentItem(context, item, slotIndex))
+                                  .toList(),
+                            ),
                     ),
                   ],
                 ),
@@ -440,43 +503,37 @@ class EquipmentPanel extends StatelessWidget {
     int replacedCount = 0;
     List<String> messages = [];
 
-    // 按装备类型分组
-    Map<EquipmentType, List<EquipmentItem>> itemsByType = {};
-    for (final item in gameProvider.globalInventory) {
-      itemsByType.putIfAbsent(item.type, () => []).add(item);
-    }
+    // 遍历每个装备槽位
+    for (final slotConfig in equipmentSlots) {
+      final slotIndex = slotConfig.slotIndex;
+      final slotType = slotConfig.type;
 
-    // 为每个装备类型找到最好的装备
-    for (final type in EquipmentType.values) {
-      final items = itemsByType[type] ?? [];
-      if (items.isEmpty) continue;
+      // 找到该类型的所有未装备的装备
+      final availableItems = gameProvider.globalInventory
+          .where((item) =>
+              item.type == slotType &&
+              !gameProvider.equippedItems.contains(item))
+          .toList();
+
+      if (availableItems.isEmpty) continue;
 
       // 按总属性值排序，找到最好的装备
-      items.sort((a, b) => b.totalPower.compareTo(a.totalPower));
-      final bestItem = items.first;
+      availableItems.sort((a, b) => b.totalPower.compareTo(a.totalPower));
+      final bestItem = availableItems.first;
 
-      // 检查该类型的装备是否已装备
-      final currentEquipped = gameProvider.equippedItems.firstWhere(
-        (equipped) => equipped?.type == type,
-        orElse: () => null,
-      );
+      // 检查当前槽位是否有装备
+      final currentEquipped = gameProvider.equippedItems[slotIndex];
 
       if (currentEquipped == null) {
-        // 该类型没有装备，找空槽位装备
-        int? emptySlot = _findEmptySlot(gameProvider);
-        if (emptySlot != null) {
-          gameProvider.equipItem(bestItem, emptySlot);
-          equippedCount++;
-          messages.add('装备 ${bestItem.typeName}: ${bestItem.name}');
-        }
+        // 槽位为空，直接装备
+        gameProvider.equipItem(bestItem, slotIndex);
+        equippedCount++;
+        messages.add('装备 ${slotConfig.label}: ${bestItem.name}');
       } else if (bestItem.totalPower > currentEquipped.totalPower) {
         // 背包里有更好的装备，替换
-        int slotIndex = gameProvider.equippedItems.indexOf(currentEquipped);
-        if (slotIndex != -1) {
-          gameProvider.equipItem(bestItem, slotIndex);
-          replacedCount++;
-          messages.add('替换 ${bestItem.typeName}: ${currentEquipped.name} → ${bestItem.name}');
-        }
+        gameProvider.equipItem(bestItem, slotIndex);
+        replacedCount++;
+        messages.add('替换 ${slotConfig.label}: ${currentEquipped.name} → ${bestItem.name}');
       }
     }
 
