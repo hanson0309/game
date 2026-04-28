@@ -282,6 +282,137 @@ class ShopService extends ChangeNotifier {
         playerLevelRequired: 2,
       ),
 
+      // 材料类
+      ShopItem(
+        id: 'beast_hide',
+        name: '兽皮',
+        description: '妖兽的皮毛，可用于制作皮甲类装备',
+        type: ShopItemType.material,
+        rarity: ItemRarity.common,
+        prices: [
+          ItemPrice(currency: CurrencyType.spiritStones, amount: 15),
+        ],
+        iconPath: GameIcons.materials['兽皮'],
+        maxStock: 20,
+        refreshHours: 24,
+      ),
+
+      ShopItem(
+        id: 'beast_bone',
+        name: '兽骨',
+        description: '妖兽的骨骼，可用于制作武器和饰品',
+        type: ShopItemType.material,
+        rarity: ItemRarity.common,
+        prices: [
+          ItemPrice(currency: CurrencyType.spiritStones, amount: 25),
+        ],
+        iconPath: GameIcons.materials['兽骨'],
+        maxStock: 15,
+        refreshHours: 24,
+      ),
+
+      ShopItem(
+        id: 'beast_fang',
+        name: '兽牙',
+        description: '妖兽的尖牙，可用于制作攻击型装备',
+        type: ShopItemType.material,
+        rarity: ItemRarity.uncommon,
+        prices: [
+          ItemPrice(currency: CurrencyType.spiritStones, amount: 40),
+        ],
+        iconPath: GameIcons.materials['兽牙'],
+        maxStock: 10,
+        refreshHours: 24,
+      ),
+
+      ShopItem(
+        id: 'spirit_stone_fragment',
+        name: '灵石碎片',
+        description: '灵石的碎片，仍有微弱灵气',
+        type: ShopItemType.material,
+        rarity: ItemRarity.common,
+        prices: [
+          ItemPrice(currency: CurrencyType.spiritStones, amount: 30),
+        ],
+        iconPath: GameIcons.materials['灵石碎片'],
+        maxStock: 30,
+        refreshHours: 24,
+      ),
+
+      ShopItem(
+        id: 'spirit_herbs',
+        name: '灵草',
+        description: '蕴含灵气的草药，可用于制作辅助装备',
+        type: ShopItemType.material,
+        rarity: ItemRarity.uncommon,
+        prices: [
+          ItemPrice(currency: CurrencyType.spiritStones, amount: 50),
+        ],
+        iconPath: GameIcons.materials['灵草'],
+        maxStock: 12,
+        refreshHours: 24,
+      ),
+
+      ShopItem(
+        id: 'beast_blood',
+        name: '妖兽精血',
+        description: '高级妖兽的精血，蕴含强大力量',
+        type: ShopItemType.material,
+        rarity: ItemRarity.rare,
+        prices: [
+          ItemPrice(currency: CurrencyType.spiritStones, amount: 150),
+        ],
+        iconPath: GameIcons.materials['妖兽精血'],
+        maxStock: 5,
+        refreshHours: 24,
+        playerLevelRequired: 2,
+      ),
+
+      ShopItem(
+        id: 'magic_crystal',
+        name: '魔晶',
+        description: '魔族力量的结晶，可用于制作法术装备',
+        type: ShopItemType.material,
+        rarity: ItemRarity.rare,
+        prices: [
+          ItemPrice(currency: CurrencyType.spiritStones, amount: 180),
+        ],
+        iconPath: GameIcons.materials['魔晶'],
+        maxStock: 5,
+        refreshHours: 24,
+        playerLevelRequired: 2,
+      ),
+
+      ShopItem(
+        id: 'elemental_essence',
+        name: '元素精华',
+        description: '纯粹的元素能量，可用于制作元素装备',
+        type: ShopItemType.material,
+        rarity: ItemRarity.rare,
+        prices: [
+          ItemPrice(currency: CurrencyType.spiritStones, amount: 200),
+        ],
+        iconPath: GameIcons.materials['元素精华'],
+        maxStock: 4,
+        refreshHours: 24,
+        playerLevelRequired: 2,
+      ),
+
+      ShopItem(
+        id: 'pill_fragment',
+        name: '丹药残片',
+        description: '破碎的丹药碎片，仍有药力残留',
+        type: ShopItemType.material,
+        rarity: ItemRarity.rare,
+        prices: [
+          ItemPrice(currency: CurrencyType.spiritStones, amount: 120),
+        ],
+        iconPath: GameIcons.materials['丹药残片'],
+        maxStock: 6,
+        refreshHours: 24,
+        playerLevelRequired: 2,
+      ),
+
       // 戒指类装备
       ShopItem(
         id: 'bronze_ring',
@@ -743,8 +874,15 @@ class ShopService extends ChangeNotifier {
     // 记录购买
     shopData.addPurchase(itemId, quantity);
 
-    // 记录购买的物品（暂时只记录日志）
-    debugPrint('🏪 购买物品: ${item.name} x$quantity');
+    // 根据物品类型处理
+    if (item.type == ShopItemType.material) {
+      // 材料类：添加到玩家材料背包
+      player.addMaterial(itemId, quantity);
+      debugPrint('🏪 购买材料: ${item.name} x$quantity');
+    } else {
+      // 其他类型：记录日志（由调用方处理）
+      debugPrint('🏪 购买物品: ${item.name} x$quantity');
+    }
 
     // 保存数据
     _savePlayerShopData();

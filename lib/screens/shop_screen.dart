@@ -13,6 +13,7 @@ import '../widgets/common/app_card.dart';
 import '../widgets/common/app_button.dart';
 import '../widgets/common/rarity_badge.dart';
 import '../widgets/common/stat_row.dart';
+import 'forge_screen_simple.dart';
 
 class ShopScreen extends StatefulWidget {
   const ShopScreen({super.key});
@@ -49,6 +50,18 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
         backgroundColor: AppColors.primaryMid,
         elevation: 0,
         iconTheme: const IconThemeData(color: Colors.white),
+        actions: [
+          IconButton(
+            icon: Icon(Icons.construction, color: AppColors.goldPrimary),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const ForgeScreenSimple()),
+              );
+            },
+            tooltip: '锻造坊',
+          ),
+        ],
         bottom: TabBar(
           controller: _tabController,
           indicatorColor: AppColors.goldPrimary,

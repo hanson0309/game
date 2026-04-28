@@ -34,7 +34,7 @@ class InventoryDialog extends StatelessWidget {
             width: double.maxFinite,
             height: 400,
             child: DefaultTabController(
-              length: 2,
+              length: 3,
               child: Column(
                 children: [
                   TabBar(
@@ -45,6 +45,7 @@ class InventoryDialog extends StatelessWidget {
                     tabs: const [
                       Tab(text: '装备'),
                       Tab(text: '道具'),
+                      Tab(text: '材料'),
                     ],
                   ),
                   SizedBox(height: AppSpacing.md),
@@ -53,6 +54,7 @@ class InventoryDialog extends StatelessWidget {
                       children: [
                         _EquipmentTab(),
                         _ItemsTab(),
+                        _MaterialsTab(),
                       ],
                     ),
                   ),
@@ -284,7 +286,9 @@ class _GroupedEquipmentItem extends StatelessWidget {
                             ],
                           ),
                           SizedBox(height: AppSpacing.xs),
-                          Row(
+                          Wrap(
+                            spacing: AppSpacing.sm,
+                            runSpacing: 4,
                             children: [
                               if (item.attackBonus > 0) ...[
                                 Icon(Icons.local_fire_department, color: AppColors.flameRed.withValues(alpha: 0.7), size: 14),
@@ -293,7 +297,6 @@ class _GroupedEquipmentItem extends StatelessWidget {
                                   '+${item.attackBonus}',
                                   style: AppTextStyles.caption.copyWith(color: AppColors.flameRed.withValues(alpha: 0.8)),
                                 ),
-                                SizedBox(width: AppSpacing.sm),
                               ],
                               if (item.defenseBonus > 0) ...[
                                 Icon(Icons.shield, color: AppColors.spiritBlue.withValues(alpha: 0.7), size: 14),
@@ -302,7 +305,6 @@ class _GroupedEquipmentItem extends StatelessWidget {
                                   '+${item.defenseBonus}',
                                   style: AppTextStyles.caption.copyWith(color: AppColors.spiritBlue.withValues(alpha: 0.8)),
                                 ),
-                                SizedBox(width: AppSpacing.sm),
                               ],
                               if (item.healthBonus > 0) ...[
                                 Icon(Icons.favorite, color: AppColors.jadeGreen.withValues(alpha: 0.7), size: 14),
@@ -311,7 +313,6 @@ class _GroupedEquipmentItem extends StatelessWidget {
                                   '+${item.healthBonus}',
                                   style: AppTextStyles.caption.copyWith(color: AppColors.jadeGreen.withValues(alpha: 0.8)),
                                 ),
-                                SizedBox(width: AppSpacing.sm),
                               ],
                               if (item.manaBonus > 0) ...[
                                 Icon(Icons.auto_awesome, color: AppColors.rarityEpic.withValues(alpha: 0.7), size: 14),
@@ -725,6 +726,221 @@ class _InventoryItem extends StatelessWidget {
     FloatingNotification.showInfo(
       context,
       '使用 $itemName',
+    );
+  }
+}
+
+class _MaterialsTab extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Consumer<GameProvider>(
+      builder: (context, gameProvider, child) {
+        final player = gameProvider.player;
+        if (player == null) {
+          return Center(child: Text('加载中...', style: AppTextStyles.body));
+        }
+
+        final materials = player.materials;
+
+        if (materials.isEmpty) {
+          return Center(
+            child: Container(
+              padding: AppSpacing.paddingXl,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    width: 80,
+                    height: 80,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(AppRadius.full),
+                      gradient: RadialGradient(
+                        colors: [
+                          AppColors.goldPrimary.withValues(alpha: 0.2),
+                          AppColors.goldPrimary.withValues(alpha: 0.1),
+                        ],
+                      ),
+                      border: Border.all(
+                        color: AppColors.goldPrimary.withValues(alpha: 0.3),
+                        width: 2,
+                      ),
+                    ),
+                    child: Icon(
+                      Icons.inventory_2_outlined,
+                      color: AppColors.goldPrimary,
+                      size: 40,
+                    ),
+                  ),
+                  SizedBox(height: AppSpacing.md),
+                  Text(
+                    '暂无材料',
+                    style: AppTextStyles.h3.copyWith(
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
+                  SizedBox(height: AppSpacing.sm),
+                  Text(
+                    '通过战斗获取材料！',
+                    style: AppTextStyles.bodySmall.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
+
+        return ListView(
+          children: materials.entries.map((entry) {
+            return _MaterialItem(
+              materialId: entry.key,
+              count: entry.value,
+            );
+          }).toList(),
+        );
+      },
+    );
+  }
+}
+
+class _MaterialItem extends StatelessWidget {
+  final String materialId;
+  final int count;
+
+  const _MaterialItem({
+    required this.materialId,
+    required this.count,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final iconPath = GameIcons.materials[materialId];
+    
+    return Container(
+      margin: EdgeInsets.only(bottom: AppSpacing.sm),
+      decoration: BoxDecoration(
+        color: AppColors.primaryLight,
+        borderRadius: BorderRadius.circular(AppRadius.md),
+        border: Border.all(
+          color: AppColors.goldPrimary.withValues(alpha: 0.3),
+          width: 1,
+        ),
+      ),
+      child: ListTile(
+        leading: iconPath != null
+            ? Image.asset(iconPath, width: 40, height: 40)
+            : Icon(Icons.inventory_2, color: AppColors.goldPrimary),
+        title: Text(
+          materialId,
+          style: AppTextStyles.body.copyWith(
+            color: AppColors.textPrimary,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        subtitle: Text(
+          '回收价: ${_getMaterialSellPrice(materialId)} 灵石',
+          style: AppTextStyles.bodySmall.copyWith(color: AppColors.textSecondary),
+        ),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: 6),
+              decoration: BoxDecoration(
+                color: AppColors.goldPrimary.withValues(alpha: 0.2),
+                borderRadius: BorderRadius.circular(AppRadius.full),
+                border: Border.all(
+                  color: AppColors.goldPrimary.withValues(alpha: 0.4),
+                  width: 1,
+                ),
+              ),
+              child: Text(
+                'x$count',
+                style: AppTextStyles.bodySmall.copyWith(
+                  color: AppColors.goldPrimary,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+            SizedBox(width: AppSpacing.sm),
+            IconButton(
+              icon: Icon(Icons.sell, color: AppColors.goldPrimary, size: 20),
+              onPressed: () => _showSellDialog(context, materialId, count),
+              tooltip: '回收',
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  int _getMaterialSellPrice(String materialId) {
+    final prices = {
+      'beast_hide': 5, 'beast_bone': 8, 'beast_fang': 12,
+      'beast_blood': 50, 'beast_core': 100,
+      'magic_crystal': 60, 'demon_core': 120, 'shadow_essence': 200,
+      'spirit_herbs': 15, 'pill_fragment': 40, 'technique_fragment': 150,
+      'spirit_stone_fragment': 10, 'elemental_essence': 70, 'soul_crystal': 250,
+    };
+    return prices[materialId] ?? 1;
+  }
+
+  void _showSellDialog(BuildContext context, String materialId, int count) {
+    final gameProvider = Provider.of<GameProvider>(context, listen: false);
+    final player = gameProvider.player;
+    if (player == null) return;
+
+    final sellPrice = _getMaterialSellPrice(materialId);
+
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: AppColors.primaryMid,
+        title: Text('回收材料', style: AppTextStyles.h3),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text('回收 $materialId？', style: AppTextStyles.body),
+            SizedBox(height: AppSpacing.sm),
+            Text('拥有: $count 个', style: AppTextStyles.bodySmall),
+            Text('回收价: $sellPrice 灵石/个', style: AppTextStyles.bodySmall),
+          ],
+        ),
+        actions: [
+          AppButton(
+            onPressed: () => Navigator.pop(context),
+            text: '取消',
+            type: AppButtonType.secondary,
+            size: AppButtonSize.small,
+          ),
+          AppButton(
+            onPressed: () {
+              player.consumeMaterials({materialId: 1});
+              player.spiritStones += sellPrice;
+              gameProvider.notifyListeners();
+              Navigator.pop(context);
+              FloatingNotification.showSuccess(context, '回收成功！获得 $sellPrice 灵石');
+            },
+            text: '回收1个',
+            type: AppButtonType.primary,
+            size: AppButtonSize.small,
+          ),
+          if (count > 1)
+            AppButton(
+              onPressed: () {
+                player.consumeMaterials({materialId: count});
+                player.spiritStones += sellPrice * count;
+                gameProvider.notifyListeners();
+                Navigator.pop(context);
+                FloatingNotification.showSuccess(context, '回收成功！获得 ${sellPrice * count} 灵石');
+              },
+              text: '全部回收',
+              type: AppButtonType.primary,
+              size: AppButtonSize.small,
+            ),
+        ],
+      ),
     );
   }
 }

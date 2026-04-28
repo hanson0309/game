@@ -181,21 +181,46 @@ class BattleService extends ChangeNotifier {
     final enemy = _currentBattle!.enemy;
     _currentBattle!.addLog('你击败了 ${enemy.name}！');
 
-    _player!.addExp(enemy.expReward);
-    _player!.spiritStones += enemy.spiritStoneReward;
-
     final droppedItems = <String>[];
+    final rewards = <String>[];
+
+    // 灵石固定掉落
+    _player!.spiritStones += enemy.spiritStoneReward;
+    rewards.add('${enemy.spiritStoneReward} 灵石');
+
+    // 材料掉落 (60-80%概率)
+    final materialDropChance = 0.6 + _random.nextDouble() * 0.2;
+    if (_random.nextDouble() < materialDropChance) {
+      final materials = _getMaterialsByEnemyType(enemy.type, enemy.level);
+      if (materials.isNotEmpty) {
+        final material = materials[_random.nextInt(materials.length)];
+        droppedItems.add(material);
+        _player!.addMaterial(material, 1); // 添加材料到玩家背包
+      }
+    }
+
+    // 装备掉落 (使用原有的dropRates)
     enemy.dropRates.forEach((itemId, dropRate) {
       if (_random.nextDouble() < dropRate) {
         droppedItems.add(itemId);
       }
     });
 
+    // 经验丹掉落 (10-20%概率，根据敌人等级)
+    final expPillChance = 0.1 + (enemy.level * 0.025);
+    if (_random.nextDouble() < expPillChance) {
+      final expPillType = _getExpPillByLevel(enemy.level);
+      droppedItems.add(expPillType);
+      final expAmount = _getExpPillValue(expPillType);
+      _player!.addExp(expAmount);
+      rewards.add('$expAmount 经验值');
+    }
+
     if (droppedItems.isNotEmpty) {
       _currentBattle!.addLog('获得物品: ${droppedItems.join(", ")}');
     }
 
-    _currentBattle!.addLog('获得 ${enemy.expReward} 经验值和 ${enemy.spiritStoneReward} 灵石');
+    _currentBattle!.addLog('获得 ${rewards.join("、")}');
 
     if (kDebugMode) {
       print('[BattleService] 战斗胜利 - 击败: ${enemy.name}');
@@ -205,6 +230,36 @@ class BattleService extends ChangeNotifier {
 
     await Future.delayed(const Duration(seconds: 2));
     endBattle();
+  }
+
+  List<String> _getMaterialsByEnemyType(EnemyType type, int level) {
+    switch (type) {
+      case EnemyType.beast:
+        return level <= 1 ? ['beast_hide', 'beast_bone', 'beast_fang'] : ['beast_blood', 'beast_core', 'beast_hide'];
+      case EnemyType.demon:
+        return ['magic_crystal', 'demon_core', 'shadow_essence'];
+      case EnemyType.cultivator:
+        return ['spirit_herbs', 'pill_fragment', 'technique_fragment'];
+      case EnemyType.spirit:
+        return ['spirit_stone_fragment', 'elemental_essence', 'soul_crystal'];
+    }
+  }
+
+  String _getExpPillByLevel(int level) {
+    if (level <= 1) return '小还丹';
+    if (level <= 2) return '中还丹';
+    if (level <= 3) return '大还丹';
+    return '极品还丹';
+  }
+
+  int _getExpPillValue(String pillType) {
+    switch (pillType) {
+      case '小还丹': return 10;
+      case '中还丹': return 30;
+      case '大还丹': return 100;
+      case '极品还丹': return 300;
+      default: return 10;
+    }
   }
 
   void _handleDefeat() {

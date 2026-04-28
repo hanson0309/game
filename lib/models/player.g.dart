@@ -25,8 +25,14 @@ Player _$PlayerFromJson(Map<String, dynamic> json) => Player(
       : DateTime.parse(json['lastTrainingTime'] as String),
   spiritStones: (json['spiritStones'] as num?)?.toInt() ?? 1000,
   cultivationPoints: (json['cultivationPoints'] as num?)?.toInt() ?? 0,
+  materials: (json['materials'] as Map<String, dynamic>?)?.map(
+    (k, e) => MapEntry(k, (e as num).toInt()),
+  ),
   learnedTechniques: (json['learnedTechniques'] as List<dynamic>?)
       ?.map((e) => LearnedTechnique.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  learnedSkills: (json['learnedSkills'] as List<dynamic>?)
+      ?.map((e) => e as String)
       .toList(),
   totalLayersBroken: (json['totalLayersBroken'] as num?)?.toInt() ?? 0,
   shopPurchaseCount: (json['shopPurchaseCount'] as num?)?.toInt() ?? 0,
@@ -52,7 +58,9 @@ Map<String, dynamic> _$PlayerToJson(Player instance) => <String, dynamic>{
   'lastTrainingTime': instance.lastTrainingTime?.toIso8601String(),
   'spiritStones': instance.spiritStones,
   'cultivationPoints': instance.cultivationPoints,
+  'materials': instance.materials,
   'learnedTechniques': instance.learnedTechniques,
+  'learnedSkills': instance.learnedSkills,
   'totalLayersBroken': instance.totalLayersBroken,
   'shopPurchaseCount': instance.shopPurchaseCount,
   'itemUseCount': instance.itemUseCount,

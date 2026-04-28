@@ -343,17 +343,17 @@ class GameProvider extends ChangeNotifier {
         } catch (e) {
           debugPrint('⚠️ 加载装备背包失败: $e，使用默认装备');
           _globalInventory = [
-            EquipmentItem('新手剑', '攻击力 +10', Icons.flash_on, Colors.green, 1, attackBonus: 10),
-            EquipmentItem('布甲', '防御力 +8', Icons.shield, Colors.blue, 2, defenseBonus: 8),
-            EquipmentItem('法师帽', '法力值 +15', Icons.auto_awesome, Colors.purple, 3, manaBonus: 15),
+            EquipmentItem('木剑', '攻击力 +10', Icons.flash_on, Colors.green, 1, attackBonus: 10, iconPath: 'assets/equipment/weapons/wooden_sword.png'),
+            EquipmentItem('布甲', '防御力 +8', Icons.shield, Colors.blue, 2, defenseBonus: 8, iconPath: 'assets/equipment/armor/cloth_armor.png'),
+            EquipmentItem('布帽', '法力值 +15', Icons.auto_awesome, Colors.purple, 3, manaBonus: 15, iconPath: 'assets/equipment/weapons/shield_magic_hat.png'),
           ];
         }
       } else {
         debugPrint('⚠️ 云端没有装备数据，使用默认装备');
         _globalInventory = [
-          EquipmentItem('新手剑', '攻击力 +10', Icons.flash_on, Colors.green, 1, attackBonus: 10),
-          EquipmentItem('布甲', '防御力 +8', Icons.shield, Colors.blue, 2, defenseBonus: 8),
-          EquipmentItem('法师帽', '法力值 +15', Icons.auto_awesome, Colors.purple, 3, manaBonus: 15),
+          EquipmentItem('木剑', '攻击力 +10', Icons.flash_on, Colors.green, 1, attackBonus: 10, iconPath: 'assets/equipment/weapons/wooden_sword.png'),
+          EquipmentItem('布甲', '防御力 +8', Icons.shield, Colors.blue, 2, defenseBonus: 8, iconPath: 'assets/equipment/armor/cloth_armor.png'),
+          EquipmentItem('布帽', '法力值 +15', Icons.auto_awesome, Colors.purple, 3, manaBonus: 15, iconPath: 'assets/equipment/weapons/shield_magic_hat.png'),
         ];
       }
 
@@ -472,9 +472,9 @@ class GameProvider extends ChangeNotifier {
     
     // 添加一些初始装备到背包
     _globalInventory = [
-      EquipmentItem('新手剑', '攻击力 +10', Icons.flash_on, Colors.green, 1, attackBonus: 10),
-      EquipmentItem('布甲', '防御力 +8', Icons.shield, Colors.blue, 2, defenseBonus: 8),
-      EquipmentItem('法师帽', '法力值 +15', Icons.auto_awesome, Colors.purple, 3, manaBonus: 15),
+      EquipmentItem('木剑', '攻击力 +10', Icons.flash_on, Colors.green, 1, attackBonus: 10, iconPath: 'assets/equipment/weapons/wooden_sword.png'),
+      EquipmentItem('布甲', '防御力 +8', Icons.shield, Colors.blue, 2, defenseBonus: 8, iconPath: 'assets/equipment/armor/cloth_armor.png'),
+      EquipmentItem('布帽', '法力值 +15', Icons.auto_awesome, Colors.purple, 3, manaBonus: 15, iconPath: 'assets/equipment/weapons/shield_magic_hat.png'),
     ];
     
     // 添加测试用的经验丹和灵石

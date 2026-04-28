@@ -461,18 +461,28 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
               '你还没有加入工会',
               style: AppTextStyles.h3.copyWith(color: AppColors.textSecondary),
             ),
-            SizedBox(height: AppSpacing.lg),
+            SizedBox(height: AppSpacing.xl),
             AppButton(
               onPressed: _showCreateGuildDialog,
               type: AppButtonType.primary,
               text: '创建工会',
               icon: Icons.add,
             ),
-            SizedBox(height: AppSpacing.sm),
-            AppButton(
+            SizedBox(height: AppSpacing.md),
+            OutlinedButton.icon(
               onPressed: () => _tabController.animateTo(1),
-              type: AppButtonType.ghost,
-              text: '搜索并加入工会',
+              icon: Icon(Icons.search, color: AppColors.goldPrimary),
+              label: Text(
+                '搜索工会',
+                style: AppTextStyles.body.copyWith(color: AppColors.goldPrimary),
+              ),
+              style: OutlinedButton.styleFrom(
+                padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.md),
+                side: BorderSide(color: AppColors.goldPrimary, width: 2),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(AppRadius.md),
+                ),
+              ),
             ),
           ],
         ),

@@ -31,7 +31,10 @@ class Player {
   // 灵石和资源
   int spiritStones;
   int cultivationPoints;
-  
+
+  // 材料背包
+  Map<String, int> materials; // 材料ID -> 数量
+
   // 功法系统
   List<LearnedTechnique> learnedTechniques;
 
@@ -63,6 +66,7 @@ class Player {
     this.lastTrainingTime,
     this.spiritStones = 1000,
     this.cultivationPoints = 0,
+    Map<String, int>? materials,
     List<LearnedTechnique>? learnedTechniques,
     List<String>? learnedSkills,
     this.totalLayersBroken = 0,
@@ -72,6 +76,7 @@ class Player {
     this.cultivationCount = 0,
   }) : currentHealth = currentHealth ?? baseHealth * CultivationRealm.getRealmByLevel(level).attributeMultipliers['health']!,
        currentMana = currentMana ?? baseMana * CultivationRealm.getRealmByLevel(level).attributeMultipliers['mana']!,
+       materials = materials ?? {},
        learnedTechniques = learnedTechniques ?? [],
        learnedSkills = learnedSkills ?? [];
 
@@ -543,5 +548,32 @@ class Player {
   // 获取闪避率
   double get dodgeRate {
     return 0.0;
+  }
+
+  // 材料管理方法
+  int getMaterialCount(String materialId) {
+    return materials[materialId] ?? 0;
+  }
+
+  void addMaterial(String materialId, int count) {
+    materials[materialId] = getMaterialCount(materialId) + count;
+  }
+
+  bool hasMaterials(Map<String, int> requiredMaterials) {
+    for (final entry in requiredMaterials.entries) {
+      if (getMaterialCount(entry.key) < entry.value) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  void consumeMaterials(Map<String, int> requiredMaterials) {
+    for (final entry in requiredMaterials.entries) {
+      materials[entry.key] = getMaterialCount(entry.key) - entry.value;
+      if (materials[entry.key]! <= 0) {
+        materials.remove(entry.key);
+      }
+    }
   }
 }

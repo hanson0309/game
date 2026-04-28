@@ -8,6 +8,7 @@ import '../models/position.dart';
 import '../models/player.dart';
 import '../models/skill.dart';
 import '../models/equipment_item.dart';
+import '../utils/game_icons.dart';
 
 class LootDrop {
   final String id;
@@ -1125,6 +1126,7 @@ class MapService extends ChangeNotifier {
           type['color'] as Color,
           type['slot'] as int,
           attackBonus: baseValue.toDouble(),
+          iconPath: GameIcons.getIconPath(type['name'] as String),
         );
       case 'defense':
         return EquipmentItem(
@@ -1134,6 +1136,7 @@ class MapService extends ChangeNotifier {
           type['color'] as Color,
           type['slot'] as int,
           defenseBonus: baseValue.toDouble(),
+          iconPath: GameIcons.getIconPath(type['name'] as String),
         );
       case 'mana':
         return EquipmentItem(
@@ -1143,6 +1146,7 @@ class MapService extends ChangeNotifier {
           type['color'] as Color,
           type['slot'] as int,
           manaBonus: baseValue.toDouble(),
+          iconPath: GameIcons.getIconPath(type['name'] as String),
         );
       default:
         return EquipmentItem(
@@ -1152,6 +1156,7 @@ class MapService extends ChangeNotifier {
           type['color'] as Color,
           type['slot'] as int,
           attackBonus: baseValue.toDouble(),
+          iconPath: GameIcons.getIconPath(type['name'] as String),
         );
     }
   }

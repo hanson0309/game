@@ -105,6 +105,7 @@ flutter:
     - assets/audio/music/
     - assets/equipment/weapons/
     - assets/equipment/armor/
+    - assets/equipment/accessories/
     - assets/items/consumables/
     - assets/items/materials/
     - assets/attributes/
