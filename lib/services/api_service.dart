@@ -723,12 +723,14 @@ class ApiService {
         }),
       );
 
+      print('捐献响应: ${response.statusCode} - ${response.body}');
+
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
-        if (data['success']) {
+        if (data['success'] == true) {
           return {
-            'contribution': data['contribution'],
-            'message': data['message'],
+            'contribution': data['contribution'] ?? amount,
+            'message': data['message'] ?? '捐献成功',
           };
         }
       }
@@ -798,7 +800,7 @@ class ApiService {
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
-        if (data['success']) {
+        if (data['success'] && data['ranking'] != null) {
           return List<Map<String, dynamic>>.from(data['ranking']);
         }
       }

@@ -125,7 +125,24 @@ async function accountLogin(req, res) {
   return sendJson(res, 200, {
     success: true, message: '登录成功',
     account: { accountId: account.accountId, username: account.username },
-    player: { playerId: player.playerId, name: player.name, level: player.level, power: player.power, guildId: player.guildId },
+    player: {
+      playerId: player.playerId,
+      name: player.name,
+      level: player.level || 1,
+      currentLayer: player.currentLayer || 1,
+      power: player.power || 0,
+      guildId: player.guildId || null,
+      currentExp: player.currentExp || 0,
+      totalExp: player.totalExp || 100,
+      spiritStones: player.spiritStones || 0,
+      currentHealth: player.currentHealth || null,
+      currentMana: player.currentMana || null,
+      cultivationPoints: player.cultivationPoints || 0,
+      equipment: player.equipment || [],
+      equipped: player.equipped || [],
+      items: player.items || {},
+      learnedTechniques: player.learnedTechniques || [],
+    },
   });
 }
 
