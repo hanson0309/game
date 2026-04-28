@@ -780,8 +780,8 @@ class ApiService {
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
-        if (data['success']) {
-          return List<Map<String, dynamic>>.from(data['ranking']);
+        if (data['success'] == true && data['guilds'] != null) {
+          return List<Map<String, dynamic>>.from(data['guilds']);
         }
       }
       return [];
