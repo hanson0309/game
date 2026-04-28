@@ -975,6 +975,13 @@ class ApiService {
           print('      - $key: $value 个');
         });
       }
+      if (updates.containsKey('materials')) {
+        final materials = updates['materials'] as Map;
+        print('   💎 材料背包: ${materials.length} 种');
+        materials.forEach((key, value) {
+          print('      - $key: $value 个');
+        });
+      }
       if (updates.containsKey('learnedTechniques')) {
         final techniques = updates['learnedTechniques'] as List;
         print('   📚 功法: ${techniques.length} 个');

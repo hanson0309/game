@@ -263,14 +263,17 @@ class _AchievementScreenState extends State<AchievementScreen>
           ],
         ),
         trailing: canClaimReward
-            ? AppButton(
-                onPressed: () {
-                  AudioService().playCoinsSound();
-                  _claimReward(playerAchievement.achievementId);
-                },
-                type: AppButtonType.primary,
-                text: '领取',
-                size: AppButtonSize.small,
+            ? SizedBox(
+                width: 60,
+                child: AppButton(
+                  onPressed: () {
+                    AudioService().playCoinsSound();
+                    _claimReward(playerAchievement.achievementId);
+                  },
+                  type: AppButtonType.primary,
+                  text: '领取',
+                  size: AppButtonSize.small,
+                ),
               )
             : isCompleted
                 ? Icon(Icons.check_circle, color: AppColors.jadeGreen)

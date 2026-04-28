@@ -908,6 +908,7 @@ class GameProvider extends ChangeNotifier {
         'equipment': _globalInventory.map((e) => e.toJson()).toList(),
         'equipped': _equippedItems.map((e) => e?.toJson()).toList(),
         'items': _itemInventory,
+        'materials': _player!.materials,  // 材料背包
 
         // 功法数据
         'learnedTechniques': _player!.learnedTechniques.map((t) => t.toJson()).toList(),
@@ -920,6 +921,7 @@ class GameProvider extends ChangeNotifier {
       if (success) {
         debugPrint('☁️ 玩家数据已批量同步到云端: ${_player!.name}, 等级: ${_player!.level}, 战力: ${_player!.totalPower}');
         debugPrint('   📦 装备背包: ${_globalInventory.length} 件, 装备栏: ${_equippedItems.where((e) => e != null).length} 件, 道具: ${_itemInventory.length} 种');
+        debugPrint('   💎 材料: ${_player!.materials.length} 种');
         debugPrint('   📚 功法: ${_player!.learnedTechniques.length} 个');
       } else {
         // 同步失败，添加到离线队列

@@ -120,6 +120,7 @@ async function getPlayerInfo(req, res) {
       equipment: player.equipment || [],
       equipped: player.equipped || [],
       items: player.items || {},
+      materials: player.materials || {},  // 材料背包
       learnedTechniques: player.learnedTechniques || [],
     };
 
@@ -127,6 +128,7 @@ async function getPlayerInfo(req, res) {
     console.log(`   - 境界: 等级${playerData.level}第${player.currentLayer || 1}层, 经验: ${playerData.currentExp}/${playerData.totalExp}`);
     console.log(`   - 灵石: ${playerData.spiritStones}, 装备: ${playerData.equipment.length}件`);
     console.log(`   - 道具种类: ${Object.keys(playerData.items).length}`);
+    console.log(`   - 材料种类: ${Object.keys(playerData.materials).length}`);
     console.log(`   - 功法数量: ${playerData.learnedTechniques.length}`);
 
     res.json({
