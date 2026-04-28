@@ -430,6 +430,17 @@ async function guildContributionRanking(req, res, guildId) {
   return sendJson(res, 200, { success: true, ranking });
 }
 
+async function guildGetTreasury(req, res, guildId) {
+  const guildsCollection = await getCollection('guilds');
+  const guild = await guildsCollection.findOne({ guildId });
+  if (!guild) return sendJson(res, 404, { success: false, error: '工会不存在' });
+
+  return sendJson(res, 200, {
+    success: true,
+    treasury: guild.treasury || { spiritStones: 0, items: [] },
+  });
+}
+
 // ==================== 任务相关 ====================
 
 async function tasksGet(req, res, playerId) {
@@ -534,6 +545,7 @@ const routes = {
   'POST /api/guild/:guildId/join': guildJoin,
   'POST /api/guild/:guildId/leave': guildLeave,
   'POST /api/guild/:guildId/donate': guildDonate,
+  'GET /api/guild/:guildId/treasury': guildGetTreasury,
   'GET /api/guild/:guildId/contribution-ranking': guildContributionRanking,
   // 任务
   'GET /api/tasks/:playerId': tasksGet,

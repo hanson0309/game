@@ -720,7 +720,7 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
               itemCount: _guildRanking.length,
               itemBuilder: (context, index) {
                 final guild = _guildRanking[index];
-                final rank = guild['rank'];
+                final rank = index + 1; // 使用索引+1作为排名
 
                 Color rankColor = AppColors.textSecondary;
                 if (rank == 1) {
@@ -788,7 +788,7 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                guild['name'],
+                                guild['name'] ?? '未知工会',
                                 style: AppTextStyles.body.copyWith(
                                   fontWeight: FontWeight.bold,
                                   color: AppColors.textPrimary,
@@ -796,13 +796,13 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
                               ),
                               SizedBox(height: AppSpacing.xs),
                               Text(
-                                '会长: ${guild['leaderName']}',
+                                '会长: ${guild['leaderId'] ?? '未知'}',
                                 style: AppTextStyles.bodySmall.copyWith(
                                   color: AppColors.textSecondary,
                                 ),
                               ),
                               Text(
-                                '等级 ${guild['level']} | 成员 ${guild['memberCount']}',
+                                '等级 ${guild['level'] ?? 1} | 成员 ${guild['stats']?['memberCount'] ?? 0}',
                                 style: AppTextStyles.bodySmall.copyWith(
                                   color: AppColors.textSecondary,
                                 ),
@@ -821,7 +821,7 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
                               ),
                             ),
                             Text(
-                              guild['totalPower'].toString(),
+                              (guild['stats']?['totalPower'] ?? 0).toString(),
                               style: AppTextStyles.numberLarge.copyWith(
                                 color: AppColors.goldPrimary,
                               ),
