@@ -109,6 +109,14 @@ flutter:
     - assets/items/materials/
     - assets/attributes/
     - assets/skills/
+    - assets/realms/
+    - assets/shop/
+    - assets/navigation/
+    - assets/menu/
+    - assets/map/
+    - assets/guild/
+    - assets/achievements/
+    - assets/bosses/avatars/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

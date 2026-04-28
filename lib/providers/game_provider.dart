@@ -310,8 +310,21 @@ class GameProvider extends ChangeNotifier {
       await prefs.setString('cloud_player_id', playerId);
       await prefs.setString('player_name', playerData['name'] ?? '修仙者');
 
-      // 登录返回的数据已包含所有字段，直接使用
-      Map<String, dynamic> player = playerData;
+      // 检查是否需要获取完整数据（兼容旧版API）
+      Map<String, dynamic> player;
+      if (playerData['equipment'] == null || playerData['items'] == null || playerData['learnedTechniques'] == null) {
+        // 登录接口返回的是简化数据，需要获取完整数据
+        final apiService = ApiService();
+        final fullPlayerData = await apiService.getPlayerInfo(playerId);
+        if (fullPlayerData != null) {
+          player = fullPlayerData;
+        } else {
+          throw Exception('无法获取完整玩家数据');
+        }
+      } else {
+        // 登录接口已返回完整数据
+        player = playerData;
+      }
 
       // 使用 fromJson 创建 Player 对象以恢复所有字段
       _player = Player.fromJson(player);

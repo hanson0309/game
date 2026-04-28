@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../providers/game_provider.dart';
 import '../utils/image_assets.dart';
+import '../utils/game_icons.dart';
 import '../screens/technique_screen.dart';
 import '../screens/task_screen.dart';
 import '../screens/achievement_screen.dart';
@@ -473,9 +474,11 @@ class _YinianGameScreenState extends State<YinianGameScreen>
       builder: (context, gameProvider, child) {
         final player = gameProvider.player;
         if (player == null) return const SizedBox.shrink();
-        
+
+        final realmIconPath = GameIcons.getRealmIcon(player.currentRealm.name);
+
         return Positioned(
-          bottom: 160, // 放置在人物下方，调高位置
+          bottom: 160,
           left: 20,
           right: 20,
           child: Center(
@@ -483,29 +486,42 @@ class _YinianGameScreenState extends State<YinianGameScreen>
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
               children: [
-                // 当前境界
-                Stack(
+                // 境界图标和名称
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    // 白色描边
-                    Text(
-                      player.fullRealmName,
-                      style: GoogleFonts.stick(
-                        fontSize: 40,
-                        fontWeight: FontWeight.bold,
-                        foreground: Paint()
-                          ..style = PaintingStyle.stroke
-                          ..strokeWidth = 4
-                          ..color = Colors.white,
+                    if (realmIconPath != null)
+                      Image.asset(
+                        realmIconPath,
+                        width: 48,
+                        height: 48,
+                        errorBuilder: (context, error, stackTrace) {
+                          return const SizedBox.shrink();
+                        },
                       ),
-                    ),
-                    // 内部填充色
-                    Text(
-                      player.fullRealmName,
-                      style: GoogleFonts.stick(
-                        color: const Color.fromARGB(255, 7, 114, 255),
-                        fontWeight: FontWeight.bold,
-                        fontSize: 40,
-                      ),
+                    if (realmIconPath != null) const SizedBox(width: 12),
+                    Stack(
+                      children: [
+                        Text(
+                          player.fullRealmName,
+                          style: GoogleFonts.stick(
+                            fontSize: 40,
+                            fontWeight: FontWeight.bold,
+                            foreground: Paint()
+                              ..style = PaintingStyle.stroke
+                              ..strokeWidth = 4
+                              ..color = Colors.white,
+                          ),
+                        ),
+                        Text(
+                          player.fullRealmName,
+                          style: GoogleFonts.stick(
+                            color: const Color.fromARGB(255, 7, 114, 255),
+                            fontWeight: FontWeight.bold,
+                            fontSize: 40,
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
@@ -680,18 +696,18 @@ class _YinianGameScreenState extends State<YinianGameScreen>
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          _buildNavItem(Icons.self_improvement, '修炼', 0),
-          _buildNavItem(Icons.person, '人物', 1),
-          _buildNavItem(Icons.book, '功法', 2),
-          _buildNavItem(Icons.groups, '工会', 3),
-          _buildNavItem(Icons.store, '商店', 4),
-          _buildNavItem(Icons.explore, '战斗', 5),
+          _buildNavItem('assets/navigation/cultivation.png', '修炼', 0),
+          _buildNavItem('assets/navigation/character.png', '人物', 1),
+          _buildNavItem('assets/navigation/technique.png', '功法', 2),
+          _buildNavItem('assets/navigation/guild.png', '工会', 3),
+          _buildNavItem('assets/navigation/shop.png', '商店', 4),
+          _buildNavItem('assets/navigation/cultivator.png', '战斗', 5),
         ],
       ),
     );
   }
 
-  Widget _buildNavItem(IconData icon, String label, int pageIndex) {
+  Widget _buildNavItem(String iconPath, String label, int pageIndex) {
     final isSelected = _currentPageIndex == pageIndex;
     return Material(
       color: Colors.transparent,
@@ -709,10 +725,11 @@ class _YinianGameScreenState extends State<YinianGameScreen>
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(
-                icon,
+              Image.asset(
+                iconPath,
+                width: 24,
+                height: 24,
                 color: isSelected ? AppColors.goldPrimary : AppColors.textPrimary,
-                size: 24,
               ),
               AppSpacing.gapXs,
               Text(
@@ -786,9 +803,10 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                   child: Row(
                     children: [
-                      const SizedBox(
+                      SizedBox(
                         width: 20,
-                        child: Icon(Icons.task_alt, color: Colors.white, size: 20),
+                        height: 20,
+                        child: Image.asset('assets/menu/task.png', fit: BoxFit.contain),
                       ),
                       const SizedBox(width: 12),
                       const Expanded(
@@ -831,9 +849,10 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                   child: Row(
                     children: [
-                      const SizedBox(
+                      SizedBox(
                         width: 20,
-                        child: Icon(Icons.emoji_events, color: Colors.white, size: 20),
+                        height: 20,
+                        child: Image.asset('assets/menu/achievement.png', fit: BoxFit.contain),
                       ),
                       const SizedBox(width: 12),
                       const Expanded(
@@ -874,14 +893,15 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                 child: Container(
                   width: 140,
                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-                  child: const Row(
+                  child: Row(
                     children: [
                       SizedBox(
                         width: 20,
-                        child: Icon(Icons.whatshot, color: Colors.white, size: 20),
+                        height: 20,
+                        child: Image.asset('assets/menu/world_boss.png', fit: BoxFit.contain),
                       ),
-                      SizedBox(width: 12),
-                      Expanded(
+                      const SizedBox(width: 12),
+                      const Expanded(
                         child: Text(
                           '世界Boss',
                           style: TextStyle(color: Colors.white, fontSize: 16),
@@ -903,14 +923,15 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                 child: Container(
                   width: 140,
                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-                  child: const Row(
+                  child: Row(
                     children: [
                       SizedBox(
                         width: 20,
-                        child: Icon(Icons.settings, color: Colors.white, size: 20),
+                        height: 20,
+                        child: Image.asset('assets/menu/settings.png', fit: BoxFit.contain),
                       ),
-                      SizedBox(width: 12),
-                      Expanded(
+                      const SizedBox(width: 12),
+                      const Expanded(
                         child: Text(
                           '设置',
                           style: TextStyle(color: Colors.white, fontSize: 16),
@@ -962,76 +983,61 @@ class _YinianGameScreenState extends State<YinianGameScreen>
     return Consumer<GameProvider>(
       builder: (context, gameProvider, child) {
         final expPillCount = gameProvider.getItemCount('经验丹');
-        
+
         return Positioned(
-          bottom: 80, // 在底部导航栏上方
+          bottom: 80,
           left: 20,
           child: GestureDetector(
             onTap: () => _showExpPillDialog(gameProvider, expPillCount),
-            child: Container(
-              width: 60,
-              height: 60,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    Colors.amber.withOpacity(0.8),
-                    Colors.orange.withOpacity(0.6),
-                  ],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
+            child: Stack(
+              children: [
+                Image.asset(
+                  'assets/items/consumables/advanced_potion.png',
+                  width: 70,
+                  height: 70,
+                  errorBuilder: (context, error, stackTrace) {
+                    return Container(
+                      width: 70,
+                      height: 70,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [
+                            Colors.amber.withOpacity(0.8),
+                            Colors.orange.withOpacity(0.6),
+                          ],
+                        ),
+                        borderRadius: BorderRadius.circular(35),
+                      ),
+                      child: Icon(Icons.medication, color: Colors.white, size: 32),
+                    );
+                  },
                 ),
-                borderRadius: BorderRadius.circular(30),
-                border: Border.all(
-                  color: Colors.amber.withOpacity(0.8),
-                  width: 2,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.amber.withOpacity(0.4),
-                    blurRadius: 8,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
-              ),
-              child: Stack(
-                children: [
-                  // 丹药图标
-                  Center(
-                    child: Icon(
-                      Icons.medication,
-                      color: Colors.white,
-                      size: 28,
-                    ),
-                  ),
-                  // 数量标签
-                  if (expPillCount > 0)
-                    Positioned(
-                      top: 2,
-                      right: 2,
-                      child: Container(
-                        padding: const EdgeInsets.all(4),
-                        decoration: BoxDecoration(
-                          color: Colors.red,
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(color: Colors.white, width: 1),
+                if (expPillCount > 0)
+                  Positioned(
+                    top: 0,
+                    right: 0,
+                    child: Container(
+                      padding: const EdgeInsets.all(4),
+                      decoration: BoxDecoration(
+                        color: Colors.red,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      constraints: const BoxConstraints(
+                        minWidth: 20,
+                        minHeight: 20,
+                      ),
+                      child: Text(
+                        '$expPillCount',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
                         ),
-                        constraints: const BoxConstraints(
-                          minWidth: 20,
-                          minHeight: 20,
-                        ),
-                        child: Text(
-                          '$expPillCount',
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 10,
-                            fontWeight: FontWeight.bold,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
+                        textAlign: TextAlign.center,
                       ),
                     ),
-                ],
-              ),
+                  ),
+              ],
             ),
           ),
         );
@@ -1336,61 +1342,30 @@ class _YinianGameScreenState extends State<YinianGameScreen>
   // 药堂按钮（人物左上角）
   Widget _buildPharmacyButton() {
     return Positioned(
-      top: 180, // 在人物上方
-      left: 80,  // 人物左上角
+      top: 180,
+      left: 80,
       child: GestureDetector(
         onTap: () => _showPharmacyDialog(),
-        child: Container(
-          width: 80,
-          height: 80,
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                Colors.green.withOpacity(0.8),
-                Colors.teal.withOpacity(0.6),
-              ],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-            borderRadius: BorderRadius.circular(40),
-            border: Border.all(
-              color: Colors.green.withOpacity(0.8),
-              width: 2,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.green.withOpacity(0.4),
-                blurRadius: 8,
-                offset: const Offset(0, 2),
-              ),
-            ],
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(
-                Icons.local_pharmacy,
-                color: Colors.white,
-                size: 28,
-              ),
-              const SizedBox(height: 4),
-              Text(
-                '药堂',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
-                  shadows: [
-                    Shadow(
-                      color: Colors.black,
-                      offset: Offset(1, 1),
-                      blurRadius: 2,
-                    ),
+        child: Image.asset(
+          'assets/shop/pill_pharmacy.png',
+          width: 100,
+          height: 100,
+          errorBuilder: (context, error, stackTrace) {
+            return Container(
+              width: 80,
+              height: 80,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Colors.green.withOpacity(0.8),
+                    Colors.teal.withOpacity(0.6),
                   ],
                 ),
+                borderRadius: BorderRadius.circular(40),
               ),
-            ],
-          ),
+              child: Icon(Icons.local_pharmacy, color: Colors.white, size: 28),
+            );
+          },
         ),
       ),
     );
@@ -1399,61 +1374,30 @@ class _YinianGameScreenState extends State<YinianGameScreen>
   // 铁匠铺按钮（人物右上角）
   Widget _buildBlacksmithButton() {
     return Positioned(
-      top: 180, // 在人物上方
-      right: 80, // 人物右上角
+      top: 180,
+      right: 80,
       child: GestureDetector(
         onTap: () => _showBlacksmithDialog(),
-        child: Container(
-          width: 80,
-          height: 80,
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                Colors.orange.withOpacity(0.8),
-                Colors.red.withOpacity(0.6),
-              ],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-            borderRadius: BorderRadius.circular(40),
-            border: Border.all(
-              color: Colors.orange.withOpacity(0.8),
-              width: 2,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.orange.withOpacity(0.4),
-                blurRadius: 8,
-                offset: const Offset(0, 2),
-              ),
-            ],
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(
-                Icons.build,
-                color: Colors.white,
-                size: 28,
-              ),
-              const SizedBox(height: 4),
-              Text(
-                '铁匠铺',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 10,
-                  fontWeight: FontWeight.bold,
-                  shadows: [
-                    Shadow(
-                      color: Colors.black,
-                      offset: Offset(1, 1),
-                      blurRadius: 2,
-                    ),
+        child: Image.asset(
+          'assets/shop/weapons_workshop.png',
+          width: 100,
+          height: 100,
+          errorBuilder: (context, error, stackTrace) {
+            return Container(
+              width: 80,
+              height: 80,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Colors.orange.withOpacity(0.8),
+                    Colors.red.withOpacity(0.6),
                   ],
                 ),
+                borderRadius: BorderRadius.circular(40),
               ),
-            ],
-          ),
+              child: Icon(Icons.build, color: Colors.white, size: 28),
+            );
+          },
         ),
       ),
     );
@@ -1603,6 +1547,8 @@ class _YinianGameScreenState extends State<YinianGameScreen>
     Map<String, int> materials,
     VoidCallback onCraft,
   ) {
+    final iconPath = GameIcons.getIconPath(pillName);
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -1619,24 +1565,44 @@ class _YinianGameScreenState extends State<YinianGameScreen>
           // 丹药信息
           Row(
             children: [
-              Container(
-                width: 50,
-                height: 50,
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      color.withOpacity(0.8),
-                      color.withOpacity(0.6),
-                    ],
+              // 使用图片替代圆形图标
+              if (iconPath != null)
+                Image.asset(
+                  iconPath,
+                  width: 50,
+                  height: 50,
+                  errorBuilder: (context, error, stackTrace) {
+                    return Container(
+                      width: 50,
+                      height: 50,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [
+                            color.withOpacity(0.8),
+                            color.withOpacity(0.6),
+                          ],
+                        ),
+                        borderRadius: BorderRadius.circular(25),
+                      ),
+                      child: Icon(icon, color: Colors.white, size: 24),
+                    );
+                  },
+                )
+              else
+                Container(
+                  width: 50,
+                  height: 50,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        color.withOpacity(0.8),
+                        color.withOpacity(0.6),
+                      ],
+                    ),
+                    borderRadius: BorderRadius.circular(25),
                   ),
-                  borderRadius: BorderRadius.circular(25),
+                  child: Icon(icon, color: Colors.white, size: 24),
                 ),
-                child: Icon(
-                  icon,
-                  color: Colors.white,
-                  size: 24,
-                ),
-              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -1664,7 +1630,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
             ],
           ),
           const SizedBox(height: 12),
-          
+
           // 材料需求
           Text(
             '所需材料:',
@@ -1836,114 +1802,448 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                 ),
               ],
             ),
-            child: Column(
-              children: [
-                // 标题
-                Row(
-                  children: [
-                    Icon(
-                      Icons.build,
-                      color: Colors.orange,
-                      size: 28,
-                    ),
-                    const SizedBox(width: 12),
-                    Text(
-                      '铁匠铺 - 武器打造',
-                      style: GoogleFonts.stick(
-                        color: Colors.white,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 20),
-                
-                // 武器打造列表
-                Expanded(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        _buildWeaponCraftItem(
-                          '铁剑',
-                          Icons.flash_on,
-                          Colors.grey,
-                          '攻击力 +15',
-                          {'铁矿': 3, '灵石': 20},
-                          () => _craftWeapon('铁剑', {'铁矿': 3, '灵石': 20}),
+            child: DefaultTabController(
+              length: 2,
+              child: Column(
+                children: [
+                  // 标题
+                  Row(
+                    children: [
+                      Icon(Icons.build, color: Colors.orange, size: 28),
+                      const SizedBox(width: 12),
+                      Text(
+                        '铁匠铺',
+                        style: GoogleFonts.stick(
+                          color: Colors.white,
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
                         ),
-                        const SizedBox(height: 12),
-                        _buildWeaponCraftItem(
-                          '钢刀',
-                          Icons.sports_martial_arts,
-                          Colors.blueGrey,
-                          '攻击力 +25',
-                          {'钢材': 2, '灵石': 35},
-                          () => _craftWeapon('钢刀', {'钢材': 2, '灵石': 35}),
-                        ),
-                        const SizedBox(height: 12),
-                        _buildWeaponCraftItem(
-                          '法杖',
-                          Icons.auto_awesome,
-                          Colors.purple,
-                          '法力值 +30',
-                          {'魔晶': 1, '灵石': 40},
-                          () => _craftWeapon('法杖', {'魔晶': 1, '灵石': 40}),
-                        ),
-                        const SizedBox(height: 12),
-                        _buildWeaponCraftItem(
-                          '护甲',
-                          Icons.shield,
-                          Colors.brown,
-                          '防御力 +20',
-                          {'皮革': 2, '灵石': 30},
-                          () => _craftWeapon('护甲', {'皮革': 2, '灵石': 30}),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                
-                // 关闭按钮
-                Container(
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [Colors.orange, Colors.red],
-                    ),
-                    borderRadius: BorderRadius.circular(10),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.orange.withOpacity(0.3),
-                        blurRadius: 8,
-                        offset: const Offset(0, 2),
                       ),
                     ],
                   ),
-                  child: TextButton(
-                    onPressed: () => Navigator.of(context).pop(),
-                    style: TextButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                    ),
-                    child: Text(
-                      '关闭',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
+                  const SizedBox(height: 16),
+
+                  // 标签栏
+                  TabBar(
+                    indicatorColor: Colors.orange,
+                    labelColor: Colors.orange,
+                    unselectedLabelColor: Colors.white60,
+                    tabs: const [
+                      Tab(text: '武器打造'),
+                      Tab(text: '装备强化'),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+
+                  // 标签内容
+                  Expanded(
+                    child: TabBarView(
+                      children: [
+                        _buildCraftingTab(),
+                        _buildEnhancementTab(),
+                      ],
                     ),
                   ),
-                ),
-              ],
+
+                  // 关闭按钮
+                  Container(
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(colors: [Colors.orange, Colors.red]),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: TextButton(
+                      onPressed: () => Navigator.of(context).pop(),
+                      child: Text('关闭', style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         );
       },
     );
+  }
+
+  // 打造标签页
+  Widget _buildCraftingTab() {
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          _buildWeaponCraftItem(
+            '铁剑',
+            Icons.flash_on,
+            Colors.grey,
+            '攻击力 +15',
+            {'铁矿': 3, '灵石': 20},
+            () => _craftWeapon('铁剑', {'铁矿': 3, '灵石': 20}),
+          ),
+          const SizedBox(height: 12),
+          _buildWeaponCraftItem(
+            '钢刀',
+            Icons.sports_martial_arts,
+            Colors.blueGrey,
+            '攻击力 +25',
+            {'钢材': 2, '灵石': 35},
+            () => _craftWeapon('钢刀', {'钢材': 2, '灵石': 35}),
+          ),
+          const SizedBox(height: 12),
+          _buildWeaponCraftItem(
+            '法杖',
+            Icons.auto_awesome,
+            Colors.purple,
+            '法力值 +30',
+            {'魔晶': 1, '灵石': 40},
+            () => _craftWeapon('法杖', {'魔晶': 1, '灵石': 40}),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // 强化标签页
+  Widget _buildEnhancementTab() {
+    return Consumer<GameProvider>(
+      builder: (context, gameProvider, child) {
+        if (gameProvider.globalInventory.isEmpty) {
+          return Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.inventory_2_outlined, size: 80, color: Colors.white30),
+                const SizedBox(height: 16),
+                Text(
+                  '背包中没有装备',
+                  style: TextStyle(color: Colors.white70, fontSize: 16, fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  '去地图探索获取装备吧！',
+                  style: TextStyle(color: Colors.white54, fontSize: 14),
+                ),
+              ],
+            ),
+          );
+        }
+
+        // 按名称分组装备
+        final Map<String, List<EquipmentItem>> groupedEquipment = {};
+        for (final equipment in gameProvider.globalInventory) {
+          groupedEquipment.putIfAbsent(equipment.name, () => []).add(equipment);
+        }
+
+        return Column(
+          children: [
+            // 顶部提示区域
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Colors.orange.withOpacity(0.2),
+                    Colors.red.withOpacity(0.1),
+                  ],
+                ),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: Colors.orange.withOpacity(0.3), width: 1),
+              ),
+              child: Row(
+                children: [
+                  Icon(Icons.info_outline, color: Colors.orange, size: 24),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '选择装备进行合成',
+                          style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.bold),
+                        ),
+                        Text(
+                          '需要3个相同装备 • 消耗100灵石 • 属性提升30%',
+                          style: TextStyle(color: Colors.white70, fontSize: 11),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+
+            // 装备网格
+            Expanded(
+              child: GridView.builder(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 3,
+                  crossAxisSpacing: 10,
+                  mainAxisSpacing: 10,
+                  childAspectRatio: 0.75,
+                ),
+                itemCount: groupedEquipment.length,
+                itemBuilder: (context, index) {
+                  final entry = groupedEquipment.entries.elementAt(index);
+                  final equipment = entry.value.first;
+                  final count = entry.value.length;
+                  final canUpgrade = count >= 3;
+
+                  return _buildEquipmentCard(equipment, count, canUpgrade, gameProvider);
+                },
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  // 装备卡片
+  Widget _buildEquipmentCard(EquipmentItem equipment, int count, bool canUpgrade, GameProvider gameProvider) {
+    final iconPath = GameIcons.getIconPath(equipment.name);
+
+    return GestureDetector(
+      onTap: canUpgrade ? () => _showUpgradeConfirmDialog(equipment, gameProvider) : null,
+      child: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: canUpgrade
+                ? [
+                    Colors.orange.withOpacity(0.3),
+                    Colors.red.withOpacity(0.2),
+                  ]
+                : [
+                    Colors.black.withOpacity(0.5),
+                    Colors.black.withOpacity(0.3),
+                  ],
+          ),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: canUpgrade ? Colors.orange : Colors.grey.withOpacity(0.3),
+            width: 2,
+          ),
+          boxShadow: canUpgrade
+              ? [
+                  BoxShadow(
+                    color: Colors.orange.withOpacity(0.3),
+                    blurRadius: 8,
+                    spreadRadius: 1,
+                  ),
+                ]
+              : null,
+        ),
+        child: Stack(
+          children: [
+            // 主要内容
+            Padding(
+              padding: const EdgeInsets.all(8),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  // 装备图标（无边框）
+                  SizedBox(
+                    width: 60,
+                    height: 60,
+                    child: iconPath != null
+                        ? Image.asset(iconPath, width: 60, height: 60, fit: BoxFit.contain)
+                        : Icon(Icons.shield, color: equipment.qualityColor, size: 60),
+                  ),
+                  const SizedBox(height: 8),
+
+                  // 装备名称
+                  Text(
+                    equipment.name,
+                    style: TextStyle(
+                      color: equipment.qualityColor,
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                    ),
+                    textAlign: TextAlign.center,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+
+                  // 装备属性
+                  Text(
+                    equipment.description,
+                    style: TextStyle(color: Colors.white70, fontSize: 10),
+                    textAlign: TextAlign.center,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
+            ),
+
+            // 数量标签（右上角）
+            Positioned(
+              top: 4,
+              right: 4,
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: canUpgrade ? Colors.orange : Colors.grey,
+                  borderRadius: BorderRadius.circular(12),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.3),
+                      blurRadius: 4,
+                    ),
+                  ],
+                ),
+                child: Text(
+                  'x$count',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 11,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ),
+
+            // 可合成标签（底部）
+            if (canUpgrade)
+              Positioned(
+                bottom: 0,
+                left: 0,
+                right: 0,
+                child: Container(
+                  padding: EdgeInsets.symmetric(vertical: 6),
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [Colors.orange, Colors.deepOrange],
+                    ),
+                    borderRadius: BorderRadius.only(
+                      bottomLeft: Radius.circular(10),
+                      bottomRight: Radius.circular(10),
+                    ),
+                  ),
+                  child: Text(
+                    '可合成',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 11,
+                      fontWeight: FontWeight.bold,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // 显示合成确认对话框
+  void _showUpgradeConfirmDialog(EquipmentItem equipment, GameProvider gameProvider) {
+    final upgradeCost = 100;
+
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: Colors.black.withOpacity(0.9),
+          title: Text('装备合成', style: TextStyle(color: Colors.orange)),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                '确定要合成吗？',
+                style: TextStyle(color: Colors.white, fontSize: 16),
+              ),
+              const SizedBox(height: 16),
+              Text(
+                '3个 ${equipment.displayName}',
+                style: TextStyle(color: equipment.qualityColor, fontSize: 14),
+              ),
+              const SizedBox(height: 8),
+              Icon(Icons.arrow_downward, color: Colors.orange, size: 32),
+              const SizedBox(height: 8),
+              Text(
+                '1个更强的${equipment.name}',
+                style: TextStyle(color: Colors.orange, fontSize: 14, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 16),
+              Text(
+                '消耗：$upgradeCost灵石',
+                style: TextStyle(color: Colors.white70, fontSize: 12),
+              ),
+              Text(
+                '属性提升：+30%',
+                style: TextStyle(color: Colors.green, fontSize: 12),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text('取消', style: TextStyle(color: Colors.grey)),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+                _upgradeEquipment(equipment, upgradeCost, gameProvider);
+              },
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.orange),
+              child: Text('合成'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  // 合成装备（3个合1个，属性提升）
+  void _upgradeEquipment(EquipmentItem equipment, int cost, GameProvider gameProvider) {
+    if (gameProvider.player!.spiritStones < cost) {
+      FloatingNotification.showWarning(context, '灵石不足！');
+      return;
+    }
+
+    // 找到3个相同装备
+    final sameEquipment = gameProvider.globalInventory
+        .where((e) => e.name == equipment.name)
+        .take(3)
+        .toList();
+
+    if (sameEquipment.length < 3) {
+      FloatingNotification.showWarning(context, '需要3个相同装备！');
+      return;
+    }
+
+    // 扣除灵石
+    gameProvider.player!.spiritStones -= cost;
+
+    // 移除3个装备
+    for (final eq in sameEquipment) {
+      gameProvider.globalInventory.remove(eq);
+    }
+
+    // 创建新装备（属性提升30%）
+    final newEquipment = EquipmentItem(
+      equipment.name,
+      equipment.description,
+      equipment.icon,
+      equipment.color,
+      equipment.id,
+      iconPath: equipment.iconPath,
+      attackBonus: equipment.attackBonus * 1.3,
+      defenseBonus: equipment.defenseBonus * 1.3,
+      healthBonus: equipment.healthBonus * 1.3,
+      manaBonus: equipment.manaBonus * 1.3,
+    );
+
+    // 添加新装备
+    gameProvider.globalInventory.add(newEquipment);
+    gameProvider.notifyListeners();
+
+    FloatingNotification.showSuccess(context, '✨ 合成成功！获得${newEquipment.displayName}');
   }
 
   // 构建武器制作项目
@@ -1955,6 +2255,8 @@ class _YinianGameScreenState extends State<YinianGameScreen>
     Map<String, int> materials,
     VoidCallback onCraft,
   ) {
+    final iconPath = GameIcons.getIconPath(weaponName);
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -1971,24 +2273,44 @@ class _YinianGameScreenState extends State<YinianGameScreen>
           // 武器信息
           Row(
             children: [
-              Container(
-                width: 50,
-                height: 50,
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      color.withOpacity(0.8),
-                      color.withOpacity(0.6),
-                    ],
+              // 使用图片替代圆形图标
+              if (iconPath != null)
+                Image.asset(
+                  iconPath,
+                  width: 50,
+                  height: 50,
+                  errorBuilder: (context, error, stackTrace) {
+                    return Container(
+                      width: 50,
+                      height: 50,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [
+                            color.withOpacity(0.8),
+                            color.withOpacity(0.6),
+                          ],
+                        ),
+                        borderRadius: BorderRadius.circular(25),
+                      ),
+                      child: Icon(icon, color: Colors.white, size: 24),
+                    );
+                  },
+                )
+              else
+                Container(
+                  width: 50,
+                  height: 50,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        color.withOpacity(0.8),
+                        color.withOpacity(0.6),
+                      ],
+                    ),
+                    borderRadius: BorderRadius.circular(25),
                   ),
-                  borderRadius: BorderRadius.circular(25),
+                  child: Icon(icon, color: Colors.white, size: 24),
                 ),
-                child: Icon(
-                  icon,
-                  color: Colors.white,
-                  size: 24,
-                ),
-              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(

@@ -483,7 +483,7 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.shield, size: 80, color: AppColors.goldPrimary),
+          Image.asset('assets/guild/guild_badge.png', width: 80, height: 80),
           SizedBox(height: AppSpacing.md),
           Text(
             '工会: ${_myGuild!.name}',

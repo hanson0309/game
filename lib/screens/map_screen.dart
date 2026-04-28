@@ -498,22 +498,45 @@ class _MapScreenState extends State<MapScreen> {
                           child: Stack(
                             alignment: Alignment.center,
                             children: [
-                              FloatingActionButton(
-                                heroTag: skill.id,
-                                mini: true,
-                                onPressed: isReady ? () => mapService.useSkill(skill.id) : null,
-                                backgroundColor: isReady ? _getSkillColor(skill.element) : Colors.grey,
-                                child: Icon(_getSkillIcon(skill.element), size: 20),
+                              GestureDetector(
+                                onTap: isReady ? () => mapService.useSkill(skill.id) : null,
+                                child: Container(
+                                  width: 56,
+                                  height: 56,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                      color: isReady ? _getSkillColor(skill.element) : Colors.grey,
+                                      width: 3,
+                                    ),
+                                    boxShadow: isReady ? [
+                                      BoxShadow(
+                                        color: _getSkillColor(skill.element).withOpacity(0.5),
+                                        blurRadius: 8,
+                                        spreadRadius: 2,
+                                      ),
+                                    ] : null,
+                                  ),
+                                  child: ClipOval(
+                                    child: _buildSkillImage(skill.name, isReady),
+                                  ),
+                                ),
                               ),
                               if (!isReady)
                                 Positioned.fill(
-                                  child: Center(
-                                    child: Text(
-                                      '$remainingCD',
-                                      style: const TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.bold,
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: Colors.black.withOpacity(0.6),
+                                    ),
+                                    child: Center(
+                                      child: Text(
+                                        '$remainingCD',
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.bold,
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -616,6 +639,38 @@ class _MapScreenState extends State<MapScreen> {
       default:
         return Icons.star;
     }
+  }
+
+  Widget _buildSkillImage(String skillName, bool isReady) {
+    final iconPath = GameIcons.getIconPath(skillName);
+
+    if (iconPath != null) {
+      return Image.asset(
+        iconPath,
+        fit: BoxFit.cover,
+        color: isReady ? null : Colors.grey,
+        colorBlendMode: isReady ? null : BlendMode.saturation,
+        errorBuilder: (context, error, stackTrace) {
+          return Container(
+            color: Colors.black26,
+            child: Icon(
+              Icons.star,
+              color: Colors.white70,
+              size: 24,
+            ),
+          );
+        },
+      );
+    }
+
+    return Container(
+      color: Colors.black26,
+      child: Icon(
+        Icons.star,
+        color: Colors.white70,
+        size: 24,
+      ),
+    );
   }
 
   void _centerOnPlayer(MapService mapService) {

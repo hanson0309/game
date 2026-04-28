@@ -196,12 +196,12 @@ class _GroupedEquipmentItem extends StatelessWidget {
                             borderRadius: BorderRadius.circular(AppRadius.sm),
                             gradient: RadialGradient(
                               colors: [
-                                _getEquipmentColor(item).withValues(alpha: 0.3),
-                                _getEquipmentColor(item).withValues(alpha: 0.1),
+                                item.qualityColor.withValues(alpha: 0.3),
+                                item.qualityColor.withValues(alpha: 0.1),
                               ],
                             ),
                             border: Border.all(
-                              color: _getEquipmentColor(item).withValues(alpha: 0.5),
+                              color: item.qualityColor.withValues(alpha: 0.5),
                               width: 1,
                             ),
                           ),
@@ -259,9 +259,9 @@ class _GroupedEquipmentItem extends StatelessWidget {
                             children: [
                               Expanded(
                                 child: Text(
-                                  item.name,
+                                  item.displayName,
                                   style: AppTextStyles.body.copyWith(
-                                    color: _getEquipmentColor(item),
+                                    color: item.qualityColor,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
@@ -691,9 +691,32 @@ class _InventoryItem extends StatelessWidget {
       return;
     }
 
-    Navigator.of(context).pop();
-    // Show usage dialog in parent screen
-    _showUseItemDialog(context, itemName, gameProvider);
+    // 直接使用道具（使用1个）
+    final count = gameProvider.getItemCount(itemName);
+    if (count <= 0) {
+      FloatingNotification.showError(context, '❌ $itemName 数量不足');
+      return;
+    }
+
+    gameProvider.useItem(itemName);
+
+    // 显示使用效果
+    String message = '';
+    switch (itemName) {
+      case '经验丹':
+        message = '✨ 使用经验丹，获得50点经验！';
+        break;
+      case '疗伤丹':
+        message = '💚 使用疗伤丹，恢复100点生命值！';
+        break;
+      case '回灵丹':
+        message = '💙 使用回灵丹，恢复80点法力值！';
+        break;
+      default:
+        message = '✅ 使用了 $itemName';
+    }
+
+    FloatingNotification.showSuccess(context, message);
   }
 
   void _showUseItemDialog(BuildContext context, String itemName, GameProvider gameProvider) {

@@ -76,6 +76,81 @@ class GameIcons {
     'mana': 'assets/attributes/bana.png',
   };
 
+  // 境界图标映射
+  static const Map<String, String> realms = {
+    '凡人': 'assets/realms/mortal.png',
+    '练气期': 'assets/realms/Qi_refining_stage.png',
+    '筑基期': 'assets/realms/Foundation_Establishment.png',
+    '金丹期': 'assets/realms/Golden_Core.png',
+    '元婴期': 'assets/realms/Nascent_Soul.png',
+    '化神期': 'assets/realms/Spirit_Transformation.png',
+    '炼虚期': 'assets/realms/Void_Refinement.png',
+    '合体期': 'assets/realms/Body_Integration.png',
+    '大乘期': 'assets/realms/Great_Ascension.png',
+    '渡劫期': 'assets/realms/Tribulation_Crossing.png',
+    '飞升期': 'assets/realms/Ascension.png',
+    '真仙': 'assets/realms/True_Immortal.png',
+    '玄仙': 'assets/realms/Mystic_Immortal.png',
+    '金仙': 'assets/realms/Golden_Immortal.png',
+    '太乙真仙': 'assets/realms/Taiyi_True_Immortal.png',
+    '大罗金仙': 'assets/realms/Great_Luo_Golden_Immortal.png',
+    '神君': 'assets/realms/Spirit_Being.png',
+    '真神': 'assets/realms/True_God.png',
+    '主神': 'assets/realms/Main_God.png',
+    '至高神': 'assets/realms/Supreme_God.png',
+    '混元道祖': 'assets/realms/Primordial_Dao_Ancestor.png',
+    '太初圣尊': 'assets/realms/Grand_Beginning_Sovereign.png',
+    '无上天尊': 'assets/realms/Supreme_Heavenly_Venerable.png',
+    '永恒主宰': 'assets/realms/Eternal_Sovereign.png',
+  };
+
+  // UI菜单图标映射
+  static const Map<String, String> menuIcons = {
+    'task': 'assets/menu/task.png',
+    'achievement': 'assets/menu/achievement.png',
+    'world_boss': 'assets/menu/world_boss.png',
+    'settings': 'assets/menu/settings.png',
+  };
+
+  // UI导航图标映射
+  static const Map<String, String> navigationIcons = {
+    'cultivation': 'assets/navigation/cultivation.png',
+    'character': 'assets/navigation/character.png',
+    'technique': 'assets/navigation/technique.png',
+    'guild': 'assets/navigation/guild.png',
+    'shop': 'assets/navigation/shop.png',
+    'cultivator': 'assets/navigation/cultivator.png',
+  };
+
+  // 地图图标映射
+  static const Map<String, String> mapIcons = {
+    'treasure': 'assets/map/treasure.png',
+    'map_marker': 'assets/map/map_marker.png',
+  };
+
+  // 工会图标映射
+  static const Map<String, String> guildIcons = {
+    'guild_badge': 'assets/guild/guild_badge.png',
+    'info_button': 'assets/guild/info_button.png',
+    'exit_button': 'assets/guild/exit_button.png',
+  };
+
+  // 成就图标映射
+  static const Map<String, String> achievementIcons = {
+    'cultivation_general': 'assets/achievements/cultivation_general.png',
+    'layers_general': 'assets/achievements/layers_general.png',
+    'item_usage': 'assets/achievements/item_usage.png',
+    'default_achievement': 'assets/achievements/default_achievement.png',
+  };
+
+  // Boss头像图标映射
+  static const Map<String, String> bossAvatars = {
+    'void_refinement_boss': 'assets/bosses/avatars/void_refinement_boss.png',
+    'ascension_boss': 'assets/bosses/avatars/ascension_boss.png',
+    'nascent_soul_boss': 'assets/bosses/avatars/nascent_soul_boss.png',
+    'spirit_transformation_boss': 'assets/bosses/avatars/spirit_transformation_boss.png',
+  };
+
   // 根据物品名称获取图标路径
   static String? getIconPath(String itemName) {
     // 优先查找装备
@@ -104,5 +179,40 @@ class GameIcons {
   // 根据属性类型获取图标路径
   static String? getAttributeIcon(String attributeType) {
     return attributes[attributeType];
+  }
+
+  // 根据境界名称获取图标路径
+  static String? getRealmIcon(String realmName) {
+    return realms[realmName];
+  }
+
+  // 根据菜单类型获取图标路径
+  static String? getMenuIcon(String menuType) {
+    return menuIcons[menuType];
+  }
+
+  // 根据导航类型获取图标路径
+  static String? getNavigationIcon(String navType) {
+    return navigationIcons[navType];
+  }
+
+  // 根据地图元素类型获取图标路径
+  static String? getMapIcon(String mapType) {
+    return mapIcons[mapType];
+  }
+
+  // 根据工会元素类型获取图标路径
+  static String? getGuildIcon(String guildType) {
+    return guildIcons[guildType];
+  }
+
+  // 根据成就类型获取图标路径
+  static String? getAchievementIcon(String achievementType) {
+    return achievementIcons[achievementType];
+  }
+
+  // 根据Boss类型获取头像路径
+  static String? getBossAvatar(String bossType) {
+    return bossAvatars[bossType];
   }
 }

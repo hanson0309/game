@@ -29,7 +29,15 @@
       "Bash(identify assets/images/enemies/1.png)",
       "WebSearch",
       "Bash(npx skills *)",
-      "Bash(flutter test *)"
+      "Bash(flutter test *)",
+      "Bash(curl -s https://xiuxian-d3bun3tcs-hanson0309s-projects.vercel.app/api/guild/test-id/donate -X POST -H \"Content-Type: application/json\" -d '{\"playerId\":\"test\",\"amount\":100}')",
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(curl -s https://xiuxian-d3bun3tcs-hanson0309s-projects.vercel.app/api/account/login -X POST -H \"Content-Type: application/json\" -d '{\"username\":\"test\",\"password\":\"test123\"}')",
+      "Bash(curl -s -X POST https://xiuxian-d3bun3tcs-hanson0309s-projects.vercel.app/api/account/login -H \"Content-Type: application/json\" -d '{\"username\":\"hs1234\",\"password\":\"你的密码\"}')",
+      "Bash(curl -s -X POST https://xiuxian-d3bun3tcs-hanson0309s-projects.vercel.app/api/account/login -H \"Content-Type: application/json\" -d '{\"username\":\"hs1234\",\"password\":\"111111\"}')",
+      "Bash(vercel --prod)",
+      "Bash(python3 -c \"import sys, json; data=json.load\\(sys.stdin\\); print\\('equipment:', 'equipment' in data.get\\('player', {}\\)\\); print\\('items:', 'items' in data.get\\('player', {}\\)\\); print\\('learnedTechniques:', 'learnedTechniques' in data.get\\('player', {}\\)\\)\")"
     ]
   }
 }

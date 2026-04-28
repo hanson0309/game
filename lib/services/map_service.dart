@@ -1180,7 +1180,7 @@ class MapService extends ChangeNotifier {
         break;
       case 'equipment':
         onEquipmentPickup?.call(loot.equipment!);
-        debugPrint('⚔️ 拾取装备: ${loot.equipment!.name}');
+        debugPrint('⚔️ 拾取装备: ${loot.equipment!.displayName}');
         break;
     }
 
