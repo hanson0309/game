@@ -141,6 +141,7 @@ async function accountLogin(req, res) {
       equipment: player.equipment || [],
       equipped: player.equipped || [],
       items: player.items || {},
+      materials: player.materials || {},  // 材料背包
       learnedTechniques: player.learnedTechniques || [],
     },
   });
@@ -222,7 +223,7 @@ async function playerGetInfo(req, res, playerId) {
     power: player.power || 0, guildId: player.guildId || null, createdAt: player.createdAt, lastLoginAt: player.lastLoginAt,
     currentExp: player.currentExp || 0, totalExp: player.totalExp || 100, spiritStones: player.spiritStones || 0,
     currentHealth: player.currentHealth || null, currentMana: player.currentMana || null, cultivationPoints: player.cultivationPoints || 0,
-    equipment: player.equipment || [], equipped: player.equipped || [], items: player.items || {}, learnedTechniques: player.learnedTechniques || [],
+    equipment: player.equipment || [], equipped: player.equipped || [], items: player.items || {}, materials: player.materials || {}, learnedTechniques: player.learnedTechniques || [],
   };
 
   return sendJson(res, 200, { success: true, player: playerData });
