@@ -12,8 +12,8 @@ class ApiService {
   // static const String baseUrl = 'http://localhost:3000';
 
   // 生产环境：HTTP API 已迁移到 Vercel
-  // 使用生产环境 URL（自动部署最新代码）
-  static const String baseUrl = 'https://xiuxian.vercel.app';
+  // 使用 git-main 分支的部署 URL（最新代码）
+  static const String baseUrl = 'https://xiuxian-git-main-hanson0309s-projects.vercel.app';
 
   // Socket.IO 仍使用 Render（免费服务可能会休眠）
   static const String socketUrl = 'https://immortal-cultivation-game-zjwa.onrender.com';
