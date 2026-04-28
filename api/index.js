@@ -376,6 +376,43 @@ async function guildLeave(req, res, guildId) {
   return sendJson(res, 200, { success: true, message: '退出工会成功' });
 }
 
+async function guildDonate(req, res, guildId) {
+  const { playerId, amount } = req.body || {};
+  if (!playerId || !amount || amount <= 0) return sendJson(res, 400, { success: false, error: '参数错误' });
+
+  const guildsCollection = await getCollection('guilds');
+  const guild = await guildsCollection.findOne({ guildId });
+  if (!guild) return sendJson(res, 404, { success: false, error: '工会不存在' });
+
+  await guildsCollection.updateOne(
+    { guildId, 'members.playerId': playerId },
+    {
+      $inc: { 'treasury.spiritStones': amount, 'members.$.contribution': amount },
+      $set: { updatedAt: new Date() },
+    }
+  );
+
+  return sendJson(res, 200, { success: true, message: '捐献成功', contribution: amount });
+}
+
+async function guildContributionRanking(req, res, guildId) {
+  const guildsCollection = await getCollection('guilds');
+  const guild = await guildsCollection.findOne({ guildId });
+  if (!guild) return sendJson(res, 404, { success: false, error: '工会不存在' });
+
+  const ranking = (guild.members || [])
+    .sort((a, b) => (b.contribution || 0) - (a.contribution || 0))
+    .map((member, index) => ({
+      rank: index + 1,
+      playerId: member.playerId,
+      name: member.name,
+      role: member.role,
+      contribution: member.contribution || 0,
+    }));
+
+  return sendJson(res, 200, { success: true, ranking });
+}
+
 // ==================== 任务相关 ====================
 
 async function tasksGet(req, res, playerId) {
@@ -479,6 +516,8 @@ const routes = {
   'GET /api/guild/:guildId': guildGetInfo,
   'POST /api/guild/:guildId/join': guildJoin,
   'POST /api/guild/:guildId/leave': guildLeave,
+  'POST /api/guild/:guildId/donate': guildDonate,
+  'GET /api/guild/:guildId/contribution-ranking': guildContributionRanking,
   // 任务
   'GET /api/tasks/:playerId': tasksGet,
   'POST /api/tasks/:playerId/progress': tasksUpdate,
