@@ -65,6 +65,13 @@ class EquipmentItem {
 
   // 根据名称和属性检测装备类型
   static EquipmentType _detectType(String name, double attack, double defense, double mana) {
+    // 饰品类（优先判断，避免被其他类型误判）
+    if (name.contains('项链') || name.contains('戒指') || name.contains('护符') ||
+        name.contains('符文') || name.contains('宝石') || name.contains('玉佩') ||
+        name.contains('腰带')) {
+      return EquipmentType.accessory;
+    }
+
     // 武器类
     if (name.contains('剑') || name.contains('刀') || name.contains('枪') ||
         name.contains('斧') || name.contains('锤') || name.contains('弓')) {
@@ -87,8 +94,7 @@ class EquipmentItem {
     }
 
     // 衣服/护甲类
-    if (name.contains('甲') || name.contains('衣') || name.contains('袍') ||
-        name.contains('盾') || name.contains('护')) {
+    if (name.contains('甲') || name.contains('衣') || name.contains('袍') || name.contains('盾')) {
       return EquipmentType.armor;
     }
 
@@ -296,6 +302,10 @@ class EquipmentItem {
     if (json['type'] != null) {
       type = EquipmentType.values[json['type']];
     }
+
+    // 修复旧存档中的装备类型（重新检测）
+    final name = json['name'] ?? '';
+    type = _detectType(name, attackBonus, defenseBonus, manaBonus);
 
     return EquipmentItem(
       json['name'],

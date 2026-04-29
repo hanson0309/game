@@ -44,6 +44,11 @@ class _MapScreenState extends State<MapScreen> {
       mapService.onEquipmentPickup = (equipment) {
         gameProvider.addEquipmentToInventory(equipment);
       };
+      mapService.onMaterialPickup = (materialId, amount) {
+        gameProvider.player?.addMaterial(materialId, amount);
+        gameProvider.saveGameData(); // 立即保存数据
+        gameProvider.notifyListeners();
+      };
 
       if (mapService.currentArea == null) {
         _selectedAreaId = 'newbie_forest';
@@ -505,10 +510,6 @@ class _MapScreenState extends State<MapScreen> {
                                   height: 56,
                                   decoration: BoxDecoration(
                                     shape: BoxShape.circle,
-                                    border: Border.all(
-                                      color: isReady ? _getSkillColor(skill.element) : Colors.grey,
-                                      width: 3,
-                                    ),
                                     boxShadow: isReady ? [
                                       BoxShadow(
                                         color: _getSkillColor(skill.element).withOpacity(0.5),
@@ -693,16 +694,10 @@ class _MapScreenState extends State<MapScreen> {
             left: 16,
             child: Container(
               padding: AppSpacing.paddingMd,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    AppColors.primaryMid.withValues(alpha: 0.9),
-                    AppColors.primaryDark.withValues(alpha: 0.9),
-                  ],
-                ),
-                borderRadius: AppRadius.card,
-                border: Border.all(color: AppColors.border),
-                boxShadow: AppShadows.medium,
+              decoration: InkCardDecoration(
+                backgroundColor: AppColors.inkMid,
+                borderOpacity: 0.4,
+                blurRadius: 15,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -733,13 +728,13 @@ class _MapScreenState extends State<MapScreen> {
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
                   colors: [
-                    AppColors.spiritBlue.withValues(alpha: 0.8),
-                    AppColors.spiritBlue.withValues(alpha: 0.6),
+                    AppColors.cyanElegant.withValues(alpha: 0.8),
+                    AppColors.cyanElegant.withValues(alpha: 0.6),
                   ],
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.spiritBlue.withValues(alpha: 0.5),
+                    color: AppColors.cyanElegant.withValues(alpha: 0.5),
                     blurRadius: 12,
                     spreadRadius: 2,
                   ),
@@ -763,11 +758,16 @@ class _MapScreenState extends State<MapScreen> {
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
                   colors: [
-                    AppColors.primaryMid.withValues(alpha: 0.9),
-                    AppColors.primaryDark.withValues(alpha: 0.9),
+                    AppColors.inkMid.withValues(alpha: 0.9),
+                    AppColors.inkDark.withValues(alpha: 0.9),
                   ],
                 ),
-                boxShadow: AppShadows.small,
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.goldPrimary.withValues(alpha: 0.2),
+                    blurRadius: 8,
+                  ),
+                ],
               ),
               child: FloatingActionButton(
                 heroTag: 'toggle_controls',

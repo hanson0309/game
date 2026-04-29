@@ -52,15 +52,19 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
 
     try {
       final guild = await _apiService.getMyGuild();
-      setState(() {
-        _myGuild = guild;
-        _isLoading = false;
-      });
+      if (mounted) {
+        setState(() {
+          _myGuild = guild;
+          _isLoading = false;
+        });
+      }
     } catch (e) {
-      setState(() {
-        _errorMessage = '加载失败: $e';
-        _isLoading = false;
-      });
+      if (mounted) {
+        setState(() {
+          _errorMessage = '加载失败: $e';
+          _isLoading = false;
+        });
+      }
     }
   }
 
@@ -83,15 +87,19 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
       final results = await _apiService.searchGuilds(
         keyword: _searchController.text.trim(),
       );
-      setState(() {
-        _searchResults = results;
-        _isSearching = false;
-      });
+      if (mounted) {
+        setState(() {
+          _searchResults = results;
+          _isSearching = false;
+        });
+      }
     } catch (e) {
-      setState(() {
-        _errorMessage = '搜索失败: $e';
-        _isSearching = false;
-      });
+      if (mounted) {
+        setState(() {
+          _errorMessage = '搜索失败: $e';
+          _isSearching = false;
+        });
+      }
     }
   }
 
@@ -204,8 +212,14 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: AppColors.primaryMid,
-        shape: RoundedRectangleBorder(borderRadius: AppRadius.dialog),
+        backgroundColor: AppColors.inkMid,
+        shape: RoundedRectangleBorder(
+          borderRadius: AppRadius.dialog,
+          side: BorderSide(
+            color: AppColors.goldPrimary.withValues(alpha: 0.3),
+            width: 1,
+          ),
+        ),
         title: Text('加入工会', style: AppTextStyles.h3),
         content: Text(
           '确定要直接加入 ${guild.name} 吗？',
@@ -252,8 +266,14 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: AppColors.primaryMid,
-        shape: RoundedRectangleBorder(borderRadius: AppRadius.dialog),
+        backgroundColor: AppColors.inkMid,
+        shape: RoundedRectangleBorder(
+          borderRadius: AppRadius.dialog,
+          side: BorderSide(
+            color: AppColors.goldPrimary.withValues(alpha: 0.3),
+            width: 1,
+          ),
+        ),
         title: Text('申请加入工会', style: AppTextStyles.h3),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -342,8 +362,14 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: AppColors.primaryMid,
-        shape: RoundedRectangleBorder(borderRadius: AppRadius.dialog),
+        backgroundColor: AppColors.inkMid,
+        shape: RoundedRectangleBorder(
+          borderRadius: AppRadius.dialog,
+          side: BorderSide(
+            color: AppColors.goldPrimary.withValues(alpha: 0.3),
+            width: 1,
+          ),
+        ),
         title: Text('退出工会', style: AppTextStyles.h3),
         content: Text(
           '确定要退出 ${_myGuild!.name} 吗？',
@@ -391,20 +417,21 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.primaryDark,
+      backgroundColor: AppColors.inkDark,
       appBar: AppBar(
         automaticallyImplyLeading: false,
         title: Text(
           '工会',
           style: AppTextStyles.h2,
         ),
-        backgroundColor: AppColors.primaryMid,
+        backgroundColor: AppColors.inkMid,
         elevation: 0,
         bottom: TabBar(
           controller: _tabController,
           labelColor: AppColors.goldPrimary,
           unselectedLabelColor: AppColors.textSecondary,
           indicatorColor: AppColors.goldPrimary,
+          indicatorWeight: 3,
           labelStyle: AppTextStyles.body.copyWith(fontWeight: FontWeight.bold),
           tabs: const [
             Tab(text: '我的工会'),

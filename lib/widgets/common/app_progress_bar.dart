@@ -94,38 +94,38 @@ class AppProgressBar extends StatelessWidget {
     switch (type) {
       case AppProgressBarType.primary:
         return _ProgressStyle(
-          gradient: AppColors.gradientPrimary,
-          backgroundColor: AppColors.primaryLight,
+          gradient: AppColors.gradientGoldCyan,
+          backgroundColor: AppColors.inkLight,
           glow: AppShadows.goldGlowSoft,
           labelColor: AppColors.goldPrimary,
         );
       case AppProgressBarType.health:
         return _ProgressStyle(
           gradient: AppColors.gradientHealth,
-          backgroundColor: AppColors.primaryLight,
+          backgroundColor: AppColors.inkLight,
           glow: AppShadows.jadeGlow,
           labelColor: AppColors.jadeGreen,
         );
       case AppProgressBarType.mana:
         return _ProgressStyle(
           gradient: AppColors.gradientMana,
-          backgroundColor: AppColors.primaryLight,
+          backgroundColor: AppColors.inkLight,
           glow: AppShadows.spiritBlueGlow,
-          labelColor: AppColors.spiritBlue,
+          labelColor: AppColors.cyanElegant,
         );
       case AppProgressBarType.exp:
         return _ProgressStyle(
           gradient: AppColors.gradientExp,
-          backgroundColor: AppColors.primaryLight,
+          backgroundColor: AppColors.inkLight,
           glow: AppShadows.goldGlowSoft,
           labelColor: AppColors.goldPrimary,
         );
       case AppProgressBarType.spiritual:
         return _ProgressStyle(
           gradient: AppColors.gradientSpiritual,
-          backgroundColor: AppColors.primaryLight,
+          backgroundColor: AppColors.inkLight,
           glow: AppShadows.spiritualGlow,
-          labelColor: const Color(0xFFa78bfa),
+          labelColor: AppColors.spiritPurple,
         );
     }
   }

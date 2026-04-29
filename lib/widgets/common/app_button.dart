@@ -166,9 +166,9 @@ class _AppButtonState extends State<AppButton> with SingleTickerProviderStateMix
   _ButtonStyle _getPrimaryStyle() {
     final baseColor = widget.customColor ?? AppColors.goldPrimary;
     return _ButtonStyle(
-      backgroundColor: _isDisabled ? AppColors.inkGray : baseColor,
+      backgroundColor: _isDisabled ? AppColors.inkLight : baseColor,
       textStyle: _getTextStyle().copyWith(
-        color: _isDisabled ? AppColors.textDisabled : AppColors.primaryDark,
+        color: _isDisabled ? AppColors.textDisabled : AppColors.inkDark,
       ),
       borderRadius: AppRadius.button,
       boxShadow: _isDisabled ? AppShadows.none : AppShadows.goldGlowSoft,
@@ -179,7 +179,7 @@ class _AppButtonState extends State<AppButton> with SingleTickerProviderStateMix
 
   _ButtonStyle _getSecondaryStyle() {
     return _ButtonStyle(
-      backgroundColor: _isDisabled ? AppColors.inkGray : AppColors.primaryLight,
+      backgroundColor: _isDisabled ? AppColors.inkLight : AppColors.inkMid,
       textStyle: _getTextStyle().copyWith(
         color: _isDisabled ? AppColors.textDisabled : AppColors.textPrimary,
       ),
@@ -210,7 +210,7 @@ class _AppButtonState extends State<AppButton> with SingleTickerProviderStateMix
 
   _ButtonStyle _getDangerStyle() {
     return _ButtonStyle(
-      backgroundColor: _isDisabled ? AppColors.inkGray : AppColors.danger,
+      backgroundColor: _isDisabled ? AppColors.inkLight : AppColors.danger,
       textStyle: _getTextStyle().copyWith(
         color: _isDisabled ? AppColors.textDisabled : AppColors.textPrimary,
       ),
@@ -223,9 +223,9 @@ class _AppButtonState extends State<AppButton> with SingleTickerProviderStateMix
 
   _ButtonStyle _getSuccessStyle() {
     return _ButtonStyle(
-      backgroundColor: _isDisabled ? AppColors.inkGray : AppColors.success,
+      backgroundColor: _isDisabled ? AppColors.inkLight : AppColors.success,
       textStyle: _getTextStyle().copyWith(
-        color: _isDisabled ? AppColors.textDisabled : AppColors.primaryDark,
+        color: _isDisabled ? AppColors.textDisabled : AppColors.inkDark,
       ),
       borderRadius: AppRadius.button,
       boxShadow: _isDisabled ? AppShadows.none : AppShadows.jadeGlow,

@@ -199,6 +199,7 @@ class MapService extends ChangeNotifier {
   // 战利品拾取回调
   Function(String itemName, int amount)? onItemPickup;
   Function(EquipmentItem equipment)? onEquipmentPickup;
+  Function(String materialId, int amount)? onMaterialPickup;
 
   MapService();
 
@@ -1077,6 +1078,19 @@ class MapService extends ChangeNotifier {
       isBeingCollected: true, // 立即开始收集动画
     ));
 
+    // 70%几率掉材料（比经验丹更容易获得）
+    if (_random.nextDouble() < 0.7) {
+      final materials = _getMaterialsByEnemyType(enemy.template.type);
+      if (materials.isNotEmpty) {
+        final material = materials[_random.nextInt(materials.length)];
+        final materialCount = 1 + _random.nextInt(3); // 1-3个材料
+
+        // 通过回调添加材料，让 GameProvider 处理保存
+        onMaterialPickup?.call(material, materialCount);
+        debugPrint('💎 获得材料: $material x$materialCount');
+      }
+    }
+
     // 50%几率掉经验丹
     if (_random.nextDouble() < 0.5) {
       final expPills = 1 + _random.nextInt(3); // 1-3个经验丹
@@ -1102,6 +1116,20 @@ class MapService extends ChangeNotifier {
     }
 
     notifyListeners();
+  }
+
+  // 根据敌人类型获取材料列表
+  List<String> _getMaterialsByEnemyType(EnemyType type) {
+    switch (type) {
+      case EnemyType.beast:
+        return ['beast_hide', 'beast_bone', 'beast_fang'];
+      case EnemyType.demon:
+        return ['magic_crystal', 'demon_core', 'shadow_essence'];
+      case EnemyType.cultivator:
+        return ['spirit_herbs', 'pill_fragment', 'technique_fragment'];
+      case EnemyType.spirit:
+        return ['spirit_stone_fragment', 'elemental_essence', 'soul_crystal'];
+    }
   }
 
   // 生成随机装备

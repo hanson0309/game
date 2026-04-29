@@ -37,7 +37,19 @@
       "Bash(curl -s -X POST https://xiuxian-d3bun3tcs-hanson0309s-projects.vercel.app/api/account/login -H \"Content-Type: application/json\" -d '{\"username\":\"hs1234\",\"password\":\"你的密码\"}')",
       "Bash(curl -s -X POST https://xiuxian-d3bun3tcs-hanson0309s-projects.vercel.app/api/account/login -H \"Content-Type: application/json\" -d '{\"username\":\"hs1234\",\"password\":\"111111\"}')",
       "Bash(vercel --prod)",
-      "Bash(python3 -c \"import sys, json; data=json.load\\(sys.stdin\\); print\\('equipment:', 'equipment' in data.get\\('player', {}\\)\\); print\\('items:', 'items' in data.get\\('player', {}\\)\\); print\\('learnedTechniques:', 'learnedTechniques' in data.get\\('player', {}\\)\\)\")"
+      "Bash(python3 -c \"import sys, json; data=json.load\\(sys.stdin\\); print\\('equipment:', 'equipment' in data.get\\('player', {}\\)\\); print\\('items:', 'items' in data.get\\('player', {}\\)\\); print\\('learnedTechniques:', 'learnedTechniques' in data.get\\('player', {}\\)\\)\")",
+      "Bash(curl *)",
+      "Skill(planning-with-files-zh)",
+      "Bash(grep -E \"\\\\.png$\")",
+      "Bash(pkill -f flutter)",
+      "Bash(netstat -ano)",
+      "Bash(grep -E \":[0-9]{4,5}\")",
+      "Bash(chmod +x test_material_system.sh)",
+      "Bash(bash test_material_system.sh)",
+      "Bash(grep -v \"//\")",
+      "Bash(node *)",
+      "Bash(awk '/SafeArea\\\\\\(/{start=NR} start && NR<=start+400' lib/screens/login_screen.dart)",
+      "Skill(planning-with-files)"
     ]
   }
 }

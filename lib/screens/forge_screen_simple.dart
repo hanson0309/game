@@ -27,10 +27,10 @@ class _ForgeScreenSimpleState extends State<ForgeScreenSimple> {
         final player = gameProvider.player;
         if (player == null) {
           return Scaffold(
-            backgroundColor: AppColors.primaryDark,
+            backgroundColor: AppColors.inkDark,
             appBar: AppBar(
               title: Text('🔨 锻造坊', style: AppTextStyles.h2),
-              backgroundColor: AppColors.primaryMid,
+              backgroundColor: AppColors.inkMid,
             ),
             body: Center(child: Text('玩家数据加载中...', style: AppTextStyles.body)),
           );
@@ -48,7 +48,7 @@ class _ForgeScreenSimpleState extends State<ForgeScreenSimple> {
         };
 
         return Scaffold(
-          backgroundColor: AppColors.primaryDark,
+          backgroundColor: AppColors.inkDark,
           appBar: AppBar(
             title: Row(
               children: [
@@ -57,128 +57,384 @@ class _ForgeScreenSimpleState extends State<ForgeScreenSimple> {
                 Text('锻造坊', style: AppTextStyles.h2),
               ],
             ),
-            backgroundColor: AppColors.primaryMid,
+            backgroundColor: AppColors.inkMid,
           ),
-          body: Row(
-            children: [
-              // 左侧：配方列表
-              Expanded(
-                flex: 3,
-                child: Container(
-                  color: AppColors.primaryMid,
-                  child: ListView(
-                    padding: AppSpacing.paddingMd,
-                    children: groupedRecipes.entries.map((entry) {
-                      if (entry.value.isEmpty) return SizedBox.shrink();
+          body: LayoutBuilder(
+            builder: (context, constraints) {
+              final isSmallScreen = constraints.maxWidth < 600;
 
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Padding(
-                            padding: EdgeInsets.symmetric(vertical: AppSpacing.sm),
-                            child: Text(
-                              entry.key,
-                              style: AppTextStyles.h3.copyWith(
+              if (isSmallScreen) {
+                // 手机布局：单列，点击后全屏显示详情
+                return _selectedRecipe == null
+                    ? _buildRecipeList(groupedRecipes, player, isSmallScreen)
+                    : _buildCraftingDetailFullScreen(player, gameProvider);
+              } else {
+                // 平板/桌面布局：左右分栏
+                return Row(
+                  children: [
+                    Expanded(
+                      flex: 3,
+                      child: _buildRecipeList(groupedRecipes, player, isSmallScreen),
+                    ),
+                    Expanded(
+                      flex: 2,
+                      child: _selectedRecipe == null
+                          ? _buildEmptyState()
+                          : _buildCraftingDetail(player, gameProvider),
+                    ),
+                  ],
+                );
+              }
+            },
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildRecipeList(Map<String, List<CraftingRecipe>> groupedRecipes, Player player, bool isSmallScreen) {
+    return Container(
+      color: AppColors.primaryMid,
+      child: ListView(
+        padding: AppSpacing.paddingMd,
+        children: groupedRecipes.entries.map((entry) {
+          if (entry.value.isEmpty) return SizedBox.shrink();
+
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: EdgeInsets.symmetric(vertical: AppSpacing.sm),
+                child: Text(
+                  entry.key,
+                  style: AppTextStyles.h3.copyWith(
+                    color: AppColors.goldPrimary,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              ...entry.value.map((recipe) {
+                final canCraft = player.hasMaterials(recipe.materials) &&
+                    player.spiritStones >= recipe.spiritStoneCost;
+                final isSelected = _selectedRecipe?.id == recipe.id;
+
+                return Container(
+                  margin: EdgeInsets.only(bottom: AppSpacing.sm),
+                  decoration: BoxDecoration(
+                    gradient: isSelected
+                        ? LinearGradient(
+                            colors: [
+                              AppColors.goldPrimary.withValues(alpha: 0.3),
+                              AppColors.goldPrimary.withValues(alpha: 0.1),
+                            ],
+                          )
+                        : null,
+                    color: isSelected ? null : AppColors.primaryLight,
+                    borderRadius: BorderRadius.circular(AppRadius.md),
+                    border: Border.all(
+                      color: isSelected
+                          ? AppColors.goldPrimary
+                          : canCraft
+                              ? Colors.green.withValues(alpha: 0.3)
+                              : AppColors.border,
+                      width: isSelected ? 2 : 1,
+                    ),
+                  ),
+                  child: Material(
+                    color: Colors.transparent,
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(AppRadius.md),
+                      onTap: () => setState(() => _selectedRecipe = recipe),
+                      child: Padding(
+                        padding: AppSpacing.paddingMd,
+                        child: Row(
+                          children: [
+                            Icon(
+                              canCraft ? Icons.check_circle : Icons.cancel,
+                              color: canCraft ? Colors.green : Colors.grey,
+                              size: 24,
+                            ),
+                            SizedBox(width: AppSpacing.md),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    recipe.name,
+                                    style: AppTextStyles.body.copyWith(
+                                      color: AppColors.textPrimary,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  SizedBox(height: 4),
+                                  Text(
+                                    '成功率: ${(recipe.successRate * 100).toInt()}%',
+                                    style: AppTextStyles.bodySmall.copyWith(
+                                      color: _getSuccessRateColor(recipe.successRate),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Text(
+                              '${recipe.spiritStoneCost} 灵石',
+                              style: AppTextStyles.bodySmall.copyWith(
                                 color: AppColors.goldPrimary,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
-                          ),
-                          ...entry.value.map((recipe) {
-                            final canCraft = player.hasMaterials(recipe.materials) &&
-                                player.spiritStones >= recipe.spiritStoneCost;
-                            final isSelected = _selectedRecipe?.id == recipe.id;
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              }).toList(),
+              SizedBox(height: AppSpacing.md),
+            ],
+          );
+        }).toList(),
+      ),
+    );
+  }
 
-                            return Container(
-                              margin: EdgeInsets.only(bottom: AppSpacing.sm),
-                              decoration: BoxDecoration(
-                                gradient: isSelected
-                                    ? LinearGradient(
-                                        colors: [
-                                          AppColors.goldPrimary.withValues(alpha: 0.3),
-                                          AppColors.goldPrimary.withValues(alpha: 0.1),
-                                        ],
-                                      )
-                                    : null,
-                                color: isSelected ? null : AppColors.primaryLight,
-                                borderRadius: BorderRadius.circular(AppRadius.md),
-                                border: Border.all(
-                                  color: isSelected
-                                      ? AppColors.goldPrimary
-                                      : canCraft
-                                          ? Colors.green.withValues(alpha: 0.3)
-                                          : AppColors.border,
-                                  width: isSelected ? 2 : 1,
-                                ),
-                              ),
-                              child: Material(
-                                color: Colors.transparent,
-                                child: InkWell(
-                                  borderRadius: BorderRadius.circular(AppRadius.md),
-                                  onTap: () => setState(() => _selectedRecipe = recipe),
-                                  child: Padding(
-                                    padding: AppSpacing.paddingMd,
-                                    child: Row(
-                                      children: [
-                                        Icon(
-                                          canCraft ? Icons.check_circle : Icons.cancel,
-                                          color: canCraft ? Colors.green : Colors.grey,
-                                          size: 24,
-                                        ),
-                                        SizedBox(width: AppSpacing.md),
-                                        Expanded(
-                                          child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
-                                            children: [
-                                              Text(
-                                                recipe.name,
-                                                style: AppTextStyles.body.copyWith(
-                                                  color: AppColors.textPrimary,
-                                                  fontWeight: FontWeight.bold,
-                                                ),
-                                              ),
-                                              SizedBox(height: 4),
-                                              Text(
-                                                '成功率: ${(recipe.successRate * 100).toInt()}%',
-                                                style: AppTextStyles.bodySmall.copyWith(
-                                                  color: _getSuccessRateColor(recipe.successRate),
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                        Text(
-                                          '${recipe.spiritStoneCost} 灵石',
-                                          style: AppTextStyles.bodySmall.copyWith(
-                                            color: AppColors.goldPrimary,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            );
-                          }).toList(),
-                          SizedBox(height: AppSpacing.md),
-                        ],
-                      );
-                    }).toList(),
+  Widget _buildCraftingDetailFullScreen(Player player, GameProvider gameProvider) {
+    final recipe = _selectedRecipe!;
+    final canCraft = player.hasMaterials(recipe.materials) &&
+        player.spiritStones >= recipe.spiritStoneCost;
+
+    return Container(
+      color: AppColors.primaryDark,
+      child: Column(
+        children: [
+          // 顶部返回按钮
+          Container(
+            color: AppColors.primaryMid,
+            padding: AppSpacing.paddingMd,
+            child: Row(
+              children: [
+                IconButton(
+                  icon: Icon(Icons.arrow_back, color: AppColors.textPrimary),
+                  onPressed: () => setState(() => _selectedRecipe = null),
+                ),
+                SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: Text(
+                    recipe.name,
+                    style: AppTextStyles.h2.copyWith(
+                      color: AppColors.goldPrimary,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
-              ),
-              // 右侧：锻造详情
-              Expanded(
-                flex: 2,
-                child: _selectedRecipe == null
-                    ? _buildEmptyState()
-                    : _buildCraftingDetail(player, gameProvider),
-              ),
-            ],
+              ],
+            ),
           ),
-        );
-      },
+          Expanded(
+            child: SingleChildScrollView(
+              padding: AppSpacing.paddingLg,
+              child: Column(
+                children: [
+                  // 装备图标
+                  Container(
+                    width: 120,
+                    height: 120,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(AppRadius.md),
+                      gradient: RadialGradient(
+                        colors: [
+                          AppColors.goldPrimary.withValues(alpha: 0.3),
+                          AppColors.goldPrimary.withValues(alpha: 0.1),
+                        ],
+                      ),
+                      border: Border.all(
+                        color: AppColors.goldPrimary.withValues(alpha: 0.5),
+                        width: 2,
+                      ),
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(AppRadius.md),
+                      child: recipe.name != null && GameIcons.equipment.containsKey(recipe.name)
+                          ? Image.asset(
+                              GameIcons.equipment[recipe.name]!,
+                              fit: BoxFit.cover,
+                              errorBuilder: (context, error, stackTrace) {
+                                return Icon(
+                                  Icons.shield,
+                                  size: 60,
+                                  color: AppColors.goldPrimary,
+                                );
+                              },
+                            )
+                          : Icon(
+                              Icons.shield,
+                              size: 60,
+                              color: AppColors.goldPrimary,
+                            ),
+                    ),
+                  ),
+                  SizedBox(height: AppSpacing.lg),
+
+                  // 材料需求
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      '需要材料',
+                      style: AppTextStyles.h3.copyWith(
+                        color: AppColors.textPrimary,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: AppSpacing.sm),
+                  ...recipe.materials.entries.map((entry) {
+                    final materialId = entry.key;
+                    final materialName = _getMaterialName(materialId);
+                    final has = player.getMaterialCount(materialId);
+                    final need = entry.value;
+                    final enough = has >= need;
+
+                    return Container(
+                      margin: EdgeInsets.only(bottom: AppSpacing.xs),
+                      padding: AppSpacing.paddingSm,
+                      decoration: BoxDecoration(
+                        color: AppColors.primaryMid,
+                        borderRadius: BorderRadius.circular(AppRadius.sm),
+                        border: Border.all(
+                          color: enough
+                              ? Colors.green.withValues(alpha: 0.3)
+                              : Colors.red.withValues(alpha: 0.3),
+                          width: 1,
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            enough ? Icons.check_circle : Icons.cancel,
+                            color: enough ? Colors.green : Colors.red,
+                            size: 16,
+                          ),
+                          SizedBox(width: AppSpacing.sm),
+                          Expanded(
+                            child: Text(
+                              materialName,
+                              style: AppTextStyles.body.copyWith(
+                                color: AppColors.textPrimary,
+                              ),
+                            ),
+                          ),
+                          Text(
+                            '$has/$need',
+                            style: AppTextStyles.body.copyWith(
+                              color: enough ? Colors.green : Colors.red,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  }).toList(),
+
+                  SizedBox(height: AppSpacing.md),
+
+                  // 灵石消耗
+                  Container(
+                    padding: AppSpacing.paddingSm,
+                    decoration: BoxDecoration(
+                      color: AppColors.primaryMid,
+                      borderRadius: BorderRadius.circular(AppRadius.sm),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(Icons.diamond, color: AppColors.goldPrimary, size: 20),
+                        SizedBox(width: AppSpacing.sm),
+                        Text(
+                          '灵石消耗',
+                          style: AppTextStyles.body.copyWith(
+                            color: AppColors.textPrimary,
+                          ),
+                        ),
+                        Spacer(),
+                        Text(
+                          '${recipe.spiritStoneCost}',
+                          style: AppTextStyles.body.copyWith(
+                            color: AppColors.goldPrimary,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  SizedBox(height: AppSpacing.md),
+
+                  // 成功率
+                  Container(
+                    padding: AppSpacing.paddingSm,
+                    decoration: BoxDecoration(
+                      color: _getSuccessRateColor(recipe.successRate).withValues(alpha: 0.2),
+                      borderRadius: BorderRadius.circular(AppRadius.sm),
+                      border: Border.all(
+                        color: _getSuccessRateColor(recipe.successRate).withValues(alpha: 0.5),
+                        width: 1,
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.trending_up,
+                          color: _getSuccessRateColor(recipe.successRate),
+                          size: 20,
+                        ),
+                        SizedBox(width: AppSpacing.sm),
+                        Text(
+                          '成功率: ${(recipe.successRate * 100).toInt()}%',
+                          style: AppTextStyles.body.copyWith(
+                            color: _getSuccessRateColor(recipe.successRate),
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  SizedBox(height: AppSpacing.lg),
+
+                  // 锻造按钮
+                  if (_isCrafting)
+                    Container(
+                      padding: AppSpacing.paddingMd,
+                      child: Column(
+                        children: [
+                          CircularProgressIndicator(color: AppColors.goldPrimary),
+                          SizedBox(height: AppSpacing.sm),
+                          Text(
+                            '锻造中...',
+                            style: AppTextStyles.body.copyWith(
+                              color: AppColors.goldPrimary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
+                  else
+                    SizedBox(
+                      width: double.infinity,
+                      child: AppButton(
+                        onPressed: canCraft
+                            ? () => _handleCraft(context, CraftingService(), gameProvider)
+                            : null,
+                        text: canCraft ? '开始锻造' : '材料不足',
+                        type: canCraft ? AppButtonType.primary : AppButtonType.secondary,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 

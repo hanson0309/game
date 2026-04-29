@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/equipment_item.dart';
+import '../models/material_item.dart';
 import '../providers/game_provider.dart';
 import '../widgets/floating_notification.dart';
 import '../theme/app_theme.dart';
@@ -815,8 +816,10 @@ class _MaterialItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final iconPath = GameIcons.materials[materialId];
-    
+    final material = MaterialItem.getMaterialById(materialId);
+    final materialName = material?.name ?? materialId;
+    final iconPath = material?.iconPath;
+
     return Container(
       margin: EdgeInsets.only(bottom: AppSpacing.sm),
       decoration: BoxDecoration(
@@ -829,10 +832,17 @@ class _MaterialItem extends StatelessWidget {
       ),
       child: ListTile(
         leading: iconPath != null
-            ? Image.asset(iconPath, width: 40, height: 40)
+            ? Image.asset(
+                iconPath,
+                width: 40,
+                height: 40,
+                errorBuilder: (context, error, stackTrace) {
+                  return Icon(Icons.inventory_2, color: AppColors.goldPrimary);
+                },
+              )
             : Icon(Icons.inventory_2, color: AppColors.goldPrimary),
         title: Text(
-          materialId,
+          materialName,
           style: AppTextStyles.body.copyWith(
             color: AppColors.textPrimary,
             fontWeight: FontWeight.bold,
@@ -891,54 +901,231 @@ class _MaterialItem extends StatelessWidget {
     final player = gameProvider.player;
     if (player == null) return;
 
+    final material = MaterialItem.getMaterialById(materialId);
+    final materialName = material?.name ?? materialId;
+    final materialDesc = material?.description ?? '';
+    final iconPath = material?.iconPath;
     final sellPrice = _getMaterialSellPrice(materialId);
 
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: AppColors.primaryMid,
-        title: Text('回收材料', style: AppTextStyles.h3),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          side: BorderSide(
+            color: AppColors.goldPrimary.withValues(alpha: 0.3),
+            width: 2,
+          ),
+        ),
+        title: Row(
+          children: [
+            Icon(Icons.sell, color: AppColors.goldPrimary, size: 24),
+            SizedBox(width: AppSpacing.sm),
+            Text('回收材料', style: AppTextStyles.h3.copyWith(color: AppColors.goldPrimary)),
+          ],
+        ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('回收 $materialId？', style: AppTextStyles.body),
-            SizedBox(height: AppSpacing.sm),
-            Text('拥有: $count 个', style: AppTextStyles.bodySmall),
-            Text('回收价: $sellPrice 灵石/个', style: AppTextStyles.bodySmall),
+            // 材料图标和名称
+            Container(
+              padding: AppSpacing.paddingMd,
+              decoration: BoxDecoration(
+                color: AppColors.primaryLight,
+                borderRadius: BorderRadius.circular(AppRadius.md),
+                border: Border.all(
+                  color: AppColors.goldPrimary.withValues(alpha: 0.3),
+                  width: 1,
+                ),
+              ),
+              child: Row(
+                children: [
+                  if (iconPath != null)
+                    Container(
+                      width: 60,
+                      height: 60,
+                      decoration: BoxDecoration(
+                        color: AppColors.primaryDark,
+                        borderRadius: BorderRadius.circular(AppRadius.sm),
+                      ),
+                      child: Image.asset(
+                        iconPath,
+                        width: 60,
+                        height: 60,
+                        errorBuilder: (context, error, stackTrace) {
+                          return Icon(Icons.inventory_2, color: AppColors.goldPrimary, size: 40);
+                        },
+                      ),
+                    )
+                  else
+                    Container(
+                      width: 60,
+                      height: 60,
+                      decoration: BoxDecoration(
+                        color: AppColors.primaryDark,
+                        borderRadius: BorderRadius.circular(AppRadius.sm),
+                      ),
+                      child: Icon(Icons.inventory_2, color: AppColors.goldPrimary, size: 40),
+                    ),
+                  SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          materialName,
+                          style: AppTextStyles.h3.copyWith(
+                            color: AppColors.textPrimary,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        if (materialDesc.isNotEmpty) ...[
+                          SizedBox(height: 4),
+                          Text(
+                            materialDesc,
+                            style: AppTextStyles.bodySmall.copyWith(
+                              color: AppColors.textSecondary,
+                            ),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(height: AppSpacing.md),
+
+            // 数量和价格信息
+            Container(
+              padding: AppSpacing.paddingMd,
+              decoration: BoxDecoration(
+                color: AppColors.primaryDark,
+                borderRadius: BorderRadius.circular(AppRadius.md),
+              ),
+              child: Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        '拥有数量',
+                        style: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
+                      ),
+                      Text(
+                        '$count 个',
+                        style: AppTextStyles.body.copyWith(
+                          color: AppColors.textPrimary,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: AppSpacing.sm),
+                  Divider(color: AppColors.border, height: 1),
+                  SizedBox(height: AppSpacing.sm),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        '单价',
+                        style: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
+                      ),
+                      Row(
+                        children: [
+                          Icon(Icons.diamond, color: AppColors.goldPrimary, size: 16),
+                          SizedBox(width: 4),
+                          Text(
+                            '$sellPrice',
+                            style: AppTextStyles.body.copyWith(
+                              color: AppColors.goldPrimary,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  if (count > 1) ...[
+                    SizedBox(height: AppSpacing.sm),
+                    Divider(color: AppColors.border, height: 1),
+                    SizedBox(height: AppSpacing.sm),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          '全部回收',
+                          style: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
+                        ),
+                        Row(
+                          children: [
+                            Icon(Icons.diamond, color: AppColors.goldPrimary, size: 16),
+                            SizedBox(width: 4),
+                            Text(
+                              '${sellPrice * count}',
+                              style: AppTextStyles.h3.copyWith(
+                                color: AppColors.goldPrimary,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ],
+                ],
+              ),
+            ),
           ],
         ),
         actions: [
-          AppButton(
-            onPressed: () => Navigator.pop(context),
-            text: '取消',
-            type: AppButtonType.secondary,
-            size: AppButtonSize.small,
+          Row(
+            children: [
+              Expanded(
+                child: AppButton(
+                  onPressed: () => Navigator.pop(context),
+                  text: '取消',
+                  type: AppButtonType.secondary,
+                  size: AppButtonSize.medium,
+                ),
+              ),
+              SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: AppButton(
+                  onPressed: () {
+                    player.consumeMaterials({materialId: 1});
+                    player.spiritStones += sellPrice;
+                    gameProvider.notifyListeners();
+                    Navigator.pop(context);
+                    FloatingNotification.showSuccess(context, '回收成功！获得 $sellPrice 灵石');
+                  },
+                  text: '回收1个',
+                  type: AppButtonType.primary,
+                  size: AppButtonSize.medium,
+                ),
+              ),
+              if (count > 1) ...[
+                SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: AppButton(
+                    onPressed: () {
+                      player.consumeMaterials({materialId: count});
+                      player.spiritStones += sellPrice * count;
+                      gameProvider.notifyListeners();
+                      Navigator.pop(context);
+                      FloatingNotification.showSuccess(context, '回收成功！获得 ${sellPrice * count} 灵石');
+                    },
+                    text: '全部回收',
+                    type: AppButtonType.primary,
+                    size: AppButtonSize.medium,
+                  ),
+                ),
+              ],
+            ],
           ),
-          AppButton(
-            onPressed: () {
-              player.consumeMaterials({materialId: 1});
-              player.spiritStones += sellPrice;
-              gameProvider.notifyListeners();
-              Navigator.pop(context);
-              FloatingNotification.showSuccess(context, '回收成功！获得 $sellPrice 灵石');
-            },
-            text: '回收1个',
-            type: AppButtonType.primary,
-            size: AppButtonSize.small,
-          ),
-          if (count > 1)
-            AppButton(
-              onPressed: () {
-                player.consumeMaterials({materialId: count});
-                player.spiritStones += sellPrice * count;
-                gameProvider.notifyListeners();
-                Navigator.pop(context);
-                FloatingNotification.showSuccess(context, '回收成功！获得 ${sellPrice * count} 灵石');
-              },
-              text: '全部回收',
-              type: AppButtonType.primary,
-              size: AppButtonSize.small,
-            ),
         ],
       ),
     );

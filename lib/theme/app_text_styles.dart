@@ -302,7 +302,7 @@ class AppTextStyles {
   static TextStyle withGradient(TextStyle base) {
     return base.copyWith(
       foreground: Paint()
-        ..shader = AppColors.gradientPrimary.createShader(
+        ..shader = AppColors.gradientGoldCyan.createShader(
           const Rect.fromLTWH(0, 0, 200, 70),
         ),
     );

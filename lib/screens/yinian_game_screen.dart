@@ -47,10 +47,12 @@ class _YinianGameScreenState extends State<YinianGameScreen>
   // 页面导航相关
   int _currentPageIndex = 0;
   bool _isMoreMenuExpanded = false; // 更多菜单是否展开
+  late PageController _pageController;
 
   @override
   void initState() {
     super.initState();
+    _pageController = PageController(initialPage: 0);
     _floatingController = AnimationController(
       duration: const Duration(seconds: 2),
       vsync: this,
@@ -155,6 +157,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
 
   @override
   void dispose() {
+    _pageController.dispose();
     _floatingController.dispose();
     _expFloatController.dispose();
     _expDisplayTimer?.cancel();
@@ -186,10 +189,15 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                     // 顶部资源栏 - 只在修炼页面显示
                     if (_currentPageIndex == 0) _buildTopBar(),
 
-                    // 主游戏区域 - 使用 IndexedStack 实现页面切换
+                    // 主游戏区域 - 使用 PageView 实现平滑切换
                     Expanded(
-                      child: IndexedStack(
-                        index: _currentPageIndex,
+                      child: PageView(
+                        controller: _pageController,
+                        onPageChanged: (index) {
+                          setState(() {
+                            _currentPageIndex = index;
+                          });
+                        },
                         children: [
                           _buildMainGameArea(),              // 0 - 修炼（主页）
                           const CharacterInfoScreen(),      // 1 - 人物
@@ -680,18 +688,27 @@ class _YinianGameScreenState extends State<YinianGameScreen>
 
   Widget _buildBottomNavigation() {
     return Container(
-      height: 60,
+      height: 65,
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            AppColors.primaryMid.withValues(alpha: 0.95),
-            AppColors.primaryDark.withValues(alpha: 0.95),
+            AppColors.inkMid.withValues(alpha: 0.95),
+            AppColors.inkDark.withValues(alpha: 0.95),
           ],
         ),
         border: Border(
-          top: BorderSide(color: AppColors.border),
+          top: BorderSide(
+            color: AppColors.goldPrimary.withValues(alpha: 0.2),
+            width: 1,
+          ),
         ),
-        boxShadow: AppShadows.medium,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.3),
+            blurRadius: 10,
+            offset: const Offset(0, -2),
+          ),
+        ],
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -714,9 +731,13 @@ class _YinianGameScreenState extends State<YinianGameScreen>
       child: InkWell(
         onTap: () {
           print('导航按钮 $label 被点击了！');
+          _pageController.animateToPage(
+            pageIndex,
+            duration: const Duration(milliseconds: 300),
+            curve: Curves.easeInOut,
+          );
           setState(() {
-            _currentPageIndex = pageIndex;
-            _isMoreMenuExpanded = false; // 切换页面时关闭下拉菜单
+            _isMoreMenuExpanded = false;
           });
         },
         borderRadius: AppRadius.button,
@@ -735,10 +756,20 @@ class _YinianGameScreenState extends State<YinianGameScreen>
               Text(
                 label,
                 style: AppTextStyles.small.copyWith(
-                  color: isSelected ? AppColors.goldPrimary : AppColors.textPrimary,
+                  color: isSelected ? AppColors.goldPrimary : AppColors.textSecondary,
                   fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                 ),
               ),
+              if (isSelected)
+                Container(
+                  margin: const EdgeInsets.only(top: 2),
+                  width: 20,
+                  height: 2,
+                  decoration: BoxDecoration(
+                    gradient: AppColors.gradientGoldCyan,
+                    borderRadius: BorderRadius.circular(1),
+                  ),
+                ),
             ],
           ),
         ),

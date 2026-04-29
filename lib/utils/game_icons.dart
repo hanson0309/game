@@ -33,10 +33,13 @@ class GameIcons {
     // 头盔/帽子
     '布帽': 'assets/equipment/weapons/shield_magic_hat.png',
     '铁盔': 'assets/equipment/weapons/shield_magic_hat.png',
+    '法师帽': 'assets/equipment/weapons/shield_magic_hat.png',
+    '魔法帽': 'assets/equipment/weapons/shield_magic_hat.png',
 
     // 鞋子/靴子
     '布靴': 'assets/equipment/armor/cloth_shoes.png',
     '疾风靴': 'assets/equipment/armor/switf_boots.png',
+    '战靴': 'assets/equipment/armor/shoes.png',
 
     // 饰品
     '青铜戒指': 'assets/equipment/accessories/bronze_ring.png',

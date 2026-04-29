@@ -133,116 +133,207 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              AppColors.primaryDark,
-              AppColors.primaryMid,
-              AppColors.primaryDark,
-            ],
-          ),
-        ),
-        child: SafeArea(
-          child: Center(
-            child: SingleChildScrollView(
-              padding: AppSpacing.paddingLg,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  // 游戏标题
-                  Icon(
-                    Icons.auto_awesome,
-                    size: 80,
-                    color: AppColors.goldPrimary,
-                  ),
-                  SizedBox(height: AppSpacing.md),
-                  Text(
-                    '修仙之路',
-                    style: AppTextStyles.h1.copyWith(
-                      shadows: AppShadows.goldGlow,
-                    ),
-                  ),
-                  SizedBox(height: AppSpacing.sm),
-                  Text(
-                    '欢迎回来，道友',
-                    style: AppTextStyles.h3.copyWith(
-                      color: AppColors.textSecondary,
-                    ),
-                  ),
-                  SizedBox(height: AppSpacing.xxl),
-
-                  // 登录卡片
-                  Container(
-                    padding: AppSpacing.paddingXl,
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [
-                          AppColors.primaryMid.withValues(alpha: 0.8),
-                          AppColors.primaryDark.withValues(alpha: 0.9),
-                        ],
-                      ),
-                      borderRadius: AppRadius.card,
-                      border: Border.all(
-                        color: AppColors.goldPrimary.withValues(alpha: 0.3),
-                        width: 2,
-                      ),
-                      boxShadow: AppShadows.goldGlow,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        // 标题
-                        Text(
-                          '账号登录',
-                          textAlign: TextAlign.center,
-                          style: AppTextStyles.h2.copyWith(
+      body: InkWashBackground(
+        colors: const [
+          Color(0xFF1A1D2E),
+          Color(0xFF2D3142),
+          Color(0xFF1A1D2E),
+        ],
+        child: Stack(
+          children: [
+            // 背景装饰层 - 水墨云雾效果
+            Positioned.fill(
+              child: Opacity(
+                opacity: 0.1,
+                child: CustomPaint(
+                  painter: InkCloudPainter(),
+                ),
+              ),
+            ),
+            // 主内容
+            SafeArea(
+              child: Center(
+                child: SingleChildScrollView(
+                  padding: AppSpacing.paddingLg,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      // 头像区域
+                      Container(
+                        width: 120,
+                        height: 120,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          gradient: RadialGradient(
+                            colors: [
+                              AppColors.goldPrimary.withValues(alpha: 0.3),
+                              AppColors.goldPrimary.withValues(alpha: 0.1),
+                              Colors.transparent,
+                            ],
+                            stops: [0.0, 0.7, 1.0],
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: AppColors.goldPrimary.withValues(alpha: 0.5),
+                              blurRadius: 30,
+                              spreadRadius: 5,
+                            ),
+                          ],
+                        ),
+                        child: Container(
+                          margin: EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            gradient: LinearGradient(
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                              colors: [
+                                Color(0xFF2A2F4A),
+                                Color(0xFF1A1F3A),
+                              ],
+                            ),
+                            border: Border.all(
+                              color: AppColors.goldPrimary,
+                              width: 2,
+                            ),
+                          ),
+                          child: Icon(
+                            Icons.auto_awesome,
+                            size: 50,
                             color: AppColors.goldPrimary,
                           ),
                         ),
-                        SizedBox(height: AppSpacing.lg),
+                      ),
+                      SizedBox(height: AppSpacing.lg),
 
-                        // 用户名输入框
-                        TextField(
-                          controller: _usernameController,
-                          enabled: !_isLoading,
-                          style: AppTextStyles.body,
-                          decoration: InputDecoration(
-                            labelText: '用户名',
-                            labelStyle: AppTextStyles.body.copyWith(
+                      // 游戏标题
+                      Text(
+                        '修仙之路',
+                        style: AppTextStyles.h1.copyWith(
+                          fontSize: 36,
+                          letterSpacing: 4,
+                          shadows: [
+                            Shadow(
+                              color: AppColors.goldPrimary.withValues(alpha: 0.8),
+                              blurRadius: 20,
+                            ),
+                            Shadow(
+                              color: AppColors.goldPrimary.withValues(alpha: 0.5),
+                              blurRadius: 40,
+                            ),
+                          ],
+                        ),
+                      ),
+                      SizedBox(height: AppSpacing.sm),
+                      Text(
+                        '欢迎回来，道友',
+                        style: AppTextStyles.h3.copyWith(
+                          color: AppColors.goldLight.withValues(alpha: 0.7),
+                          letterSpacing: 2,
+                        ),
+                      ),
+                      SizedBox(height: AppSpacing.xxl),
+
+                      // 登录卡片
+                      Container(
+                        padding: AppSpacing.paddingXl,
+                        decoration: InkCardDecoration(),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            // 标题
+                            Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Container(
+                              width: 40,
+                              height: 1,
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  colors: [
+                                    Colors.transparent,
+                                    AppColors.goldPrimary.withValues(alpha: 0.6),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            Padding(
+                              padding: EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                              child: Text(
+                                '账号登录',
+                                style: AppTextStyles.h2.copyWith(
+                                  color: AppColors.goldPrimary,
+                                  letterSpacing: 3,
+                                ),
+                              ),
+                            ),
+                            Container(
+                              width: 40,
+                              height: 1,
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  colors: [
+                                    AppColors.goldPrimary.withValues(alpha: 0.6),
+                                    Colors.transparent,
+                                  ],
+                                ),
+                              ),
+                            ),
+                            ],
+                          ),
+                          SizedBox(height: AppSpacing.lg),
+
+                          // 用户名输入框
+                          Container(
+                          decoration: BoxDecoration(
+                            borderRadius: AppRadius.button,
+                            boxShadow: [
+                              BoxShadow(
+                                color: AppColors.goldPrimary.withValues(alpha: 0.1),
+                                blurRadius: 10,
+                                offset: Offset(0, 4),
+                              ),
+                            ],
+                          ),
+                          child: TextField(
+                            controller: _usernameController,
+                            enabled: !_isLoading,
+                            style: AppTextStyles.body.copyWith(
                               color: AppColors.goldLight,
                             ),
-                            hintText: '请输入用户名',
-                            hintStyle: AppTextStyles.body.copyWith(
-                              color: AppColors.textSecondary,
-                            ),
-                            prefixIcon: Icon(
-                              Icons.person,
-                              color: AppColors.goldPrimary,
-                            ),
-                            filled: true,
-                            fillColor: AppColors.primaryDark.withValues(alpha: 0.5),
-                            border: OutlineInputBorder(
-                              borderRadius: AppRadius.button,
-                              borderSide: BorderSide(
-                                color: AppColors.goldPrimary.withValues(alpha: 0.3),
+                            decoration: InputDecoration(
+                              labelText: '用户名',
+                              labelStyle: AppTextStyles.body.copyWith(
+                                color: AppColors.goldLight.withValues(alpha: 0.7),
                               ),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: AppRadius.button,
-                              borderSide: BorderSide(
-                                color: AppColors.goldPrimary.withValues(alpha: 0.3),
+                              hintText: '请输入用户名',
+                              hintStyle: AppTextStyles.body.copyWith(
+                                color: AppColors.textSecondary.withValues(alpha: 0.5),
                               ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: AppRadius.button,
-                              borderSide: BorderSide(
+                              prefixIcon: Icon(
+                                Icons.person_outline,
                                 color: AppColors.goldPrimary,
-                                width: 2,
+                              ),
+                              filled: true,
+                              fillColor: Color(0xFF0A0E27).withValues(alpha: 0.6),
+                              border: OutlineInputBorder(
+                                borderRadius: AppRadius.button,
+                                borderSide: BorderSide(
+                                  color: AppColors.goldPrimary.withValues(alpha: 0.3),
+                                ),
+                              ),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: AppRadius.button,
+                                borderSide: BorderSide(
+                                  color: AppColors.goldPrimary.withValues(alpha: 0.3),
+                                ),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: AppRadius.button,
+                                borderSide: BorderSide(
+                                  color: AppColors.goldPrimary,
+                                  width: 2,
+                                ),
                               ),
                             ),
                           ),
@@ -250,54 +341,68 @@ class _LoginScreenState extends State<LoginScreen> {
                         SizedBox(height: AppSpacing.md),
 
                         // 密码输入框
-                        TextField(
-                          controller: _passwordController,
-                          enabled: !_isLoading,
-                          obscureText: _obscurePassword,
-                          style: AppTextStyles.body,
-                          decoration: InputDecoration(
-                            labelText: '密码',
-                            labelStyle: AppTextStyles.body.copyWith(
+                        Container(
+                          decoration: BoxDecoration(
+                            borderRadius: AppRadius.button,
+                            boxShadow: [
+                              BoxShadow(
+                                color: AppColors.goldPrimary.withValues(alpha: 0.1),
+                                blurRadius: 10,
+                                offset: Offset(0, 4),
+                              ),
+                            ],
+                          ),
+                          child: TextField(
+                            controller: _passwordController,
+                            enabled: !_isLoading,
+                            obscureText: _obscurePassword,
+                            style: AppTextStyles.body.copyWith(
                               color: AppColors.goldLight,
                             ),
-                            hintText: '请输入密码',
-                            hintStyle: AppTextStyles.body.copyWith(
-                              color: AppColors.textSecondary,
-                            ),
-                            prefixIcon: Icon(
-                              Icons.lock,
-                              color: AppColors.goldPrimary,
-                            ),
-                            suffixIcon: IconButton(
-                              icon: Icon(
-                                _obscurePassword ? Icons.visibility_off : Icons.visibility,
-                                color: AppColors.goldLight,
+                            decoration: InputDecoration(
+                              labelText: '密码',
+                              labelStyle: AppTextStyles.body.copyWith(
+                                color: AppColors.goldLight.withValues(alpha: 0.7),
                               ),
-                              onPressed: () {
-                                setState(() {
-                                  _obscurePassword = !_obscurePassword;
-                                });
-                              },
-                            ),
-                            filled: true,
-                            fillColor: AppColors.primaryDark.withValues(alpha: 0.5),
-                            border: OutlineInputBorder(
-                              borderRadius: AppRadius.button,
-                              borderSide: BorderSide(
-                                color: AppColors.goldPrimary.withValues(alpha: 0.3),
+                              hintText: '请输入密码',
+                              hintStyle: AppTextStyles.body.copyWith(
+                                color: AppColors.textSecondary.withValues(alpha: 0.5),
                               ),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: AppRadius.button,
-                              borderSide: BorderSide(
-                                color: AppColors.goldPrimary.withValues(alpha: 0.3),
-                              ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: AppRadius.button,
-                              borderSide: BorderSide(
+                              prefixIcon: Icon(
+                                Icons.lock_outline,
                                 color: AppColors.goldPrimary,
-                                width: 2,
+                              ),
+                              suffixIcon: IconButton(
+                                icon: Icon(
+                                  _obscurePassword ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                                  color: AppColors.goldLight.withValues(alpha: 0.7),
+                                ),
+                                onPressed: () {
+                                  setState(() {
+                                    _obscurePassword = !_obscurePassword;
+                                  });
+                                },
+                              ),
+                              filled: true,
+                              fillColor: Color(0xFF0A0E27).withValues(alpha: 0.6),
+                              border: OutlineInputBorder(
+                                borderRadius: AppRadius.button,
+                                borderSide: BorderSide(
+                                  color: AppColors.goldPrimary.withValues(alpha: 0.3),
+                                ),
+                              ),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: AppRadius.button,
+                                borderSide: BorderSide(
+                                  color: AppColors.goldPrimary.withValues(alpha: 0.3),
+                                ),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: AppRadius.button,
+                                borderSide: BorderSide(
+                                  color: AppColors.goldPrimary,
+                                  width: 2,
+                                ),
                               ),
                             ),
                           ),
@@ -334,61 +439,86 @@ class _LoginScreenState extends State<LoginScreen> {
                               ],
                             ),
                           ),
-                        SizedBox(height: AppSpacing.lg),
+                          SizedBox(height: AppSpacing.lg),
 
-                        // 登录按钮
-                        AppButton(
-                          onPressed: _isLoading ? null : _login,
-                          type: AppButtonType.primary,
-                          text: '登录',
-                          isLoading: _isLoading,
+                          // 登录按钮
+                          AppButton(
+                            onPressed: _isLoading ? null : _login,
+                            type: AppButtonType.primary,
+                            text: '登录',
+                            isLoading: _isLoading,
+                          ),
+                          SizedBox(height: AppSpacing.md),
+
+                          // 快捷登录按钮
+                          AppButton(
+                            onPressed: _isLoading ? null : () {
+                              _usernameController.text = 'hs1234';
+                              _passwordController.text = '111111';
+                              setState(() {});
+                            },
+                            type: AppButtonType.ghost,
+                            text: '快捷登录',
+                            icon: Icons.flash_on,
+                          ),
+
+                          SizedBox(height: AppSpacing.sm),
+
+                          // 注册按钮
+                          AppButton(
+                            onPressed: _isLoading ? null : () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => const RegisterScreen(),
+                                ),
+                              );
+                            },
+                            type: AppButtonType.secondary,
+                            text: '创建新账号',
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    SizedBox(height: AppSpacing.xxl),
+
+                    // 提示文字
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Container(
+                          width: 4,
+                          height: 4,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: AppColors.goldPrimary.withValues(alpha: 0.5),
+                          ),
                         ),
-                        SizedBox(height: AppSpacing.md),
-
-                        // 快捷登录按钮
-                        AppButton(
-                          onPressed: _isLoading ? null : () {
-                            _usernameController.text = 'hs1234';
-                            _passwordController.text = '111111';
-                            setState(() {});
-                          },
-                          type: AppButtonType.ghost,
-                          text: '快捷登录',
-                          icon: Icons.flash_on,
+                        SizedBox(width: AppSpacing.sm),
+                        Text(
+                          '使用账号密码登录游戏',
+                          style: AppTextStyles.caption.copyWith(
+                            color: AppColors.textSecondary.withValues(alpha: 0.7),
+                          ),
                         ),
-
-                        SizedBox(height: AppSpacing.sm),
-
-                        // 注册按钮
-                        AppButton(
-                          onPressed: _isLoading ? null : () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => const RegisterScreen(),
-                              ),
-                            );
-                          },
-                          type: AppButtonType.secondary,
-                          text: '创建新账号',
+                        SizedBox(width: AppSpacing.sm),
+                        Container(
+                          width: 4,
+                          height: 4,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: AppColors.goldPrimary.withValues(alpha: 0.5),
+                          ),
                         ),
                       ],
                     ),
-                  ),
-
-                  SizedBox(height: AppSpacing.xxl),
-
-                  // 提示文字
-                  Text(
-                    '使用账号密码登录游戏',
-                    style: AppTextStyles.caption.copyWith(
-                      color: AppColors.textSecondary,
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-          ),
+            ),
+          ],
         ),
       ),
     );

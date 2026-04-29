@@ -40,14 +40,14 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return SwipeBackScaffold(
-      backgroundColor: AppColors.primaryDark,
+      backgroundColor: AppColors.inkDark,
       appBar: AppBar(
         automaticallyImplyLeading: false,
         title: Text(
           '修仙商店',
           style: AppTextStyles.h2,
         ),
-        backgroundColor: AppColors.primaryMid,
+        backgroundColor: AppColors.inkMid,
         elevation: 0,
         iconTheme: const IconThemeData(color: Colors.white),
         actions: [
@@ -65,6 +65,7 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
         bottom: TabBar(
           controller: _tabController,
           indicatorColor: AppColors.goldPrimary,
+          indicatorWeight: 3,
           labelColor: AppColors.goldPrimary,
           unselectedLabelColor: AppColors.textSecondary,
           labelStyle: AppTextStyles.body.copyWith(fontWeight: FontWeight.bold),

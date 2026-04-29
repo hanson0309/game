@@ -96,24 +96,26 @@ class _RegisterScreenState extends State<RegisterScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              AppColors.primaryDark,
-              AppColors.primaryMid,
-              AppColors.primaryDark,
-            ],
-          ),
-        ),
-        child: SafeArea(
-          child: Center(
-            child: SingleChildScrollView(
-              padding: AppSpacing.paddingLg,
+      body: InkWashBackground(
+        colors: const [
+          Color(0xFF1A1D2E),
+          Color(0xFF2D3142),
+          Color(0xFF1A1D2E),
+        ],
+        child: Stack(
+          children: [
+            // 背景装饰层 - 水墨云雾效果
+            Positioned.fill(
+              child: Opacity(
+                opacity: 0.1,
+                child: CustomPaint(
+                  painter: InkCloudPainter(),
+                ),
+              ),
+            ),
+            // 主内容
+            SafeArea(
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   // 返回按钮
                   Align(
@@ -122,280 +124,426 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       onPressed: () => Navigator.pop(context),
                       icon: Icon(
                         Icons.arrow_back,
-                        color: AppColors.textPrimary,
+                        color: AppColors.goldLight,
                         size: 28,
                       ),
                     ),
                   ),
-                  SizedBox(height: AppSpacing.md),
+                  Expanded(
+                    child: Center(
+                      child: SingleChildScrollView(
+                        padding: AppSpacing.paddingLg,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            // 头像区域
+                            Container(
+                              width: 100,
+                              height: 100,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                gradient: RadialGradient(
+                                  colors: [
+                                    AppColors.goldPrimary.withValues(alpha: 0.3),
+                                    AppColors.goldPrimary.withValues(alpha: 0.1),
+                                    Colors.transparent,
+                                  ],
+                                  stops: [0.0, 0.7, 1.0],
+                                ),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: AppColors.goldPrimary.withValues(alpha: 0.5),
+                                    blurRadius: 30,
+                                    spreadRadius: 5,
+                                  ),
+                                ],
+                              ),
+                              child: Container(
+                                margin: EdgeInsets.all(6),
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  gradient: LinearGradient(
+                                    begin: Alignment.topLeft,
+                                    end: Alignment.bottomRight,
+                                    colors: [
+                                      Color(0xFF2A2F4A),
+                                      Color(0xFF1A1F3A),
+                                    ],
+                                  ),
+                                  border: Border.all(
+                                    color: AppColors.goldPrimary,
+                                    width: 2,
+                                  ),
+                                ),
+                                child: Icon(
+                                  Icons.auto_awesome,
+                                  size: 40,
+                                  color: AppColors.goldPrimary,
+                                ),
+                              ),
+                            ),
+                            SizedBox(height: AppSpacing.lg),
 
-                  // 游戏标题
-                  Icon(
-                    Icons.auto_awesome,
-                    size: 80,
-                    color: AppColors.goldPrimary,
-                  ),
-                  SizedBox(height: AppSpacing.md),
-                  Text(
-                    '修仙之路',
-                    style: AppTextStyles.h1.copyWith(
-                      shadows: AppShadows.goldGlow,
-                    ),
-                  ),
-                  SizedBox(height: AppSpacing.sm),
-                  Text(
-                    '创建你的修仙账号',
-                    style: AppTextStyles.h3.copyWith(
-                      color: AppColors.textSecondary,
-                    ),
-                  ),
-                  SizedBox(height: AppSpacing.xxl),
+                            // 游戏标题
+                            Text(
+                              '修仙之路',
+                              style: AppTextStyles.h1.copyWith(
+                                fontSize: 32,
+                                letterSpacing: 4,
+                                shadows: [
+                                  Shadow(
+                                    color: AppColors.goldPrimary.withValues(alpha: 0.8),
+                                    blurRadius: 20,
+                                  ),
+                                  Shadow(
+                                    color: AppColors.goldPrimary.withValues(alpha: 0.5),
+                                    blurRadius: 40,
+                                  ),
+                                ],
+                              ),
+                            ),
+                            SizedBox(height: AppSpacing.sm),
+                            Text(
+                              '创建你的修仙账号',
+                              style: AppTextStyles.h3.copyWith(
+                                color: AppColors.goldLight.withValues(alpha: 0.7),
+                                letterSpacing: 2,
+                              ),
+                            ),
+                            SizedBox(height: AppSpacing.xxl),
 
-                  // 注册卡片
-                  Container(
-                    padding: AppSpacing.paddingXl,
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [
-                          AppColors.primaryMid.withValues(alpha: 0.8),
-                          AppColors.primaryDark.withValues(alpha: 0.9),
-                        ],
-                      ),
-                      borderRadius: AppRadius.card,
-                      border: Border.all(
-                        color: AppColors.goldPrimary.withValues(alpha: 0.3),
-                        width: 2,
-                      ),
-                      boxShadow: AppShadows.goldGlow,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        // 标题
-                        Text(
-                          '账号注册',
-                          textAlign: TextAlign.center,
-                          style: AppTextStyles.h2.copyWith(
-                            color: AppColors.goldPrimary,
-                          ),
-                        ),
-                        SizedBox(height: AppSpacing.lg),
+                            // 注册卡片
+                            Container(
+                              padding: AppSpacing.paddingXl,
+                              decoration: InkCardDecoration(),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  // 标题
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Container(
+                                        width: 40,
+                                        height: 1,
+                                        decoration: BoxDecoration(
+                                          gradient: LinearGradient(
+                                            colors: [
+                                              Colors.transparent,
+                                              AppColors.goldPrimary.withValues(alpha: 0.6),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                      Padding(
+                                        padding: EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                                        child: Text(
+                                          '账号注册',
+                                          style: AppTextStyles.h2.copyWith(
+                                            color: AppColors.goldPrimary,
+                                            letterSpacing: 3,
+                                          ),
+                                        ),
+                                      ),
+                                      Container(
+                                        width: 40,
+                                        height: 1,
+                                        decoration: BoxDecoration(
+                                          gradient: LinearGradient(
+                                            colors: [
+                                              AppColors.goldPrimary.withValues(alpha: 0.6),
+                                              Colors.transparent,
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  SizedBox(height: AppSpacing.lg),
 
-                        // 用户名输入框
-                        TextField(
-                          controller: _usernameController,
-                          enabled: !_isLoading,
-                          maxLength: 20,
-                          style: AppTextStyles.body,
-                          decoration: InputDecoration(
-                            labelText: '用户名',
-                            labelStyle: AppTextStyles.body.copyWith(
-                              color: AppColors.goldLight,
-                            ),
-                            hintText: '4-20个字符，字母数字下划线',
-                            hintStyle: AppTextStyles.bodySmall.copyWith(
-                              color: AppColors.textSecondary,
-                            ),
-                            prefixIcon: Icon(
-                              Icons.person,
-                              color: AppColors.goldPrimary,
-                            ),
-                            filled: true,
-                            fillColor: AppColors.primaryDark.withValues(alpha: 0.5),
-                            border: OutlineInputBorder(
-                              borderRadius: AppRadius.button,
-                              borderSide: BorderSide(
-                                color: AppColors.goldPrimary.withValues(alpha: 0.3),
-                              ),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: AppRadius.button,
-                              borderSide: BorderSide(
-                                color: AppColors.goldPrimary.withValues(alpha: 0.3),
-                              ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: AppRadius.button,
-                              borderSide: BorderSide(
-                                color: AppColors.goldPrimary,
-                                width: 2,
-                              ),
-                            ),
-                            counterStyle: AppTextStyles.caption.copyWith(
-                              color: AppColors.textSecondary,
-                            ),
-                          ),
-                        ),
-                        SizedBox(height: AppSpacing.md),
+                                  // 用户名输入框
+                                  Container(
+                                    decoration: BoxDecoration(
+                                      borderRadius: AppRadius.button,
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: AppColors.goldPrimary.withValues(alpha: 0.1),
+                                          blurRadius: 10,
+                                          offset: Offset(0, 4),
+                                        ),
+                                      ],
+                                    ),
+                                    child: TextField(
+                                      controller: _usernameController,
+                                      enabled: !_isLoading,
+                                      maxLength: 20,
+                                      style: AppTextStyles.body.copyWith(
+                                        color: AppColors.goldLight,
+                                      ),
+                                      decoration: InputDecoration(
+                                        labelText: '用户名',
+                                        labelStyle: AppTextStyles.body.copyWith(
+                                          color: AppColors.goldLight.withValues(alpha: 0.7),
+                                        ),
+                                        hintText: '4-20个字符，字母数字下划线',
+                                        hintStyle: AppTextStyles.bodySmall.copyWith(
+                                          color: AppColors.textSecondary.withValues(alpha: 0.5),
+                                        ),
+                                        prefixIcon: Icon(
+                                          Icons.person_outline,
+                                          color: AppColors.goldPrimary,
+                                        ),
+                                        filled: true,
+                                        fillColor: Color(0xFF0A0E27).withValues(alpha: 0.6),
+                                        border: OutlineInputBorder(
+                                          borderRadius: AppRadius.button,
+                                          borderSide: BorderSide(
+                                            color: AppColors.goldPrimary.withValues(alpha: 0.3),
+                                          ),
+                                        ),
+                                        enabledBorder: OutlineInputBorder(
+                                          borderRadius: AppRadius.button,
+                                          borderSide: BorderSide(
+                                            color: AppColors.goldPrimary.withValues(alpha: 0.3),
+                                          ),
+                                        ),
+                                        focusedBorder: OutlineInputBorder(
+                                          borderRadius: AppRadius.button,
+                                          borderSide: BorderSide(
+                                            color: AppColors.goldPrimary,
+                                            width: 2,
+                                          ),
+                                        ),
+                                        counterStyle: AppTextStyles.caption.copyWith(
+                                          color: AppColors.textSecondary.withValues(alpha: 0.7),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  SizedBox(height: AppSpacing.md),
 
-                        // 密码输入框
-                        TextField(
-                          controller: _passwordController,
-                          enabled: !_isLoading,
-                          obscureText: _obscurePassword,
-                          style: AppTextStyles.body,
-                          decoration: InputDecoration(
-                            labelText: '密码',
-                            labelStyle: AppTextStyles.body.copyWith(
-                              color: AppColors.goldLight,
-                            ),
-                            hintText: '6-50个字符',
-                            hintStyle: AppTextStyles.body.copyWith(
-                              color: AppColors.textSecondary,
-                            ),
-                            prefixIcon: Icon(
-                              Icons.lock,
-                              color: AppColors.goldPrimary,
-                            ),
-                            suffixIcon: IconButton(
-                              icon: Icon(
-                                _obscurePassword ? Icons.visibility_off : Icons.visibility,
-                                color: AppColors.goldLight,
-                              ),
-                              onPressed: () {
-                                setState(() {
-                                  _obscurePassword = !_obscurePassword;
-                                });
-                              },
-                            ),
-                            filled: true,
-                            fillColor: AppColors.primaryDark.withValues(alpha: 0.5),
-                            border: OutlineInputBorder(
-                              borderRadius: AppRadius.button,
-                              borderSide: BorderSide(
-                                color: AppColors.goldPrimary.withValues(alpha: 0.3),
-                              ),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: AppRadius.button,
-                              borderSide: BorderSide(
-                                color: AppColors.goldPrimary.withValues(alpha: 0.3),
-                              ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: AppRadius.button,
-                              borderSide: BorderSide(
-                                color: AppColors.goldPrimary,
-                                width: 2,
-                              ),
-                            ),
-                          ),
-                        ),
-                        SizedBox(height: AppSpacing.md),
+                                  // 密码输入框
+                                  Container(
+                                    decoration: BoxDecoration(
+                                      borderRadius: AppRadius.button,
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: AppColors.goldPrimary.withValues(alpha: 0.1),
+                                          blurRadius: 10,
+                                          offset: Offset(0, 4),
+                                        ),
+                                      ],
+                                    ),
+                                    child: TextField(
+                                      controller: _passwordController,
+                                      enabled: !_isLoading,
+                                      obscureText: _obscurePassword,
+                                      style: AppTextStyles.body.copyWith(
+                                        color: AppColors.goldLight,
+                                      ),
+                                      decoration: InputDecoration(
+                                        labelText: '密码',
+                                        labelStyle: AppTextStyles.body.copyWith(
+                                          color: AppColors.goldLight.withValues(alpha: 0.7),
+                                        ),
+                                        hintText: '6-50个字符',
+                                        hintStyle: AppTextStyles.body.copyWith(
+                                          color: AppColors.textSecondary.withValues(alpha: 0.5),
+                                        ),
+                                        prefixIcon: Icon(
+                                          Icons.lock_outline,
+                                          color: AppColors.goldPrimary,
+                                        ),
+                                        suffixIcon: IconButton(
+                                          icon: Icon(
+                                            _obscurePassword ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                                            color: AppColors.goldLight.withValues(alpha: 0.7),
+                                          ),
+                                          onPressed: () {
+                                            setState(() {
+                                              _obscurePassword = !_obscurePassword;
+                                            });
+                                          },
+                                        ),
+                                        filled: true,
+                                        fillColor: Color(0xFF0A0E27).withValues(alpha: 0.6),
+                                        border: OutlineInputBorder(
+                                          borderRadius: AppRadius.button,
+                                          borderSide: BorderSide(
+                                            color: AppColors.goldPrimary.withValues(alpha: 0.3),
+                                          ),
+                                        ),
+                                        enabledBorder: OutlineInputBorder(
+                                          borderRadius: AppRadius.button,
+                                          borderSide: BorderSide(
+                                            color: AppColors.goldPrimary.withValues(alpha: 0.3),
+                                          ),
+                                        ),
+                                        focusedBorder: OutlineInputBorder(
+                                          borderRadius: AppRadius.button,
+                                          borderSide: BorderSide(
+                                            color: AppColors.goldPrimary,
+                                            width: 2,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  SizedBox(height: AppSpacing.md),
 
-                        // 确认密码输入框
-                        TextField(
-                          controller: _confirmPasswordController,
-                          enabled: !_isLoading,
-                          obscureText: _obscureConfirmPassword,
-                          style: AppTextStyles.body,
-                          decoration: InputDecoration(
-                            labelText: '确认密码',
-                            labelStyle: AppTextStyles.body.copyWith(
-                              color: AppColors.goldLight,
-                            ),
-                            hintText: '再次输入密码',
-                            hintStyle: AppTextStyles.body.copyWith(
-                              color: AppColors.textSecondary,
-                            ),
-                            prefixIcon: Icon(
-                              Icons.lock_outline,
-                              color: AppColors.goldPrimary,
-                            ),
-                            suffixIcon: IconButton(
-                              icon: Icon(
-                                _obscureConfirmPassword ? Icons.visibility_off : Icons.visibility,
-                                color: AppColors.goldLight,
-                              ),
-                              onPressed: () {
-                                setState(() {
-                                  _obscureConfirmPassword = !_obscureConfirmPassword;
-                                });
-                              },
-                            ),
-                            filled: true,
-                            fillColor: AppColors.primaryDark.withValues(alpha: 0.5),
-                            border: OutlineInputBorder(
-                              borderRadius: AppRadius.button,
-                              borderSide: BorderSide(
-                                color: AppColors.goldPrimary.withValues(alpha: 0.3),
-                              ),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: AppRadius.button,
-                              borderSide: BorderSide(
-                                color: AppColors.goldPrimary.withValues(alpha: 0.3),
-                              ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: AppRadius.button,
-                              borderSide: BorderSide(
-                                color: AppColors.goldPrimary,
-                                width: 2,
-                              ),
-                            ),
-                          ),
-                        ),
-                        SizedBox(height: AppSpacing.sm),
+                                  // 确认密码输入框
+                                  Container(
+                                    decoration: BoxDecoration(
+                                      borderRadius: AppRadius.button,
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: AppColors.goldPrimary.withValues(alpha: 0.1),
+                                          blurRadius: 10,
+                                          offset: Offset(0, 4),
+                                        ),
+                                      ],
+                                    ),
+                                    child: TextField(
+                                      controller: _confirmPasswordController,
+                                      enabled: !_isLoading,
+                                      obscureText: _obscureConfirmPassword,
+                                      style: AppTextStyles.body.copyWith(
+                                        color: AppColors.goldLight,
+                                      ),
+                                      decoration: InputDecoration(
+                                        labelText: '确认密码',
+                                        labelStyle: AppTextStyles.body.copyWith(
+                                          color: AppColors.goldLight.withValues(alpha: 0.7),
+                                        ),
+                                        hintText: '再次输入密码',
+                                        hintStyle: AppTextStyles.body.copyWith(
+                                          color: AppColors.textSecondary.withValues(alpha: 0.5),
+                                        ),
+                                        prefixIcon: Icon(
+                                          Icons.lock_outline,
+                                          color: AppColors.goldPrimary,
+                                        ),
+                                        suffixIcon: IconButton(
+                                          icon: Icon(
+                                            _obscureConfirmPassword ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                                            color: AppColors.goldLight.withValues(alpha: 0.7),
+                                          ),
+                                          onPressed: () {
+                                            setState(() {
+                                              _obscureConfirmPassword = !_obscureConfirmPassword;
+                                            });
+                                          },
+                                        ),
+                                        filled: true,
+                                        fillColor: Color(0xFF0A0E27).withValues(alpha: 0.6),
+                                        border: OutlineInputBorder(
+                                          borderRadius: AppRadius.button,
+                                          borderSide: BorderSide(
+                                            color: AppColors.goldPrimary.withValues(alpha: 0.3),
+                                          ),
+                                        ),
+                                        enabledBorder: OutlineInputBorder(
+                                          borderRadius: AppRadius.button,
+                                          borderSide: BorderSide(
+                                            color: AppColors.goldPrimary.withValues(alpha: 0.3),
+                                          ),
+                                        ),
+                                        focusedBorder: OutlineInputBorder(
+                                          borderRadius: AppRadius.button,
+                                          borderSide: BorderSide(
+                                            color: AppColors.goldPrimary,
+                                            width: 2,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  SizedBox(height: AppSpacing.sm),
 
-                        // 错误提示
-                        if (_errorMessage != null)
-                          Container(
-                            padding: AppSpacing.paddingSm,
-                            decoration: BoxDecoration(
-                              color: AppColors.flameRed.withValues(alpha: 0.2),
-                              borderRadius: AppRadius.button,
-                              border: Border.all(
-                                color: AppColors.flameRed.withValues(alpha: 0.5),
+                                  // 错误提示
+                                  if (_errorMessage != null)
+                                    Container(
+                                      padding: AppSpacing.paddingSm,
+                                      decoration: BoxDecoration(
+                                        color: AppColors.flameRed.withValues(alpha: 0.2),
+                                        borderRadius: AppRadius.button,
+                                        border: Border.all(
+                                          color: AppColors.flameRed.withValues(alpha: 0.5),
+                                        ),
+                                      ),
+                                      child: Row(
+                                        children: [
+                                          Icon(
+                                            Icons.error_outline,
+                                            color: AppColors.flameRed,
+                                            size: 20,
+                                          ),
+                                          SizedBox(width: AppSpacing.sm),
+                                          Expanded(
+                                            child: Text(
+                                              _errorMessage!,
+                                              style: AppTextStyles.bodySmall.copyWith(
+                                                color: AppColors.flameRed,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  SizedBox(height: AppSpacing.lg),
+
+                                  // 注册按钮
+                                  AppButton(
+                                    onPressed: _isLoading ? null : _register,
+                                    type: AppButtonType.primary,
+                                    text: '下一步：创建角色',
+                                    isLoading: _isLoading,
+                                  ),
+                                ],
                               ),
                             ),
-                            child: Row(
+
+                            SizedBox(height: AppSpacing.xxl),
+
+                            // 提示文字
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Icon(
-                                  Icons.error_outline,
-                                  color: AppColors.flameRed,
-                                  size: 20,
+                                Container(
+                                  width: 4,
+                                  height: 4,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: AppColors.goldPrimary.withValues(alpha: 0.5),
+                                  ),
                                 ),
                                 SizedBox(width: AppSpacing.sm),
-                                Expanded(
-                                  child: Text(
-                                    _errorMessage!,
-                                    style: AppTextStyles.bodySmall.copyWith(
-                                      color: AppColors.flameRed,
-                                    ),
+                                Text(
+                                  '注册后将进入角色创建界面',
+                                  style: AppTextStyles.caption.copyWith(
+                                    color: AppColors.textSecondary.withValues(alpha: 0.7),
+                                  ),
+                                ),
+                                SizedBox(width: AppSpacing.sm),
+                                Container(
+                                  width: 4,
+                                  height: 4,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: AppColors.goldPrimary.withValues(alpha: 0.5),
                                   ),
                                 ),
                               ],
                             ),
-                          ),
-                        SizedBox(height: AppSpacing.lg),
-
-                        // 注册按钮
-                        AppButton(
-                          onPressed: _isLoading ? null : _register,
-                          type: AppButtonType.primary,
-                          text: '下一步：创建角色',
-                          isLoading: _isLoading,
+                          ],
                         ),
-                      ],
-                    ),
-                  ),
-
-                  SizedBox(height: AppSpacing.xxl),
-
-                  // 提示文字
-                  Text(
-                    '注册后将进入角色创建界面',
-                    style: AppTextStyles.caption.copyWith(
-                      color: AppColors.textSecondary,
+                      ),
                     ),
                   ),
                 ],
               ),
             ),
-          ),
+          ],
         ),
       ),
     );

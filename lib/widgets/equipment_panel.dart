@@ -186,46 +186,58 @@ class EquipmentPanel extends StatelessWidget {
                   onTap: () => _handleSlotTap(context, slotIndex),
                   child: Stack(
                     children: [
-                      // 背景类型提示图标
+                      // 背景装备图片影子
                       if (equippedItem == null)
                         Center(
-                          child: Icon(
-                            slotConfig.placeholderIcon,
-                            color: Colors.white.withValues(alpha: 0.2),
-                            size: 32,
+                          child: Opacity(
+                            opacity: 0.15,
+                            child: ColorFiltered(
+                              colorFilter: ColorFilter.mode(
+                                Colors.white,
+                                BlendMode.srcIn,
+                              ),
+                              child: Image.asset(
+                                _getPlaceholderImage(slotConfig.type),
+                                width: 40,
+                                height: 40,
+                                fit: BoxFit.contain,
+                                errorBuilder: (context, error, stackTrace) {
+                                  return Icon(
+                                    slotConfig.placeholderIcon,
+                                    color: Colors.white.withValues(alpha: 0.2),
+                                    size: 32,
+                                  );
+                                },
+                              ),
+                            ),
                           ),
                         ),
                       // 装备图标
-                      Center(
-                        child: equippedItem != null
-                            ? (equippedItem.iconPath != null
-                                ? ClipRRect(
-                                    borderRadius: BorderRadius.circular(8),
-                                    child: Image.asset(
-                                      equippedItem.iconPath!,
-                                      width: 40,
-                                      height: 40,
-                                      fit: BoxFit.contain,
-                                      errorBuilder: (context, error, stackTrace) {
-                                        return Icon(
-                                          equippedItem.icon ?? Icons.shield,
-                                          color: equippedItem.color,
-                                          size: 24,
-                                        );
-                                      },
-                                    ),
-                                  )
-                                : Icon(
-                                    equippedItem.icon ?? Icons.shield,
-                                    color: equippedItem.color,
-                                    size: 24,
-                                  ))
-                            : Icon(
-                                Icons.add,
-                                color: Colors.white.withValues(alpha: 0.5),
-                                size: 20,
-                              ),
-                      ),
+                      if (equippedItem != null)
+                        Center(
+                          child: equippedItem.iconPath != null
+                              ? ClipRRect(
+                                  borderRadius: BorderRadius.circular(8),
+                                  child: Image.asset(
+                                    equippedItem.iconPath!,
+                                    width: 40,
+                                    height: 40,
+                                    fit: BoxFit.contain,
+                                    errorBuilder: (context, error, stackTrace) {
+                                      return Icon(
+                                        equippedItem.icon ?? Icons.shield,
+                                        color: equippedItem.color,
+                                        size: 24,
+                                      );
+                                    },
+                                  ),
+                                )
+                              : Icon(
+                                  equippedItem.icon ?? Icons.shield,
+                                  color: equippedItem.color,
+                                  size: 24,
+                                ),
+                        ),
                     ],
                   ),
                 ),
@@ -344,8 +356,17 @@ class EquipmentPanel extends StatelessWidget {
             final availableItems = gameProvider.globalInventory
                 .where((item) =>
                     item.type == slotConfig.type &&
-                    !gameProvider.equippedItems.contains(item))
+                    !gameProvider.equippedItems.any((equipped) => equipped?.id == item.id))
                 .toList();
+
+            // 调试信息
+            debugPrint('📦 槽位: ${slotConfig.label}, 类型: ${slotConfig.type}');
+            debugPrint('📦 背包总装备数: ${gameProvider.globalInventory.length}');
+            debugPrint('📦 所有装备:');
+            for (var item in gameProvider.globalInventory) {
+              debugPrint('   - ${item.name} (类型: ${item.type})');
+            }
+            debugPrint('📦 可用装备数: ${availableItems.length}');
 
             return AlertDialog(
               backgroundColor: const Color(0xFF1a1a2e),
@@ -512,7 +533,7 @@ class EquipmentPanel extends StatelessWidget {
       final availableItems = gameProvider.globalInventory
           .where((item) =>
               item.type == slotType &&
-              !gameProvider.equippedItems.contains(item))
+              !gameProvider.equippedItems.any((equipped) => equipped?.id == item.id))
           .toList();
 
       if (availableItems.isEmpty) continue;
@@ -563,5 +584,23 @@ class EquipmentPanel extends StatelessWidget {
       if (gameProvider.equippedItems[slot] == null) return slot;
     }
     return null;
+  }
+
+  // 获取装备类型对应的占位图片
+  String _getPlaceholderImage(EquipmentType type) {
+    switch (type) {
+      case EquipmentType.weapon:
+        return 'assets/equipment/weapons/Iron_sword.png';
+      case EquipmentType.armor:
+        return 'assets/equipment/armor/cloth_armor.png';
+      case EquipmentType.shoes:
+        return 'assets/equipment/armor/cloth_shoes.png';
+      case EquipmentType.gloves:
+        return 'assets/equipment/armor/cloth_gloves.png';
+      case EquipmentType.hat:
+        return 'assets/equipment/armor/shield.png';
+      case EquipmentType.accessory:
+        return 'assets/equipment/accessories/bronze_ring.png';
+    }
   }
 }
