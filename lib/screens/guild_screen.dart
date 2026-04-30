@@ -833,7 +833,7 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
                               ),
                               SizedBox(height: AppSpacing.xs),
                               Text(
-                                '会长: ${guild['leaderId'] ?? '未知'}',
+                                '会长: ${guild['leaderName'] ?? (guild['members'] as List?)?.cast<Map<String, dynamic>>().firstWhere((m) => m['role'] == 'leader', orElse: () => const {})['name'] ?? guild['leaderId'] ?? '未知'}',
                                 style: AppTextStyles.bodySmall.copyWith(
                                   color: AppColors.textSecondary,
                                 ),
