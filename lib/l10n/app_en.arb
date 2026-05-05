@@ -751,5 +751,203 @@
         "type": "String"
       }
     }
+  },
+  "character_stats_title": "Attributes",
+  "@character_stats_title": {
+    "description": "Character stats section title"
+  },
+  "character_stats_attack": "Attack",
+  "@character_stats_attack": {
+    "description": "Attack stat label"
+  },
+  "character_stats_defense": "Defense",
+  "@character_stats_defense": {
+    "description": "Defense stat label"
+  },
+  "character_stats_health": "Health",
+  "@character_stats_health": {
+    "description": "Health stat label"
+  },
+  "character_stats_mana": "Mana",
+  "@character_stats_mana": {
+    "description": "Mana stat label"
+  },
+  "character_cultivation_title": "Cultivation",
+  "@character_cultivation_title": {
+    "description": "Cultivation section title"
+  },
+  "character_cultivation_realm": "Realm",
+  "@character_cultivation_realm": {
+    "description": "Cultivation realm label"
+  },
+  "character_cultivation_level": "Level",
+  "@character_cultivation_level": {
+    "description": "Level label"
+  },
+  "character_cultivation_exp": "Experience",
+  "@character_cultivation_exp": {
+    "description": "Experience label"
+  },
+  "character_resources_title": "Resources",
+  "@character_resources_title": {
+    "description": "Resources section title"
+  },
+  "character_resources_spirit_stones": "Spirit Stones",
+  "@character_resources_spirit_stones": {
+    "description": "Spirit stones label"
+  },
+  "character_health_bar": "Health",
+  "@character_health_bar": {
+    "description": "Health bar label"
+  },
+  "character_mana_bar": "Mana",
+  "@character_mana_bar": {
+    "description": "Mana bar label"
+  },
+  "character_equipment_weapon": "Weapon",
+  "@character_equipment_weapon": {
+    "description": "Weapon equipment slot label"
+  },
+  "character_equipment_armor": "Armor",
+  "@character_equipment_armor": {
+    "description": "Armor equipment slot label"
+  },
+  "character_equipment_shoes": "Shoes",
+  "@character_equipment_shoes": {
+    "description": "Shoes equipment slot label"
+  },
+  "character_equipment_gloves": "Gloves",
+  "@character_equipment_gloves": {
+    "description": "Gloves equipment slot label"
+  },
+  "character_equipment_hat": "Hat",
+  "@character_equipment_hat": {
+    "description": "Hat equipment slot label"
+  },
+  "character_equipment_accessory1": "Accessory 1",
+  "@character_equipment_accessory1": {
+    "description": "Accessory slot 1 label"
+  },
+  "character_equipment_accessory2": "Accessory 2",
+  "@character_equipment_accessory2": {
+    "description": "Accessory slot 2 label"
+  },
+  "character_equipment_accessory3": "Accessory 3",
+  "@character_equipment_accessory3": {
+    "description": "Accessory slot 3 label"
+  },
+  "character_auto_equip_button": "Auto Equip",
+  "@character_auto_equip_button": {
+    "description": "Auto equip all button"
+  },
+  "character_auto_equip_success": "✨ Auto equip complete! Equipped {count} items",
+  "@character_auto_equip_success": {
+    "description": "Auto equip success notification",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "character_auto_equip_no_items": "💡 No equipment found to equip",
+  "@character_auto_equip_no_items": {
+    "description": "No items to auto equip notification"
+  },
+  "character_auto_equip_complete": "✨ Auto equip complete!",
+  "@character_auto_equip_complete": {
+    "description": "Auto equip complete message"
+  },
+  "character_auto_equip_equipped_count": "Equipped {count} items",
+  "@character_auto_equip_equipped_count": {
+    "description": "Equipped count message",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "character_auto_equip_replaced_count": "Replaced {count} items",
+  "@character_auto_equip_replaced_count": {
+    "description": "Replaced count message",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "character_auto_equip_best_config": "💡 Current equipment is already optimal",
+  "@character_auto_equip_best_config": {
+    "description": "Already best configuration notification"
+  },
+  "character_equip_success": "✨ Equipped: {name}",
+  "@character_equip_success": {
+    "description": "Equipment equipped notification",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "character_unequip_success": "📦 Equipment unequipped",
+  "@character_unequip_success": {
+    "description": "Equipment unequipped notification"
+  },
+  "character_dialog_unequip": "Unequip",
+  "@character_dialog_unequip": {
+    "description": "Unequip button in dialog"
+  },
+  "character_dialog_select_equipment": "Select {slot}",
+  "@character_dialog_select_equipment": {
+    "description": "Select equipment dialog title",
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "character_dialog_select_to_equip": "Select {slot} to equip",
+  "@character_dialog_select_to_equip": {
+    "description": "Select equipment to equip message",
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "character_dialog_no_available": "No {slot} available in inventory",
+  "@character_dialog_no_available": {
+    "description": "No available equipment message",
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "character_synthesis_equip_slot": "Equip {slot}: {name}",
+  "@character_synthesis_equip_slot": {
+    "description": "Equip slot synthesis message",
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "character_synthesis_replace_slot": "Replace {slot}: {oldName} → {newName}",
+  "@character_synthesis_replace_slot": {
+    "description": "Replace slot synthesis message",
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      },
+      "oldName": {
+        "type": "String"
+      },
+      "newName": {
+        "type": "String"
+      }
+    }
   }
 }

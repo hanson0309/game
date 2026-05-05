@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../models/player.dart';
 import '../providers/game_provider.dart';
 import '../theme/app_theme.dart';
@@ -16,6 +17,7 @@ class HealthManaBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       padding: AppSpacing.cardPadding,
       decoration: BoxDecoration(
@@ -32,7 +34,7 @@ class HealthManaBar extends StatelessWidget {
       child: Column(
         children: [
           _buildBar(
-            '生命',
+            l10n.character_health_bar,
             player.currentHealth,
             player.actualMaxHealth,
             Icons.favorite,
@@ -40,7 +42,7 @@ class HealthManaBar extends StatelessWidget {
           ),
           AppSpacing.gapSm,
           _buildBar(
-            '法力',
+            l10n.character_mana_bar,
             player.currentMana,
             player.actualMaxMana,
             Icons.water_drop,

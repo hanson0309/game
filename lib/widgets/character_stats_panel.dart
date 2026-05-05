@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../models/player.dart';
 import '../providers/game_provider.dart';
 import '../theme/app_theme.dart';
@@ -18,6 +19,7 @@ class CharacterStatsPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       padding: AppSpacing.only(left: 20, right: 20, top: 8, bottom: 20),
       child: SingleChildScrollView(
@@ -35,6 +37,8 @@ class CharacterStatsPanel extends StatelessWidget {
   }
 
   Widget _buildAttributesSection() {
+    final l10n = AppLocalizations.of(context)!;
+
     return Container(
       padding: AppSpacing.cardPadding,
       decoration: BoxDecoration(
@@ -51,10 +55,10 @@ class CharacterStatsPanel extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('属性', style: AppTextStyles.h3),
+          Text(l10n.character_stats_title, style: AppTextStyles.h3),
           AppSpacing.gapMd,
           _buildEnhancedAttributeRow(
-            '攻击力',
+            l10n.character_stats_attack,
             player.actualAttack,
             gameProvider.equipmentAttackBonus.toDouble(),
             AppColors.flameRed,
@@ -62,7 +66,7 @@ class CharacterStatsPanel extends StatelessWidget {
             GameIcons.getAttributeIcon('attack'),
           ),
           _buildEnhancedAttributeRow(
-            '防御力',
+            l10n.character_stats_defense,
             player.actualDefense,
             gameProvider.equipmentDefenseBonus.toDouble(),
             AppColors.spiritBlue,
@@ -70,7 +74,7 @@ class CharacterStatsPanel extends StatelessWidget {
             GameIcons.getAttributeIcon('defense'),
           ),
           _buildEnhancedAttributeRow(
-            '生命值',
+            l10n.character_stats_health,
             player.actualMaxHealth,
             gameProvider.equipmentHealthBonus.toDouble(),
             AppColors.jadeGreen,
@@ -78,7 +82,7 @@ class CharacterStatsPanel extends StatelessWidget {
             GameIcons.getAttributeIcon('health'),
           ),
           _buildEnhancedAttributeRow(
-            '法力值',
+            l10n.character_stats_mana,
             player.actualMaxMana,
             gameProvider.equipmentManaBonus.toDouble(),
             AppColors.spiritBlue,
@@ -91,6 +95,7 @@ class CharacterStatsPanel extends StatelessWidget {
   }
 
   Widget _buildCultivationSection() {
+    final l10n = AppLocalizations.of(context)!;
     final realmColor = AppColors.getRealmColor(player.level);
 
     return Container(
@@ -109,10 +114,10 @@ class CharacterStatsPanel extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('修炼', style: AppTextStyles.h3),
+          Text(l10n.character_cultivation_title, style: AppTextStyles.h3),
           AppSpacing.gapMd,
           StatRow(
-            label: '境界',
+            label: l10n.character_cultivation_realm,
             value: player.fullRealmName,
             icon: Icons.stars,
             iconColor: realmColor,
@@ -120,7 +125,7 @@ class CharacterStatsPanel extends StatelessWidget {
             showSeparator: true,
           ),
           StatRow(
-            label: '等级',
+            label: l10n.character_cultivation_level,
             value: 'Lv.${player.level}',
             icon: Icons.trending_up,
             iconColor: AppColors.goldPrimary,
@@ -128,7 +133,7 @@ class CharacterStatsPanel extends StatelessWidget {
             showSeparator: true,
           ),
           StatRow(
-            label: '经验',
+            label: l10n.character_cultivation_exp,
             value: '${player.currentExp.toStringAsFixed(0)}/${player.expToNextLevel.toStringAsFixed(0)}',
             icon: Icons.emoji_events,
             iconColor: AppColors.goldLight,
@@ -148,6 +153,8 @@ class CharacterStatsPanel extends StatelessWidget {
   }
 
   Widget _buildResourcesSection() {
+    final l10n = AppLocalizations.of(context)!;
+
     return Container(
       padding: AppSpacing.cardPadding,
       decoration: BoxDecoration(
@@ -164,10 +171,10 @@ class CharacterStatsPanel extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('资源', style: AppTextStyles.h3),
+          Text(l10n.character_resources_title, style: AppTextStyles.h3),
           AppSpacing.gapMd,
           StatRow(
-            label: '灵石',
+            label: l10n.character_resources_spirit_stones,
             value: player.spiritStones.toString(),
             icon: Icons.diamond,
             iconColor: AppColors.goldPrimary,

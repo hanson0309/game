@@ -751,5 +751,203 @@
         "type": "String"
       }
     }
+  },
+  "character_stats_title": "属性",
+  "@character_stats_title": {
+    "description": "Character stats section title"
+  },
+  "character_stats_attack": "攻击力",
+  "@character_stats_attack": {
+    "description": "Attack stat label"
+  },
+  "character_stats_defense": "防御力",
+  "@character_stats_defense": {
+    "description": "Defense stat label"
+  },
+  "character_stats_health": "生命值",
+  "@character_stats_health": {
+    "description": "Health stat label"
+  },
+  "character_stats_mana": "法力值",
+  "@character_stats_mana": {
+    "description": "Mana stat label"
+  },
+  "character_cultivation_title": "修炼",
+  "@character_cultivation_title": {
+    "description": "Cultivation section title"
+  },
+  "character_cultivation_realm": "境界",
+  "@character_cultivation_realm": {
+    "description": "Cultivation realm label"
+  },
+  "character_cultivation_level": "等级",
+  "@character_cultivation_level": {
+    "description": "Level label"
+  },
+  "character_cultivation_exp": "经验",
+  "@character_cultivation_exp": {
+    "description": "Experience label"
+  },
+  "character_resources_title": "资源",
+  "@character_resources_title": {
+    "description": "Resources section title"
+  },
+  "character_resources_spirit_stones": "灵石",
+  "@character_resources_spirit_stones": {
+    "description": "Spirit stones label"
+  },
+  "character_health_bar": "生命",
+  "@character_health_bar": {
+    "description": "Health bar label"
+  },
+  "character_mana_bar": "法力",
+  "@character_mana_bar": {
+    "description": "Mana bar label"
+  },
+  "character_equipment_weapon": "武器",
+  "@character_equipment_weapon": {
+    "description": "Weapon equipment slot label"
+  },
+  "character_equipment_armor": "护甲",
+  "@character_equipment_armor": {
+    "description": "Armor equipment slot label"
+  },
+  "character_equipment_shoes": "鞋子",
+  "@character_equipment_shoes": {
+    "description": "Shoes equipment slot label"
+  },
+  "character_equipment_gloves": "护腕",
+  "@character_equipment_gloves": {
+    "description": "Gloves equipment slot label"
+  },
+  "character_equipment_hat": "帽子",
+  "@character_equipment_hat": {
+    "description": "Hat equipment slot label"
+  },
+  "character_equipment_accessory1": "饰品1",
+  "@character_equipment_accessory1": {
+    "description": "Accessory slot 1 label"
+  },
+  "character_equipment_accessory2": "饰品2",
+  "@character_equipment_accessory2": {
+    "description": "Accessory slot 2 label"
+  },
+  "character_equipment_accessory3": "饰品3",
+  "@character_equipment_accessory3": {
+    "description": "Accessory slot 3 label"
+  },
+  "character_auto_equip_button": "一键装备",
+  "@character_auto_equip_button": {
+    "description": "Auto equip all button"
+  },
+  "character_auto_equip_success": "✨ 一键装备完成！装备了 {count} 件装备",
+  "@character_auto_equip_success": {
+    "description": "Auto equip success notification",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "character_auto_equip_no_items": "💡 没有找到可装备的装备",
+  "@character_auto_equip_no_items": {
+    "description": "No items to auto equip notification"
+  },
+  "character_auto_equip_complete": "✨ 一键装备完成！",
+  "@character_auto_equip_complete": {
+    "description": "Auto equip complete message"
+  },
+  "character_auto_equip_equipped_count": "装备了 {count} 件",
+  "@character_auto_equip_equipped_count": {
+    "description": "Equipped count message",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "character_auto_equip_replaced_count": "替换了 {count} 件",
+  "@character_auto_equip_replaced_count": {
+    "description": "Replaced count message",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "character_auto_equip_best_config": "💡 当前装备已是最佳配置",
+  "@character_auto_equip_best_config": {
+    "description": "Already best configuration notification"
+  },
+  "character_equip_success": "✨ 已装备: {name}",
+  "@character_equip_success": {
+    "description": "Equipment equipped notification",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "character_unequip_success": "📦 装备已卸载",
+  "@character_unequip_success": {
+    "description": "Equipment unequipped notification"
+  },
+  "character_dialog_unequip": "卸载",
+  "@character_dialog_unequip": {
+    "description": "Unequip button in dialog"
+  },
+  "character_dialog_select_equipment": "选择{slot}",
+  "@character_dialog_select_equipment": {
+    "description": "Select equipment dialog title",
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "character_dialog_select_to_equip": "选择要装备的{slot}",
+  "@character_dialog_select_to_equip": {
+    "description": "Select equipment to equip message",
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "character_dialog_no_available": "背包中没有可用的{slot}",
+  "@character_dialog_no_available": {
+    "description": "No available equipment message",
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "character_synthesis_equip_slot": "装备 {slot}: {name}",
+  "@character_synthesis_equip_slot": {
+    "description": "Equip slot synthesis message",
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "character_synthesis_replace_slot": "替换 {slot}: {oldName} → {newName}",
+  "@character_synthesis_replace_slot": {
+    "description": "Replace slot synthesis message",
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      },
+      "oldName": {
+        "type": "String"
+      },
+      "newName": {
+        "type": "String"
+      }
+    }
   }
 }

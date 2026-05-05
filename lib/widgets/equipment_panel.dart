@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import '../models/player.dart';
 import '../models/equipment_item.dart';
@@ -10,28 +11,28 @@ class EquipmentSlotConfig {
   final int slotIndex;
   final EquipmentType type;
   final IconData placeholderIcon;
-  final String label;
+  final String labelKey; // Changed from label to labelKey
 
   const EquipmentSlotConfig({
     required this.slotIndex,
     required this.type,
     required this.placeholderIcon,
-    required this.label,
+    required this.labelKey,
   });
 }
 
 // 8个装备槽位的配置
 const List<EquipmentSlotConfig> equipmentSlots = [
   // 左侧 4 个槽位
-  EquipmentSlotConfig(slotIndex: 0, type: EquipmentType.shoes, placeholderIcon: Icons.directions_run, label: '鞋子'),
-  EquipmentSlotConfig(slotIndex: 1, type: EquipmentType.armor, placeholderIcon: Icons.shield, label: '护甲'),
-  EquipmentSlotConfig(slotIndex: 2, type: EquipmentType.accessory, placeholderIcon: Icons.circle, label: '饰品1'),
-  EquipmentSlotConfig(slotIndex: 3, type: EquipmentType.accessory, placeholderIcon: Icons.circle, label: '饰品2'),
+  EquipmentSlotConfig(slotIndex: 0, type: EquipmentType.shoes, placeholderIcon: Icons.directions_run, labelKey: 'character_equipment_shoes'),
+  EquipmentSlotConfig(slotIndex: 1, type: EquipmentType.armor, placeholderIcon: Icons.shield, labelKey: 'character_equipment_armor'),
+  EquipmentSlotConfig(slotIndex: 2, type: EquipmentType.accessory, placeholderIcon: Icons.circle, labelKey: 'character_equipment_accessory1'),
+  EquipmentSlotConfig(slotIndex: 3, type: EquipmentType.accessory, placeholderIcon: Icons.circle, labelKey: 'character_equipment_accessory2'),
   // 右侧 4 个槽位
-  EquipmentSlotConfig(slotIndex: 4, type: EquipmentType.weapon, placeholderIcon: Icons.flash_on, label: '武器'),
-  EquipmentSlotConfig(slotIndex: 5, type: EquipmentType.gloves, placeholderIcon: Icons.back_hand, label: '护腕'),
-  EquipmentSlotConfig(slotIndex: 6, type: EquipmentType.hat, placeholderIcon: Icons.auto_awesome, label: '帽子'),
-  EquipmentSlotConfig(slotIndex: 7, type: EquipmentType.accessory, placeholderIcon: Icons.circle, label: '饰品3'),
+  EquipmentSlotConfig(slotIndex: 4, type: EquipmentType.weapon, placeholderIcon: Icons.flash_on, labelKey: 'character_equipment_weapon'),
+  EquipmentSlotConfig(slotIndex: 5, type: EquipmentType.gloves, placeholderIcon: Icons.back_hand, labelKey: 'character_equipment_gloves'),
+  EquipmentSlotConfig(slotIndex: 6, type: EquipmentType.hat, placeholderIcon: Icons.auto_awesome, labelKey: 'character_equipment_hat'),
+  EquipmentSlotConfig(slotIndex: 7, type: EquipmentType.accessory, placeholderIcon: Icons.circle, labelKey: 'character_equipment_accessory3'),
 ];
 
 class EquipmentPanel extends StatelessWidget {
@@ -44,8 +45,34 @@ class EquipmentPanel extends StatelessWidget {
     required this.floatingAnimation,
   });
 
+  // Helper function to get localized label for a slot
+  String _getSlotLabel(BuildContext context, String labelKey) {
+    final l10n = AppLocalizations.of(context)!;
+    switch (labelKey) {
+      case 'character_equipment_weapon':
+        return l10n.character_equipment_weapon;
+      case 'character_equipment_armor':
+        return l10n.character_equipment_armor;
+      case 'character_equipment_shoes':
+        return l10n.character_equipment_shoes;
+      case 'character_equipment_gloves':
+        return l10n.character_equipment_gloves;
+      case 'character_equipment_hat':
+        return l10n.character_equipment_hat;
+      case 'character_equipment_accessory1':
+        return l10n.character_equipment_accessory1;
+      case 'character_equipment_accessory2':
+        return l10n.character_equipment_accessory2;
+      case 'character_equipment_accessory3':
+        return l10n.character_equipment_accessory3;
+      default:
+        return labelKey;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10),
       child: Stack(
@@ -102,6 +129,7 @@ class EquipmentPanel extends StatelessWidget {
               height: 30,
               child: Consumer<GameProvider>(
                 builder: (context, gameProvider, child) {
+                  final l10n = AppLocalizations.of(context)!;
                   return ElevatedButton(
                     onPressed: () => _autoEquipAll(context),
                     style: ElevatedButton.styleFrom(
@@ -112,9 +140,9 @@ class EquipmentPanel extends StatelessWidget {
                         borderRadius: BorderRadius.circular(4),
                       ),
                     ),
-                    child: const Text(
-                      '一键装备',
-                      style: TextStyle(
+                    child: Text(
+                      l10n.character_auto_equip_button,
+                      style: const TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.bold,
                       ),
@@ -266,6 +294,8 @@ class EquipmentPanel extends StatelessWidget {
   }
 
   void _showEquippedItemDialog(BuildContext context, int slotIndex, EquipmentItem item) {
+    final l10n = AppLocalizations.of(context)!;
+
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -323,19 +353,19 @@ class EquipmentPanel extends StatelessWidget {
                 gameProvider.unequipItem(slotIndex);
                 FloatingNotification.showInfo(
                   context,
-                  '📦 装备已卸载',
+                  l10n.character_unequip_success,
                 );
               },
-              child: const Text(
-                '卸载',
-                style: TextStyle(color: Colors.red),
+              child: Text(
+                l10n.character_dialog_unequip,
+                style: const TextStyle(color: Colors.red),
               ),
             ),
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text(
-                '取消',
-                style: TextStyle(color: Colors.white70),
+              child: Text(
+                l10n.common_cancel,
+                style: const TextStyle(color: Colors.white70),
               ),
             ),
           ],
@@ -346,6 +376,8 @@ class EquipmentPanel extends StatelessWidget {
 
   void _showEquipmentSelection(BuildContext context, int slotIndex) {
     final slotConfig = equipmentSlots[slotIndex];
+    final l10n = AppLocalizations.of(context)!;
+    final slotLabel = _getSlotLabel(context, slotConfig.labelKey);
 
     showDialog(
       context: context,
@@ -360,7 +392,7 @@ class EquipmentPanel extends StatelessWidget {
                 .toList();
 
             // 调试信息
-            debugPrint('📦 槽位: ${slotConfig.label}, 类型: ${slotConfig.type}');
+            debugPrint('📦 槽位: $slotLabel, 类型: ${slotConfig.type}');
             debugPrint('📦 背包总装备数: ${gameProvider.globalInventory.length}');
             debugPrint('📦 所有装备:');
             for (var item in gameProvider.globalInventory) {
@@ -371,7 +403,7 @@ class EquipmentPanel extends StatelessWidget {
             return AlertDialog(
               backgroundColor: const Color(0xFF1a1a2e),
               title: Text(
-                '选择${slotConfig.label}',
+                l10n.character_dialog_select_equipment(slotLabel),
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 18,
@@ -384,7 +416,7 @@ class EquipmentPanel extends StatelessWidget {
                 child: Column(
                   children: [
                     Text(
-                      '选择要装备的${slotConfig.label}',
+                      l10n.character_dialog_select_to_equip(slotLabel),
                       style: const TextStyle(
                         color: Colors.cyan,
                         fontSize: 14,
@@ -395,7 +427,7 @@ class EquipmentPanel extends StatelessWidget {
                       child: availableItems.isEmpty
                           ? Center(
                               child: Text(
-                                '背包中没有可用的${slotConfig.label}',
+                                l10n.character_dialog_no_available(slotLabel),
                                 style: const TextStyle(
                                   color: Colors.white54,
                                   fontSize: 14,
@@ -414,9 +446,9 @@ class EquipmentPanel extends StatelessWidget {
               actions: [
                 TextButton(
                   onPressed: () => Navigator.of(context).pop(),
-                  child: const Text(
-                    '取消',
-                    style: TextStyle(color: Colors.white70),
+                  child: Text(
+                    l10n.common_cancel,
+                    style: const TextStyle(color: Colors.white70),
                   ),
                 ),
               ],
@@ -428,6 +460,8 @@ class EquipmentPanel extends StatelessWidget {
   }
 
   Widget _buildSelectableEquipmentItem(BuildContext context, EquipmentItem item, int slotIndex) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
@@ -501,7 +535,7 @@ class EquipmentPanel extends StatelessWidget {
               gameProvider.equipItem(item, slotIndex);
               FloatingNotification.showSuccess(
                 context,
-                '✨ 已装备: ${item.name}',
+                l10n.character_equip_success(item.name),
               );
             },
             icon: const Icon(
@@ -517,6 +551,7 @@ class EquipmentPanel extends StatelessWidget {
   void _autoEquipAll(BuildContext context) {
     final gameProvider = Provider.of<GameProvider>(context, listen: false);
     final player = gameProvider.player;
+    final l10n = AppLocalizations.of(context)!;
 
     if (player == null) return;
 
@@ -544,24 +579,25 @@ class EquipmentPanel extends StatelessWidget {
 
       // 检查当前槽位是否有装备
       final currentEquipped = gameProvider.equippedItems[slotIndex];
+      final slotLabel = _getSlotLabel(context, slotConfig.labelKey);
 
       if (currentEquipped == null) {
         // 槽位为空，直接装备
         gameProvider.equipItem(bestItem, slotIndex);
         equippedCount++;
-        messages.add('装备 ${slotConfig.label}: ${bestItem.name}');
+        messages.add(l10n.character_synthesis_equip_slot(slotLabel, bestItem.name));
       } else if (bestItem.totalPower > currentEquipped.totalPower) {
         // 背包里有更好的装备，替换
         gameProvider.equipItem(bestItem, slotIndex);
         replacedCount++;
-        messages.add('替换 ${slotConfig.label}: ${currentEquipped.name} → ${bestItem.name}');
+        messages.add(l10n.character_synthesis_replace_slot(slotLabel, currentEquipped.name, bestItem.name));
       }
     }
 
     if (equippedCount > 0 || replacedCount > 0) {
-      String message = '✨ 一键装备完成！';
-      if (equippedCount > 0) message += '\n装备了 $equippedCount 件';
-      if (replacedCount > 0) message += '\n替换了 $replacedCount 件';
+      String message = l10n.character_auto_equip_complete;
+      if (equippedCount > 0) message += '\n${l10n.character_auto_equip_equipped_count(equippedCount)}';
+      if (replacedCount > 0) message += '\n${l10n.character_auto_equip_replaced_count(replacedCount)}';
 
       FloatingNotification.showSuccess(context, message);
 
@@ -573,7 +609,7 @@ class EquipmentPanel extends StatelessWidget {
     } else {
       FloatingNotification.showWarning(
         context,
-        '💡 当前装备已是最佳配置',
+        l10n.character_auto_equip_best_config,
       );
     }
   }
