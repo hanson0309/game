@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'l10n/app_localizations.dart';
 import 'providers/game_provider.dart';
+import 'providers/locale_provider.dart';
 import 'services/achievement_service.dart';
 import 'services/audio_service.dart';
 import 'services/task_service.dart';
@@ -30,6 +33,7 @@ class XiuXianApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
+        ChangeNotifierProvider(create: (context) => LocaleProvider()),
         ChangeNotifierProvider(create: (context) => AudioService()..initialize()),
         ChangeNotifierProvider(create: (context) => AchievementService()..initializeAchievements()),
         ChangeNotifierProvider(create: (context) => TaskService()..initializeTasks()),
@@ -53,22 +57,44 @@ class XiuXianApp extends StatelessWidget {
           },
         ),
       ],
-      child: MaterialApp(
-        title: '修仙之路',
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(
-            seedColor: const Color(0xFFe94560),
-            brightness: Brightness.dark,
-          ),
-          useMaterial3: true,
+      child: const XiuXianAppContent(),
+    );
+  }
+}
+
+class XiuXianAppContent extends StatelessWidget {
+  const XiuXianAppContent({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final localeProvider = Provider.of<LocaleProvider>(context);
+
+    return MaterialApp(
+      title: '修仙之路',
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFFe94560),
+          brightness: Brightness.dark,
         ),
-        home: const SplashScreen(),
-        routes: {
-          '/login': (context) => const LoginScreen(),
-          '/home': (context) => const YinianGameScreen(),
-        },
-        debugShowCheckedModeBanner: false,
+        useMaterial3: true,
       ),
+      locale: localeProvider.locale,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const [
+        Locale('zh', 'CN'),
+        Locale('en', 'US'),
+      ],
+      home: const SplashScreen(),
+      routes: {
+        '/login': (context) => const LoginScreen(),
+        '/home': (context) => const YinianGameScreen(),
+      },
+      debugShowCheckedModeBanner: false,
     );
   }
 }
