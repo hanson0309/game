@@ -1,0 +1,83 @@
+{
+  "@@locale": "zh",
+  "settings_title": "游戏设置",
+  "@settings_title": {
+    "description": "Settings screen title"
+  },
+  "settings_audio_title": "音效设置",
+  "@settings_audio_title": {
+    "description": "Audio settings card title"
+  },
+  "settings_audio_music": "背景音乐",
+  "@settings_audio_music": {
+    "description": "Background music toggle"
+  },
+  "settings_audio_music_desc": "开启/关闭背景音乐",
+  "@settings_audio_music_desc": {
+    "description": "Background music description"
+  },
+  "settings_audio_music_volume": "音乐音量",
+  "@settings_audio_music_volume": {
+    "description": "Music volume slider"
+  },
+  "settings_audio_music_volume_desc": "调节背景音乐音量",
+  "@settings_audio_music_volume_desc": {
+    "description": "Music volume description"
+  },
+  "settings_audio_sfx": "音效",
+  "@settings_audio_sfx": {
+    "description": "Sound effects toggle"
+  },
+  "settings_audio_sfx_desc": "开启/关闭游戏音效",
+  "@settings_audio_sfx_desc": {
+    "description": "Sound effects description"
+  },
+  "settings_audio_sfx_volume": "音效音量",
+  "@settings_audio_sfx_volume": {
+    "description": "SFX volume slider"
+  },
+  "settings_audio_sfx_volume_desc": "调节游戏音效音量",
+  "@settings_audio_sfx_volume_desc": {
+    "description": "SFX volume description"
+  },
+  "settings_audio_test_sfx": "测试音效",
+  "@settings_audio_test_sfx": {
+    "description": "Test sound effects button"
+  },
+  "settings_audio_test_music": "测试音乐",
+  "@settings_audio_test_music": {
+    "description": "Test music button"
+  },
+  "settings_language_title": "语言设置",
+  "@settings_language_title": {
+    "description": "Language settings card title"
+  },
+  "settings_language_current": "当前语言",
+  "@settings_language_current": {
+    "description": "Current language label"
+  },
+  "settings_language_select": "选择语言",
+  "@settings_language_select": {
+    "description": "Select language action"
+  },
+  "settings_game_title": "游戏设置",
+  "@settings_game_title": {
+    "description": "Game settings card title"
+  },
+  "settings_game_logout": "登出账号",
+  "@settings_game_logout": {
+    "description": "Logout button"
+  },
+  "settings_game_logout_desc": "退出当前账号并返回登录界面",
+  "@settings_game_logout_desc": {
+    "description": "Logout description"
+  },
+  "settings_game_reset": "重置游戏数据",
+  "@settings_game_reset": {
+    "description": "Reset game data button"
+  },
+  "settings_game_reset_desc": "清除所有游戏进度和数据",
+  "@settings_game_reset_desc": {
+    "description": "Reset game description"
+  }
+}

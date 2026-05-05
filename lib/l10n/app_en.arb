@@ -1,0 +1,23 @@
+{
+  "@@locale": "en",
+  "settings_title": "Game Settings",
+  "settings_audio_title": "Audio Settings",
+  "settings_audio_music": "Background Music",
+  "settings_audio_music_desc": "Enable/disable background music",
+  "settings_audio_music_volume": "Music Volume",
+  "settings_audio_music_volume_desc": "Adjust background music volume",
+  "settings_audio_sfx": "Sound Effects",
+  "settings_audio_sfx_desc": "Enable/disable game sound effects",
+  "settings_audio_sfx_volume": "SFX Volume",
+  "settings_audio_sfx_volume_desc": "Adjust sound effects volume",
+  "settings_audio_test_sfx": "Test SFX",
+  "settings_audio_test_music": "Test Music",
+  "settings_language_title": "Language Settings",
+  "settings_language_current": "Current Language",
+  "settings_language_select": "Select Language",
+  "settings_game_title": "Game Settings",
+  "settings_game_logout": "Logout",
+  "settings_game_logout_desc": "Exit current account and return to login",
+  "settings_game_reset": "Reset Game Data",
+  "settings_game_reset_desc": "Clear all game progress and data"
+}
