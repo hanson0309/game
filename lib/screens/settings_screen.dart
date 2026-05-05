@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../l10n/app_localizations.dart';
 import '../services/audio_service.dart';
 import '../providers/game_provider.dart';
+import '../providers/locale_provider.dart';
 import '../services/socket_service.dart';
 import '../widgets/swipe_back_wrapper.dart';
 import '../widgets/floating_notification.dart';
@@ -11,13 +13,27 @@ import '../widgets/common/app_button.dart';
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
+  String _getLanguageDisplayName(Locale locale) {
+    switch (locale.languageCode) {
+      case 'zh':
+        return '中文 (简体)';
+      case 'en':
+        return 'English';
+      default:
+        return locale.languageCode;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final localeProvider = Provider.of<LocaleProvider>(context);
+
     return SwipeBackScaffold(
       backgroundColor: AppColors.primaryDark,
       appBar: AppBar(
         title: Text(
-          '游戏设置',
+          l10n.settings_title,
           style: AppTextStyles.h2,
         ),
         backgroundColor: AppColors.primaryMid,
@@ -30,21 +46,24 @@ class SettingsScreen extends StatelessWidget {
             padding: AppSpacing.paddingMd,
             child: Column(
               children: [
-                // 音效设置卡片
+                // Audio settings card
                 _buildSettingsCard(
-                  '音效设置',
+                  context,
+                  l10n.settings_audio_title,
                   Icons.volume_up,
                   [
                     _buildSwitchTile(
-                      '背景音乐',
-                      '开启/关闭背景音乐',
+                      context,
+                      l10n.settings_audio_music,
+                      l10n.settings_audio_music_desc,
                       Icons.music_note,
                       audioService.isMusicEnabled,
                       (value) => audioService.setMusicEnabled(value),
                     ),
                     _buildSliderTile(
-                      '音乐音量',
-                      '调节背景音乐音量',
+                      context,
+                      l10n.settings_audio_music_volume,
+                      l10n.settings_audio_music_volume_desc,
                       Icons.volume_down,
                       audioService.musicVolume,
                       audioService.isMusicEnabled,
@@ -52,15 +71,17 @@ class SettingsScreen extends StatelessWidget {
                     ),
                     const Divider(color: Color(0xFF333333)),
                     _buildSwitchTile(
-                      '音效',
-                      '开启/关闭游戏音效',
+                      context,
+                      l10n.settings_audio_sfx,
+                      l10n.settings_audio_sfx_desc,
                       Icons.volume_up,
                       audioService.isSfxEnabled,
                       (value) => audioService.setSfxEnabled(value),
                     ),
                     _buildSliderTile(
-                      '音效音量',
-                      '调节游戏音效音量',
+                      context,
+                      l10n.settings_audio_sfx_volume,
+                      l10n.settings_audio_sfx_volume_desc,
                       Icons.volume_down,
                       audioService.sfxVolume,
                       audioService.isSfxEnabled,
@@ -73,7 +94,7 @@ class SettingsScreen extends StatelessWidget {
                           child: AppButton(
                             onPressed: () => audioService.playClickSound(),
                             type: AppButtonType.primary,
-                            text: '测试音效',
+                            text: l10n.settings_audio_test_sfx,
                             size: AppButtonSize.small,
                           ),
                         ),
@@ -82,7 +103,7 @@ class SettingsScreen extends StatelessWidget {
                           child: AppButton(
                             onPressed: () => audioService.playGameplayMusic(),
                             type: AppButtonType.primary,
-                            text: '测试音乐',
+                            text: l10n.settings_audio_test_music,
                             size: AppButtonSize.small,
                           ),
                         ),
@@ -93,26 +114,49 @@ class SettingsScreen extends StatelessWidget {
 
                 SizedBox(height: AppSpacing.md),
 
-                // 游戏设置卡片
+                // Language settings card
                 _buildSettingsCard(
-                  '游戏设置',
+                  context,
+                  l10n.settings_language_title,
+                  Icons.language,
+                  [
+                    _buildActionTile(
+                      context,
+                      l10n.settings_language_current,
+                      _getLanguageDisplayName(localeProvider.locale),
+                      Icons.translate,
+                      AppColors.spiritBlue,
+                      () => _showLanguageDialog(context),
+                    ),
+                  ],
+                ),
+
+                SizedBox(height: AppSpacing.md),
+
+                // Game settings card
+                _buildSettingsCard(
+                  context,
+                  l10n.settings_game_title,
                   Icons.gamepad,
                   [
                     _buildActionTile(
-                      '登出账号',
-                      '退出当前账号并返回登录界面',
+                      context,
+                      l10n.settings_game_logout,
+                      l10n.settings_game_logout_desc,
                       Icons.logout,
                       AppColors.flameRed,
                       () => _showLogoutDialog(context),
                     ),
                     _buildActionTile(
-                      '重置游戏数据',
-                      '清除所有游戏进度和数据',
+                      context,
+                      l10n.settings_game_reset,
+                      l10n.settings_game_reset_desc,
                       Icons.refresh,
                       AppColors.danger,
                       () => _showResetGameDialog(context),
                     ),
                     _buildActionTile(
+                      context,
                       '导出存档',
                       '导出游戏存档数据',
                       Icons.file_download,
@@ -120,6 +164,7 @@ class SettingsScreen extends StatelessWidget {
                       () => _showComingSoon(context, '导出存档'),
                     ),
                     _buildActionTile(
+                      context,
                       '导入存档',
                       '导入游戏存档数据',
                       Icons.file_upload,
@@ -130,18 +175,20 @@ class SettingsScreen extends StatelessWidget {
                 ),
 
                 SizedBox(height: AppSpacing.md),
-                
-                // 关于游戏卡片
+
+                // About game card
                 _buildSettingsCard(
+                  context,
                   '关于游戏',
                   Icons.info,
                   [
-                    _buildInfoTile('游戏名称', '修仙之路'),
-                    _buildInfoTile('版本', '1.0.0'),
-                    _buildInfoTile('开发者', 'Hanson'),
-                    _buildInfoTile('引擎', 'Flutter 3.9.2'),
+                    _buildInfoTile(context, '游戏名称', '修仙之路'),
+                    _buildInfoTile(context, '版本', '1.0.0'),
+                    _buildInfoTile(context, '开发者', 'Hanson'),
+                    _buildInfoTile(context, '引擎', 'Flutter 3.9.2'),
                     SizedBox(height: AppSpacing.md),
                     _buildActionTile(
+                      context,
                       '检查更新',
                       '检查是否有新版本',
                       Icons.system_update,
@@ -158,7 +205,7 @@ class SettingsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildSettingsCard(String title, IconData icon, List<Widget> children) {
+  Widget _buildSettingsCard(BuildContext context, String title, IconData icon, List<Widget> children) {
     return Container(
       width: double.infinity,
       padding: AppSpacing.paddingMd,
@@ -196,6 +243,7 @@ class SettingsScreen extends StatelessWidget {
   }
 
   Widget _buildSwitchTile(
+    BuildContext context,
     String title,
     String subtitle,
     IconData icon,
@@ -222,6 +270,7 @@ class SettingsScreen extends StatelessWidget {
   }
 
   Widget _buildSliderTile(
+    BuildContext context,
     String title,
     String subtitle,
     IconData icon,
@@ -259,6 +308,7 @@ class SettingsScreen extends StatelessWidget {
   }
 
   Widget _buildActionTile(
+    BuildContext context,
     String title,
     String subtitle,
     IconData icon,
@@ -281,7 +331,7 @@ class SettingsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildInfoTile(String label, String value) {
+  Widget _buildInfoTile(BuildContext context, String label, String value) {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: AppSpacing.xs),
       child: Row(
@@ -300,14 +350,54 @@ class SettingsScreen extends StatelessWidget {
     );
   }
 
-  void _showLogoutDialog(BuildContext context) {
+  void _showLanguageDialog(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final localeProvider = Provider.of<LocaleProvider>(context, listen: false);
+
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: AppColors.primaryMid,
         shape: RoundedRectangleBorder(borderRadius: AppRadius.dialog),
         title: Text(
-          '🚪 登出账号',
+          l10n.settings_language_select,
+          style: AppTextStyles.h3,
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Text('🇨🇳', style: TextStyle(fontSize: 24)),
+              title: const Text('中文 (简体)'),
+              onTap: () {
+                localeProvider.setLocale(const Locale('zh'));
+                Navigator.of(context).pop();
+              },
+            ),
+            ListTile(
+              leading: const Text('🇺🇸', style: TextStyle(fontSize: 24)),
+              title: const Text('English'),
+              onTap: () {
+                localeProvider.setLocale(const Locale('en'));
+                Navigator.of(context).pop();
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _showLogoutDialog(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: AppColors.primaryMid,
+        shape: RoundedRectangleBorder(borderRadius: AppRadius.dialog),
+        title: Text(
+          '🚪 ${l10n.settings_game_logout}',
           style: AppTextStyles.h3,
         ),
         content: Text(
@@ -325,7 +415,7 @@ class SettingsScreen extends StatelessWidget {
             onPressed: () async {
               // 先获取 Navigator，避免 context 失效
               final navigator = Navigator.of(context);
-              
+
               try {
                 // 停止背景音乐
                 final audioService = Provider.of<AudioService>(context, listen: false);
@@ -334,20 +424,20 @@ class SettingsScreen extends StatelessWidget {
                 // 断开Socket连接
                 final socketService = Provider.of<SocketService>(context, listen: false);
                 socketService.disconnect();
-                
+
                 // 登出账号
                 final gameProvider = Provider.of<GameProvider>(context, listen: false);
                 await gameProvider.logout();
-                
+
                 // 等待一小段时间确保所有清理完成
                 await Future.delayed(const Duration(milliseconds: 100));
-                
+
                 // 关闭对话框
                 navigator.pop();
-                
+
                 // 等待对话框关闭动画完成
                 await Future.delayed(const Duration(milliseconds: 300));
-                
+
                 // 返回登录界面
                 navigator.pushNamedAndRemoveUntil(
                   '/login',
@@ -374,13 +464,15 @@ class SettingsScreen extends StatelessWidget {
   }
 
   void _showResetGameDialog(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: AppColors.primaryMid,
         shape: RoundedRectangleBorder(borderRadius: AppRadius.dialog),
         title: Text(
-          '⚠️ 重置游戏',
+          '⚠️ ${l10n.settings_game_reset}',
           style: AppTextStyles.h3,
         ),
         content: Text(
