@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../models/achievement.dart';
 import '../services/achievement_service.dart';
 import '../services/audio_service.dart';
@@ -36,11 +37,13 @@ class _AchievementScreenState extends State<AchievementScreen>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return SwipeBackScaffold(
       backgroundColor: AppColors.primaryDark,
       appBar: AppBar(
         title: Text(
-          '成就系统',
+          l10n.achievement_title,
           style: AppTextStyles.h2,
         ),
         backgroundColor: AppColors.primaryMid,
@@ -53,13 +56,13 @@ class _AchievementScreenState extends State<AchievementScreen>
           unselectedLabelColor: AppColors.textSecondary,
           indicatorColor: AppColors.goldPrimary,
           labelStyle: AppTextStyles.body.copyWith(fontWeight: FontWeight.bold),
-          tabs: const [
-            Tab(text: '全部'),
-            Tab(text: '修炼'),
-            Tab(text: '战斗'),
-            Tab(text: '功法'),
-            Tab(text: '装备'),
-            Tab(text: '通用'),
+          tabs: [
+            Tab(text: l10n.achievement_tab_all),
+            Tab(text: l10n.achievement_tab_cultivation),
+            Tab(text: l10n.achievement_tab_combat),
+            Tab(text: l10n.achievement_tab_technique),
+            Tab(text: l10n.achievement_tab_equipment),
+            Tab(text: l10n.achievement_tab_general),
           ],
         ),
       ),
@@ -117,10 +120,10 @@ class _AchievementScreenState extends State<AchievementScreen>
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              _buildStatItem('总成就', '${stats['total']}', AppColors.spiritBlue),
-              _buildStatItem('已完成', '${stats['completed']}', AppColors.jadeGreen),
-              _buildStatItem('可领取', '${stats['unclaimed']}', AppColors.goldPrimary),
-              _buildStatItem('完成度', '$completionRate%', AppColors.flameRed),
+              _buildStatItem(l10n.achievement_stat_total, '${stats['total']}', AppColors.spiritBlue),
+              _buildStatItem(l10n.achievement_stat_completed, '${stats['completed']}', AppColors.jadeGreen),
+              _buildStatItem(l10n.achievement_stat_unclaimed, '${stats['unclaimed']}', AppColors.goldPrimary),
+              _buildStatItem(l10n.achievement_stat_completion, '$completionRate%', AppColors.flameRed),
             ],
           ),
           SizedBox(height: AppSpacing.md),
@@ -271,7 +274,7 @@ class _AchievementScreenState extends State<AchievementScreen>
                     _claimReward(playerAchievement.achievementId);
                   },
                   type: AppButtonType.primary,
-                  text: '领取',
+                  text: l10n.achievement_claim_button,
                   size: AppButtonSize.small,
                 ),
               )
@@ -348,7 +351,7 @@ class _AchievementScreenState extends State<AchievementScreen>
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              '进度: $current / $target',
+              l10n.achievement_progress(current, target),
               style: AppTextStyles.caption.copyWith(
                 color: AppColors.textSecondary,
               ),
@@ -375,18 +378,19 @@ class _AchievementScreenState extends State<AchievementScreen>
   }
 
   Widget _buildRewardInfo(Achievement achievement) {
+    final l10n = AppLocalizations.of(context)!;
     final rewards = achievement.rewards;
     final rewardTexts = <String>[];
 
     if (rewards.containsKey('spiritStones')) {
-      rewardTexts.add('灵石 +${rewards['spiritStones']}');
+      rewardTexts.add(l10n.achievement_reward_spirit_stones(rewards['spiritStones']!));
     }
     if (rewards.containsKey('cultivationPoints')) {
-      rewardTexts.add('修炼点 +${rewards['cultivationPoints']}');
+      rewardTexts.add(l10n.achievement_reward_cultivation_points(rewards['cultivationPoints']!));
     }
 
     return Text(
-      '奖励: ${rewardTexts.join(', ')}',
+      l10n.achievement_reward_label(rewardTexts.join(', ')),
       style: AppTextStyles.caption.copyWith(
         color: AppColors.goldPrimary,
       ),
@@ -394,28 +398,30 @@ class _AchievementScreenState extends State<AchievementScreen>
   }
 
   String _mapAchievementRarityToString(AchievementRarity rarity) {
+    final l10n = AppLocalizations.of(context)!;
     switch (rarity) {
       case AchievementRarity.common:
-        return '普通';
+        return l10n.achievement_rarity_common;
       case AchievementRarity.rare:
-        return '稀有';
+        return l10n.achievement_rarity_rare;
       case AchievementRarity.epic:
-        return '史诗';
+        return l10n.achievement_rarity_epic;
       case AchievementRarity.legendary:
-        return '传说';
+        return l10n.achievement_rarity_legendary;
     }
   }
 
   String _getRarityName(AchievementRarity rarity) {
+    final l10n = AppLocalizations.of(context)!;
     switch (rarity) {
       case AchievementRarity.common:
-        return '普通';
+        return l10n.achievement_rarity_common;
       case AchievementRarity.rare:
-        return '稀有';
+        return l10n.achievement_rarity_rare;
       case AchievementRarity.epic:
-        return '史诗';
+        return l10n.achievement_rarity_epic;
       case AchievementRarity.legendary:
-        return '传说';
+        return l10n.achievement_rarity_legendary;
     }
   }
 
@@ -452,24 +458,25 @@ class _AchievementScreenState extends State<AchievementScreen>
   }
 
   void _showRewardNotification(Map<String, dynamic> rewards) {
+    final l10n = AppLocalizations.of(context)!;
     // 构建奖励消息
     final List<String> rewardMessages = [];
-    
+
     rewards.forEach((key, value) {
       String rewardName;
       switch (key) {
         case 'spiritStones':
-          rewardName = '灵石';
+          rewardName = l10n.achievement_reward_name_spirit_stones;
           break;
         case 'cultivationPoints':
-          rewardName = '修炼点';
+          rewardName = l10n.achievement_reward_name_cultivation_points;
           break;
         default:
           rewardName = key;
       }
       rewardMessages.add('$rewardName +$value');
     });
-    
+
     // 显示浮动通知
     FloatingNotification.showReward(
       context,

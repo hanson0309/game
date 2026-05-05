@@ -718,4 +718,78 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get boss_room_no_damage_data => '暂时没有伤害数据';
+
+  @override
+  String get achievement_title => '成就系统';
+
+  @override
+  String get achievement_tab_all => '全部';
+
+  @override
+  String get achievement_tab_cultivation => '修炼';
+
+  @override
+  String get achievement_tab_combat => '战斗';
+
+  @override
+  String get achievement_tab_technique => '功法';
+
+  @override
+  String get achievement_tab_equipment => '装备';
+
+  @override
+  String get achievement_tab_general => '通用';
+
+  @override
+  String get achievement_stat_total => '总成就';
+
+  @override
+  String get achievement_stat_completed => '已完成';
+
+  @override
+  String get achievement_stat_unclaimed => '可领取';
+
+  @override
+  String get achievement_stat_completion => '完成度';
+
+  @override
+  String get achievement_claim_button => '领取';
+
+  @override
+  String achievement_progress(int current, int target) {
+    return '进度: $current / $target';
+  }
+
+  @override
+  String achievement_reward_spirit_stones(int amount) {
+    return '灵石 +$amount';
+  }
+
+  @override
+  String achievement_reward_cultivation_points(int amount) {
+    return '修炼点 +$amount';
+  }
+
+  @override
+  String achievement_reward_label(String rewards) {
+    return '奖励: $rewards';
+  }
+
+  @override
+  String get achievement_rarity_common => '普通';
+
+  @override
+  String get achievement_rarity_rare => '稀有';
+
+  @override
+  String get achievement_rarity_epic => '史诗';
+
+  @override
+  String get achievement_rarity_legendary => '传说';
+
+  @override
+  String get achievement_reward_name_spirit_stones => '灵石';
+
+  @override
+  String get achievement_reward_name_cultivation_points => '修炼点';
 }

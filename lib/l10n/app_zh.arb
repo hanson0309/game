@@ -1040,5 +1040,116 @@
   "boss_room_no_damage_data": "暂时没有伤害数据",
   "@boss_room_no_damage_data": {
     "description": "No damage data message"
+  },
+  "achievement_title": "成就系统",
+  "@achievement_title": {
+    "description": "Achievement screen title"
+  },
+  "achievement_tab_all": "全部",
+  "@achievement_tab_all": {
+    "description": "All achievements tab"
+  },
+  "achievement_tab_cultivation": "修炼",
+  "@achievement_tab_cultivation": {
+    "description": "Cultivation achievements tab"
+  },
+  "achievement_tab_combat": "战斗",
+  "@achievement_tab_combat": {
+    "description": "Combat achievements tab"
+  },
+  "achievement_tab_technique": "功法",
+  "@achievement_tab_technique": {
+    "description": "Technique achievements tab"
+  },
+  "achievement_tab_equipment": "装备",
+  "@achievement_tab_equipment": {
+    "description": "Equipment achievements tab"
+  },
+  "achievement_tab_general": "通用",
+  "@achievement_tab_general": {
+    "description": "General achievements tab"
+  },
+  "achievement_stat_total": "总成就",
+  "@achievement_stat_total": {
+    "description": "Total achievements stat"
+  },
+  "achievement_stat_completed": "已完成",
+  "@achievement_stat_completed": {
+    "description": "Completed achievements stat"
+  },
+  "achievement_stat_unclaimed": "可领取",
+  "@achievement_stat_unclaimed": {
+    "description": "Unclaimed achievements stat"
+  },
+  "achievement_stat_completion": "完成度",
+  "@achievement_stat_completion": {
+    "description": "Completion rate stat"
+  },
+  "achievement_claim_button": "领取",
+  "@achievement_claim_button": {
+    "description": "Claim reward button"
+  },
+  "achievement_progress": "进度: {current} / {target}",
+  "@achievement_progress": {
+    "description": "Achievement progress display",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "achievement_reward_spirit_stones": "灵石 +{amount}",
+  "@achievement_reward_spirit_stones": {
+    "description": "Spirit stones reward",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "achievement_reward_cultivation_points": "修炼点 +{amount}",
+  "@achievement_reward_cultivation_points": {
+    "description": "Cultivation points reward",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "achievement_reward_label": "奖励: {rewards}",
+  "@achievement_reward_label": {
+    "description": "Reward label",
+    "placeholders": {
+      "rewards": {
+        "type": "String"
+      }
+    }
+  },
+  "achievement_rarity_common": "普通",
+  "@achievement_rarity_common": {
+    "description": "Common rarity"
+  },
+  "achievement_rarity_rare": "稀有",
+  "@achievement_rarity_rare": {
+    "description": "Rare rarity"
+  },
+  "achievement_rarity_epic": "史诗",
+  "@achievement_rarity_epic": {
+    "description": "Epic rarity"
+  },
+  "achievement_rarity_legendary": "传说",
+  "@achievement_rarity_legendary": {
+    "description": "Legendary rarity"
+  },
+  "achievement_reward_name_spirit_stones": "灵石",
+  "@achievement_reward_name_spirit_stones": {
+    "description": "Spirit stones reward name"
+  },
+  "achievement_reward_name_cultivation_points": "修炼点",
+  "@achievement_reward_name_cultivation_points": {
+    "description": "Cultivation points reward name"
   }
 }

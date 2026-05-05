@@ -1381,6 +1381,138 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'暂时没有伤害数据'**
   String get boss_room_no_damage_data;
+
+  /// Achievement screen title
+  ///
+  /// In zh, this message translates to:
+  /// **'成就系统'**
+  String get achievement_title;
+
+  /// All achievements tab
+  ///
+  /// In zh, this message translates to:
+  /// **'全部'**
+  String get achievement_tab_all;
+
+  /// Cultivation achievements tab
+  ///
+  /// In zh, this message translates to:
+  /// **'修炼'**
+  String get achievement_tab_cultivation;
+
+  /// Combat achievements tab
+  ///
+  /// In zh, this message translates to:
+  /// **'战斗'**
+  String get achievement_tab_combat;
+
+  /// Technique achievements tab
+  ///
+  /// In zh, this message translates to:
+  /// **'功法'**
+  String get achievement_tab_technique;
+
+  /// Equipment achievements tab
+  ///
+  /// In zh, this message translates to:
+  /// **'装备'**
+  String get achievement_tab_equipment;
+
+  /// General achievements tab
+  ///
+  /// In zh, this message translates to:
+  /// **'通用'**
+  String get achievement_tab_general;
+
+  /// Total achievements stat
+  ///
+  /// In zh, this message translates to:
+  /// **'总成就'**
+  String get achievement_stat_total;
+
+  /// Completed achievements stat
+  ///
+  /// In zh, this message translates to:
+  /// **'已完成'**
+  String get achievement_stat_completed;
+
+  /// Unclaimed achievements stat
+  ///
+  /// In zh, this message translates to:
+  /// **'可领取'**
+  String get achievement_stat_unclaimed;
+
+  /// Completion rate stat
+  ///
+  /// In zh, this message translates to:
+  /// **'完成度'**
+  String get achievement_stat_completion;
+
+  /// Claim reward button
+  ///
+  /// In zh, this message translates to:
+  /// **'领取'**
+  String get achievement_claim_button;
+
+  /// Achievement progress display
+  ///
+  /// In zh, this message translates to:
+  /// **'进度: {current} / {target}'**
+  String achievement_progress(int current, int target);
+
+  /// Spirit stones reward
+  ///
+  /// In zh, this message translates to:
+  /// **'灵石 +{amount}'**
+  String achievement_reward_spirit_stones(int amount);
+
+  /// Cultivation points reward
+  ///
+  /// In zh, this message translates to:
+  /// **'修炼点 +{amount}'**
+  String achievement_reward_cultivation_points(int amount);
+
+  /// Reward label
+  ///
+  /// In zh, this message translates to:
+  /// **'奖励: {rewards}'**
+  String achievement_reward_label(String rewards);
+
+  /// Common rarity
+  ///
+  /// In zh, this message translates to:
+  /// **'普通'**
+  String get achievement_rarity_common;
+
+  /// Rare rarity
+  ///
+  /// In zh, this message translates to:
+  /// **'稀有'**
+  String get achievement_rarity_rare;
+
+  /// Epic rarity
+  ///
+  /// In zh, this message translates to:
+  /// **'史诗'**
+  String get achievement_rarity_epic;
+
+  /// Legendary rarity
+  ///
+  /// In zh, this message translates to:
+  /// **'传说'**
+  String get achievement_rarity_legendary;
+
+  /// Spirit stones reward name
+  ///
+  /// In zh, this message translates to:
+  /// **'灵石'**
+  String get achievement_reward_name_spirit_stones;
+
+  /// Cultivation points reward name
+  ///
+  /// In zh, this message translates to:
+  /// **'修炼点'**
+  String get achievement_reward_name_cultivation_points;
 }
 
 class _AppLocalizationsDelegate

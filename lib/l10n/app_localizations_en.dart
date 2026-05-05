@@ -734,4 +734,78 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get boss_room_no_damage_data => 'No damage data yet';
+
+  @override
+  String get achievement_title => 'Achievement System';
+
+  @override
+  String get achievement_tab_all => 'All';
+
+  @override
+  String get achievement_tab_cultivation => 'Cultivation';
+
+  @override
+  String get achievement_tab_combat => 'Combat';
+
+  @override
+  String get achievement_tab_technique => 'Technique';
+
+  @override
+  String get achievement_tab_equipment => 'Equipment';
+
+  @override
+  String get achievement_tab_general => 'General';
+
+  @override
+  String get achievement_stat_total => 'Total';
+
+  @override
+  String get achievement_stat_completed => 'Completed';
+
+  @override
+  String get achievement_stat_unclaimed => 'Claimable';
+
+  @override
+  String get achievement_stat_completion => 'Completion';
+
+  @override
+  String get achievement_claim_button => 'Claim';
+
+  @override
+  String achievement_progress(int current, int target) {
+    return 'Progress: $current / $target';
+  }
+
+  @override
+  String achievement_reward_spirit_stones(int amount) {
+    return 'Spirit Stones +$amount';
+  }
+
+  @override
+  String achievement_reward_cultivation_points(int amount) {
+    return 'Cultivation Points +$amount';
+  }
+
+  @override
+  String achievement_reward_label(String rewards) {
+    return 'Reward: $rewards';
+  }
+
+  @override
+  String get achievement_rarity_common => 'Common';
+
+  @override
+  String get achievement_rarity_rare => 'Rare';
+
+  @override
+  String get achievement_rarity_epic => 'Epic';
+
+  @override
+  String get achievement_rarity_legendary => 'Legendary';
+
+  @override
+  String get achievement_reward_name_spirit_stones => 'Spirit Stones';
+
+  @override
+  String get achievement_reward_name_cultivation_points => 'Cultivation Points';
 }
