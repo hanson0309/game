@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../services/boss_service.dart';
 import '../services/socket_service.dart';
 import '../providers/game_provider.dart';
@@ -58,9 +59,11 @@ class _BossRoomScreenState extends State<BossRoomScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Scaffold(
       appBar: AppBar(
-        title: Text('世界Boss房间', style: AppTextStyles.h2),
+        title: Text(l10n.boss_room_title, style: AppTextStyles.h2),
         backgroundColor: AppColors.primaryMid,
       ),
       body: Container(
@@ -80,7 +83,7 @@ class _BossRoomScreenState extends State<BossRoomScreen> {
             if (player == null) {
               return Center(
                 child: Text(
-                  '请先创建或加载角色',
+                  l10n.boss_room_no_character,
                   style: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
                 ),
               );
@@ -98,7 +101,7 @@ class _BossRoomScreenState extends State<BossRoomScreen> {
                   _buildControls(bossService),
                   SizedBox(height: AppSpacing.md),
                   Text(
-                    '伤害排行',
+                    l10n.boss_room_damage_ranking,
                     style: AppTextStyles.h3,
                   ),
                   SizedBox(height: AppSpacing.xs),
@@ -115,19 +118,20 @@ class _BossRoomScreenState extends State<BossRoomScreen> {
   }
 
   Widget _buildBossInfo(BossService bossService) {
+    final l10n = AppLocalizations.of(context)!;
     final hpPercent = bossService.bossHpPercent.clamp(0.0, 1.0);
-    final name = bossService.bossName.isNotEmpty ? bossService.bossName : '未知Boss';
+    final name = bossService.bossName.isNotEmpty ? bossService.bossName : l10n.boss_room_unknown_boss;
 
     String statusText;
     Color statusColor;
     if (!bossService.isBossAlive && bossService.nextRespawnAt != null) {
-      statusText = '已被击败，等待刷新';
+      statusText = l10n.boss_room_status_defeated;
       statusColor = AppColors.textSecondary;
     } else if (!bossService.isBossAlive) {
-      statusText = 'Boss未出现';
+      statusText = l10n.boss_room_status_not_spawned;
       statusColor = AppColors.textSecondary;
     } else {
-      statusText = '战斗中';
+      statusText = l10n.boss_room_status_fighting;
       statusColor = AppColors.flameRed;
     }
 
@@ -203,6 +207,7 @@ class _BossRoomScreenState extends State<BossRoomScreen> {
   }
 
   Widget _buildPlayerInfo(player, GameProvider gameProvider) {
+    final l10n = AppLocalizations.of(context)!;
     final maxHealth = player.actualMaxHealth + gameProvider.equipmentHealthBonus;
     return Container(
       padding: EdgeInsets.all(AppSpacing.lg),
@@ -223,17 +228,20 @@ class _BossRoomScreenState extends State<BossRoomScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            '我的状态',
+            l10n.boss_room_my_status,
             style: AppTextStyles.h3,
           ),
           SizedBox(height: AppSpacing.xs),
           Text(
-            '生命: ${player.currentHealth.toStringAsFixed(0)} / ${maxHealth.toStringAsFixed(0)}',
+            l10n.boss_room_health(
+              player.currentHealth.toStringAsFixed(0),
+              maxHealth.toStringAsFixed(0),
+            ),
             style: AppTextStyles.body,
           ),
           SizedBox(height: AppSpacing.xs),
           Text(
-            '境界: ${player.fullRealmName}',
+            l10n.boss_room_realm(player.fullRealmName),
             style: AppTextStyles.body.copyWith(color: AppColors.goldPrimary),
           ),
         ],
@@ -242,6 +250,8 @@ class _BossRoomScreenState extends State<BossRoomScreen> {
   }
 
   Widget _buildControls(BossService bossService) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Row(
       children: [
         Expanded(
@@ -253,7 +263,7 @@ class _BossRoomScreenState extends State<BossRoomScreen> {
                   }
                 : null,
             type: AppButtonType.danger,
-            text: '攻击Boss',
+            text: l10n.boss_room_attack_button,
             icon: Icons.flash_on,
           ),
         ),
@@ -277,7 +287,7 @@ class _BossRoomScreenState extends State<BossRoomScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('自动攻击', style: AppTextStyles.body),
+                Text(l10n.boss_room_auto_attack, style: AppTextStyles.body),
                 Switch(
                   value: bossService.isAutoAttacking,
                   activeTrackColor: AppColors.goldPrimary.withValues(alpha: 0.5),
@@ -298,11 +308,12 @@ class _BossRoomScreenState extends State<BossRoomScreen> {
   }
 
   Widget _buildRankingList(BossService bossService) {
+    final l10n = AppLocalizations.of(context)!;
     final ranking = bossService.ranking;
     if (ranking.isEmpty) {
       return Center(
         child: Text(
-          '暂时没有伤害数据',
+          l10n.boss_room_no_damage_data,
           style: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
         ),
       );

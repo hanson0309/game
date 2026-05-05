@@ -975,5 +975,70 @@
         "type": "int"
       }
     }
+  },
+  "boss_room_title": "世界Boss房间",
+  "@boss_room_title": {
+    "description": "Boss room screen title"
+  },
+  "boss_room_no_character": "请先创建或加载角色",
+  "@boss_room_no_character": {
+    "description": "No character warning"
+  },
+  "boss_room_damage_ranking": "伤害排行",
+  "@boss_room_damage_ranking": {
+    "description": "Damage ranking title"
+  },
+  "boss_room_unknown_boss": "未知Boss",
+  "@boss_room_unknown_boss": {
+    "description": "Unknown boss name"
+  },
+  "boss_room_status_defeated": "已被击败，等待刷新",
+  "@boss_room_status_defeated": {
+    "description": "Boss defeated status"
+  },
+  "boss_room_status_not_spawned": "Boss未出现",
+  "@boss_room_status_not_spawned": {
+    "description": "Boss not spawned status"
+  },
+  "boss_room_status_fighting": "战斗中",
+  "@boss_room_status_fighting": {
+    "description": "Boss fighting status"
+  },
+  "boss_room_my_status": "我的状态",
+  "@boss_room_my_status": {
+    "description": "My status section title"
+  },
+  "boss_room_health": "生命: {current} / {max}",
+  "@boss_room_health": {
+    "description": "Health display",
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "boss_room_realm": "境界: {realm}",
+  "@boss_room_realm": {
+    "description": "Realm display",
+    "placeholders": {
+      "realm": {
+        "type": "String"
+      }
+    }
+  },
+  "boss_room_attack_button": "攻击Boss",
+  "@boss_room_attack_button": {
+    "description": "Attack boss button"
+  },
+  "boss_room_auto_attack": "自动攻击",
+  "@boss_room_auto_attack": {
+    "description": "Auto attack toggle"
+  },
+  "boss_room_no_damage_data": "暂时没有伤害数据",
+  "@boss_room_no_damage_data": {
+    "description": "No damage data message"
   }
 }

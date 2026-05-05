@@ -953,5 +953,18 @@
   "map_death_title": "You Are Dead",
   "map_respawn_countdown": "seconds until respawn",
   "map_enemies_count": "Enemies: {count}",
-  "map_nearest_enemy": "Nearest Enemy: {distance}"
+  "map_nearest_enemy": "Nearest Enemy: {distance}",
+  "boss_room_title": "World Boss Room",
+  "boss_room_no_character": "Please create or load a character first",
+  "boss_room_damage_ranking": "Damage Ranking",
+  "boss_room_unknown_boss": "Unknown Boss",
+  "boss_room_status_defeated": "Defeated, waiting for respawn",
+  "boss_room_status_not_spawned": "Boss not spawned",
+  "boss_room_status_fighting": "In Combat",
+  "boss_room_my_status": "My Status",
+  "boss_room_health": "HP: {current} / {max}",
+  "boss_room_realm": "Realm: {realm}",
+  "boss_room_attack_button": "Attack Boss",
+  "boss_room_auto_attack": "Auto Attack",
+  "boss_room_no_damage_data": "No damage data yet"
 }

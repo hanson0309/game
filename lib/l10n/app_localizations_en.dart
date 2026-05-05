@@ -690,4 +690,48 @@ class AppLocalizationsEn extends AppLocalizations {
   String map_nearest_enemy(int distance) {
     return 'Nearest Enemy: $distance';
   }
+
+  @override
+  String get boss_room_title => 'World Boss Room';
+
+  @override
+  String get boss_room_no_character =>
+      'Please create or load a character first';
+
+  @override
+  String get boss_room_damage_ranking => 'Damage Ranking';
+
+  @override
+  String get boss_room_unknown_boss => 'Unknown Boss';
+
+  @override
+  String get boss_room_status_defeated => 'Defeated, waiting for respawn';
+
+  @override
+  String get boss_room_status_not_spawned => 'Boss not spawned';
+
+  @override
+  String get boss_room_status_fighting => 'In Combat';
+
+  @override
+  String get boss_room_my_status => 'My Status';
+
+  @override
+  String boss_room_health(String current, String max) {
+    return 'HP: $current / $max';
+  }
+
+  @override
+  String boss_room_realm(String realm) {
+    return 'Realm: $realm';
+  }
+
+  @override
+  String get boss_room_attack_button => 'Attack Boss';
+
+  @override
+  String get boss_room_auto_attack => 'Auto Attack';
+
+  @override
+  String get boss_room_no_damage_data => 'No damage data yet';
 }

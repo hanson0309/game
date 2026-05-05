@@ -1303,6 +1303,84 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'最近敌人距离: {distance}'**
   String map_nearest_enemy(int distance);
+
+  /// Boss room screen title
+  ///
+  /// In zh, this message translates to:
+  /// **'世界Boss房间'**
+  String get boss_room_title;
+
+  /// No character warning
+  ///
+  /// In zh, this message translates to:
+  /// **'请先创建或加载角色'**
+  String get boss_room_no_character;
+
+  /// Damage ranking title
+  ///
+  /// In zh, this message translates to:
+  /// **'伤害排行'**
+  String get boss_room_damage_ranking;
+
+  /// Unknown boss name
+  ///
+  /// In zh, this message translates to:
+  /// **'未知Boss'**
+  String get boss_room_unknown_boss;
+
+  /// Boss defeated status
+  ///
+  /// In zh, this message translates to:
+  /// **'已被击败，等待刷新'**
+  String get boss_room_status_defeated;
+
+  /// Boss not spawned status
+  ///
+  /// In zh, this message translates to:
+  /// **'Boss未出现'**
+  String get boss_room_status_not_spawned;
+
+  /// Boss fighting status
+  ///
+  /// In zh, this message translates to:
+  /// **'战斗中'**
+  String get boss_room_status_fighting;
+
+  /// My status section title
+  ///
+  /// In zh, this message translates to:
+  /// **'我的状态'**
+  String get boss_room_my_status;
+
+  /// Health display
+  ///
+  /// In zh, this message translates to:
+  /// **'生命: {current} / {max}'**
+  String boss_room_health(String current, String max);
+
+  /// Realm display
+  ///
+  /// In zh, this message translates to:
+  /// **'境界: {realm}'**
+  String boss_room_realm(String realm);
+
+  /// Attack boss button
+  ///
+  /// In zh, this message translates to:
+  /// **'攻击Boss'**
+  String get boss_room_attack_button;
+
+  /// Auto attack toggle
+  ///
+  /// In zh, this message translates to:
+  /// **'自动攻击'**
+  String get boss_room_auto_attack;
+
+  /// No damage data message
+  ///
+  /// In zh, this message translates to:
+  /// **'暂时没有伤害数据'**
+  String get boss_room_no_damage_data;
 }
 
 class _AppLocalizationsDelegate

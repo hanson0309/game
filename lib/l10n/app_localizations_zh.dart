@@ -675,4 +675,47 @@ class AppLocalizationsZh extends AppLocalizations {
   String map_nearest_enemy(int distance) {
     return '最近敌人距离: $distance';
   }
+
+  @override
+  String get boss_room_title => '世界Boss房间';
+
+  @override
+  String get boss_room_no_character => '请先创建或加载角色';
+
+  @override
+  String get boss_room_damage_ranking => '伤害排行';
+
+  @override
+  String get boss_room_unknown_boss => '未知Boss';
+
+  @override
+  String get boss_room_status_defeated => '已被击败，等待刷新';
+
+  @override
+  String get boss_room_status_not_spawned => 'Boss未出现';
+
+  @override
+  String get boss_room_status_fighting => '战斗中';
+
+  @override
+  String get boss_room_my_status => '我的状态';
+
+  @override
+  String boss_room_health(String current, String max) {
+    return '生命: $current / $max';
+  }
+
+  @override
+  String boss_room_realm(String realm) {
+    return '境界: $realm';
+  }
+
+  @override
+  String get boss_room_attack_button => '攻击Boss';
+
+  @override
+  String get boss_room_auto_attack => '自动攻击';
+
+  @override
+  String get boss_room_no_damage_data => '暂时没有伤害数据';
 }
