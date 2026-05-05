@@ -197,5 +197,13 @@
   "settings_about_check_update_desc": "Check if new version is available",
   "@settings_about_check_update_desc": {
     "description": "Check for updates description"
+  },
+  "splash_game_title": "Immortal Cultivation",
+  "@splash_game_title": {
+    "description": "Game title on splash screen"
+  },
+  "splash_loading": "Starting...",
+  "@splash_loading": {
+    "description": "Loading text on splash screen"
   }
 }

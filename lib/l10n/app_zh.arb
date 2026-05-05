@@ -197,5 +197,13 @@
   "settings_about_check_update_desc": "检查是否有新版本",
   "@settings_about_check_update_desc": {
     "description": "Check for updates description"
+  },
+  "splash_game_title": "修仙之路",
+  "@splash_game_title": {
+    "description": "Game title on splash screen"
+  },
+  "splash_loading": "正在启动...",
+  "@splash_loading": {
+    "description": "Loading text on splash screen"
   }
 }

@@ -5,6 +5,7 @@ import '../providers/game_provider.dart';
 import '../services/socket_service.dart';
 import '../services/api_service.dart';
 import '../theme/app_theme.dart';
+import '../l10n/app_localizations.dart';
 import 'login_screen.dart';
 import 'yinian_game_screen.dart';
 
@@ -107,7 +108,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
               // 游戏标题
               Text(
-                '修仙之路',
+                AppLocalizations.of(context)!.splash_game_title,
                 style: AppTextStyles.h1.copyWith(
                   fontSize: 48,
                   shadows: [
@@ -126,7 +127,7 @@ class _SplashScreenState extends State<SplashScreen> {
               ),
               SizedBox(height: AppSpacing.lg),
               Text(
-                '正在启动...',
+                AppLocalizations.of(context)!.splash_loading,
                 style: AppTextStyles.body.copyWith(
                   color: AppColors.textSecondary,
                 ),
