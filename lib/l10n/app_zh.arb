@@ -949,5 +949,31 @@
         "type": "String"
       }
     }
+  },
+  "map_death_title": "你已死亡",
+  "@map_death_title": {
+    "description": "Death screen title"
+  },
+  "map_respawn_countdown": "秒后复活",
+  "@map_respawn_countdown": {
+    "description": "Respawn countdown text"
+  },
+  "map_enemies_count": "敌人: {count}",
+  "@map_enemies_count": {
+    "description": "Enemy count display",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "map_nearest_enemy": "最近敌人距离: {distance}",
+  "@map_nearest_enemy": {
+    "description": "Nearest enemy distance display",
+    "placeholders": {
+      "distance": {
+        "type": "int"
+      }
+    }
   }
 }

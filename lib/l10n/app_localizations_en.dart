@@ -543,4 +543,151 @@ class AppLocalizationsEn extends AppLocalizations {
   String main_enhance_success(String name) {
     return '✨ Synthesis successful! Obtained $name';
   }
+
+  @override
+  String get character_stats_title => 'Attributes';
+
+  @override
+  String get character_stats_attack => 'Attack';
+
+  @override
+  String get character_stats_defense => 'Defense';
+
+  @override
+  String get character_stats_health => 'Health';
+
+  @override
+  String get character_stats_mana => 'Mana';
+
+  @override
+  String get character_cultivation_title => 'Cultivation';
+
+  @override
+  String get character_cultivation_realm => 'Realm';
+
+  @override
+  String get character_cultivation_level => 'Level';
+
+  @override
+  String get character_cultivation_exp => 'Experience';
+
+  @override
+  String get character_resources_title => 'Resources';
+
+  @override
+  String get character_resources_spirit_stones => 'Spirit Stones';
+
+  @override
+  String get character_health_bar => 'Health';
+
+  @override
+  String get character_mana_bar => 'Mana';
+
+  @override
+  String get character_equipment_weapon => 'Weapon';
+
+  @override
+  String get character_equipment_armor => 'Armor';
+
+  @override
+  String get character_equipment_shoes => 'Shoes';
+
+  @override
+  String get character_equipment_gloves => 'Gloves';
+
+  @override
+  String get character_equipment_hat => 'Hat';
+
+  @override
+  String get character_equipment_accessory1 => 'Accessory 1';
+
+  @override
+  String get character_equipment_accessory2 => 'Accessory 2';
+
+  @override
+  String get character_equipment_accessory3 => 'Accessory 3';
+
+  @override
+  String get character_auto_equip_button => 'Auto Equip';
+
+  @override
+  String character_auto_equip_success(int count) {
+    return '✨ Auto equip complete! Equipped $count items';
+  }
+
+  @override
+  String get character_auto_equip_no_items => '💡 No equipment found to equip';
+
+  @override
+  String get character_auto_equip_complete => '✨ Auto equip complete!';
+
+  @override
+  String character_auto_equip_equipped_count(int count) {
+    return 'Equipped $count items';
+  }
+
+  @override
+  String character_auto_equip_replaced_count(int count) {
+    return 'Replaced $count items';
+  }
+
+  @override
+  String get character_auto_equip_best_config =>
+      '💡 Current equipment is already optimal';
+
+  @override
+  String character_equip_success(String name) {
+    return '✨ Equipped: $name';
+  }
+
+  @override
+  String get character_unequip_success => '📦 Equipment unequipped';
+
+  @override
+  String get character_dialog_unequip => 'Unequip';
+
+  @override
+  String character_dialog_select_equipment(String slot) {
+    return 'Select $slot';
+  }
+
+  @override
+  String character_dialog_select_to_equip(String slot) {
+    return 'Select $slot to equip';
+  }
+
+  @override
+  String character_dialog_no_available(String slot) {
+    return 'No $slot available in inventory';
+  }
+
+  @override
+  String character_synthesis_equip_slot(String slot, String name) {
+    return 'Equip $slot: $name';
+  }
+
+  @override
+  String character_synthesis_replace_slot(
+    String slot,
+    String oldName,
+    String newName,
+  ) {
+    return 'Replace $slot: $oldName → $newName';
+  }
+
+  @override
+  String get map_death_title => 'You Are Dead';
+
+  @override
+  String get map_respawn_countdown => 'seconds until respawn';
+
+  @override
+  String map_enemies_count(int count) {
+    return 'Enemies: $count';
+  }
+
+  @override
+  String map_nearest_enemy(int distance) {
+    return 'Nearest Enemy: $distance';
+  }
 }

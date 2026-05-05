@@ -949,5 +949,9 @@
         "type": "String"
       }
     }
-  }
+  },
+  "map_death_title": "You Are Dead",
+  "map_respawn_countdown": "seconds until respawn",
+  "map_enemies_count": "Enemies: {count}",
+  "map_nearest_enemy": "Nearest Enemy: {distance}"
 }

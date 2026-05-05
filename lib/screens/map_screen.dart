@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../services/map_service.dart';
 import '../providers/game_provider.dart';
 import '../widgets/joystick.dart';
@@ -555,6 +556,8 @@ class _MapScreenState extends State<MapScreen> {
               builder: (context, mapService, _) {
                 if (!mapService.playerDead) return const SizedBox.shrink();
 
+                final l10n = AppLocalizations.of(context)!;
+
                 return Positioned.fill(
                   child: Container(
                     color: Colors.black.withOpacity(0.3), // 更浅的透明度
@@ -568,9 +571,9 @@ class _MapScreenState extends State<MapScreen> {
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Text(
-                              '你已死亡',
-                              style: TextStyle(
+                            Text(
+                              l10n.map_death_title,
+                              style: const TextStyle(
                                 color: Colors.red,
                                 fontSize: 20,
                                 fontWeight: FontWeight.bold,
@@ -585,9 +588,9 @@ class _MapScreenState extends State<MapScreen> {
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
-                            const Text(
-                              '秒后复活',
-                              style: TextStyle(
+                            Text(
+                              l10n.map_respawn_countdown,
+                              style: const TextStyle(
                                 color: Colors.white70,
                                 fontSize: 14,
                               ),
@@ -686,6 +689,8 @@ class _MapScreenState extends State<MapScreen> {
   }
 
   Widget _buildControls(MapService mapService, GameProvider gameProvider) {
+    final l10n = AppLocalizations.of(context)!;
+
     return SafeArea(
       child: Stack(
         children: [
@@ -708,12 +713,12 @@ class _MapScreenState extends State<MapScreen> {
                   ),
                   AppSpacing.gapXs,
                   Text(
-                    '敌人: ${mapService.enemies.length}',
+                    l10n.map_enemies_count(mapService.enemies.length),
                     style: AppTextStyles.caption,
                   ),
                   if (mapService.enemies.isNotEmpty)
                     Text(
-                      '最近敌人距离: ${sqrt(mapService.enemies.map((e) => e.position.distanceTo(mapService.playerPosition)).reduce((a, b) => a < b ? a : b)).toInt()}',
+                      l10n.map_nearest_enemy(sqrt(mapService.enemies.map((e) => e.position.distanceTo(mapService.playerPosition)).reduce((a, b) => a < b ? a : b)).toInt()),
                       style: AppTextStyles.small,
                     ),
                 ],

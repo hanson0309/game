@@ -529,4 +529,150 @@ class AppLocalizationsZh extends AppLocalizations {
   String main_enhance_success(String name) {
     return '✨ 合成成功！获得$name';
   }
+
+  @override
+  String get character_stats_title => '属性';
+
+  @override
+  String get character_stats_attack => '攻击力';
+
+  @override
+  String get character_stats_defense => '防御力';
+
+  @override
+  String get character_stats_health => '生命值';
+
+  @override
+  String get character_stats_mana => '法力值';
+
+  @override
+  String get character_cultivation_title => '修炼';
+
+  @override
+  String get character_cultivation_realm => '境界';
+
+  @override
+  String get character_cultivation_level => '等级';
+
+  @override
+  String get character_cultivation_exp => '经验';
+
+  @override
+  String get character_resources_title => '资源';
+
+  @override
+  String get character_resources_spirit_stones => '灵石';
+
+  @override
+  String get character_health_bar => '生命';
+
+  @override
+  String get character_mana_bar => '法力';
+
+  @override
+  String get character_equipment_weapon => '武器';
+
+  @override
+  String get character_equipment_armor => '护甲';
+
+  @override
+  String get character_equipment_shoes => '鞋子';
+
+  @override
+  String get character_equipment_gloves => '护腕';
+
+  @override
+  String get character_equipment_hat => '帽子';
+
+  @override
+  String get character_equipment_accessory1 => '饰品1';
+
+  @override
+  String get character_equipment_accessory2 => '饰品2';
+
+  @override
+  String get character_equipment_accessory3 => '饰品3';
+
+  @override
+  String get character_auto_equip_button => '一键装备';
+
+  @override
+  String character_auto_equip_success(int count) {
+    return '✨ 一键装备完成！装备了 $count 件装备';
+  }
+
+  @override
+  String get character_auto_equip_no_items => '💡 没有找到可装备的装备';
+
+  @override
+  String get character_auto_equip_complete => '✨ 一键装备完成！';
+
+  @override
+  String character_auto_equip_equipped_count(int count) {
+    return '装备了 $count 件';
+  }
+
+  @override
+  String character_auto_equip_replaced_count(int count) {
+    return '替换了 $count 件';
+  }
+
+  @override
+  String get character_auto_equip_best_config => '💡 当前装备已是最佳配置';
+
+  @override
+  String character_equip_success(String name) {
+    return '✨ 已装备: $name';
+  }
+
+  @override
+  String get character_unequip_success => '📦 装备已卸载';
+
+  @override
+  String get character_dialog_unequip => '卸载';
+
+  @override
+  String character_dialog_select_equipment(String slot) {
+    return '选择$slot';
+  }
+
+  @override
+  String character_dialog_select_to_equip(String slot) {
+    return '选择要装备的$slot';
+  }
+
+  @override
+  String character_dialog_no_available(String slot) {
+    return '背包中没有可用的$slot';
+  }
+
+  @override
+  String character_synthesis_equip_slot(String slot, String name) {
+    return '装备 $slot: $name';
+  }
+
+  @override
+  String character_synthesis_replace_slot(
+    String slot,
+    String oldName,
+    String newName,
+  ) {
+    return '替换 $slot: $oldName → $newName';
+  }
+
+  @override
+  String get map_death_title => '你已死亡';
+
+  @override
+  String get map_respawn_countdown => '秒后复活';
+
+  @override
+  String map_enemies_count(int count) {
+    return '敌人: $count';
+  }
+
+  @override
+  String map_nearest_enemy(int distance) {
+    return '最近敌人距离: $distance';
+  }
 }

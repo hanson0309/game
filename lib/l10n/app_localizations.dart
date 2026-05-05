@@ -1059,6 +1059,250 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'✨ 合成成功！获得{name}'**
   String main_enhance_success(String name);
+
+  /// Character stats section title
+  ///
+  /// In zh, this message translates to:
+  /// **'属性'**
+  String get character_stats_title;
+
+  /// Attack stat label
+  ///
+  /// In zh, this message translates to:
+  /// **'攻击力'**
+  String get character_stats_attack;
+
+  /// Defense stat label
+  ///
+  /// In zh, this message translates to:
+  /// **'防御力'**
+  String get character_stats_defense;
+
+  /// Health stat label
+  ///
+  /// In zh, this message translates to:
+  /// **'生命值'**
+  String get character_stats_health;
+
+  /// Mana stat label
+  ///
+  /// In zh, this message translates to:
+  /// **'法力值'**
+  String get character_stats_mana;
+
+  /// Cultivation section title
+  ///
+  /// In zh, this message translates to:
+  /// **'修炼'**
+  String get character_cultivation_title;
+
+  /// Cultivation realm label
+  ///
+  /// In zh, this message translates to:
+  /// **'境界'**
+  String get character_cultivation_realm;
+
+  /// Level label
+  ///
+  /// In zh, this message translates to:
+  /// **'等级'**
+  String get character_cultivation_level;
+
+  /// Experience label
+  ///
+  /// In zh, this message translates to:
+  /// **'经验'**
+  String get character_cultivation_exp;
+
+  /// Resources section title
+  ///
+  /// In zh, this message translates to:
+  /// **'资源'**
+  String get character_resources_title;
+
+  /// Spirit stones label
+  ///
+  /// In zh, this message translates to:
+  /// **'灵石'**
+  String get character_resources_spirit_stones;
+
+  /// Health bar label
+  ///
+  /// In zh, this message translates to:
+  /// **'生命'**
+  String get character_health_bar;
+
+  /// Mana bar label
+  ///
+  /// In zh, this message translates to:
+  /// **'法力'**
+  String get character_mana_bar;
+
+  /// Weapon equipment slot label
+  ///
+  /// In zh, this message translates to:
+  /// **'武器'**
+  String get character_equipment_weapon;
+
+  /// Armor equipment slot label
+  ///
+  /// In zh, this message translates to:
+  /// **'护甲'**
+  String get character_equipment_armor;
+
+  /// Shoes equipment slot label
+  ///
+  /// In zh, this message translates to:
+  /// **'鞋子'**
+  String get character_equipment_shoes;
+
+  /// Gloves equipment slot label
+  ///
+  /// In zh, this message translates to:
+  /// **'护腕'**
+  String get character_equipment_gloves;
+
+  /// Hat equipment slot label
+  ///
+  /// In zh, this message translates to:
+  /// **'帽子'**
+  String get character_equipment_hat;
+
+  /// Accessory slot 1 label
+  ///
+  /// In zh, this message translates to:
+  /// **'饰品1'**
+  String get character_equipment_accessory1;
+
+  /// Accessory slot 2 label
+  ///
+  /// In zh, this message translates to:
+  /// **'饰品2'**
+  String get character_equipment_accessory2;
+
+  /// Accessory slot 3 label
+  ///
+  /// In zh, this message translates to:
+  /// **'饰品3'**
+  String get character_equipment_accessory3;
+
+  /// Auto equip all button
+  ///
+  /// In zh, this message translates to:
+  /// **'一键装备'**
+  String get character_auto_equip_button;
+
+  /// Auto equip success notification
+  ///
+  /// In zh, this message translates to:
+  /// **'✨ 一键装备完成！装备了 {count} 件装备'**
+  String character_auto_equip_success(int count);
+
+  /// No items to auto equip notification
+  ///
+  /// In zh, this message translates to:
+  /// **'💡 没有找到可装备的装备'**
+  String get character_auto_equip_no_items;
+
+  /// Auto equip complete message
+  ///
+  /// In zh, this message translates to:
+  /// **'✨ 一键装备完成！'**
+  String get character_auto_equip_complete;
+
+  /// Equipped count message
+  ///
+  /// In zh, this message translates to:
+  /// **'装备了 {count} 件'**
+  String character_auto_equip_equipped_count(int count);
+
+  /// Replaced count message
+  ///
+  /// In zh, this message translates to:
+  /// **'替换了 {count} 件'**
+  String character_auto_equip_replaced_count(int count);
+
+  /// Already best configuration notification
+  ///
+  /// In zh, this message translates to:
+  /// **'💡 当前装备已是最佳配置'**
+  String get character_auto_equip_best_config;
+
+  /// Equipment equipped notification
+  ///
+  /// In zh, this message translates to:
+  /// **'✨ 已装备: {name}'**
+  String character_equip_success(String name);
+
+  /// Equipment unequipped notification
+  ///
+  /// In zh, this message translates to:
+  /// **'📦 装备已卸载'**
+  String get character_unequip_success;
+
+  /// Unequip button in dialog
+  ///
+  /// In zh, this message translates to:
+  /// **'卸载'**
+  String get character_dialog_unequip;
+
+  /// Select equipment dialog title
+  ///
+  /// In zh, this message translates to:
+  /// **'选择{slot}'**
+  String character_dialog_select_equipment(String slot);
+
+  /// Select equipment to equip message
+  ///
+  /// In zh, this message translates to:
+  /// **'选择要装备的{slot}'**
+  String character_dialog_select_to_equip(String slot);
+
+  /// No available equipment message
+  ///
+  /// In zh, this message translates to:
+  /// **'背包中没有可用的{slot}'**
+  String character_dialog_no_available(String slot);
+
+  /// Equip slot synthesis message
+  ///
+  /// In zh, this message translates to:
+  /// **'装备 {slot}: {name}'**
+  String character_synthesis_equip_slot(String slot, String name);
+
+  /// Replace slot synthesis message
+  ///
+  /// In zh, this message translates to:
+  /// **'替换 {slot}: {oldName} → {newName}'**
+  String character_synthesis_replace_slot(
+    String slot,
+    String oldName,
+    String newName,
+  );
+
+  /// Death screen title
+  ///
+  /// In zh, this message translates to:
+  /// **'你已死亡'**
+  String get map_death_title;
+
+  /// Respawn countdown text
+  ///
+  /// In zh, this message translates to:
+  /// **'秒后复活'**
+  String get map_respawn_countdown;
+
+  /// Enemy count display
+  ///
+  /// In zh, this message translates to:
+  /// **'敌人: {count}'**
+  String map_enemies_count(int count);
+
+  /// Nearest enemy distance display
+  ///
+  /// In zh, this message translates to:
+  /// **'最近敌人距离: {distance}'**
+  String map_nearest_enemy(int distance);
 }
 
 class _AppLocalizationsDelegate
