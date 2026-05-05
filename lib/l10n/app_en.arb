@@ -111,5 +111,51 @@
   "common_loading": "Loading...",
   "@common_loading": {
     "description": "Loading message"
+  },
+  "dialog_logout_title": "Logout",
+  "@dialog_logout_title": {
+    "description": "Logout dialog title"
+  },
+  "dialog_logout_message": "Are you sure you want to logout?\nYou can login again later to continue your game.",
+  "@dialog_logout_message": {
+    "description": "Logout dialog message"
+  },
+  "dialog_reset_title": "Reset Game Data",
+  "@dialog_reset_title": {
+    "description": "Reset game dialog title"
+  },
+  "dialog_reset_message": "Are you sure you want to reset all game data? This action cannot be undone!",
+  "@dialog_reset_message": {
+    "description": "Reset game dialog message"
+  },
+  "notification_reset_success": "Game data has been reset",
+  "@notification_reset_success": {
+    "description": "Reset success notification"
+  },
+  "notification_coming_soon": "{feature} feature coming soon",
+  "@notification_coming_soon": {
+    "description": "Coming soon notification",
+    "placeholders": {
+      "feature": {
+        "type": "String",
+        "example": "Export Save"
+      }
+    }
+  },
+  "settings_game_export": "Export Save",
+  "@settings_game_export": {
+    "description": "Export save button"
+  },
+  "settings_game_export_desc": "Export game save data",
+  "@settings_game_export_desc": {
+    "description": "Export save description"
+  },
+  "settings_game_import": "Import Save",
+  "@settings_game_import": {
+    "description": "Import save button"
+  },
+  "settings_game_import_desc": "Import game save data",
+  "@settings_game_import_desc": {
+    "description": "Import save description"
   }
 }

@@ -157,19 +157,19 @@ class SettingsScreen extends StatelessWidget {
                     ),
                     _buildActionTile(
                       context,
-                      '导出存档',
-                      '导出游戏存档数据',
+                      l10n.settings_game_export,
+                      l10n.settings_game_export_desc,
                       Icons.file_download,
                       AppColors.spiritBlue,
-                      () => _showComingSoon(context, '导出存档'),
+                      () => _showComingSoon(context, l10n.settings_game_export),
                     ),
                     _buildActionTile(
                       context,
-                      '导入存档',
-                      '导入游戏存档数据',
+                      l10n.settings_game_import,
+                      l10n.settings_game_import_desc,
                       Icons.file_upload,
                       AppColors.jadeGreen,
-                      () => _showComingSoon(context, '导入存档'),
+                      () => _showComingSoon(context, l10n.settings_game_import),
                     ),
                   ],
                 ),
@@ -397,18 +397,18 @@ class SettingsScreen extends StatelessWidget {
         backgroundColor: AppColors.primaryMid,
         shape: RoundedRectangleBorder(borderRadius: AppRadius.dialog),
         title: Text(
-          '🚪 ${l10n.settings_game_logout}',
+          '🚪 ${l10n.dialog_logout_title}',
           style: AppTextStyles.h3,
         ),
         content: Text(
-          '确定要退出当前账号吗？\n您可以稍后重新登录继续游戏。',
+          l10n.dialog_logout_message,
           style: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
         ),
         actions: [
           AppButton(
             onPressed: () => Navigator.of(context).pop(),
             type: AppButtonType.secondary,
-            text: '取消',
+            text: l10n.common_cancel,
             size: AppButtonSize.small,
           ),
           AppButton(
@@ -455,7 +455,7 @@ class SettingsScreen extends StatelessWidget {
               }
             },
             type: AppButtonType.primary,
-            text: '确定',
+            text: l10n.common_confirm,
             size: AppButtonSize.small,
           ),
         ],
@@ -472,18 +472,18 @@ class SettingsScreen extends StatelessWidget {
         backgroundColor: AppColors.primaryMid,
         shape: RoundedRectangleBorder(borderRadius: AppRadius.dialog),
         title: Text(
-          '⚠️ ${l10n.settings_game_reset}',
+          '⚠️ ${l10n.dialog_reset_title}',
           style: AppTextStyles.h3,
         ),
         content: Text(
-          '确定要重置所有游戏数据吗？此操作不可撤销！',
+          l10n.dialog_reset_message,
           style: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
         ),
         actions: [
           AppButton(
             onPressed: () => Navigator.of(context).pop(),
             type: AppButtonType.secondary,
-            text: '取消',
+            text: l10n.common_cancel,
             size: AppButtonSize.small,
           ),
           AppButton(
@@ -498,12 +498,12 @@ class SettingsScreen extends StatelessWidget {
               if (context.mounted) {
                 FloatingNotification.showSuccess(
                   context,
-                  '✅ 游戏数据已重置',
+                  '✅ ${l10n.notification_reset_success}',
                 );
               }
             },
             type: AppButtonType.danger,
-            text: '确定',
+            text: l10n.common_confirm,
             size: AppButtonSize.small,
           ),
         ],
@@ -512,9 +512,10 @@ class SettingsScreen extends StatelessWidget {
   }
 
   void _showComingSoon(BuildContext context, String feature) {
+    final l10n = AppLocalizations.of(context)!;
     FloatingNotification.showInfo(
       context,
-      '🚧 $feature 功能即将推出',
+      '🚧 ${l10n.notification_coming_soon(feature)}',
     );
   }
 }

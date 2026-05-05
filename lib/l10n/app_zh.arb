@@ -111,5 +111,51 @@
   "common_loading": "加载中...",
   "@common_loading": {
     "description": "Loading message"
+  },
+  "dialog_logout_title": "登出账号",
+  "@dialog_logout_title": {
+    "description": "Logout dialog title"
+  },
+  "dialog_logout_message": "确定要退出当前账号吗？\n您可以稍后重新登录继续游戏。",
+  "@dialog_logout_message": {
+    "description": "Logout dialog message"
+  },
+  "dialog_reset_title": "重置游戏数据",
+  "@dialog_reset_title": {
+    "description": "Reset game dialog title"
+  },
+  "dialog_reset_message": "确定要重置所有游戏数据吗？此操作不可撤销！",
+  "@dialog_reset_message": {
+    "description": "Reset game dialog message"
+  },
+  "notification_reset_success": "游戏数据已重置",
+  "@notification_reset_success": {
+    "description": "Reset success notification"
+  },
+  "notification_coming_soon": "{feature} 功能即将推出",
+  "@notification_coming_soon": {
+    "description": "Coming soon notification",
+    "placeholders": {
+      "feature": {
+        "type": "String",
+        "example": "导出存档"
+      }
+    }
+  },
+  "settings_game_export": "导出存档",
+  "@settings_game_export": {
+    "description": "Export save button"
+  },
+  "settings_game_export_desc": "导出游戏存档数据",
+  "@settings_game_export_desc": {
+    "description": "Export save description"
+  },
+  "settings_game_import": "导入存档",
+  "@settings_game_import": {
+    "description": "Import save button"
+  },
+  "settings_game_import_desc": "导入游戏存档数据",
+  "@settings_game_import_desc": {
+    "description": "Import save description"
   }
 }
