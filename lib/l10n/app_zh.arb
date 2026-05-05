@@ -79,5 +79,37 @@
   "settings_game_reset_desc": "清除所有游戏进度和数据",
   "@settings_game_reset_desc": {
     "description": "Reset game description"
+  },
+  "common_confirm": "确定",
+  "@common_confirm": {
+    "description": "Confirm button"
+  },
+  "common_cancel": "取消",
+  "@common_cancel": {
+    "description": "Cancel button"
+  },
+  "common_save": "保存",
+  "@common_save": {
+    "description": "Save button"
+  },
+  "common_delete": "删除",
+  "@common_delete": {
+    "description": "Delete button"
+  },
+  "common_close": "关闭",
+  "@common_close": {
+    "description": "Close button"
+  },
+  "common_back": "返回",
+  "@common_back": {
+    "description": "Back button"
+  },
+  "common_next": "下一步",
+  "@common_next": {
+    "description": "Next button"
+  },
+  "common_loading": "加载中...",
+  "@common_loading": {
+    "description": "Loading message"
   }
 }
