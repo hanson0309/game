@@ -205,5 +205,77 @@
   "splash_loading": "Starting...",
   "@splash_loading": {
     "description": "Loading text on splash screen"
+  },
+  "login_game_title": "Immortal Cultivation",
+  "@login_game_title": {
+    "description": "Game title on login screen"
+  },
+  "login_welcome": "Welcome back, Fellow Cultivator",
+  "@login_welcome": {
+    "description": "Welcome message on login screen"
+  },
+  "login_card_title": "Account Login",
+  "@login_card_title": {
+    "description": "Login card title"
+  },
+  "login_form_username": "Username",
+  "@login_form_username": {
+    "description": "Username label"
+  },
+  "login_form_username_hint": "Please enter username",
+  "@login_form_username_hint": {
+    "description": "Username hint text"
+  },
+  "login_form_password": "Password",
+  "@login_form_password": {
+    "description": "Password label"
+  },
+  "login_form_password_hint": "Please enter password",
+  "@login_form_password_hint": {
+    "description": "Password hint text"
+  },
+  "login_button_submit": "Login",
+  "@login_button_submit": {
+    "description": "Login button text"
+  },
+  "login_no_account": "Don't have an account?",
+  "@login_no_account": {
+    "description": "No account text"
+  },
+  "login_register_link": "Register Now",
+  "@login_register_link": {
+    "description": "Register link text"
+  },
+  "login_error_empty": "Please enter username and password",
+  "@login_error_empty": {
+    "description": "Empty fields error message"
+  },
+  "login_error_invalid": "Invalid username or password",
+  "@login_error_invalid": {
+    "description": "Invalid credentials error"
+  },
+  "login_error_failed": "Login failed: ",
+  "@login_error_failed": {
+    "description": "Login failed prefix"
+  },
+  "login_error_connection": "Cannot connect to server\nPlease check network connection",
+  "@login_error_connection": {
+    "description": "Connection error message"
+  },
+  "login_error_timeout": "Connection timeout\nPlease check network status",
+  "@login_error_timeout": {
+    "description": "Timeout error message"
+  },
+  "login_button_quick": "Quick Login",
+  "@login_button_quick": {
+    "description": "Quick login button text"
+  },
+  "login_button_create_account": "Create New Account",
+  "@login_button_create_account": {
+    "description": "Create new account button text"
+  },
+  "login_hint_use_credentials": "Use account credentials to login",
+  "@login_hint_use_credentials": {
+    "description": "Hint text for using credentials"
   }
 }

@@ -7,6 +7,7 @@ import '../services/socket_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common/app_button.dart';
 import 'register_screen.dart';
+import '../l10n/app_localizations.dart';
 
 /// 登录界面
 class LoginScreen extends StatefulWidget {
@@ -56,11 +57,11 @@ class _LoginScreenState extends State<LoginScreen> {
   Future<void> _login() async {
     final username = _usernameController.text.trim();
     final password = _passwordController.text.trim();
-    
+
     // 验证输入
     if (username.isEmpty || password.isEmpty) {
       setState(() {
-        _errorMessage = '请输入用户名和密码';
+        _errorMessage = AppLocalizations.of(context)!.login_error_empty;
       });
       return;
     }
@@ -106,19 +107,20 @@ class _LoginScreenState extends State<LoginScreen> {
       } else {
         print('❌ 登录失败');
         setState(() {
-          _errorMessage = '用户名或密码错误';
+          _errorMessage = AppLocalizations.of(context)!.login_error_invalid;
           _isLoading = false;
         });
       }
     } catch (e) {
       print('❌ 登录异常: $e');
-      String errorMsg = '登录失败: ';
+      final l10n = AppLocalizations.of(context)!;
+      String errorMsg = l10n.login_error_failed;
       if (e.toString().contains('用户名或密码错误')) {
-        errorMsg = '用户名或密码错误';
+        errorMsg = l10n.login_error_invalid;
       } else if (e.toString().contains('SocketException') || e.toString().contains('连接')) {
-        errorMsg += '无法连接到服务器\n请检查网络连接';
+        errorMsg = l10n.login_error_connection;
       } else if (e.toString().contains('超时')) {
-        errorMsg += '连接超时\n请检查网络状态';
+        errorMsg = l10n.login_error_timeout;
       } else {
         errorMsg += e.toString();
       }
@@ -132,6 +134,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       body: InkWashBackground(
         colors: const [
@@ -208,7 +211,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                       // 游戏标题
                       Text(
-                        '修仙之路',
+                        l10n.login_game_title,
                         style: AppTextStyles.h1.copyWith(
                           fontSize: 36,
                           letterSpacing: 4,
@@ -226,7 +229,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       SizedBox(height: AppSpacing.sm),
                       Text(
-                        '欢迎回来，道友',
+                        l10n.login_welcome,
                         style: AppTextStyles.h3.copyWith(
                           color: AppColors.goldLight.withValues(alpha: 0.7),
                           letterSpacing: 2,
@@ -260,7 +263,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             Padding(
                               padding: EdgeInsets.symmetric(horizontal: AppSpacing.md),
                               child: Text(
-                                '账号登录',
+                                l10n.login_card_title,
                                 style: AppTextStyles.h2.copyWith(
                                   color: AppColors.goldPrimary,
                                   letterSpacing: 3,
@@ -302,11 +305,11 @@ class _LoginScreenState extends State<LoginScreen> {
                               color: AppColors.goldLight,
                             ),
                             decoration: InputDecoration(
-                              labelText: '用户名',
+                              labelText: l10n.login_form_username,
                               labelStyle: AppTextStyles.body.copyWith(
                                 color: AppColors.goldLight.withValues(alpha: 0.7),
                               ),
-                              hintText: '请输入用户名',
+                              hintText: l10n.login_form_username_hint,
                               hintStyle: AppTextStyles.body.copyWith(
                                 color: AppColors.textSecondary.withValues(alpha: 0.5),
                               ),
@@ -360,11 +363,11 @@ class _LoginScreenState extends State<LoginScreen> {
                               color: AppColors.goldLight,
                             ),
                             decoration: InputDecoration(
-                              labelText: '密码',
+                              labelText: l10n.login_form_password,
                               labelStyle: AppTextStyles.body.copyWith(
                                 color: AppColors.goldLight.withValues(alpha: 0.7),
                               ),
-                              hintText: '请输入密码',
+                              hintText: l10n.login_form_password_hint,
                               hintStyle: AppTextStyles.body.copyWith(
                                 color: AppColors.textSecondary.withValues(alpha: 0.5),
                               ),
@@ -445,7 +448,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           AppButton(
                             onPressed: _isLoading ? null : _login,
                             type: AppButtonType.primary,
-                            text: '登录',
+                            text: l10n.login_button_submit,
                             isLoading: _isLoading,
                           ),
                           SizedBox(height: AppSpacing.md),
@@ -458,7 +461,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               setState(() {});
                             },
                             type: AppButtonType.ghost,
-                            text: '快捷登录',
+                            text: l10n.login_button_quick,
                             icon: Icons.flash_on,
                           ),
 
@@ -475,7 +478,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               );
                             },
                             type: AppButtonType.secondary,
-                            text: '创建新账号',
+                            text: l10n.login_button_create_account,
                           ),
                         ],
                       ),
@@ -497,7 +500,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                         SizedBox(width: AppSpacing.sm),
                         Text(
-                          '使用账号密码登录游戏',
+                          l10n.login_hint_use_credentials,
                           style: AppTextStyles.caption.copyWith(
                             color: AppColors.textSecondary.withValues(alpha: 0.7),
                           ),

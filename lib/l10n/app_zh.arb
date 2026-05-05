@@ -205,5 +205,77 @@
   "splash_loading": "正在启动...",
   "@splash_loading": {
     "description": "Loading text on splash screen"
+  },
+  "login_game_title": "修仙之路",
+  "@login_game_title": {
+    "description": "Game title on login screen"
+  },
+  "login_welcome": "欢迎回来，道友",
+  "@login_welcome": {
+    "description": "Welcome message on login screen"
+  },
+  "login_card_title": "账号登录",
+  "@login_card_title": {
+    "description": "Login card title"
+  },
+  "login_form_username": "用户名",
+  "@login_form_username": {
+    "description": "Username label"
+  },
+  "login_form_username_hint": "请输入用户名",
+  "@login_form_username_hint": {
+    "description": "Username hint text"
+  },
+  "login_form_password": "密码",
+  "@login_form_password": {
+    "description": "Password label"
+  },
+  "login_form_password_hint": "请输入密码",
+  "@login_form_password_hint": {
+    "description": "Password hint text"
+  },
+  "login_button_submit": "登录",
+  "@login_button_submit": {
+    "description": "Login button text"
+  },
+  "login_no_account": "还没有账号？",
+  "@login_no_account": {
+    "description": "No account text"
+  },
+  "login_register_link": "立即注册",
+  "@login_register_link": {
+    "description": "Register link text"
+  },
+  "login_error_empty": "请输入用户名和密码",
+  "@login_error_empty": {
+    "description": "Empty fields error message"
+  },
+  "login_error_invalid": "用户名或密码错误",
+  "@login_error_invalid": {
+    "description": "Invalid credentials error"
+  },
+  "login_error_failed": "登录失败: ",
+  "@login_error_failed": {
+    "description": "Login failed prefix"
+  },
+  "login_error_connection": "无法连接到服务器\n请检查网络连接",
+  "@login_error_connection": {
+    "description": "Connection error message"
+  },
+  "login_error_timeout": "连接超时\n请检查网络状态",
+  "@login_error_timeout": {
+    "description": "Timeout error message"
+  },
+  "login_button_quick": "快捷登录",
+  "@login_button_quick": {
+    "description": "Quick login button text"
+  },
+  "login_button_create_account": "创建新账号",
+  "@login_button_create_account": {
+    "description": "Create new account button text"
+  },
+  "login_hint_use_credentials": "使用账号密码登录游戏",
+  "@login_hint_use_credentials": {
+    "description": "Hint text for using credentials"
   }
 }
