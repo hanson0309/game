@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -11,13 +12,18 @@ class LocaleProvider extends ChangeNotifier {
   }
 
   Future<void> _loadSavedLocale() async {
-    final prefs = await SharedPreferences.getInstance();
-    final languageCode = prefs.getString('language_code');
-    final countryCode = prefs.getString('country_code');
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final languageCode = prefs.getString('language_code');
+      final countryCode = prefs.getString('country_code');
 
-    if (languageCode != null && countryCode != null) {
-      _locale = Locale(languageCode, countryCode);
-      notifyListeners();
+      if (languageCode != null && countryCode != null && countryCode.isNotEmpty) {
+        _locale = Locale(languageCode, countryCode);
+        notifyListeners();
+      }
+    } catch (e) {
+      debugPrint('Failed to load saved locale: $e');
+      // Continue with default locale
     }
   }
 
@@ -27,8 +33,12 @@ class LocaleProvider extends ChangeNotifier {
     _locale = locale;
     notifyListeners();
 
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('language_code', locale.languageCode);
-    await prefs.setString('country_code', locale.countryCode ?? '');
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('language_code', locale.languageCode);
+      await prefs.setString('country_code', locale.countryCode ?? '');
+    } catch (e) {
+      debugPrint('Failed to save locale: $e');
+    }
   }
 }
