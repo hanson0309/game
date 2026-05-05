@@ -55,6 +55,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settings_language_select => 'Select Language';
 
   @override
+  String get languageChineseSimplified => '中文 (简体)';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
   String get settings_game_title => 'Game Settings';
 
   @override
@@ -152,4 +158,118 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settings_about_check_update_desc =>
       'Check if new version is available';
+
+  @override
+  String get splash_game_title => 'Immortal Cultivation';
+
+  @override
+  String get splash_loading => 'Starting...';
+
+  @override
+  String get login_game_title => 'Immortal Cultivation';
+
+  @override
+  String get login_welcome => 'Welcome back, Fellow Cultivator';
+
+  @override
+  String get login_card_title => 'Account Login';
+
+  @override
+  String get login_form_username => 'Username';
+
+  @override
+  String get login_form_username_hint => 'Please enter username';
+
+  @override
+  String get login_form_password => 'Password';
+
+  @override
+  String get login_form_password_hint => 'Please enter password';
+
+  @override
+  String get login_button_submit => 'Login';
+
+  @override
+  String get login_no_account => 'Don\'t have an account?';
+
+  @override
+  String get login_register_link => 'Register Now';
+
+  @override
+  String get login_error_empty => 'Please enter username and password';
+
+  @override
+  String get login_error_invalid => 'Invalid username or password';
+
+  @override
+  String get login_error_failed => 'Login failed: ';
+
+  @override
+  String get login_error_connection =>
+      'Cannot connect to server\nPlease check network connection';
+
+  @override
+  String get login_error_timeout =>
+      'Connection timeout\nPlease check network status';
+
+  @override
+  String get login_button_quick => 'Quick Login';
+
+  @override
+  String get login_button_create_account => 'Create New Account';
+
+  @override
+  String get login_hint_use_credentials => 'Use account credentials to login';
+
+  @override
+  String get register_game_title => 'Immortal Cultivation';
+
+  @override
+  String get register_subtitle => 'Create Your Cultivation Account';
+
+  @override
+  String get register_card_title => 'Account Registration';
+
+  @override
+  String get register_form_username => 'Username';
+
+  @override
+  String get register_form_username_hint =>
+      '4-20 characters, letters, numbers, underscore';
+
+  @override
+  String get register_form_password => 'Password';
+
+  @override
+  String get register_form_password_hint => '6-50 characters';
+
+  @override
+  String get register_form_confirm_password => 'Confirm Password';
+
+  @override
+  String get register_form_confirm_password_hint => 'Enter password again';
+
+  @override
+  String get register_button_next => 'Next: Create Character';
+
+  @override
+  String get register_hint_next_step =>
+      'You will enter character creation after registration';
+
+  @override
+  String get register_error_empty => 'Please fill in all fields';
+
+  @override
+  String get register_error_username_format =>
+      'Invalid username format\n4-20 characters, letters, numbers, underscore only';
+
+  @override
+  String get register_error_password_length =>
+      'Password length must be between 6-50 characters';
+
+  @override
+  String get register_error_password_mismatch => 'Passwords do not match';
+
+  @override
+  String get register_error_failed => 'Registration failed: ';
 }

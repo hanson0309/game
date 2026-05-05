@@ -188,6 +188,18 @@ abstract class AppLocalizations {
   /// **'选择语言'**
   String get settings_language_select;
 
+  /// Chinese Simplified language name
+  ///
+  /// In zh, this message translates to:
+  /// **'中文 (简体)'**
+  String get languageChineseSimplified;
+
+  /// English language name
+  ///
+  /// In zh, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
   /// Game settings card title
   ///
   /// In zh, this message translates to:
@@ -373,6 +385,222 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'检查是否有新版本'**
   String get settings_about_check_update_desc;
+
+  /// Game title on splash screen
+  ///
+  /// In zh, this message translates to:
+  /// **'修仙之路'**
+  String get splash_game_title;
+
+  /// Loading text on splash screen
+  ///
+  /// In zh, this message translates to:
+  /// **'正在启动...'**
+  String get splash_loading;
+
+  /// Game title on login screen
+  ///
+  /// In zh, this message translates to:
+  /// **'修仙之路'**
+  String get login_game_title;
+
+  /// Welcome message on login screen
+  ///
+  /// In zh, this message translates to:
+  /// **'欢迎回来，道友'**
+  String get login_welcome;
+
+  /// Login card title
+  ///
+  /// In zh, this message translates to:
+  /// **'账号登录'**
+  String get login_card_title;
+
+  /// Username label
+  ///
+  /// In zh, this message translates to:
+  /// **'用户名'**
+  String get login_form_username;
+
+  /// Username hint text
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入用户名'**
+  String get login_form_username_hint;
+
+  /// Password label
+  ///
+  /// In zh, this message translates to:
+  /// **'密码'**
+  String get login_form_password;
+
+  /// Password hint text
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入密码'**
+  String get login_form_password_hint;
+
+  /// Login button text
+  ///
+  /// In zh, this message translates to:
+  /// **'登录'**
+  String get login_button_submit;
+
+  /// No account text
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有账号？'**
+  String get login_no_account;
+
+  /// Register link text
+  ///
+  /// In zh, this message translates to:
+  /// **'立即注册'**
+  String get login_register_link;
+
+  /// Empty fields error message
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入用户名和密码'**
+  String get login_error_empty;
+
+  /// Invalid credentials error
+  ///
+  /// In zh, this message translates to:
+  /// **'用户名或密码错误'**
+  String get login_error_invalid;
+
+  /// Login failed prefix
+  ///
+  /// In zh, this message translates to:
+  /// **'登录失败: '**
+  String get login_error_failed;
+
+  /// Connection error message
+  ///
+  /// In zh, this message translates to:
+  /// **'无法连接到服务器\n请检查网络连接'**
+  String get login_error_connection;
+
+  /// Timeout error message
+  ///
+  /// In zh, this message translates to:
+  /// **'连接超时\n请检查网络状态'**
+  String get login_error_timeout;
+
+  /// Quick login button text
+  ///
+  /// In zh, this message translates to:
+  /// **'快捷登录'**
+  String get login_button_quick;
+
+  /// Create new account button text
+  ///
+  /// In zh, this message translates to:
+  /// **'创建新账号'**
+  String get login_button_create_account;
+
+  /// Hint text for using credentials
+  ///
+  /// In zh, this message translates to:
+  /// **'使用账号密码登录游戏'**
+  String get login_hint_use_credentials;
+
+  /// Game title on register screen
+  ///
+  /// In zh, this message translates to:
+  /// **'修仙之路'**
+  String get register_game_title;
+
+  /// Subtitle on register screen
+  ///
+  /// In zh, this message translates to:
+  /// **'创建你的修仙账号'**
+  String get register_subtitle;
+
+  /// Register card title
+  ///
+  /// In zh, this message translates to:
+  /// **'账号注册'**
+  String get register_card_title;
+
+  /// Username label
+  ///
+  /// In zh, this message translates to:
+  /// **'用户名'**
+  String get register_form_username;
+
+  /// Username hint text
+  ///
+  /// In zh, this message translates to:
+  /// **'4-20个字符，字母数字下划线'**
+  String get register_form_username_hint;
+
+  /// Password label
+  ///
+  /// In zh, this message translates to:
+  /// **'密码'**
+  String get register_form_password;
+
+  /// Password hint text
+  ///
+  /// In zh, this message translates to:
+  /// **'6-50个字符'**
+  String get register_form_password_hint;
+
+  /// Confirm password label
+  ///
+  /// In zh, this message translates to:
+  /// **'确认密码'**
+  String get register_form_confirm_password;
+
+  /// Confirm password hint text
+  ///
+  /// In zh, this message translates to:
+  /// **'再次输入密码'**
+  String get register_form_confirm_password_hint;
+
+  /// Next step button text
+  ///
+  /// In zh, this message translates to:
+  /// **'下一步：创建角色'**
+  String get register_button_next;
+
+  /// Hint about next step after registration
+  ///
+  /// In zh, this message translates to:
+  /// **'注册后将进入角色创建界面'**
+  String get register_hint_next_step;
+
+  /// Empty fields error message
+  ///
+  /// In zh, this message translates to:
+  /// **'请填写所有字段'**
+  String get register_error_empty;
+
+  /// Username format error message
+  ///
+  /// In zh, this message translates to:
+  /// **'用户名格式不正确\n4-20个字符，仅限字母数字下划线'**
+  String get register_error_username_format;
+
+  /// Password length error message
+  ///
+  /// In zh, this message translates to:
+  /// **'密码长度必须在6-50个字符之间'**
+  String get register_error_password_length;
+
+  /// Password mismatch error message
+  ///
+  /// In zh, this message translates to:
+  /// **'两次输入的密码不一致'**
+  String get register_error_password_mismatch;
+
+  /// Registration failed prefix
+  ///
+  /// In zh, this message translates to:
+  /// **'注册失败: '**
+  String get register_error_failed;
 }
 
 class _AppLocalizationsDelegate

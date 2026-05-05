@@ -277,5 +277,69 @@
   "login_hint_use_credentials": "Use account credentials to login",
   "@login_hint_use_credentials": {
     "description": "Hint text for using credentials"
+  },
+  "register_game_title": "Immortal Cultivation",
+  "@register_game_title": {
+    "description": "Game title on register screen"
+  },
+  "register_subtitle": "Create Your Cultivation Account",
+  "@register_subtitle": {
+    "description": "Subtitle on register screen"
+  },
+  "register_card_title": "Account Registration",
+  "@register_card_title": {
+    "description": "Register card title"
+  },
+  "register_form_username": "Username",
+  "@register_form_username": {
+    "description": "Username label"
+  },
+  "register_form_username_hint": "4-20 characters, letters, numbers, underscore",
+  "@register_form_username_hint": {
+    "description": "Username hint text"
+  },
+  "register_form_password": "Password",
+  "@register_form_password": {
+    "description": "Password label"
+  },
+  "register_form_password_hint": "6-50 characters",
+  "@register_form_password_hint": {
+    "description": "Password hint text"
+  },
+  "register_form_confirm_password": "Confirm Password",
+  "@register_form_confirm_password": {
+    "description": "Confirm password label"
+  },
+  "register_form_confirm_password_hint": "Enter password again",
+  "@register_form_confirm_password_hint": {
+    "description": "Confirm password hint text"
+  },
+  "register_button_next": "Next: Create Character",
+  "@register_button_next": {
+    "description": "Next step button text"
+  },
+  "register_hint_next_step": "You will enter character creation after registration",
+  "@register_hint_next_step": {
+    "description": "Hint about next step after registration"
+  },
+  "register_error_empty": "Please fill in all fields",
+  "@register_error_empty": {
+    "description": "Empty fields error message"
+  },
+  "register_error_username_format": "Invalid username format\n4-20 characters, letters, numbers, underscore only",
+  "@register_error_username_format": {
+    "description": "Username format error message"
+  },
+  "register_error_password_length": "Password length must be between 6-50 characters",
+  "@register_error_password_length": {
+    "description": "Password length error message"
+  },
+  "register_error_password_mismatch": "Passwords do not match",
+  "@register_error_password_mismatch": {
+    "description": "Password mismatch error message"
+  },
+  "register_error_failed": "Registration failed: ",
+  "@register_error_failed": {
+    "description": "Registration failed prefix"
   }
 }

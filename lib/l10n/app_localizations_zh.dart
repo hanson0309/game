@@ -54,6 +54,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settings_language_select => '选择语言';
 
   @override
+  String get languageChineseSimplified => '中文 (简体)';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
   String get settings_game_title => '游戏设置';
 
   @override
@@ -147,4 +153,112 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settings_about_check_update_desc => '检查是否有新版本';
+
+  @override
+  String get splash_game_title => '修仙之路';
+
+  @override
+  String get splash_loading => '正在启动...';
+
+  @override
+  String get login_game_title => '修仙之路';
+
+  @override
+  String get login_welcome => '欢迎回来，道友';
+
+  @override
+  String get login_card_title => '账号登录';
+
+  @override
+  String get login_form_username => '用户名';
+
+  @override
+  String get login_form_username_hint => '请输入用户名';
+
+  @override
+  String get login_form_password => '密码';
+
+  @override
+  String get login_form_password_hint => '请输入密码';
+
+  @override
+  String get login_button_submit => '登录';
+
+  @override
+  String get login_no_account => '还没有账号？';
+
+  @override
+  String get login_register_link => '立即注册';
+
+  @override
+  String get login_error_empty => '请输入用户名和密码';
+
+  @override
+  String get login_error_invalid => '用户名或密码错误';
+
+  @override
+  String get login_error_failed => '登录失败: ';
+
+  @override
+  String get login_error_connection => '无法连接到服务器\n请检查网络连接';
+
+  @override
+  String get login_error_timeout => '连接超时\n请检查网络状态';
+
+  @override
+  String get login_button_quick => '快捷登录';
+
+  @override
+  String get login_button_create_account => '创建新账号';
+
+  @override
+  String get login_hint_use_credentials => '使用账号密码登录游戏';
+
+  @override
+  String get register_game_title => '修仙之路';
+
+  @override
+  String get register_subtitle => '创建你的修仙账号';
+
+  @override
+  String get register_card_title => '账号注册';
+
+  @override
+  String get register_form_username => '用户名';
+
+  @override
+  String get register_form_username_hint => '4-20个字符，字母数字下划线';
+
+  @override
+  String get register_form_password => '密码';
+
+  @override
+  String get register_form_password_hint => '6-50个字符';
+
+  @override
+  String get register_form_confirm_password => '确认密码';
+
+  @override
+  String get register_form_confirm_password_hint => '再次输入密码';
+
+  @override
+  String get register_button_next => '下一步：创建角色';
+
+  @override
+  String get register_hint_next_step => '注册后将进入角色创建界面';
+
+  @override
+  String get register_error_empty => '请填写所有字段';
+
+  @override
+  String get register_error_username_format => '用户名格式不正确\n4-20个字符，仅限字母数字下划线';
+
+  @override
+  String get register_error_password_length => '密码长度必须在6-50个字符之间';
+
+  @override
+  String get register_error_password_mismatch => '两次输入的密码不一致';
+
+  @override
+  String get register_error_failed => '注册失败: ';
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/app_localizations.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common/app_button.dart';
 import 'character_creation_screen.dart';
@@ -29,38 +30,39 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 
   Future<void> _register() async {
+    final l10n = AppLocalizations.of(context)!;
     final username = _usernameController.text.trim();
     final password = _passwordController.text.trim();
     final confirmPassword = _confirmPasswordController.text.trim();
-    
+
     // 验证输入
     if (username.isEmpty || password.isEmpty || confirmPassword.isEmpty) {
       setState(() {
-        _errorMessage = '请填写所有字段';
+        _errorMessage = l10n.register_error_empty;
       });
       return;
     }
-    
+
     // 验证用户名格式
     if (!RegExp(r'^[a-zA-Z0-9_]{4,20}$').hasMatch(username)) {
       setState(() {
-        _errorMessage = '用户名格式不正确\n4-20个字符，仅限字母数字下划线';
+        _errorMessage = l10n.register_error_username_format;
       });
       return;
     }
-    
+
     // 验证密码长度
     if (password.length < 6 || password.length > 50) {
       setState(() {
-        _errorMessage = '密码长度必须在6-50个字符之间';
+        _errorMessage = l10n.register_error_password_length;
       });
       return;
     }
-    
+
     // 验证两次密码是否一致
     if (password != confirmPassword) {
       setState(() {
-        _errorMessage = '两次输入的密码不一致';
+        _errorMessage = l10n.register_error_password_mismatch;
       });
       return;
     }
@@ -87,7 +89,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     } catch (e) {
       print('❌ 注册异常: $e');
       setState(() {
-        _errorMessage = '注册失败: ${e.toString()}';
+        _errorMessage = '${l10n.register_error_failed}${e.toString()}';
         _isLoading = false;
       });
     }
@@ -95,6 +97,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       body: InkWashBackground(
         colors: const [
@@ -186,7 +189,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                             // 游戏标题
                             Text(
-                              '修仙之路',
+                              l10n.register_game_title,
                               style: AppTextStyles.h1.copyWith(
                                 fontSize: 32,
                                 letterSpacing: 4,
@@ -204,7 +207,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             ),
                             SizedBox(height: AppSpacing.sm),
                             Text(
-                              '创建你的修仙账号',
+                              l10n.register_subtitle,
                               style: AppTextStyles.h3.copyWith(
                                 color: AppColors.goldLight.withValues(alpha: 0.7),
                                 letterSpacing: 2,
@@ -238,7 +241,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                       Padding(
                                         padding: EdgeInsets.symmetric(horizontal: AppSpacing.md),
                                         child: Text(
-                                          '账号注册',
+                                          l10n.register_card_title,
                                           style: AppTextStyles.h2.copyWith(
                                             color: AppColors.goldPrimary,
                                             letterSpacing: 3,
@@ -281,11 +284,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                         color: AppColors.goldLight,
                                       ),
                                       decoration: InputDecoration(
-                                        labelText: '用户名',
+                                        labelText: l10n.register_form_username,
                                         labelStyle: AppTextStyles.body.copyWith(
                                           color: AppColors.goldLight.withValues(alpha: 0.7),
                                         ),
-                                        hintText: '4-20个字符，字母数字下划线',
+                                        hintText: l10n.register_form_username_hint,
                                         hintStyle: AppTextStyles.bodySmall.copyWith(
                                           color: AppColors.textSecondary.withValues(alpha: 0.5),
                                         ),
@@ -342,11 +345,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                         color: AppColors.goldLight,
                                       ),
                                       decoration: InputDecoration(
-                                        labelText: '密码',
+                                        labelText: l10n.register_form_password,
                                         labelStyle: AppTextStyles.body.copyWith(
                                           color: AppColors.goldLight.withValues(alpha: 0.7),
                                         ),
-                                        hintText: '6-50个字符',
+                                        hintText: l10n.register_form_password_hint,
                                         hintStyle: AppTextStyles.body.copyWith(
                                           color: AppColors.textSecondary.withValues(alpha: 0.5),
                                         ),
@@ -411,11 +414,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                         color: AppColors.goldLight,
                                       ),
                                       decoration: InputDecoration(
-                                        labelText: '确认密码',
+                                        labelText: l10n.register_form_confirm_password,
                                         labelStyle: AppTextStyles.body.copyWith(
                                           color: AppColors.goldLight.withValues(alpha: 0.7),
                                         ),
-                                        hintText: '再次输入密码',
+                                        hintText: l10n.register_form_confirm_password_hint,
                                         hintStyle: AppTextStyles.body.copyWith(
                                           color: AppColors.textSecondary.withValues(alpha: 0.5),
                                         ),
@@ -496,7 +499,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   AppButton(
                                     onPressed: _isLoading ? null : _register,
                                     type: AppButtonType.primary,
-                                    text: '下一步：创建角色',
+                                    text: l10n.register_button_next,
                                     isLoading: _isLoading,
                                   ),
                                 ],
@@ -519,7 +522,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 ),
                                 SizedBox(width: AppSpacing.sm),
                                 Text(
-                                  '注册后将进入角色创建界面',
+                                  l10n.register_hint_next_step,
                                   style: AppTextStyles.caption.copyWith(
                                     color: AppColors.textSecondary.withValues(alpha: 0.7),
                                   ),

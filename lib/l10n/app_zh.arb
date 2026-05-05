@@ -277,5 +277,69 @@
   "login_hint_use_credentials": "使用账号密码登录游戏",
   "@login_hint_use_credentials": {
     "description": "Hint text for using credentials"
+  },
+  "register_game_title": "修仙之路",
+  "@register_game_title": {
+    "description": "Game title on register screen"
+  },
+  "register_subtitle": "创建你的修仙账号",
+  "@register_subtitle": {
+    "description": "Subtitle on register screen"
+  },
+  "register_card_title": "账号注册",
+  "@register_card_title": {
+    "description": "Register card title"
+  },
+  "register_form_username": "用户名",
+  "@register_form_username": {
+    "description": "Username label"
+  },
+  "register_form_username_hint": "4-20个字符，字母数字下划线",
+  "@register_form_username_hint": {
+    "description": "Username hint text"
+  },
+  "register_form_password": "密码",
+  "@register_form_password": {
+    "description": "Password label"
+  },
+  "register_form_password_hint": "6-50个字符",
+  "@register_form_password_hint": {
+    "description": "Password hint text"
+  },
+  "register_form_confirm_password": "确认密码",
+  "@register_form_confirm_password": {
+    "description": "Confirm password label"
+  },
+  "register_form_confirm_password_hint": "再次输入密码",
+  "@register_form_confirm_password_hint": {
+    "description": "Confirm password hint text"
+  },
+  "register_button_next": "下一步：创建角色",
+  "@register_button_next": {
+    "description": "Next step button text"
+  },
+  "register_hint_next_step": "注册后将进入角色创建界面",
+  "@register_hint_next_step": {
+    "description": "Hint about next step after registration"
+  },
+  "register_error_empty": "请填写所有字段",
+  "@register_error_empty": {
+    "description": "Empty fields error message"
+  },
+  "register_error_username_format": "用户名格式不正确\n4-20个字符，仅限字母数字下划线",
+  "@register_error_username_format": {
+    "description": "Username format error message"
+  },
+  "register_error_password_length": "密码长度必须在6-50个字符之间",
+  "@register_error_password_length": {
+    "description": "Password length error message"
+  },
+  "register_error_password_mismatch": "两次输入的密码不一致",
+  "@register_error_password_mismatch": {
+    "description": "Password mismatch error message"
+  },
+  "register_error_failed": "注册失败: ",
+  "@register_error_failed": {
+    "description": "Registration failed prefix"
   }
 }
