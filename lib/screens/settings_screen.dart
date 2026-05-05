@@ -368,7 +368,7 @@ class SettingsScreen extends StatelessWidget {
           children: [
             ListTile(
               leading: const Text('🇨🇳', style: TextStyle(fontSize: 24)),
-              title: const Text('中文 (简体)'),
+              title: Text(AppLocalizations.of(context)!.languageChineseSimplified),
               onTap: () {
                 localeProvider.setLocale(const Locale('zh', 'CN'));
                 Navigator.of(context).pop();
@@ -376,7 +376,7 @@ class SettingsScreen extends StatelessWidget {
             ),
             ListTile(
               leading: const Text('🇺🇸', style: TextStyle(fontSize: 24)),
-              title: const Text('English'),
+              title: Text(AppLocalizations.of(context)!.languageEnglish),
               onTap: () {
                 localeProvider.setLocale(const Locale('en', 'US'));
                 Navigator.of(context).pop();

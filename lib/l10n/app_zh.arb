@@ -60,6 +60,14 @@
   "@settings_language_select": {
     "description": "Select language action"
   },
+  "languageChineseSimplified": "中文 (简体)",
+  "@languageChineseSimplified": {
+    "description": "Chinese Simplified language name"
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "English language name"
+  },
   "settings_game_title": "游戏设置",
   "@settings_game_title": {
     "description": "Game settings card title"

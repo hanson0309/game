@@ -11,14 +11,14 @@ void main() {
       expect(GameIcons.getIconPath('法杖'), 'assets/equipment/weapons/staff.png');
 
       // 测试防具
-      expect(GameIcons.getIconPath('布甲'), 'assets/equipment/weapons/cloth_armor.png');
-      expect(GameIcons.getIconPath('皮甲'), 'assets/equipment/weapons/leather_armor.png');
-      expect(GameIcons.getIconPath('钢甲'), 'assets/equipment/weapons/iron_armor.png');
+      expect(GameIcons.getIconPath('布甲'), 'assets/equipment/armor/cloth_armor.png');
+      expect(GameIcons.getIconPath('皮甲'), 'assets/equipment/armor/leather_armor.png');
+      expect(GameIcons.getIconPath('钢甲'), 'assets/equipment/armor/iron_armor.png');
 
       // 测试饰品
-      expect(GameIcons.getIconPath('青铜戒指'), 'assets/equipment/weapons/bronze_ring.png');
-      expect(GameIcons.getIconPath('灵力戒指'), 'assets/equipment/weapons/spirit_ring.png');
-      expect(GameIcons.getIconPath('玉石项链'), 'assets/equipment/weapons/jade_necklace.png');
+      expect(GameIcons.getIconPath('青铜戒指'), 'assets/equipment/accessories/bronze_ring.png');
+      expect(GameIcons.getIconPath('灵力戒指'), 'assets/equipment/accessories/spirit_ring.png');
+      expect(GameIcons.getIconPath('玉石项链'), 'assets/equipment/accessories/jade_necklace.png');
     });
 
     test('消耗品图标映射测试', () {
