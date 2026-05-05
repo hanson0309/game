@@ -157,5 +157,37 @@
   "settings_game_import_desc": "导入游戏存档数据",
   "@settings_game_import_desc": {
     "description": "Import save description"
+  },
+  "settings_about_title": "关于游戏",
+  "@settings_about_title": {
+    "description": "About game card title"
+  },
+  "settings_about_game_name": "游戏名称",
+  "@settings_about_game_name": {
+    "description": "Game name label"
+  },
+  "settings_about_game_name_value": "修仙之路",
+  "@settings_about_game_name_value": {
+    "description": "Game name value"
+  },
+  "settings_about_version": "版本",
+  "@settings_about_version": {
+    "description": "Version label"
+  },
+  "settings_about_developer": "开发者",
+  "@settings_about_developer": {
+    "description": "Developer label"
+  },
+  "settings_about_engine": "引擎",
+  "@settings_about_engine": {
+    "description": "Engine label"
+  },
+  "settings_about_check_update": "检查更新",
+  "@settings_about_check_update": {
+    "description": "Check for updates button"
+  },
+  "settings_about_check_update_desc": "检查是否有新版本",
+  "@settings_about_check_update_desc": {
+    "description": "Check for updates description"
   }
 }

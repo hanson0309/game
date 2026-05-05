@@ -91,4 +91,60 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get common_loading => '加载中...';
+
+  @override
+  String get dialog_logout_title => '登出账号';
+
+  @override
+  String get dialog_logout_message => '确定要退出当前账号吗？\n您可以稍后重新登录继续游戏。';
+
+  @override
+  String get dialog_reset_title => '重置游戏数据';
+
+  @override
+  String get dialog_reset_message => '确定要重置所有游戏数据吗？此操作不可撤销！';
+
+  @override
+  String get notification_reset_success => '游戏数据已重置';
+
+  @override
+  String notification_coming_soon(String feature) {
+    return '$feature 功能即将推出';
+  }
+
+  @override
+  String get settings_game_export => '导出存档';
+
+  @override
+  String get settings_game_export_desc => '导出游戏存档数据';
+
+  @override
+  String get settings_game_import => '导入存档';
+
+  @override
+  String get settings_game_import_desc => '导入游戏存档数据';
+
+  @override
+  String get settings_about_title => '关于游戏';
+
+  @override
+  String get settings_about_game_name => '游戏名称';
+
+  @override
+  String get settings_about_game_name_value => '修仙之路';
+
+  @override
+  String get settings_about_version => '版本';
+
+  @override
+  String get settings_about_developer => '开发者';
+
+  @override
+  String get settings_about_engine => '引擎';
+
+  @override
+  String get settings_about_check_update => '检查更新';
+
+  @override
+  String get settings_about_check_update_desc => '检查是否有新版本';
 }

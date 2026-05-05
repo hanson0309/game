@@ -157,5 +157,37 @@
   "settings_game_import_desc": "Import game save data",
   "@settings_game_import_desc": {
     "description": "Import save description"
+  },
+  "settings_about_title": "About Game",
+  "@settings_about_title": {
+    "description": "About game card title"
+  },
+  "settings_about_game_name": "Game Name",
+  "@settings_about_game_name": {
+    "description": "Game name label"
+  },
+  "settings_about_game_name_value": "Immortal Cultivation",
+  "@settings_about_game_name_value": {
+    "description": "Game name value"
+  },
+  "settings_about_version": "Version",
+  "@settings_about_version": {
+    "description": "Version label"
+  },
+  "settings_about_developer": "Developer",
+  "@settings_about_developer": {
+    "description": "Developer label"
+  },
+  "settings_about_engine": "Engine",
+  "@settings_about_engine": {
+    "description": "Engine label"
+  },
+  "settings_about_check_update": "Check for Updates",
+  "@settings_about_check_update": {
+    "description": "Check for updates button"
+  },
+  "settings_about_check_update_desc": "Check if new version is available",
+  "@settings_about_check_update_desc": {
+    "description": "Check for updates description"
   }
 }

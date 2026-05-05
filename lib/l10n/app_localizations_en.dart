@@ -93,4 +93,63 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get common_loading => 'Loading...';
+
+  @override
+  String get dialog_logout_title => 'Logout';
+
+  @override
+  String get dialog_logout_message =>
+      'Are you sure you want to logout?\nYou can login again later to continue your game.';
+
+  @override
+  String get dialog_reset_title => 'Reset Game Data';
+
+  @override
+  String get dialog_reset_message =>
+      'Are you sure you want to reset all game data? This action cannot be undone!';
+
+  @override
+  String get notification_reset_success => 'Game data has been reset';
+
+  @override
+  String notification_coming_soon(String feature) {
+    return '$feature feature coming soon';
+  }
+
+  @override
+  String get settings_game_export => 'Export Save';
+
+  @override
+  String get settings_game_export_desc => 'Export game save data';
+
+  @override
+  String get settings_game_import => 'Import Save';
+
+  @override
+  String get settings_game_import_desc => 'Import game save data';
+
+  @override
+  String get settings_about_title => 'About Game';
+
+  @override
+  String get settings_about_game_name => 'Game Name';
+
+  @override
+  String get settings_about_game_name_value => 'Immortal Cultivation';
+
+  @override
+  String get settings_about_version => 'Version';
+
+  @override
+  String get settings_about_developer => 'Developer';
+
+  @override
+  String get settings_about_engine => 'Engine';
+
+  @override
+  String get settings_about_check_update => 'Check for Updates';
+
+  @override
+  String get settings_about_check_update_desc =>
+      'Check if new version is available';
 }

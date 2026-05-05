@@ -265,6 +265,114 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'加载中...'**
   String get common_loading;
+
+  /// Logout dialog title
+  ///
+  /// In zh, this message translates to:
+  /// **'登出账号'**
+  String get dialog_logout_title;
+
+  /// Logout dialog message
+  ///
+  /// In zh, this message translates to:
+  /// **'确定要退出当前账号吗？\n您可以稍后重新登录继续游戏。'**
+  String get dialog_logout_message;
+
+  /// Reset game dialog title
+  ///
+  /// In zh, this message translates to:
+  /// **'重置游戏数据'**
+  String get dialog_reset_title;
+
+  /// Reset game dialog message
+  ///
+  /// In zh, this message translates to:
+  /// **'确定要重置所有游戏数据吗？此操作不可撤销！'**
+  String get dialog_reset_message;
+
+  /// Reset success notification
+  ///
+  /// In zh, this message translates to:
+  /// **'游戏数据已重置'**
+  String get notification_reset_success;
+
+  /// Coming soon notification
+  ///
+  /// In zh, this message translates to:
+  /// **'{feature} 功能即将推出'**
+  String notification_coming_soon(String feature);
+
+  /// Export save button
+  ///
+  /// In zh, this message translates to:
+  /// **'导出存档'**
+  String get settings_game_export;
+
+  /// Export save description
+  ///
+  /// In zh, this message translates to:
+  /// **'导出游戏存档数据'**
+  String get settings_game_export_desc;
+
+  /// Import save button
+  ///
+  /// In zh, this message translates to:
+  /// **'导入存档'**
+  String get settings_game_import;
+
+  /// Import save description
+  ///
+  /// In zh, this message translates to:
+  /// **'导入游戏存档数据'**
+  String get settings_game_import_desc;
+
+  /// About game card title
+  ///
+  /// In zh, this message translates to:
+  /// **'关于游戏'**
+  String get settings_about_title;
+
+  /// Game name label
+  ///
+  /// In zh, this message translates to:
+  /// **'游戏名称'**
+  String get settings_about_game_name;
+
+  /// Game name value
+  ///
+  /// In zh, this message translates to:
+  /// **'修仙之路'**
+  String get settings_about_game_name_value;
+
+  /// Version label
+  ///
+  /// In zh, this message translates to:
+  /// **'版本'**
+  String get settings_about_version;
+
+  /// Developer label
+  ///
+  /// In zh, this message translates to:
+  /// **'开发者'**
+  String get settings_about_developer;
+
+  /// Engine label
+  ///
+  /// In zh, this message translates to:
+  /// **'引擎'**
+  String get settings_about_engine;
+
+  /// Check for updates button
+  ///
+  /// In zh, this message translates to:
+  /// **'检查更新'**
+  String get settings_about_check_update;
+
+  /// Check for updates description
+  ///
+  /// In zh, this message translates to:
+  /// **'检查是否有新版本'**
+  String get settings_about_check_update_desc;
 }
 
 class _AppLocalizationsDelegate
