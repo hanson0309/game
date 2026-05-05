@@ -207,7 +207,20 @@ Expected: No matches (all Chinese text should use AppLocalizations)
 
 ## Current Translation Coverage
 
-### Settings Screen
+### Phase 1: Core Screens (✅ Completed - 2026-05-05)
+
+**Translated Screens:**
+- ✅ **Splash Screen** (~2 keys) - Game title, loading text
+- ✅ **Login Screen** (~15 keys) - Form labels, buttons, error messages
+- ✅ **Register Screen** (~12 keys) - Form labels, validation messages
+- ✅ **Main Game Screen** (~80+ keys) - Navigation, status displays, dialogs, notifications, menus
+- ✅ **Character Info Screen** (~20 keys) - Stats labels, equipment slots
+
+**Total Translation Keys Added:** ~130 keys
+
+**Testing Status:** All Phase 1 screens tested in both Chinese and English. Language switching works instantly. No hardcoded Chinese strings remain in user-facing text (only debug prints and internal item IDs).
+
+### Settings Screen (Previously Completed)
 - Audio settings (music, sound effects, volume controls)
 - Language settings (language selector)
 - Game settings (logout, reset, import/export)
@@ -254,10 +267,22 @@ To add support for a new language (e.g., Japanese):
 
 ## Future Work
 
+### Phase 2: Gameplay Screens (Planned)
+
+**Screens to Translate:**
+- Techniques Screen
+- Tasks Screen
+- Achievements Screen
+- Statistics Screen
+- Map Screen
+- Boss Room Screen
+- Shop Screen
+- Guild Screen
+
 ### Planned Improvements
 
 1. **Expand Coverage**
-   - Translate remaining screens (home, cultivation, inventory, etc.)
+   - Complete Phase 2 gameplay screens translation
    - Add translations for game mechanics text
    - Translate error messages and tooltips
 
