@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../l10n/app_localizations.dart';
 import '../providers/game_provider.dart';
 import '../utils/image_assets.dart';
 import '../utils/game_icons.dart';
@@ -103,23 +104,24 @@ class _YinianGameScreenState extends State<YinianGameScreen>
       final audioService = context.read<AudioService>();
       // 延迟500ms确保界面加载完成
       await Future.delayed(const Duration(milliseconds: 500));
-      
+
       // 尝试自动播放音乐
       await audioService.playGameplayMusic();
       debugPrint('🎵 背景音乐自动启动成功');
-      
+
     } catch (e) {
       debugPrint('⚠️ 自动启动音乐失败: $e');
-      
+
       // 如果自动启动失败（通常是Web浏览器限制），显示用户提示
       if (mounted) {
         Timer(const Duration(seconds: 2), () {
           if (mounted) {
             final audioService = context.read<AudioService>();
             if (!audioService.hasUserInteracted) {
+              final l10n = AppLocalizations.of(context)!;
               FloatingNotification.showInfo(
                 context,
-                '🎵 点击右上角音乐按钮启动背景音乐',
+                l10n.main_notif_music_hint,
               );
             }
           }
@@ -167,6 +169,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       body: Stack(
         children: [
@@ -226,18 +229,19 @@ class _YinianGameScreenState extends State<YinianGameScreen>
   }
 
   Widget _buildTopBar() {
+    final l10n = AppLocalizations.of(context)!;
     return Consumer<GameProvider>(
       builder: (context, gameProvider, child) {
         final player = gameProvider.player;
         if (player == null) return const SizedBox(height: 60);
-        
+
         return Container(
           height: 60,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: Row(
             children: [
               const Spacer(),
-              
+
               // 右侧功能按钮
               Row(
                 children: [
@@ -250,7 +254,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                             audioService.playGameplayMusic();
                             FloatingNotification.showSuccess(
                               context,
-                              '🎵 音效系统已启动',
+                              l10n.main_notif_music_started,
                             );
                           } else {
                             // 后续点击：切换音乐开关
@@ -258,35 +262,35 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                               audioService.setMusicEnabled(false);
                               FloatingNotification.showInfo(
                                 context,
-                                '🔇 音乐已关闭',
+                                l10n.main_notif_music_off,
                               );
                             } else {
                               audioService.setMusicEnabled(true);
                               audioService.playGameplayMusic();
                               FloatingNotification.showSuccess(
                                 context,
-                                '🎵 音乐已开启',
+                                l10n.main_notif_music_on,
                               );
                             }
                           }
                         },
                         icon: Icon(
-                          !audioService.hasUserInteracted 
+                          !audioService.hasUserInteracted
                             ? Icons.volume_off
-                            : audioService.isMusicEnabled 
-                              ? Icons.volume_up 
+                            : audioService.isMusicEnabled
+                              ? Icons.volume_up
                               : Icons.volume_mute,
-                          color: !audioService.hasUserInteracted 
+                          color: !audioService.hasUserInteracted
                             ? Colors.white
-                            : audioService.isMusicEnabled 
-                              ? Colors.green 
+                            : audioService.isMusicEnabled
+                              ? Colors.green
                               : Colors.red,
                         ),
-                        tooltip: !audioService.hasUserInteracted 
-                          ? '点击启动音乐'
-                          : audioService.isMusicEnabled 
-                            ? '点击关闭音乐' 
-                            : '点击开启音乐',
+                        tooltip: !audioService.hasUserInteracted
+                          ? l10n.main_tooltip_music_start
+                          : audioService.isMusicEnabled
+                            ? l10n.main_tooltip_music_off
+                            : l10n.main_tooltip_music_on,
                       );
                     },
                   ),
@@ -303,14 +307,14 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                           _isMoreMenuExpanded ? Icons.expand_less : Icons.expand_more,
                           color: Colors.white,
                         ),
-                        tooltip: '更多',
+                        tooltip: l10n.main_tooltip_more,
                       ),
                       // 红点提示（当有可领取的任务或成就时显示）
                       Consumer<GameProvider>(
                         builder: (context, gameProvider, child) {
                           final hasClaimable = _hasClaimableTasksOrAchievements(gameProvider);
                           if (!hasClaimable) return const SizedBox.shrink();
-                          
+
                           return Positioned(
                             right: 8,
                             top: 8,
@@ -608,24 +612,25 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                     builder: (context, gameProvider, child) {
                       final player = gameProvider.player;
                       if (player == null) return const SizedBox.shrink();
-                      
+                      final l10n = AppLocalizations.of(context)!;
+
                       // 计算还需要多少经验才能升级
                       final remainingExp = player.currentRealm.maxExp - player.currentExp;
-                      
+
                       // 假设每2秒获得33经验（根据你的自动修炼设置）
                       final expPerSecond = 33.0 / 2.0; // 16.5经验/秒
-                      
+
                       // 计算需要多少秒
                       final secondsNeeded = remainingExp / expPerSecond;
-                      
+
                       // 转换为道年（1道年 = 15分钟 = 900秒）
                       final daoYears = (secondsNeeded / 900).ceil();
-                      
+
                       return Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(
-                            '下次突破：$daoYears道年',
+                            l10n.main_breakthrough_next(daoYears),
                             style: GoogleFonts.stick(
                               color: Colors.white70,
                               fontSize: 12,
@@ -687,6 +692,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
   }
 
   Widget _buildBottomNavigation() {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       height: 65,
       decoration: BoxDecoration(
@@ -713,12 +719,12 @@ class _YinianGameScreenState extends State<YinianGameScreen>
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          _buildNavItem('assets/navigation/cultivation.png', '修炼', 0),
-          _buildNavItem('assets/navigation/character.png', '人物', 1),
-          _buildNavItem('assets/navigation/technique.png', '功法', 2),
-          _buildNavItem('assets/navigation/guild.png', '工会', 3),
-          _buildNavItem('assets/navigation/shop.png', '商店', 4),
-          _buildNavItem('assets/navigation/cultivator.png', '战斗', 5),
+          _buildNavItem('assets/navigation/cultivation.png', l10n.main_nav_cultivation, 0),
+          _buildNavItem('assets/navigation/character.png', l10n.main_nav_character, 1),
+          _buildNavItem('assets/navigation/technique.png', l10n.main_nav_technique, 2),
+          _buildNavItem('assets/navigation/guild.png', l10n.main_nav_guild, 3),
+          _buildNavItem('assets/navigation/shop.png', l10n.main_nav_shop, 4),
+          _buildNavItem('assets/navigation/cultivator.png', l10n.main_nav_battle, 5),
         ],
       ),
     );
@@ -799,6 +805,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
   
   // 构建展开的更多菜单
   Widget _buildExpandedMoreMenu() {
+    final l10n = AppLocalizations.of(context)!;
     return Positioned(
       top: 60, // 在顶部栏下方
       right: 16,
@@ -840,9 +847,9 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                         child: Image.asset('assets/menu/task.png', fit: BoxFit.contain),
                       ),
                       const SizedBox(width: 12),
-                      const Expanded(
+                      Expanded(
                         child: Text(
-                          '任务',
+                          l10n.main_menu_task,
                           style: TextStyle(color: Colors.white, fontSize: 16),
                         ),
                       ),
@@ -851,7 +858,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                         builder: (context, taskService, child) {
                           final hasClaimable = taskService.claimableTasks.isNotEmpty;
                           if (!hasClaimable) return const SizedBox(width: 8);
-                          
+
                           return Container(
                             width: 8,
                             height: 8,
@@ -886,9 +893,9 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                         child: Image.asset('assets/menu/achievement.png', fit: BoxFit.contain),
                       ),
                       const SizedBox(width: 12),
-                      const Expanded(
+                      Expanded(
                         child: Text(
-                          '成就',
+                          l10n.main_menu_achievement,
                           style: TextStyle(color: Colors.white, fontSize: 16),
                         ),
                       ),
@@ -897,7 +904,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                         builder: (context, achievementService, child) {
                           final hasClaimable = achievementService.claimableAchievements.isNotEmpty;
                           if (!hasClaimable) return const SizedBox(width: 8);
-                          
+
                           return Container(
                             width: 8,
                             height: 8,
@@ -932,9 +939,9 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                         child: Image.asset('assets/menu/world_boss.png', fit: BoxFit.contain),
                       ),
                       const SizedBox(width: 12),
-                      const Expanded(
+                      Expanded(
                         child: Text(
-                          '世界Boss',
+                          l10n.main_menu_world_boss,
                           style: TextStyle(color: Colors.white, fontSize: 16),
                         ),
                       ),
@@ -962,9 +969,9 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                         child: Image.asset('assets/menu/settings.png', fit: BoxFit.contain),
                       ),
                       const SizedBox(width: 12),
-                      const Expanded(
+                      Expanded(
                         child: Text(
-                          '设置',
+                          l10n.main_menu_settings,
                           style: TextStyle(color: Colors.white, fontSize: 16),
                         ),
                       ),
@@ -985,7 +992,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                 child: Container(
                   width: 140,
                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-                  child: const Row(
+                  child: Row(
                     children: [
                       SizedBox(
                         width: 20,
@@ -994,7 +1001,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                       SizedBox(width: 12),
                       Expanded(
                         child: Text(
-                          '云端测试',
+                          l10n.main_menu_cloud_test,
                           style: TextStyle(color: Colors.blue, fontSize: 16),
                         ),
                       ),
@@ -1078,10 +1085,11 @@ class _YinianGameScreenState extends State<YinianGameScreen>
 
   // 显示经验丹使用对话框
   void _showExpPillDialog(GameProvider gameProvider, int expPillCount) {
+    final l10n = AppLocalizations.of(context)!;
     if (expPillCount <= 0) {
       FloatingNotification.showWarning(
         context,
-        '💊 你没有经验丹',
+        l10n.main_pill_no_pills,
       );
       return;
     }
@@ -1135,7 +1143,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                         ),
                         const SizedBox(width: 8),
                         Text(
-                          '服用经验丹',
+                          l10n.main_pill_dialog_title,
                           style: GoogleFonts.stick(
                             color: Colors.white,
                             fontSize: 18,
@@ -1145,7 +1153,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                       ],
                     ),
                     const SizedBox(height: 20),
-                    
+
                     // 当前拥有数量
                     Container(
                       padding: const EdgeInsets.all(12),
@@ -1161,14 +1169,14 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            '当前拥有:',
+                            l10n.main_pill_current_count,
                             style: TextStyle(
                               color: Colors.white70,
                               fontSize: 14,
                             ),
                           ),
                           Text(
-                            '$expPillCount 个',
+                            l10n.main_pill_count_value(expPillCount),
                             style: TextStyle(
                               color: Colors.amber,
                               fontSize: 14,
@@ -1179,10 +1187,10 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                       ),
                     ),
                     const SizedBox(height: 16),
-                    
+
                     // 使用数量选择
                     Text(
-                      '使用数量: $selectedCount',
+                      l10n.main_pill_use_count(selectedCount),
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 16,
@@ -1190,7 +1198,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                       ),
                     ),
                     const SizedBox(height: 12),
-                    
+
                     // 滑条
                     SliderTheme(
                       data: SliderTheme.of(context).copyWith(
@@ -1214,7 +1222,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                       ),
                     ),
                     const SizedBox(height: 16),
-                    
+
                     // 效果预览
                     Container(
                       padding: const EdgeInsets.all(12),
@@ -1235,7 +1243,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                           ),
                           const SizedBox(width: 8),
                           Text(
-                            '获得 ${50 * selectedCount} 点经验值',
+                            l10n.main_pill_effect_preview(50 * selectedCount),
                             style: TextStyle(
                               color: Colors.amber,
                               fontSize: 14,
@@ -1246,7 +1254,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                       ),
                     ),
                     const SizedBox(height: 20),
-                    
+
                     // 按钮
                     Row(
                       children: [
@@ -1261,7 +1269,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                               ),
                             ),
                             child: Text(
-                              '取消',
+                              l10n.common_cancel,
                               style: TextStyle(
                                 color: Colors.white70,
                                 fontSize: 16,
@@ -1297,7 +1305,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                                 ),
                               ),
                               child: Text(
-                                '确定使用',
+                                l10n.main_pill_use_confirm,
                                 style: TextStyle(
                                   color: Colors.white,
                                   fontSize: 16,
@@ -1321,8 +1329,9 @@ class _YinianGameScreenState extends State<YinianGameScreen>
 
   // 使用经验丹
   void _useExpPills(GameProvider gameProvider, int count) {
+    final l10n = AppLocalizations.of(context)!;
     int successCount = 0;
-    
+
     for (int i = 0; i < count; i++) {
       final success = gameProvider.useItem('经验丹');
       if (success) {
@@ -1331,22 +1340,23 @@ class _YinianGameScreenState extends State<YinianGameScreen>
         break; // 如果使用失败（数量不足），停止使用
       }
     }
-    
+
     if (successCount > 0) {
       FloatingNotification.showSuccess(
         context,
-        '💊 成功使用了 $successCount 个经验丹，获得 ${50 * successCount} 点经验值',
+        l10n.main_pill_use_success(successCount, 50 * successCount),
       );
     } else {
       FloatingNotification.showError(
         context,
-        '💊 使用失败，经验丹数量不足',
+        l10n.main_pill_use_failed,
       );
     }
   }
 
   // 临时测试按钮
   Widget _buildTestButton() {
+    final l10n = AppLocalizations.of(context)!;
     return Positioned(
       bottom: 80,
       right: 20,
@@ -1357,7 +1367,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
           gameProvider.addTestMaterials();
           FloatingNotification.showReward(
             context,
-            '🎁 已添加制作材料用于测试！\n灵草x10, 血莲x8, 蓝晶x6\n铁矿x15, 钢材x12, 魔晶x5\n灵石+500',
+            l10n.main_notif_test_materials,
           );
         },
         backgroundColor: Colors.orange,
@@ -1365,7 +1375,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
           Icons.build,
           color: Colors.white,
         ),
-        tooltip: '添加制作材料',
+        tooltip: l10n.main_tooltip_test_materials,
       ),
     );
   }
@@ -1436,6 +1446,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
 
   // 显示药堂对话框
   void _showPharmacyDialog() {
+    final l10n = AppLocalizations.of(context)!;
     showDialog(
       context: context,
       barrierDismissible: true,
@@ -1480,7 +1491,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                     ),
                     const SizedBox(width: 12),
                     Text(
-                      '药堂 - 丹药制作',
+                      l10n.main_pharmacy_title,
                       style: GoogleFonts.stick(
                         color: Colors.white,
                         fontSize: 20,
@@ -1490,35 +1501,35 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                   ],
                 ),
                 const SizedBox(height: 20),
-                
+
                 // 丹药制作列表
                 Expanded(
                   child: SingleChildScrollView(
                     child: Column(
                       children: [
                         _buildPillCraftItem(
-                          '经验丹',
+                          l10n.main_pharmacy_exp_pill,
                           Icons.trending_up,
                           Colors.amber,
-                          '提升50点经验值',
+                          l10n.main_pharmacy_exp_pill_desc,
                           {'灵草': 2, '灵石': 10},
                           () => _craftPill('经验丹', {'灵草': 2, '灵石': 10}),
                         ),
                         const SizedBox(height: 12),
                         _buildPillCraftItem(
-                          '疗伤丹',
+                          l10n.main_pharmacy_healing_pill,
                           Icons.favorite,
                           Colors.red,
-                          '恢复100点生命值',
+                          l10n.main_pharmacy_healing_pill_desc,
                           {'血莲': 1, '灵石': 15},
                           () => _craftPill('疗伤丹', {'血莲': 1, '灵石': 15}),
                         ),
                         const SizedBox(height: 12),
                         _buildPillCraftItem(
-                          '回灵丹',
+                          l10n.main_pharmacy_mana_pill,
                           Icons.auto_awesome,
                           Colors.blue,
-                          '恢复80点法力值',
+                          l10n.main_pharmacy_mana_pill_desc,
                           {'蓝晶': 1, '灵石': 12},
                           () => _craftPill('回灵丹', {'蓝晶': 1, '灵石': 12}),
                         ),
@@ -1526,7 +1537,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                     ),
                   ),
                 ),
-                
+
                 // 关闭按钮
                 Container(
                   width: double.infinity,
@@ -1552,7 +1563,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                       ),
                     ),
                     child: Text(
-                      '关闭',
+                      l10n.common_close,
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 16,
@@ -1578,6 +1589,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
     Map<String, int> materials,
     VoidCallback onCraft,
   ) {
+    final l10n = AppLocalizations.of(context)!;
     final iconPath = GameIcons.getIconPath(pillName);
 
     return Container(
@@ -1664,7 +1676,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
 
           // 材料需求
           Text(
-            '所需材料:',
+            l10n.main_pharmacy_materials_needed,
             style: TextStyle(
               color: Colors.white,
               fontSize: 14,
@@ -1697,7 +1709,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
             }).toList(),
           ),
           const SizedBox(height: 12),
-          
+
           // 制作按钮
           SizedBox(
             width: double.infinity,
@@ -1724,7 +1736,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                   ),
                 ),
                 child: Text(
-                  '制作',
+                  l10n.main_pharmacy_craft_button,
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 14,
@@ -1741,19 +1753,20 @@ class _YinianGameScreenState extends State<YinianGameScreen>
 
   // 制作丹药
   void _craftPill(String pillName, Map<String, int> materials) {
+    final l10n = AppLocalizations.of(context)!;
     final gameProvider = context.read<GameProvider>();
-    
+
     // 检查所有材料是否足够
     for (final entry in materials.entries) {
       final materialName = entry.key;
       final neededAmount = entry.value;
-      
+
       if (materialName == '灵石') {
         // 检查灵石
         if (gameProvider.player!.spiritStones < neededAmount) {
           FloatingNotification.showError(
             context,
-            '💎 灵石不足！需要 $neededAmount 灵石',
+            l10n.main_craft_insufficient_stones(neededAmount),
           );
           return;
         }
@@ -1763,18 +1776,18 @@ class _YinianGameScreenState extends State<YinianGameScreen>
         if (currentAmount < neededAmount) {
           FloatingNotification.showError(
             context,
-            '🧪 $materialName 不足！需要 $neededAmount 个，当前只有 $currentAmount 个',
+            l10n.main_craft_insufficient_material(materialName, neededAmount, currentAmount),
           );
           return;
         }
       }
     }
-    
+
     // 消耗所有材料
     for (final entry in materials.entries) {
       final materialName = entry.key;
       final neededAmount = entry.value;
-      
+
       if (materialName == '灵石') {
         // 扣除灵石
         gameProvider.player!.spiritStones -= neededAmount;
@@ -1785,22 +1798,23 @@ class _YinianGameScreenState extends State<YinianGameScreen>
         }
       }
     }
-    
+
     // 添加制作的丹药
     gameProvider.addItemToInventory(pillName, 1);
-    
+
     // 显示成功消息
     FloatingNotification.showSuccess(
       context,
-      '🧪 成功制作了 $pillName！',
+      l10n.main_craft_success(pillName),
     );
-    
+
     // 关闭对话框
     Navigator.of(context).pop();
   }
 
   // 显示铁匠铺对话框
   void _showBlacksmithDialog() {
+    final l10n = AppLocalizations.of(context)!;
     showDialog(
       context: context,
       barrierDismissible: true,
@@ -1843,7 +1857,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                       Icon(Icons.build, color: Colors.orange, size: 28),
                       const SizedBox(width: 12),
                       Text(
-                        '铁匠铺',
+                        l10n.main_blacksmith_title,
                         style: GoogleFonts.stick(
                           color: Colors.white,
                           fontSize: 20,
@@ -1859,9 +1873,9 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                     indicatorColor: Colors.orange,
                     labelColor: Colors.orange,
                     unselectedLabelColor: Colors.white60,
-                    tabs: const [
-                      Tab(text: '武器打造'),
-                      Tab(text: '装备强化'),
+                    tabs: [
+                      Tab(text: l10n.main_blacksmith_tab_craft),
+                      Tab(text: l10n.main_blacksmith_tab_enhance),
                     ],
                   ),
                   const SizedBox(height: 16),
@@ -1885,7 +1899,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                     ),
                     child: TextButton(
                       onPressed: () => Navigator.of(context).pop(),
-                      child: Text('关闭', style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
+                      child: Text(l10n.common_close, style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
                     ),
                   ),
                 ],
@@ -1899,32 +1913,33 @@ class _YinianGameScreenState extends State<YinianGameScreen>
 
   // 打造标签页
   Widget _buildCraftingTab() {
+    final l10n = AppLocalizations.of(context)!;
     return SingleChildScrollView(
       child: Column(
         children: [
           _buildWeaponCraftItem(
-            '铁剑',
+            l10n.main_blacksmith_iron_sword,
             Icons.flash_on,
             Colors.grey,
-            '攻击力 +15',
+            l10n.main_blacksmith_iron_sword_desc,
             {'铁矿': 3, '灵石': 20},
             () => _craftWeapon('铁剑', {'铁矿': 3, '灵石': 20}),
           ),
           const SizedBox(height: 12),
           _buildWeaponCraftItem(
-            '钢刀',
+            l10n.main_blacksmith_steel_blade,
             Icons.sports_martial_arts,
             Colors.blueGrey,
-            '攻击力 +25',
+            l10n.main_blacksmith_steel_blade_desc,
             {'钢材': 2, '灵石': 35},
             () => _craftWeapon('钢刀', {'钢材': 2, '灵石': 35}),
           ),
           const SizedBox(height: 12),
           _buildWeaponCraftItem(
-            '法杖',
+            l10n.main_blacksmith_magic_staff,
             Icons.auto_awesome,
             Colors.purple,
-            '法力值 +30',
+            l10n.main_blacksmith_magic_staff_desc,
             {'魔晶': 1, '灵石': 40},
             () => _craftWeapon('法杖', {'魔晶': 1, '灵石': 40}),
           ),
@@ -1935,6 +1950,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
 
   // 强化标签页
   Widget _buildEnhancementTab() {
+    final l10n = AppLocalizations.of(context)!;
     return Consumer<GameProvider>(
       builder: (context, gameProvider, child) {
         if (gameProvider.globalInventory.isEmpty) {
@@ -1945,12 +1961,12 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                 Icon(Icons.inventory_2_outlined, size: 80, color: Colors.white30),
                 const SizedBox(height: 16),
                 Text(
-                  '背包中没有装备',
+                  l10n.main_enhance_empty_title,
                   style: TextStyle(color: Colors.white70, fontSize: 16, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  '去地图探索获取装备吧！',
+                  l10n.main_enhance_empty_subtitle,
                   style: TextStyle(color: Colors.white54, fontSize: 14),
                 ),
               ],
@@ -1989,11 +2005,11 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          '选择装备进行合成',
+                          l10n.main_enhance_select_title,
                           style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.bold),
                         ),
                         Text(
-                          '需要3个相同装备 • 消耗100灵石 • 属性提升30%',
+                          l10n.main_enhance_requirements,
                           style: TextStyle(color: Colors.white70, fontSize: 11),
                         ),
                       ],
@@ -2033,6 +2049,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
 
   // 装备卡片
   Widget _buildEquipmentCard(EquipmentItem equipment, int count, bool canUpgrade, GameProvider gameProvider) {
+    final l10n = AppLocalizations.of(context)!;
     final iconPath = GameIcons.getIconPath(equipment.name);
 
     return GestureDetector(
@@ -2155,7 +2172,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                     ),
                   ),
                   child: Text(
-                    '可合成',
+                    l10n.main_enhance_can_synthesize,
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 11,
@@ -2173,6 +2190,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
 
   // 显示合成确认对话框
   void _showUpgradeConfirmDialog(EquipmentItem equipment, GameProvider gameProvider) {
+    final l10n = AppLocalizations.of(context)!;
     final upgradeCost = 100;
 
     showDialog(
@@ -2180,33 +2198,33 @@ class _YinianGameScreenState extends State<YinianGameScreen>
       builder: (BuildContext context) {
         return AlertDialog(
           backgroundColor: Colors.black.withOpacity(0.9),
-          title: Text('装备合成', style: TextStyle(color: Colors.orange)),
+          title: Text(l10n.main_enhance_dialog_title, style: TextStyle(color: Colors.orange)),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                '确定要合成吗？',
+                l10n.main_enhance_dialog_confirm,
                 style: TextStyle(color: Colors.white, fontSize: 16),
               ),
               const SizedBox(height: 16),
               Text(
-                '3个 ${equipment.displayName}',
+                l10n.main_enhance_dialog_input(equipment.displayName),
                 style: TextStyle(color: equipment.qualityColor, fontSize: 14),
               ),
               const SizedBox(height: 8),
               Icon(Icons.arrow_downward, color: Colors.orange, size: 32),
               const SizedBox(height: 8),
               Text(
-                '1个更强的${equipment.name}',
+                l10n.main_enhance_dialog_output(equipment.name),
                 style: TextStyle(color: Colors.orange, fontSize: 14, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 16),
               Text(
-                '消耗：$upgradeCost灵石',
+                l10n.main_enhance_dialog_cost(upgradeCost),
                 style: TextStyle(color: Colors.white70, fontSize: 12),
               ),
               Text(
-                '属性提升：+30%',
+                l10n.main_enhance_dialog_bonus,
                 style: TextStyle(color: Colors.green, fontSize: 12),
               ),
             ],
@@ -2214,7 +2232,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: Text('取消', style: TextStyle(color: Colors.grey)),
+              child: Text(l10n.common_cancel, style: TextStyle(color: Colors.grey)),
             ),
             ElevatedButton(
               onPressed: () {
@@ -2222,7 +2240,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                 _upgradeEquipment(equipment, upgradeCost, gameProvider);
               },
               style: ElevatedButton.styleFrom(backgroundColor: Colors.orange),
-              child: Text('合成'),
+              child: Text(l10n.main_enhance_dialog_synthesize),
             ),
           ],
         );
@@ -2232,8 +2250,9 @@ class _YinianGameScreenState extends State<YinianGameScreen>
 
   // 合成装备（3个合1个，属性提升）
   void _upgradeEquipment(EquipmentItem equipment, int cost, GameProvider gameProvider) {
+    final l10n = AppLocalizations.of(context)!;
     if (gameProvider.player!.spiritStones < cost) {
-      FloatingNotification.showWarning(context, '灵石不足！');
+      FloatingNotification.showWarning(context, l10n.main_enhance_insufficient_stones);
       return;
     }
 
@@ -2244,7 +2263,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
         .toList();
 
     if (sameEquipment.length < 3) {
-      FloatingNotification.showWarning(context, '需要3个相同装备！');
+      FloatingNotification.showWarning(context, l10n.main_enhance_insufficient_equipment);
       return;
     }
 
@@ -2274,7 +2293,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
     gameProvider.globalInventory.add(newEquipment);
     gameProvider.notifyListeners();
 
-    FloatingNotification.showSuccess(context, '✨ 合成成功！获得${newEquipment.displayName}');
+    FloatingNotification.showSuccess(context, l10n.main_enhance_success(newEquipment.displayName));
   }
 
   // 构建武器制作项目
@@ -2286,6 +2305,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
     Map<String, int> materials,
     VoidCallback onCraft,
   ) {
+    final l10n = AppLocalizations.of(context)!;
     final iconPath = GameIcons.getIconPath(weaponName);
 
     return Container(
@@ -2369,10 +2389,10 @@ class _YinianGameScreenState extends State<YinianGameScreen>
             ],
           ),
           const SizedBox(height: 12),
-          
+
           // 材料需求
           Text(
-            '所需材料:',
+            l10n.main_pharmacy_materials_needed,
             style: TextStyle(
               color: Colors.white,
               fontSize: 14,
@@ -2405,7 +2425,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
             }).toList(),
           ),
           const SizedBox(height: 12),
-          
+
           // 制作按钮
           SizedBox(
             width: double.infinity,
@@ -2432,7 +2452,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                   ),
                 ),
                 child: Text(
-                  '打造',
+                  l10n.main_blacksmith_forge_button,
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 14,
@@ -2449,19 +2469,20 @@ class _YinianGameScreenState extends State<YinianGameScreen>
 
   // 制作武器
   void _craftWeapon(String weaponName, Map<String, int> materials) {
+    final l10n = AppLocalizations.of(context)!;
     final gameProvider = context.read<GameProvider>();
-    
+
     // 检查所有材料是否足够
     for (final entry in materials.entries) {
       final materialName = entry.key;
       final neededAmount = entry.value;
-      
+
       if (materialName == '灵石') {
         // 检查灵石
         if (gameProvider.player!.spiritStones < neededAmount) {
           FloatingNotification.showError(
             context,
-            '💎 灵石不足！需要 $neededAmount 灵石',
+            l10n.main_craft_insufficient_stones(neededAmount),
           );
           return;
         }
@@ -2471,18 +2492,18 @@ class _YinianGameScreenState extends State<YinianGameScreen>
         if (currentAmount < neededAmount) {
           FloatingNotification.showError(
             context,
-            '🔨 $materialName 不足！需要 $neededAmount 个，当前只有 $currentAmount 个',
+            l10n.main_forge_insufficient_material(materialName, neededAmount, currentAmount),
           );
           return;
         }
       }
     }
-    
+
     // 消耗所有材料
     for (final entry in materials.entries) {
       final materialName = entry.key;
       final neededAmount = entry.value;
-      
+
       if (materialName == '灵石') {
         // 扣除灵石
         gameProvider.player!.spiritStones -= neededAmount;
@@ -2493,16 +2514,16 @@ class _YinianGameScreenState extends State<YinianGameScreen>
         }
       }
     }
-    
+
     // 添加制作的武器到装备背包
     _addWeaponToEquipmentInventory(gameProvider, weaponName);
-    
+
     // 显示成功消息
     FloatingNotification.showSuccess(
       context,
-      '⚔️ 成功打造了 $weaponName！',
+      l10n.main_forge_success(weaponName),
     );
-    
+
     // 关闭对话框
     Navigator.of(context).pop();
   }
@@ -2610,23 +2631,25 @@ class _BreakthroughTimeDialogState extends State<_BreakthroughTimeDialog> {
   }
   
   String _formatTime(double seconds) {
-    if (seconds <= 0) return '已完成突破！';
-    
+    final l10n = AppLocalizations.of(context)!;
+    if (seconds <= 0) return l10n.main_breakthrough_time_completed;
+
     final hours = (seconds / 3600).floor();
     final minutes = ((seconds % 3600) / 60).floor();
     final secs = (seconds % 60).floor();
-    
+
     if (hours > 0) {
-      return '${hours}小时${minutes}分钟${secs}秒';
+      return l10n.main_breakthrough_time_hours(hours, minutes, secs);
     } else if (minutes > 0) {
-      return '${minutes}分钟${secs}秒';
+      return l10n.main_breakthrough_time_minutes(minutes, secs);
     } else {
-      return '${secs}秒';
+      return l10n.main_breakthrough_time_seconds(secs);
     }
   }
-  
+
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -2645,7 +2668,7 @@ class _BreakthroughTimeDialogState extends State<_BreakthroughTimeDialog> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            '真实突破时间',
+            l10n.main_breakthrough_time_title,
             style: GoogleFonts.stick(
               color: Colors.white,
               fontSize: 12,

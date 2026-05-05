@@ -601,6 +601,464 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'注册失败: '**
   String get register_error_failed;
+
+  /// Cultivation navigation tab
+  ///
+  /// In zh, this message translates to:
+  /// **'修炼'**
+  String get main_nav_cultivation;
+
+  /// Character navigation tab
+  ///
+  /// In zh, this message translates to:
+  /// **'人物'**
+  String get main_nav_character;
+
+  /// Technique navigation tab
+  ///
+  /// In zh, this message translates to:
+  /// **'功法'**
+  String get main_nav_technique;
+
+  /// Guild navigation tab
+  ///
+  /// In zh, this message translates to:
+  /// **'工会'**
+  String get main_nav_guild;
+
+  /// Shop navigation tab
+  ///
+  /// In zh, this message translates to:
+  /// **'商店'**
+  String get main_nav_shop;
+
+  /// Battle navigation tab
+  ///
+  /// In zh, this message translates to:
+  /// **'战斗'**
+  String get main_nav_battle;
+
+  /// More menu tooltip
+  ///
+  /// In zh, this message translates to:
+  /// **'更多'**
+  String get main_tooltip_more;
+
+  /// Click to start music tooltip
+  ///
+  /// In zh, this message translates to:
+  /// **'点击启动音乐'**
+  String get main_tooltip_music_start;
+
+  /// Click to turn off music tooltip
+  ///
+  /// In zh, this message translates to:
+  /// **'点击关闭音乐'**
+  String get main_tooltip_music_off;
+
+  /// Click to turn on music tooltip
+  ///
+  /// In zh, this message translates to:
+  /// **'点击开启音乐'**
+  String get main_tooltip_music_on;
+
+  /// Task menu item
+  ///
+  /// In zh, this message translates to:
+  /// **'任务'**
+  String get main_menu_task;
+
+  /// Achievement menu item
+  ///
+  /// In zh, this message translates to:
+  /// **'成就'**
+  String get main_menu_achievement;
+
+  /// World Boss menu item
+  ///
+  /// In zh, this message translates to:
+  /// **'世界Boss'**
+  String get main_menu_world_boss;
+
+  /// Settings menu item
+  ///
+  /// In zh, this message translates to:
+  /// **'设置'**
+  String get main_menu_settings;
+
+  /// Cloud test menu item
+  ///
+  /// In zh, this message translates to:
+  /// **'云端测试'**
+  String get main_menu_cloud_test;
+
+  /// Music system started notification
+  ///
+  /// In zh, this message translates to:
+  /// **'🎵 音效系统已启动'**
+  String get main_notif_music_started;
+
+  /// Music turned off notification
+  ///
+  /// In zh, this message translates to:
+  /// **'🔇 音乐已关闭'**
+  String get main_notif_music_off;
+
+  /// Music turned on notification
+  ///
+  /// In zh, this message translates to:
+  /// **'🎵 音乐已开启'**
+  String get main_notif_music_on;
+
+  /// Music hint notification
+  ///
+  /// In zh, this message translates to:
+  /// **'🎵 点击右上角音乐按钮启动背景音乐'**
+  String get main_notif_music_hint;
+
+  /// Test materials added notification
+  ///
+  /// In zh, this message translates to:
+  /// **'🎁 已添加制作材料用于测试！\n灵草x10, 血莲x8, 蓝晶x6\n铁矿x15, 钢材x12, 魔晶x5\n灵石+500'**
+  String get main_notif_test_materials;
+
+  /// Add test materials tooltip
+  ///
+  /// In zh, this message translates to:
+  /// **'添加制作材料'**
+  String get main_tooltip_test_materials;
+
+  /// Next breakthrough time
+  ///
+  /// In zh, this message translates to:
+  /// **'下次突破：{years}道年'**
+  String main_breakthrough_next(int years);
+
+  /// Real breakthrough time title
+  ///
+  /// In zh, this message translates to:
+  /// **'真实突破时间'**
+  String get main_breakthrough_time_title;
+
+  /// Breakthrough completed message
+  ///
+  /// In zh, this message translates to:
+  /// **'已完成突破！'**
+  String get main_breakthrough_time_completed;
+
+  /// Breakthrough time with hours
+  ///
+  /// In zh, this message translates to:
+  /// **'{hours}小时{minutes}分钟{seconds}秒'**
+  String main_breakthrough_time_hours(int hours, int minutes, int seconds);
+
+  /// Breakthrough time with minutes
+  ///
+  /// In zh, this message translates to:
+  /// **'{minutes}分钟{seconds}秒'**
+  String main_breakthrough_time_minutes(int minutes, int seconds);
+
+  /// Breakthrough time with seconds only
+  ///
+  /// In zh, this message translates to:
+  /// **'{seconds}秒'**
+  String main_breakthrough_time_seconds(int seconds);
+
+  /// No experience pills notification
+  ///
+  /// In zh, this message translates to:
+  /// **'💊 你没有经验丹'**
+  String get main_pill_no_pills;
+
+  /// Use experience pill dialog title
+  ///
+  /// In zh, this message translates to:
+  /// **'服用经验丹'**
+  String get main_pill_dialog_title;
+
+  /// Current pill count label
+  ///
+  /// In zh, this message translates to:
+  /// **'当前拥有:'**
+  String get main_pill_current_count;
+
+  /// Pill count value
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 个'**
+  String main_pill_count_value(int count);
+
+  /// Use count label
+  ///
+  /// In zh, this message translates to:
+  /// **'使用数量: {count}'**
+  String main_pill_use_count(int count);
+
+  /// Pill effect preview
+  ///
+  /// In zh, this message translates to:
+  /// **'获得 {exp} 点经验值'**
+  String main_pill_effect_preview(int exp);
+
+  /// Confirm use button
+  ///
+  /// In zh, this message translates to:
+  /// **'确定使用'**
+  String get main_pill_use_confirm;
+
+  /// Pill use success notification
+  ///
+  /// In zh, this message translates to:
+  /// **'💊 成功使用了 {count} 个经验丹，获得 {exp} 点经验值'**
+  String main_pill_use_success(int count, int exp);
+
+  /// Pill use failed notification
+  ///
+  /// In zh, this message translates to:
+  /// **'💊 使用失败，经验丹数量不足'**
+  String get main_pill_use_failed;
+
+  /// Pharmacy dialog title
+  ///
+  /// In zh, this message translates to:
+  /// **'药堂 - 丹药制作'**
+  String get main_pharmacy_title;
+
+  /// Experience pill name
+  ///
+  /// In zh, this message translates to:
+  /// **'经验丹'**
+  String get main_pharmacy_exp_pill;
+
+  /// Experience pill description
+  ///
+  /// In zh, this message translates to:
+  /// **'提升50点经验值'**
+  String get main_pharmacy_exp_pill_desc;
+
+  /// Healing pill name
+  ///
+  /// In zh, this message translates to:
+  /// **'疗伤丹'**
+  String get main_pharmacy_healing_pill;
+
+  /// Healing pill description
+  ///
+  /// In zh, this message translates to:
+  /// **'恢复100点生命值'**
+  String get main_pharmacy_healing_pill_desc;
+
+  /// Mana pill name
+  ///
+  /// In zh, this message translates to:
+  /// **'回灵丹'**
+  String get main_pharmacy_mana_pill;
+
+  /// Mana pill description
+  ///
+  /// In zh, this message translates to:
+  /// **'恢复80点法力值'**
+  String get main_pharmacy_mana_pill_desc;
+
+  /// Materials needed label
+  ///
+  /// In zh, this message translates to:
+  /// **'所需材料:'**
+  String get main_pharmacy_materials_needed;
+
+  /// Craft button
+  ///
+  /// In zh, this message translates to:
+  /// **'制作'**
+  String get main_pharmacy_craft_button;
+
+  /// Craft success notification
+  ///
+  /// In zh, this message translates to:
+  /// **'🧪 成功制作了 {item}！'**
+  String main_craft_success(String item);
+
+  /// Insufficient spirit stones notification
+  ///
+  /// In zh, this message translates to:
+  /// **'💎 灵石不足！需要 {needed} 灵石'**
+  String main_craft_insufficient_stones(int needed);
+
+  /// Insufficient material notification
+  ///
+  /// In zh, this message translates to:
+  /// **'🧪 {material} 不足！需要 {needed} 个，当前只有 {current} 个'**
+  String main_craft_insufficient_material(
+    String material,
+    int needed,
+    int current,
+  );
+
+  /// Blacksmith dialog title
+  ///
+  /// In zh, this message translates to:
+  /// **'铁匠铺'**
+  String get main_blacksmith_title;
+
+  /// Weapon crafting tab
+  ///
+  /// In zh, this message translates to:
+  /// **'武器打造'**
+  String get main_blacksmith_tab_craft;
+
+  /// Equipment enhancement tab
+  ///
+  /// In zh, this message translates to:
+  /// **'装备强化'**
+  String get main_blacksmith_tab_enhance;
+
+  /// Iron sword name
+  ///
+  /// In zh, this message translates to:
+  /// **'铁剑'**
+  String get main_blacksmith_iron_sword;
+
+  /// Iron sword description
+  ///
+  /// In zh, this message translates to:
+  /// **'攻击力 +15'**
+  String get main_blacksmith_iron_sword_desc;
+
+  /// Steel blade name
+  ///
+  /// In zh, this message translates to:
+  /// **'钢刀'**
+  String get main_blacksmith_steel_blade;
+
+  /// Steel blade description
+  ///
+  /// In zh, this message translates to:
+  /// **'攻击力 +25'**
+  String get main_blacksmith_steel_blade_desc;
+
+  /// Magic staff name
+  ///
+  /// In zh, this message translates to:
+  /// **'法杖'**
+  String get main_blacksmith_magic_staff;
+
+  /// Magic staff description
+  ///
+  /// In zh, this message translates to:
+  /// **'法力值 +30'**
+  String get main_blacksmith_magic_staff_desc;
+
+  /// Forge button
+  ///
+  /// In zh, this message translates to:
+  /// **'打造'**
+  String get main_blacksmith_forge_button;
+
+  /// Forge success notification
+  ///
+  /// In zh, this message translates to:
+  /// **'⚔️ 成功打造了 {weapon}！'**
+  String main_forge_success(String weapon);
+
+  /// Forge insufficient material notification
+  ///
+  /// In zh, this message translates to:
+  /// **'🔨 {material} 不足！需要 {needed} 个，当前只有 {current} 个'**
+  String main_forge_insufficient_material(
+    String material,
+    int needed,
+    int current,
+  );
+
+  /// No equipment in inventory title
+  ///
+  /// In zh, this message translates to:
+  /// **'背包中没有装备'**
+  String get main_enhance_empty_title;
+
+  /// No equipment in inventory subtitle
+  ///
+  /// In zh, this message translates to:
+  /// **'去地图探索获取装备吧！'**
+  String get main_enhance_empty_subtitle;
+
+  /// Select equipment to synthesize title
+  ///
+  /// In zh, this message translates to:
+  /// **'选择装备进行合成'**
+  String get main_enhance_select_title;
+
+  /// Enhancement requirements
+  ///
+  /// In zh, this message translates to:
+  /// **'需要3个相同装备 • 消耗100灵石 • 属性提升30%'**
+  String get main_enhance_requirements;
+
+  /// Can synthesize label
+  ///
+  /// In zh, this message translates to:
+  /// **'可合成'**
+  String get main_enhance_can_synthesize;
+
+  /// Equipment synthesis dialog title
+  ///
+  /// In zh, this message translates to:
+  /// **'装备合成'**
+  String get main_enhance_dialog_title;
+
+  /// Synthesis confirmation question
+  ///
+  /// In zh, this message translates to:
+  /// **'确定要合成吗？'**
+  String get main_enhance_dialog_confirm;
+
+  /// Synthesis cost
+  ///
+  /// In zh, this message translates to:
+  /// **'消耗：{cost}灵石'**
+  String main_enhance_dialog_cost(int cost);
+
+  /// Synthesis attribute bonus
+  ///
+  /// In zh, this message translates to:
+  /// **'属性提升：+30%'**
+  String get main_enhance_dialog_bonus;
+
+  /// Synthesis input items
+  ///
+  /// In zh, this message translates to:
+  /// **'3个 {name}'**
+  String main_enhance_dialog_input(String name);
+
+  /// Synthesis output item
+  ///
+  /// In zh, this message translates to:
+  /// **'1个更强的{name}'**
+  String main_enhance_dialog_output(String name);
+
+  /// Synthesize button
+  ///
+  /// In zh, this message translates to:
+  /// **'合成'**
+  String get main_enhance_dialog_synthesize;
+
+  /// Insufficient spirit stones for enhancement
+  ///
+  /// In zh, this message translates to:
+  /// **'灵石不足！'**
+  String get main_enhance_insufficient_stones;
+
+  /// Need 3 same equipment
+  ///
+  /// In zh, this message translates to:
+  /// **'需要3个相同装备！'**
+  String get main_enhance_insufficient_equipment;
+
+  /// Enhancement success notification
+  ///
+  /// In zh, this message translates to:
+  /// **'✨ 合成成功！获得{name}'**
+  String main_enhance_success(String name);
 }
 
 class _AppLocalizationsDelegate

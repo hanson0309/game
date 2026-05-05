@@ -341,5 +341,415 @@
   "register_error_failed": "注册失败: ",
   "@register_error_failed": {
     "description": "Registration failed prefix"
+  },
+  "main_nav_cultivation": "修炼",
+  "@main_nav_cultivation": {
+    "description": "Cultivation navigation tab"
+  },
+  "main_nav_character": "人物",
+  "@main_nav_character": {
+    "description": "Character navigation tab"
+  },
+  "main_nav_technique": "功法",
+  "@main_nav_technique": {
+    "description": "Technique navigation tab"
+  },
+  "main_nav_guild": "工会",
+  "@main_nav_guild": {
+    "description": "Guild navigation tab"
+  },
+  "main_nav_shop": "商店",
+  "@main_nav_shop": {
+    "description": "Shop navigation tab"
+  },
+  "main_nav_battle": "战斗",
+  "@main_nav_battle": {
+    "description": "Battle navigation tab"
+  },
+  "main_tooltip_more": "更多",
+  "@main_tooltip_more": {
+    "description": "More menu tooltip"
+  },
+  "main_tooltip_music_start": "点击启动音乐",
+  "@main_tooltip_music_start": {
+    "description": "Click to start music tooltip"
+  },
+  "main_tooltip_music_off": "点击关闭音乐",
+  "@main_tooltip_music_off": {
+    "description": "Click to turn off music tooltip"
+  },
+  "main_tooltip_music_on": "点击开启音乐",
+  "@main_tooltip_music_on": {
+    "description": "Click to turn on music tooltip"
+  },
+  "main_menu_task": "任务",
+  "@main_menu_task": {
+    "description": "Task menu item"
+  },
+  "main_menu_achievement": "成就",
+  "@main_menu_achievement": {
+    "description": "Achievement menu item"
+  },
+  "main_menu_world_boss": "世界Boss",
+  "@main_menu_world_boss": {
+    "description": "World Boss menu item"
+  },
+  "main_menu_settings": "设置",
+  "@main_menu_settings": {
+    "description": "Settings menu item"
+  },
+  "main_menu_cloud_test": "云端测试",
+  "@main_menu_cloud_test": {
+    "description": "Cloud test menu item"
+  },
+  "main_notif_music_started": "🎵 音效系统已启动",
+  "@main_notif_music_started": {
+    "description": "Music system started notification"
+  },
+  "main_notif_music_off": "🔇 音乐已关闭",
+  "@main_notif_music_off": {
+    "description": "Music turned off notification"
+  },
+  "main_notif_music_on": "🎵 音乐已开启",
+  "@main_notif_music_on": {
+    "description": "Music turned on notification"
+  },
+  "main_notif_music_hint": "🎵 点击右上角音乐按钮启动背景音乐",
+  "@main_notif_music_hint": {
+    "description": "Music hint notification"
+  },
+  "main_notif_test_materials": "🎁 已添加制作材料用于测试！\n灵草x10, 血莲x8, 蓝晶x6\n铁矿x15, 钢材x12, 魔晶x5\n灵石+500",
+  "@main_notif_test_materials": {
+    "description": "Test materials added notification"
+  },
+  "main_tooltip_test_materials": "添加制作材料",
+  "@main_tooltip_test_materials": {
+    "description": "Add test materials tooltip"
+  },
+  "main_breakthrough_next": "下次突破：{years}道年",
+  "@main_breakthrough_next": {
+    "description": "Next breakthrough time",
+    "placeholders": {
+      "years": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "main_breakthrough_time_title": "真实突破时间",
+  "@main_breakthrough_time_title": {
+    "description": "Real breakthrough time title"
+  },
+  "main_breakthrough_time_completed": "已完成突破！",
+  "@main_breakthrough_time_completed": {
+    "description": "Breakthrough completed message"
+  },
+  "main_breakthrough_time_hours": "{hours}小时{minutes}分钟{seconds}秒",
+  "@main_breakthrough_time_hours": {
+    "description": "Breakthrough time with hours",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "main_breakthrough_time_minutes": "{minutes}分钟{seconds}秒",
+  "@main_breakthrough_time_minutes": {
+    "description": "Breakthrough time with minutes",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "main_breakthrough_time_seconds": "{seconds}秒",
+  "@main_breakthrough_time_seconds": {
+    "description": "Breakthrough time with seconds only",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "main_pill_no_pills": "💊 你没有经验丹",
+  "@main_pill_no_pills": {
+    "description": "No experience pills notification"
+  },
+  "main_pill_dialog_title": "服用经验丹",
+  "@main_pill_dialog_title": {
+    "description": "Use experience pill dialog title"
+  },
+  "main_pill_current_count": "当前拥有:",
+  "@main_pill_current_count": {
+    "description": "Current pill count label"
+  },
+  "main_pill_count_value": "{count} 个",
+  "@main_pill_count_value": {
+    "description": "Pill count value",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "main_pill_use_count": "使用数量: {count}",
+  "@main_pill_use_count": {
+    "description": "Use count label",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "main_pill_effect_preview": "获得 {exp} 点经验值",
+  "@main_pill_effect_preview": {
+    "description": "Pill effect preview",
+    "placeholders": {
+      "exp": {
+        "type": "int"
+      }
+    }
+  },
+  "main_pill_use_confirm": "确定使用",
+  "@main_pill_use_confirm": {
+    "description": "Confirm use button"
+  },
+  "main_pill_use_success": "💊 成功使用了 {count} 个经验丹，获得 {exp} 点经验值",
+  "@main_pill_use_success": {
+    "description": "Pill use success notification",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "exp": {
+        "type": "int"
+      }
+    }
+  },
+  "main_pill_use_failed": "💊 使用失败，经验丹数量不足",
+  "@main_pill_use_failed": {
+    "description": "Pill use failed notification"
+  },
+  "main_pharmacy_title": "药堂 - 丹药制作",
+  "@main_pharmacy_title": {
+    "description": "Pharmacy dialog title"
+  },
+  "main_pharmacy_exp_pill": "经验丹",
+  "@main_pharmacy_exp_pill": {
+    "description": "Experience pill name"
+  },
+  "main_pharmacy_exp_pill_desc": "提升50点经验值",
+  "@main_pharmacy_exp_pill_desc": {
+    "description": "Experience pill description"
+  },
+  "main_pharmacy_healing_pill": "疗伤丹",
+  "@main_pharmacy_healing_pill": {
+    "description": "Healing pill name"
+  },
+  "main_pharmacy_healing_pill_desc": "恢复100点生命值",
+  "@main_pharmacy_healing_pill_desc": {
+    "description": "Healing pill description"
+  },
+  "main_pharmacy_mana_pill": "回灵丹",
+  "@main_pharmacy_mana_pill": {
+    "description": "Mana pill name"
+  },
+  "main_pharmacy_mana_pill_desc": "恢复80点法力值",
+  "@main_pharmacy_mana_pill_desc": {
+    "description": "Mana pill description"
+  },
+  "main_pharmacy_materials_needed": "所需材料:",
+  "@main_pharmacy_materials_needed": {
+    "description": "Materials needed label"
+  },
+  "main_pharmacy_craft_button": "制作",
+  "@main_pharmacy_craft_button": {
+    "description": "Craft button"
+  },
+  "main_craft_success": "🧪 成功制作了 {item}！",
+  "@main_craft_success": {
+    "description": "Craft success notification",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "main_craft_insufficient_stones": "💎 灵石不足！需要 {needed} 灵石",
+  "@main_craft_insufficient_stones": {
+    "description": "Insufficient spirit stones notification",
+    "placeholders": {
+      "needed": {
+        "type": "int"
+      }
+    }
+  },
+  "main_craft_insufficient_material": "🧪 {material} 不足！需要 {needed} 个，当前只有 {current} 个",
+  "@main_craft_insufficient_material": {
+    "description": "Insufficient material notification",
+    "placeholders": {
+      "material": {
+        "type": "String"
+      },
+      "needed": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "main_blacksmith_title": "铁匠铺",
+  "@main_blacksmith_title": {
+    "description": "Blacksmith dialog title"
+  },
+  "main_blacksmith_tab_craft": "武器打造",
+  "@main_blacksmith_tab_craft": {
+    "description": "Weapon crafting tab"
+  },
+  "main_blacksmith_tab_enhance": "装备强化",
+  "@main_blacksmith_tab_enhance": {
+    "description": "Equipment enhancement tab"
+  },
+  "main_blacksmith_iron_sword": "铁剑",
+  "@main_blacksmith_iron_sword": {
+    "description": "Iron sword name"
+  },
+  "main_blacksmith_iron_sword_desc": "攻击力 +15",
+  "@main_blacksmith_iron_sword_desc": {
+    "description": "Iron sword description"
+  },
+  "main_blacksmith_steel_blade": "钢刀",
+  "@main_blacksmith_steel_blade": {
+    "description": "Steel blade name"
+  },
+  "main_blacksmith_steel_blade_desc": "攻击力 +25",
+  "@main_blacksmith_steel_blade_desc": {
+    "description": "Steel blade description"
+  },
+  "main_blacksmith_magic_staff": "法杖",
+  "@main_blacksmith_magic_staff": {
+    "description": "Magic staff name"
+  },
+  "main_blacksmith_magic_staff_desc": "法力值 +30",
+  "@main_blacksmith_magic_staff_desc": {
+    "description": "Magic staff description"
+  },
+  "main_blacksmith_forge_button": "打造",
+  "@main_blacksmith_forge_button": {
+    "description": "Forge button"
+  },
+  "main_forge_success": "⚔️ 成功打造了 {weapon}！",
+  "@main_forge_success": {
+    "description": "Forge success notification",
+    "placeholders": {
+      "weapon": {
+        "type": "String"
+      }
+    }
+  },
+  "main_forge_insufficient_material": "🔨 {material} 不足！需要 {needed} 个，当前只有 {current} 个",
+  "@main_forge_insufficient_material": {
+    "description": "Forge insufficient material notification",
+    "placeholders": {
+      "material": {
+        "type": "String"
+      },
+      "needed": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "main_enhance_empty_title": "背包中没有装备",
+  "@main_enhance_empty_title": {
+    "description": "No equipment in inventory title"
+  },
+  "main_enhance_empty_subtitle": "去地图探索获取装备吧！",
+  "@main_enhance_empty_subtitle": {
+    "description": "No equipment in inventory subtitle"
+  },
+  "main_enhance_select_title": "选择装备进行合成",
+  "@main_enhance_select_title": {
+    "description": "Select equipment to synthesize title"
+  },
+  "main_enhance_requirements": "需要3个相同装备 • 消耗100灵石 • 属性提升30%",
+  "@main_enhance_requirements": {
+    "description": "Enhancement requirements"
+  },
+  "main_enhance_can_synthesize": "可合成",
+  "@main_enhance_can_synthesize": {
+    "description": "Can synthesize label"
+  },
+  "main_enhance_dialog_title": "装备合成",
+  "@main_enhance_dialog_title": {
+    "description": "Equipment synthesis dialog title"
+  },
+  "main_enhance_dialog_confirm": "确定要合成吗？",
+  "@main_enhance_dialog_confirm": {
+    "description": "Synthesis confirmation question"
+  },
+  "main_enhance_dialog_cost": "消耗：{cost}灵石",
+  "@main_enhance_dialog_cost": {
+    "description": "Synthesis cost",
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "main_enhance_dialog_bonus": "属性提升：+30%",
+  "@main_enhance_dialog_bonus": {
+    "description": "Synthesis attribute bonus"
+  },
+  "main_enhance_dialog_input": "3个 {name}",
+  "@main_enhance_dialog_input": {
+    "description": "Synthesis input items",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "main_enhance_dialog_output": "1个更强的{name}",
+  "@main_enhance_dialog_output": {
+    "description": "Synthesis output item",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "main_enhance_dialog_synthesize": "合成",
+  "@main_enhance_dialog_synthesize": {
+    "description": "Synthesize button"
+  },
+  "main_enhance_insufficient_stones": "灵石不足！",
+  "@main_enhance_insufficient_stones": {
+    "description": "Insufficient spirit stones for enhancement"
+  },
+  "main_enhance_insufficient_equipment": "需要3个相同装备！",
+  "@main_enhance_insufficient_equipment": {
+    "description": "Need 3 same equipment"
+  },
+  "main_enhance_success": "✨ 合成成功！获得{name}",
+  "@main_enhance_success": {
+    "description": "Enhancement success notification",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

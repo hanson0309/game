@@ -341,5 +341,415 @@
   "register_error_failed": "Registration failed: ",
   "@register_error_failed": {
     "description": "Registration failed prefix"
+  },
+  "main_nav_cultivation": "Cultivation",
+  "@main_nav_cultivation": {
+    "description": "Cultivation navigation tab"
+  },
+  "main_nav_character": "Character",
+  "@main_nav_character": {
+    "description": "Character navigation tab"
+  },
+  "main_nav_technique": "Technique",
+  "@main_nav_technique": {
+    "description": "Technique navigation tab"
+  },
+  "main_nav_guild": "Guild",
+  "@main_nav_guild": {
+    "description": "Guild navigation tab"
+  },
+  "main_nav_shop": "Shop",
+  "@main_nav_shop": {
+    "description": "Shop navigation tab"
+  },
+  "main_nav_battle": "Battle",
+  "@main_nav_battle": {
+    "description": "Battle navigation tab"
+  },
+  "main_tooltip_more": "More",
+  "@main_tooltip_more": {
+    "description": "More menu tooltip"
+  },
+  "main_tooltip_music_start": "Click to start music",
+  "@main_tooltip_music_start": {
+    "description": "Click to start music tooltip"
+  },
+  "main_tooltip_music_off": "Click to turn off music",
+  "@main_tooltip_music_off": {
+    "description": "Click to turn off music tooltip"
+  },
+  "main_tooltip_music_on": "Click to turn on music",
+  "@main_tooltip_music_on": {
+    "description": "Click to turn on music tooltip"
+  },
+  "main_menu_task": "Tasks",
+  "@main_menu_task": {
+    "description": "Task menu item"
+  },
+  "main_menu_achievement": "Achievements",
+  "@main_menu_achievement": {
+    "description": "Achievement menu item"
+  },
+  "main_menu_world_boss": "World Boss",
+  "@main_menu_world_boss": {
+    "description": "World Boss menu item"
+  },
+  "main_menu_settings": "Settings",
+  "@main_menu_settings": {
+    "description": "Settings menu item"
+  },
+  "main_menu_cloud_test": "Cloud Test",
+  "@main_menu_cloud_test": {
+    "description": "Cloud test menu item"
+  },
+  "main_notif_music_started": "🎵 Audio system started",
+  "@main_notif_music_started": {
+    "description": "Music system started notification"
+  },
+  "main_notif_music_off": "🔇 Music turned off",
+  "@main_notif_music_off": {
+    "description": "Music turned off notification"
+  },
+  "main_notif_music_on": "🎵 Music turned on",
+  "@main_notif_music_on": {
+    "description": "Music turned on notification"
+  },
+  "main_notif_music_hint": "🎵 Click the music button in the top right to start background music",
+  "@main_notif_music_hint": {
+    "description": "Music hint notification"
+  },
+  "main_notif_test_materials": "🎁 Test materials added!\nSpirit Grass x10, Blood Lotus x8, Blue Crystal x6\nIron Ore x15, Steel x12, Magic Crystal x5\nSpirit Stones +500",
+  "@main_notif_test_materials": {
+    "description": "Test materials added notification"
+  },
+  "main_tooltip_test_materials": "Add test materials",
+  "@main_tooltip_test_materials": {
+    "description": "Add test materials tooltip"
+  },
+  "main_breakthrough_next": "Next Breakthrough: {years} Dao Years",
+  "@main_breakthrough_next": {
+    "description": "Next breakthrough time",
+    "placeholders": {
+      "years": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "main_breakthrough_time_title": "Real Breakthrough Time",
+  "@main_breakthrough_time_title": {
+    "description": "Real breakthrough time title"
+  },
+  "main_breakthrough_time_completed": "Breakthrough completed!",
+  "@main_breakthrough_time_completed": {
+    "description": "Breakthrough completed message"
+  },
+  "main_breakthrough_time_hours": "{hours}h {minutes}m {seconds}s",
+  "@main_breakthrough_time_hours": {
+    "description": "Breakthrough time with hours",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "main_breakthrough_time_minutes": "{minutes}m {seconds}s",
+  "@main_breakthrough_time_minutes": {
+    "description": "Breakthrough time with minutes",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "main_breakthrough_time_seconds": "{seconds}s",
+  "@main_breakthrough_time_seconds": {
+    "description": "Breakthrough time with seconds only",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "main_pill_no_pills": "💊 You have no experience pills",
+  "@main_pill_no_pills": {
+    "description": "No experience pills notification"
+  },
+  "main_pill_dialog_title": "Use Experience Pill",
+  "@main_pill_dialog_title": {
+    "description": "Use experience pill dialog title"
+  },
+  "main_pill_current_count": "Current Amount:",
+  "@main_pill_current_count": {
+    "description": "Current pill count label"
+  },
+  "main_pill_count_value": "{count} pills",
+  "@main_pill_count_value": {
+    "description": "Pill count value",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "main_pill_use_count": "Use Amount: {count}",
+  "@main_pill_use_count": {
+    "description": "Use count label",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "main_pill_effect_preview": "Gain {exp} experience points",
+  "@main_pill_effect_preview": {
+    "description": "Pill effect preview",
+    "placeholders": {
+      "exp": {
+        "type": "int"
+      }
+    }
+  },
+  "main_pill_use_confirm": "Confirm Use",
+  "@main_pill_use_confirm": {
+    "description": "Confirm use button"
+  },
+  "main_pill_use_success": "💊 Successfully used {count} experience pills, gained {exp} experience points",
+  "@main_pill_use_success": {
+    "description": "Pill use success notification",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "exp": {
+        "type": "int"
+      }
+    }
+  },
+  "main_pill_use_failed": "💊 Use failed, insufficient experience pills",
+  "@main_pill_use_failed": {
+    "description": "Pill use failed notification"
+  },
+  "main_pharmacy_title": "Pharmacy - Pill Crafting",
+  "@main_pharmacy_title": {
+    "description": "Pharmacy dialog title"
+  },
+  "main_pharmacy_exp_pill": "Experience Pill",
+  "@main_pharmacy_exp_pill": {
+    "description": "Experience pill name"
+  },
+  "main_pharmacy_exp_pill_desc": "Gain 50 experience points",
+  "@main_pharmacy_exp_pill_desc": {
+    "description": "Experience pill description"
+  },
+  "main_pharmacy_healing_pill": "Healing Pill",
+  "@main_pharmacy_healing_pill": {
+    "description": "Healing pill name"
+  },
+  "main_pharmacy_healing_pill_desc": "Restore 100 health points",
+  "@main_pharmacy_healing_pill_desc": {
+    "description": "Healing pill description"
+  },
+  "main_pharmacy_mana_pill": "Mana Pill",
+  "@main_pharmacy_mana_pill": {
+    "description": "Mana pill name"
+  },
+  "main_pharmacy_mana_pill_desc": "Restore 80 mana points",
+  "@main_pharmacy_mana_pill_desc": {
+    "description": "Mana pill description"
+  },
+  "main_pharmacy_materials_needed": "Materials Needed:",
+  "@main_pharmacy_materials_needed": {
+    "description": "Materials needed label"
+  },
+  "main_pharmacy_craft_button": "Craft",
+  "@main_pharmacy_craft_button": {
+    "description": "Craft button"
+  },
+  "main_craft_success": "🧪 Successfully crafted {item}!",
+  "@main_craft_success": {
+    "description": "Craft success notification",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "main_craft_insufficient_stones": "💎 Insufficient spirit stones! Need {needed} spirit stones",
+  "@main_craft_insufficient_stones": {
+    "description": "Insufficient spirit stones notification",
+    "placeholders": {
+      "needed": {
+        "type": "int"
+      }
+    }
+  },
+  "main_craft_insufficient_material": "🧪 Insufficient {material}! Need {needed}, only have {current}",
+  "@main_craft_insufficient_material": {
+    "description": "Insufficient material notification",
+    "placeholders": {
+      "material": {
+        "type": "String"
+      },
+      "needed": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "main_blacksmith_title": "Blacksmith",
+  "@main_blacksmith_title": {
+    "description": "Blacksmith dialog title"
+  },
+  "main_blacksmith_tab_craft": "Weapon Forging",
+  "@main_blacksmith_tab_craft": {
+    "description": "Weapon crafting tab"
+  },
+  "main_blacksmith_tab_enhance": "Equipment Enhancement",
+  "@main_blacksmith_tab_enhance": {
+    "description": "Equipment enhancement tab"
+  },
+  "main_blacksmith_iron_sword": "Iron Sword",
+  "@main_blacksmith_iron_sword": {
+    "description": "Iron sword name"
+  },
+  "main_blacksmith_iron_sword_desc": "Attack +15",
+  "@main_blacksmith_iron_sword_desc": {
+    "description": "Iron sword description"
+  },
+  "main_blacksmith_steel_blade": "Steel Blade",
+  "@main_blacksmith_steel_blade": {
+    "description": "Steel blade name"
+  },
+  "main_blacksmith_steel_blade_desc": "Attack +25",
+  "@main_blacksmith_steel_blade_desc": {
+    "description": "Steel blade description"
+  },
+  "main_blacksmith_magic_staff": "Magic Staff",
+  "@main_blacksmith_magic_staff": {
+    "description": "Magic staff name"
+  },
+  "main_blacksmith_magic_staff_desc": "Mana +30",
+  "@main_blacksmith_magic_staff_desc": {
+    "description": "Magic staff description"
+  },
+  "main_blacksmith_forge_button": "Forge",
+  "@main_blacksmith_forge_button": {
+    "description": "Forge button"
+  },
+  "main_forge_success": "⚔️ Successfully forged {weapon}!",
+  "@main_forge_success": {
+    "description": "Forge success notification",
+    "placeholders": {
+      "weapon": {
+        "type": "String"
+      }
+    }
+  },
+  "main_forge_insufficient_material": "🔨 Insufficient {material}! Need {needed}, only have {current}",
+  "@main_forge_insufficient_material": {
+    "description": "Forge insufficient material notification",
+    "placeholders": {
+      "material": {
+        "type": "String"
+      },
+      "needed": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "main_enhance_empty_title": "No equipment in inventory",
+  "@main_enhance_empty_title": {
+    "description": "No equipment in inventory title"
+  },
+  "main_enhance_empty_subtitle": "Explore the map to get equipment!",
+  "@main_enhance_empty_subtitle": {
+    "description": "No equipment in inventory subtitle"
+  },
+  "main_enhance_select_title": "Select equipment to synthesize",
+  "@main_enhance_select_title": {
+    "description": "Select equipment to synthesize title"
+  },
+  "main_enhance_requirements": "Need 3 same equipment • Cost 100 spirit stones • +30% attributes",
+  "@main_enhance_requirements": {
+    "description": "Enhancement requirements"
+  },
+  "main_enhance_can_synthesize": "Can Synthesize",
+  "@main_enhance_can_synthesize": {
+    "description": "Can synthesize label"
+  },
+  "main_enhance_dialog_title": "Equipment Synthesis",
+  "@main_enhance_dialog_title": {
+    "description": "Equipment synthesis dialog title"
+  },
+  "main_enhance_dialog_confirm": "Confirm synthesis?",
+  "@main_enhance_dialog_confirm": {
+    "description": "Synthesis confirmation question"
+  },
+  "main_enhance_dialog_cost": "Cost: {cost} spirit stones",
+  "@main_enhance_dialog_cost": {
+    "description": "Synthesis cost",
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "main_enhance_dialog_bonus": "Attribute Boost: +30%",
+  "@main_enhance_dialog_bonus": {
+    "description": "Synthesis attribute bonus"
+  },
+  "main_enhance_dialog_input": "3x {name}",
+  "@main_enhance_dialog_input": {
+    "description": "Synthesis input items",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "main_enhance_dialog_output": "1x stronger {name}",
+  "@main_enhance_dialog_output": {
+    "description": "Synthesis output item",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "main_enhance_dialog_synthesize": "Synthesize",
+  "@main_enhance_dialog_synthesize": {
+    "description": "Synthesize button"
+  },
+  "main_enhance_insufficient_stones": "Insufficient spirit stones!",
+  "@main_enhance_insufficient_stones": {
+    "description": "Insufficient spirit stones for enhancement"
+  },
+  "main_enhance_insufficient_equipment": "Need 3 same equipment!",
+  "@main_enhance_insufficient_equipment": {
+    "description": "Need 3 same equipment"
+  },
+  "main_enhance_success": "✨ Synthesis successful! Obtained {name}",
+  "@main_enhance_success": {
+    "description": "Enhancement success notification",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -272,4 +272,275 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get register_error_failed => 'Registration failed: ';
+
+  @override
+  String get main_nav_cultivation => 'Cultivation';
+
+  @override
+  String get main_nav_character => 'Character';
+
+  @override
+  String get main_nav_technique => 'Technique';
+
+  @override
+  String get main_nav_guild => 'Guild';
+
+  @override
+  String get main_nav_shop => 'Shop';
+
+  @override
+  String get main_nav_battle => 'Battle';
+
+  @override
+  String get main_tooltip_more => 'More';
+
+  @override
+  String get main_tooltip_music_start => 'Click to start music';
+
+  @override
+  String get main_tooltip_music_off => 'Click to turn off music';
+
+  @override
+  String get main_tooltip_music_on => 'Click to turn on music';
+
+  @override
+  String get main_menu_task => 'Tasks';
+
+  @override
+  String get main_menu_achievement => 'Achievements';
+
+  @override
+  String get main_menu_world_boss => 'World Boss';
+
+  @override
+  String get main_menu_settings => 'Settings';
+
+  @override
+  String get main_menu_cloud_test => 'Cloud Test';
+
+  @override
+  String get main_notif_music_started => '🎵 Audio system started';
+
+  @override
+  String get main_notif_music_off => '🔇 Music turned off';
+
+  @override
+  String get main_notif_music_on => '🎵 Music turned on';
+
+  @override
+  String get main_notif_music_hint =>
+      '🎵 Click the music button in the top right to start background music';
+
+  @override
+  String get main_notif_test_materials =>
+      '🎁 Test materials added!\nSpirit Grass x10, Blood Lotus x8, Blue Crystal x6\nIron Ore x15, Steel x12, Magic Crystal x5\nSpirit Stones +500';
+
+  @override
+  String get main_tooltip_test_materials => 'Add test materials';
+
+  @override
+  String main_breakthrough_next(int years) {
+    return 'Next Breakthrough: $years Dao Years';
+  }
+
+  @override
+  String get main_breakthrough_time_title => 'Real Breakthrough Time';
+
+  @override
+  String get main_breakthrough_time_completed => 'Breakthrough completed!';
+
+  @override
+  String main_breakthrough_time_hours(int hours, int minutes, int seconds) {
+    return '${hours}h ${minutes}m ${seconds}s';
+  }
+
+  @override
+  String main_breakthrough_time_minutes(int minutes, int seconds) {
+    return '${minutes}m ${seconds}s';
+  }
+
+  @override
+  String main_breakthrough_time_seconds(int seconds) {
+    return '${seconds}s';
+  }
+
+  @override
+  String get main_pill_no_pills => '💊 You have no experience pills';
+
+  @override
+  String get main_pill_dialog_title => 'Use Experience Pill';
+
+  @override
+  String get main_pill_current_count => 'Current Amount:';
+
+  @override
+  String main_pill_count_value(int count) {
+    return '$count pills';
+  }
+
+  @override
+  String main_pill_use_count(int count) {
+    return 'Use Amount: $count';
+  }
+
+  @override
+  String main_pill_effect_preview(int exp) {
+    return 'Gain $exp experience points';
+  }
+
+  @override
+  String get main_pill_use_confirm => 'Confirm Use';
+
+  @override
+  String main_pill_use_success(int count, int exp) {
+    return '💊 Successfully used $count experience pills, gained $exp experience points';
+  }
+
+  @override
+  String get main_pill_use_failed =>
+      '💊 Use failed, insufficient experience pills';
+
+  @override
+  String get main_pharmacy_title => 'Pharmacy - Pill Crafting';
+
+  @override
+  String get main_pharmacy_exp_pill => 'Experience Pill';
+
+  @override
+  String get main_pharmacy_exp_pill_desc => 'Gain 50 experience points';
+
+  @override
+  String get main_pharmacy_healing_pill => 'Healing Pill';
+
+  @override
+  String get main_pharmacy_healing_pill_desc => 'Restore 100 health points';
+
+  @override
+  String get main_pharmacy_mana_pill => 'Mana Pill';
+
+  @override
+  String get main_pharmacy_mana_pill_desc => 'Restore 80 mana points';
+
+  @override
+  String get main_pharmacy_materials_needed => 'Materials Needed:';
+
+  @override
+  String get main_pharmacy_craft_button => 'Craft';
+
+  @override
+  String main_craft_success(String item) {
+    return '🧪 Successfully crafted $item!';
+  }
+
+  @override
+  String main_craft_insufficient_stones(int needed) {
+    return '💎 Insufficient spirit stones! Need $needed spirit stones';
+  }
+
+  @override
+  String main_craft_insufficient_material(
+    String material,
+    int needed,
+    int current,
+  ) {
+    return '🧪 Insufficient $material! Need $needed, only have $current';
+  }
+
+  @override
+  String get main_blacksmith_title => 'Blacksmith';
+
+  @override
+  String get main_blacksmith_tab_craft => 'Weapon Forging';
+
+  @override
+  String get main_blacksmith_tab_enhance => 'Equipment Enhancement';
+
+  @override
+  String get main_blacksmith_iron_sword => 'Iron Sword';
+
+  @override
+  String get main_blacksmith_iron_sword_desc => 'Attack +15';
+
+  @override
+  String get main_blacksmith_steel_blade => 'Steel Blade';
+
+  @override
+  String get main_blacksmith_steel_blade_desc => 'Attack +25';
+
+  @override
+  String get main_blacksmith_magic_staff => 'Magic Staff';
+
+  @override
+  String get main_blacksmith_magic_staff_desc => 'Mana +30';
+
+  @override
+  String get main_blacksmith_forge_button => 'Forge';
+
+  @override
+  String main_forge_success(String weapon) {
+    return '⚔️ Successfully forged $weapon!';
+  }
+
+  @override
+  String main_forge_insufficient_material(
+    String material,
+    int needed,
+    int current,
+  ) {
+    return '🔨 Insufficient $material! Need $needed, only have $current';
+  }
+
+  @override
+  String get main_enhance_empty_title => 'No equipment in inventory';
+
+  @override
+  String get main_enhance_empty_subtitle => 'Explore the map to get equipment!';
+
+  @override
+  String get main_enhance_select_title => 'Select equipment to synthesize';
+
+  @override
+  String get main_enhance_requirements =>
+      'Need 3 same equipment • Cost 100 spirit stones • +30% attributes';
+
+  @override
+  String get main_enhance_can_synthesize => 'Can Synthesize';
+
+  @override
+  String get main_enhance_dialog_title => 'Equipment Synthesis';
+
+  @override
+  String get main_enhance_dialog_confirm => 'Confirm synthesis?';
+
+  @override
+  String main_enhance_dialog_cost(int cost) {
+    return 'Cost: $cost spirit stones';
+  }
+
+  @override
+  String get main_enhance_dialog_bonus => 'Attribute Boost: +30%';
+
+  @override
+  String main_enhance_dialog_input(String name) {
+    return '3x $name';
+  }
+
+  @override
+  String main_enhance_dialog_output(String name) {
+    return '1x stronger $name';
+  }
+
+  @override
+  String get main_enhance_dialog_synthesize => 'Synthesize';
+
+  @override
+  String get main_enhance_insufficient_stones => 'Insufficient spirit stones!';
+
+  @override
+  String get main_enhance_insufficient_equipment => 'Need 3 same equipment!';
+
+  @override
+  String main_enhance_success(String name) {
+    return '✨ Synthesis successful! Obtained $name';
+  }
 }

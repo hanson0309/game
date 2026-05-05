@@ -261,4 +261,272 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get register_error_failed => '注册失败: ';
+
+  @override
+  String get main_nav_cultivation => '修炼';
+
+  @override
+  String get main_nav_character => '人物';
+
+  @override
+  String get main_nav_technique => '功法';
+
+  @override
+  String get main_nav_guild => '工会';
+
+  @override
+  String get main_nav_shop => '商店';
+
+  @override
+  String get main_nav_battle => '战斗';
+
+  @override
+  String get main_tooltip_more => '更多';
+
+  @override
+  String get main_tooltip_music_start => '点击启动音乐';
+
+  @override
+  String get main_tooltip_music_off => '点击关闭音乐';
+
+  @override
+  String get main_tooltip_music_on => '点击开启音乐';
+
+  @override
+  String get main_menu_task => '任务';
+
+  @override
+  String get main_menu_achievement => '成就';
+
+  @override
+  String get main_menu_world_boss => '世界Boss';
+
+  @override
+  String get main_menu_settings => '设置';
+
+  @override
+  String get main_menu_cloud_test => '云端测试';
+
+  @override
+  String get main_notif_music_started => '🎵 音效系统已启动';
+
+  @override
+  String get main_notif_music_off => '🔇 音乐已关闭';
+
+  @override
+  String get main_notif_music_on => '🎵 音乐已开启';
+
+  @override
+  String get main_notif_music_hint => '🎵 点击右上角音乐按钮启动背景音乐';
+
+  @override
+  String get main_notif_test_materials =>
+      '🎁 已添加制作材料用于测试！\n灵草x10, 血莲x8, 蓝晶x6\n铁矿x15, 钢材x12, 魔晶x5\n灵石+500';
+
+  @override
+  String get main_tooltip_test_materials => '添加制作材料';
+
+  @override
+  String main_breakthrough_next(int years) {
+    return '下次突破：$years道年';
+  }
+
+  @override
+  String get main_breakthrough_time_title => '真实突破时间';
+
+  @override
+  String get main_breakthrough_time_completed => '已完成突破！';
+
+  @override
+  String main_breakthrough_time_hours(int hours, int minutes, int seconds) {
+    return '$hours小时$minutes分钟$seconds秒';
+  }
+
+  @override
+  String main_breakthrough_time_minutes(int minutes, int seconds) {
+    return '$minutes分钟$seconds秒';
+  }
+
+  @override
+  String main_breakthrough_time_seconds(int seconds) {
+    return '$seconds秒';
+  }
+
+  @override
+  String get main_pill_no_pills => '💊 你没有经验丹';
+
+  @override
+  String get main_pill_dialog_title => '服用经验丹';
+
+  @override
+  String get main_pill_current_count => '当前拥有:';
+
+  @override
+  String main_pill_count_value(int count) {
+    return '$count 个';
+  }
+
+  @override
+  String main_pill_use_count(int count) {
+    return '使用数量: $count';
+  }
+
+  @override
+  String main_pill_effect_preview(int exp) {
+    return '获得 $exp 点经验值';
+  }
+
+  @override
+  String get main_pill_use_confirm => '确定使用';
+
+  @override
+  String main_pill_use_success(int count, int exp) {
+    return '💊 成功使用了 $count 个经验丹，获得 $exp 点经验值';
+  }
+
+  @override
+  String get main_pill_use_failed => '💊 使用失败，经验丹数量不足';
+
+  @override
+  String get main_pharmacy_title => '药堂 - 丹药制作';
+
+  @override
+  String get main_pharmacy_exp_pill => '经验丹';
+
+  @override
+  String get main_pharmacy_exp_pill_desc => '提升50点经验值';
+
+  @override
+  String get main_pharmacy_healing_pill => '疗伤丹';
+
+  @override
+  String get main_pharmacy_healing_pill_desc => '恢复100点生命值';
+
+  @override
+  String get main_pharmacy_mana_pill => '回灵丹';
+
+  @override
+  String get main_pharmacy_mana_pill_desc => '恢复80点法力值';
+
+  @override
+  String get main_pharmacy_materials_needed => '所需材料:';
+
+  @override
+  String get main_pharmacy_craft_button => '制作';
+
+  @override
+  String main_craft_success(String item) {
+    return '🧪 成功制作了 $item！';
+  }
+
+  @override
+  String main_craft_insufficient_stones(int needed) {
+    return '💎 灵石不足！需要 $needed 灵石';
+  }
+
+  @override
+  String main_craft_insufficient_material(
+    String material,
+    int needed,
+    int current,
+  ) {
+    return '🧪 $material 不足！需要 $needed 个，当前只有 $current 个';
+  }
+
+  @override
+  String get main_blacksmith_title => '铁匠铺';
+
+  @override
+  String get main_blacksmith_tab_craft => '武器打造';
+
+  @override
+  String get main_blacksmith_tab_enhance => '装备强化';
+
+  @override
+  String get main_blacksmith_iron_sword => '铁剑';
+
+  @override
+  String get main_blacksmith_iron_sword_desc => '攻击力 +15';
+
+  @override
+  String get main_blacksmith_steel_blade => '钢刀';
+
+  @override
+  String get main_blacksmith_steel_blade_desc => '攻击力 +25';
+
+  @override
+  String get main_blacksmith_magic_staff => '法杖';
+
+  @override
+  String get main_blacksmith_magic_staff_desc => '法力值 +30';
+
+  @override
+  String get main_blacksmith_forge_button => '打造';
+
+  @override
+  String main_forge_success(String weapon) {
+    return '⚔️ 成功打造了 $weapon！';
+  }
+
+  @override
+  String main_forge_insufficient_material(
+    String material,
+    int needed,
+    int current,
+  ) {
+    return '🔨 $material 不足！需要 $needed 个，当前只有 $current 个';
+  }
+
+  @override
+  String get main_enhance_empty_title => '背包中没有装备';
+
+  @override
+  String get main_enhance_empty_subtitle => '去地图探索获取装备吧！';
+
+  @override
+  String get main_enhance_select_title => '选择装备进行合成';
+
+  @override
+  String get main_enhance_requirements => '需要3个相同装备 • 消耗100灵石 • 属性提升30%';
+
+  @override
+  String get main_enhance_can_synthesize => '可合成';
+
+  @override
+  String get main_enhance_dialog_title => '装备合成';
+
+  @override
+  String get main_enhance_dialog_confirm => '确定要合成吗？';
+
+  @override
+  String main_enhance_dialog_cost(int cost) {
+    return '消耗：$cost灵石';
+  }
+
+  @override
+  String get main_enhance_dialog_bonus => '属性提升：+30%';
+
+  @override
+  String main_enhance_dialog_input(String name) {
+    return '3个 $name';
+  }
+
+  @override
+  String main_enhance_dialog_output(String name) {
+    return '1个更强的$name';
+  }
+
+  @override
+  String get main_enhance_dialog_synthesize => '合成';
+
+  @override
+  String get main_enhance_insufficient_stones => '灵石不足！';
+
+  @override
+  String get main_enhance_insufficient_equipment => '需要3个相同装备！';
+
+  @override
+  String main_enhance_success(String name) {
+    return '✨ 合成成功！获得$name';
+  }
 }
