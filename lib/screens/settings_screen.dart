@@ -370,7 +370,7 @@ class SettingsScreen extends StatelessWidget {
               leading: const Text('🇨🇳', style: TextStyle(fontSize: 24)),
               title: const Text('中文 (简体)'),
               onTap: () {
-                localeProvider.setLocale(const Locale('zh'));
+                localeProvider.setLocale(const Locale('zh', 'CN'));
                 Navigator.of(context).pop();
               },
             ),
@@ -378,7 +378,7 @@ class SettingsScreen extends StatelessWidget {
               leading: const Text('🇺🇸', style: TextStyle(fontSize: 24)),
               title: const Text('English'),
               onTap: () {
-                localeProvider.setLocale(const Locale('en'));
+                localeProvider.setLocale(const Locale('en', 'US'));
                 Navigator.of(context).pop();
               },
             ),
