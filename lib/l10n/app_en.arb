@@ -81,11 +81,35 @@
     "description": "Reset game description"
   },
   "common_confirm": "Confirm",
+  "@common_confirm": {
+    "description": "Confirm button"
+  },
   "common_cancel": "Cancel",
+  "@common_cancel": {
+    "description": "Cancel button"
+  },
   "common_save": "Save",
+  "@common_save": {
+    "description": "Save button"
+  },
   "common_delete": "Delete",
+  "@common_delete": {
+    "description": "Delete button"
+  },
   "common_close": "Close",
+  "@common_close": {
+    "description": "Close button"
+  },
   "common_back": "Back",
+  "@common_back": {
+    "description": "Back button"
+  },
   "common_next": "Next",
-  "common_loading": "Loading..."
+  "@common_next": {
+    "description": "Next button"
+  },
+  "common_loading": "Loading...",
+  "@common_loading": {
+    "description": "Loading message"
+  }
 }
