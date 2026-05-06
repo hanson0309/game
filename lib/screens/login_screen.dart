@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../providers/game_provider.dart';
+import '../providers/locale_provider.dart';
 import '../services/api_service.dart';
 import '../services/socket_service.dart';
 import '../theme/app_theme.dart';
@@ -150,6 +151,73 @@ class _LoginScreenState extends State<LoginScreen> {
                 opacity: 0.1,
                 child: CustomPaint(
                   painter: InkCloudPainter(),
+                ),
+              ),
+            ),
+            // 语言切换按钮 - 右上角
+            Positioned(
+              top: 16,
+              right: 16,
+              child: SafeArea(
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Color(0xFF1A1F3A).withValues(alpha: 0.8),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: AppColors.goldPrimary.withValues(alpha: 0.3),
+                      width: 1,
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.goldPrimary.withValues(alpha: 0.2),
+                        blurRadius: 10,
+                        offset: Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: Material(
+                    color: Colors.transparent,
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(12),
+                      onTap: () {
+                        final localeProvider = Provider.of<LocaleProvider>(context, listen: false);
+                        final currentLocale = localeProvider.locale;
+                        // 切换语言：中文 <-> 英文
+                        if (currentLocale.languageCode == 'zh') {
+                          localeProvider.setLocale(Locale('en'));
+                        } else {
+                          localeProvider.setLocale(Locale('zh'));
+                        }
+                      },
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.language,
+                              color: AppColors.goldPrimary,
+                              size: 20,
+                            ),
+                            SizedBox(width: 8),
+                            Consumer<LocaleProvider>(
+                              builder: (context, localeProvider, child) {
+                                final isZh = localeProvider.locale.languageCode == 'zh';
+                                return Text(
+                                  isZh ? '中文' : 'EN',
+                                  style: AppTextStyles.body.copyWith(
+                                    color: AppColors.goldLight,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                );
+                              },
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ),
