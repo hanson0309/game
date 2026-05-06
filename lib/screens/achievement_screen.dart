@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import '../l10n/app_localizations.dart';
 import '../models/achievement.dart';
 import '../services/achievement_service.dart';
 import '../services/audio_service.dart';
@@ -71,7 +71,7 @@ class _AchievementScreenState extends State<AchievementScreen>
           return Column(
             children: [
               // 成就统计面板
-              _buildStatsPanel(achievementService),
+              _buildStatsPanel(context, achievementService),
               // 成就列表
               Expanded(
                 child: TabBarView(
@@ -93,7 +93,8 @@ class _AchievementScreenState extends State<AchievementScreen>
     );
   }
 
-  Widget _buildStatsPanel(AchievementService achievementService) {
+  Widget _buildStatsPanel(BuildContext context, AchievementService achievementService) {
+    final l10n = AppLocalizations.of(context)!;
     final stats = achievementService.getAchievementStats();
     final completionRate = stats['total']! > 0
         ? (stats['completed']! / stats['total']! * 100).toInt()
@@ -198,12 +199,13 @@ class _AchievementScreenState extends State<AchievementScreen>
 
         if (achievement == null) return const SizedBox.shrink();
 
-        return _buildAchievementCard(playerAchievement, achievement);
+        return _buildAchievementCard(context, playerAchievement, achievement);
       },
     );
   }
 
-  Widget _buildAchievementCard(PlayerAchievement playerAchievement, Achievement achievement) {
+  Widget _buildAchievementCard(BuildContext context, PlayerAchievement playerAchievement, Achievement achievement) {
+    final l10n = AppLocalizations.of(context)!;
     final isCompleted = playerAchievement.isCompleted;
     final canClaimReward = isCompleted && !playerAchievement.isRewardClaimed;
 
@@ -231,7 +233,7 @@ class _AchievementScreenState extends State<AchievementScreen>
       ),
       child: ListTile(
         contentPadding: AppSpacing.paddingMd,
-        leading: _buildAchievementIcon(achievement, isCompleted),
+        leading: _buildAchievementIcon(context, achievement, isCompleted),
         title: Row(
           children: [
             Expanded(
@@ -244,7 +246,7 @@ class _AchievementScreenState extends State<AchievementScreen>
               ),
             ),
             RarityBadge(
-              rarity: _mapAchievementRarityToString(achievement.rarity),
+              rarity: _mapAchievementRarityToString(context, achievement.rarity),
               size: RarityBadgeSize.small,
             ),
           ],
@@ -260,9 +262,9 @@ class _AchievementScreenState extends State<AchievementScreen>
               ),
             ),
             SizedBox(height: AppSpacing.sm),
-            _buildProgressBar(playerAchievement, achievement),
+            _buildProgressBar(context, playerAchievement, achievement),
             SizedBox(height: AppSpacing.sm),
-            _buildRewardInfo(achievement),
+            _buildRewardInfo(context, achievement),
           ],
         ),
         trailing: canClaimReward
@@ -285,8 +287,8 @@ class _AchievementScreenState extends State<AchievementScreen>
     );
   }
 
-  Widget _buildAchievementIcon(Achievement achievement, bool isCompleted) {
-    final rarityColor = AppColors.getRarityColor(_mapAchievementRarityToString(achievement.rarity));
+  Widget _buildAchievementIcon(BuildContext context, Achievement achievement, bool isCompleted) {
+    final rarityColor = AppColors.getRarityColor(_mapAchievementRarityToString(context, achievement.rarity));
 
     return Container(
       width: 50,
@@ -319,8 +321,8 @@ class _AchievementScreenState extends State<AchievementScreen>
     );
   }
 
-  Widget _buildRarityBadge(AchievementRarity rarity) {
-    final rarityColor = AppColors.getRarityColor(_mapAchievementRarityToString(rarity));
+  Widget _buildRarityBadge(BuildContext context, AchievementRarity rarity) {
+    final rarityColor = AppColors.getRarityColor(_mapAchievementRarityToString(context, rarity));
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(
@@ -329,7 +331,7 @@ class _AchievementScreenState extends State<AchievementScreen>
         border: Border.all(color: rarityColor),
       ),
       child: Text(
-        _getRarityName(rarity),
+        _getRarityName(context, rarity),
         style: TextStyle(
           color: rarityColor,
           fontSize: 10,
@@ -339,7 +341,8 @@ class _AchievementScreenState extends State<AchievementScreen>
     );
   }
 
-  Widget _buildProgressBar(PlayerAchievement playerAchievement, Achievement achievement) {
+  Widget _buildProgressBar(BuildContext context, PlayerAchievement playerAchievement, Achievement achievement) {
+    final l10n = AppLocalizations.of(context)!;
     final progress = playerAchievement.progressPercentage;
     final current = playerAchievement.currentProgress;
     final target = achievement.targetValue;
@@ -377,7 +380,7 @@ class _AchievementScreenState extends State<AchievementScreen>
     );
   }
 
-  Widget _buildRewardInfo(Achievement achievement) {
+  Widget _buildRewardInfo(BuildContext context, Achievement achievement) {
     final l10n = AppLocalizations.of(context)!;
     final rewards = achievement.rewards;
     final rewardTexts = <String>[];
@@ -397,7 +400,7 @@ class _AchievementScreenState extends State<AchievementScreen>
     );
   }
 
-  String _mapAchievementRarityToString(AchievementRarity rarity) {
+  String _mapAchievementRarityToString(BuildContext context, AchievementRarity rarity) {
     final l10n = AppLocalizations.of(context)!;
     switch (rarity) {
       case AchievementRarity.common:
@@ -411,7 +414,7 @@ class _AchievementScreenState extends State<AchievementScreen>
     }
   }
 
-  String _getRarityName(AchievementRarity rarity) {
+  String _getRarityName(BuildContext context, AchievementRarity rarity) {
     final l10n = AppLocalizations.of(context)!;
     switch (rarity) {
       case AchievementRarity.common:

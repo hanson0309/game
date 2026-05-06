@@ -49,7 +49,12 @@
       "Bash(grep -v \"//\")",
       "Bash(node *)",
       "Bash(awk '/SafeArea\\\\\\(/{start=NR} start && NR<=start+400' lib/screens/login_screen.dart)",
-      "Skill(planning-with-files)"
+      "Skill(planning-with-files)",
+      "Bash(flutter gen-l10n *)",
+      "Bash(grep -v \"^\\\\s*//\")",
+      "Bash(grep -E \"\\(class|///\\)\")",
+      "Bash(python3 *)",
+      "Bash(sed 's/[\": ]//g')"
     ]
   }
 }

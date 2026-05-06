@@ -1945,5 +1945,39 @@
   "forge_material_soul_crystal": "灵魂结晶",
   "@forge_material_soul_crystal": {
     "description": "Soul crystal material"
+  },
+  "inventory_loading": "加载中...",
+  "@inventory_loading": {
+    "description": "Loading inventory message"
+  },
+  "inventory_empty_title": "暂无材料",
+  "@inventory_empty_title": {
+    "description": "Empty inventory title"
+  },
+  "inventory_empty_hint": "通过战斗获取材料！",
+  "@inventory_empty_hint": {
+    "description": "Empty inventory hint"
+  },
+  "inventory_recycle_title": "回收材料",
+  "@inventory_recycle_title": {
+    "description": "Recycle material dialog title"
+  },
+  "technique_learn_button": "学习 ({cost} 修炼点)",
+  "@technique_learn_button": {
+    "description": "Learn technique button",
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "technique_upgrade_button": "升级 ({cost} 修炼点)",
+  "@technique_upgrade_button": {
+    "description": "Upgrade technique button",
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
   }
 }

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import '../l10n/app_localizations.dart';
 import '../models/technique.dart';
 // import '../services/technique_service.dart'; // 临时注释掉，文件不存在
 import '../providers/game_provider.dart';

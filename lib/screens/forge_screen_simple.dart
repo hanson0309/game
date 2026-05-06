@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import '../l10n/app_localizations.dart';
 import '../providers/game_provider.dart';
 import '../services/crafting_service.dart';
 import '../models/crafting_recipe.dart';
@@ -68,21 +68,21 @@ class _ForgeScreenSimpleState extends State<ForgeScreenSimple> {
               if (isSmallScreen) {
                 // 手机布局：单列，点击后全屏显示详情
                 return _selectedRecipe == null
-                    ? _buildRecipeList(groupedRecipes, player, isSmallScreen)
-                    : _buildCraftingDetailFullScreen(player, gameProvider);
+                    ? _buildRecipeList(context, groupedRecipes, player, isSmallScreen)
+                    : _buildCraftingDetailFullScreen(context, player, gameProvider);
               } else {
                 // 平板/桌面布局：左右分栏
                 return Row(
                   children: [
                     Expanded(
                       flex: 3,
-                      child: _buildRecipeList(groupedRecipes, player, isSmallScreen),
+                      child: _buildRecipeList(context, groupedRecipes, player, isSmallScreen),
                     ),
                     Expanded(
                       flex: 2,
                       child: _selectedRecipe == null
-                          ? _buildEmptyState()
-                          : _buildCraftingDetail(player, gameProvider),
+                          ? _buildEmptyState(context)
+                          : _buildCraftingDetail(context, player, gameProvider),
                     ),
                   ],
                 );
@@ -94,7 +94,8 @@ class _ForgeScreenSimpleState extends State<ForgeScreenSimple> {
     );
   }
 
-  Widget _buildRecipeList(Map<String, List<CraftingRecipe>> groupedRecipes, Player player, bool isSmallScreen) {
+  Widget _buildRecipeList(BuildContext context, Map<String, List<CraftingRecipe>> groupedRecipes, Player player, bool isSmallScreen) {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       color: AppColors.primaryMid,
       child: ListView(
@@ -200,7 +201,8 @@ class _ForgeScreenSimpleState extends State<ForgeScreenSimple> {
     );
   }
 
-  Widget _buildCraftingDetailFullScreen(Player player, GameProvider gameProvider) {
+  Widget _buildCraftingDetailFullScreen(BuildContext context, Player player, GameProvider gameProvider) {
+    final l10n = AppLocalizations.of(context)!;
     final recipe = _selectedRecipe!;
     final canCraft = player.hasMaterials(recipe.materials) &&
         player.spiritStones >= recipe.spiritStoneCost;
@@ -440,7 +442,7 @@ class _ForgeScreenSimpleState extends State<ForgeScreenSimple> {
     );
   }
 
-  Widget _buildEmptyState() {
+  Widget _buildEmptyState(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Container(
       color: AppColors.primaryDark,
@@ -466,7 +468,8 @@ class _ForgeScreenSimpleState extends State<ForgeScreenSimple> {
     );
   }
 
-  Widget _buildCraftingDetail(Player player, GameProvider gameProvider) {
+  Widget _buildCraftingDetail(BuildContext context, Player player, GameProvider gameProvider) {
+    final l10n = AppLocalizations.of(context)!;
     final recipe = _selectedRecipe!;
     final canCraft = player.hasMaterials(recipe.materials) &&
         player.spiritStones >= recipe.spiritStoneCost;

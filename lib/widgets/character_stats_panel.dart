@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import '../l10n/app_localizations.dart';
 import '../models/player.dart';
 import '../providers/game_provider.dart';
 import '../theme/app_theme.dart';
@@ -25,18 +25,18 @@ class CharacterStatsPanel extends StatelessWidget {
       child: SingleChildScrollView(
         child: Column(
           children: [
-            _buildAttributesSection(),
+            _buildAttributesSection(context),
             AppSpacing.gapMd,
-            _buildCultivationSection(),
+            _buildCultivationSection(context),
             AppSpacing.gapMd,
-            _buildResourcesSection(),
+            _buildResourcesSection(context),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildAttributesSection() {
+  Widget _buildAttributesSection(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
     return Container(
@@ -94,7 +94,7 @@ class CharacterStatsPanel extends StatelessWidget {
     );
   }
 
-  Widget _buildCultivationSection() {
+  Widget _buildCultivationSection(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final realmColor = AppColors.getRealmColor(player.level);
 
@@ -152,7 +152,7 @@ class CharacterStatsPanel extends StatelessWidget {
     );
   }
 
-  Widget _buildResourcesSection() {
+  Widget _buildResourcesSection(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
     return Container(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../l10n/app_localizations.dart';
 import '../models/equipment_item.dart';
 import '../models/material_item.dart';
 import '../providers/game_provider.dart';
@@ -734,11 +735,12 @@ class _InventoryItem extends StatelessWidget {
 class _MaterialsTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Consumer<GameProvider>(
       builder: (context, gameProvider, child) {
         final player = gameProvider.player;
         if (player == null) {
-          return Center(child: Text('加载中...', style: AppTextStyles.body));
+          return Center(child: Text(l10n.inventory_loading, style: AppTextStyles.body));
         }
 
         final materials = player.materials;
@@ -774,14 +776,14 @@ class _MaterialsTab extends StatelessWidget {
                   ),
                   SizedBox(height: AppSpacing.md),
                   Text(
-                    '暂无材料',
+                    l10n.inventory_empty_title,
                     style: AppTextStyles.h3.copyWith(
                       color: AppColors.textPrimary,
                     ),
                   ),
                   SizedBox(height: AppSpacing.sm),
                   Text(
-                    '通过战斗获取材料！',
+                    l10n.inventory_empty_hint,
                     style: AppTextStyles.bodySmall.copyWith(
                       color: AppColors.textSecondary,
                     ),
@@ -909,7 +911,9 @@ class _MaterialItem extends StatelessWidget {
 
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) {
+        final l10n = AppLocalizations.of(context)!;
+        return AlertDialog(
         backgroundColor: AppColors.primaryMid,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadius.lg),
@@ -922,7 +926,7 @@ class _MaterialItem extends StatelessWidget {
           children: [
             Icon(Icons.sell, color: AppColors.goldPrimary, size: 24),
             SizedBox(width: AppSpacing.sm),
-            Text('回收材料', style: AppTextStyles.h3.copyWith(color: AppColors.goldPrimary)),
+            Text(l10n.inventory_recycle_title, style: AppTextStyles.h3.copyWith(color: AppColors.goldPrimary)),
           ],
         ),
         content: Column(
@@ -1127,7 +1131,8 @@ class _MaterialItem extends StatelessWidget {
             ],
           ),
         ],
-      ),
+      );
+      },
     );
   }
 }
