@@ -429,7 +429,7 @@ class _ForgeScreenSimpleState extends State<ForgeScreenSimple> {
                         onPressed: canCraft
                             ? () => _handleCraft(context, CraftingService(), gameProvider)
                             : null,
-                        text: canCraft ? '开始锻造' : '材料不足',
+                        text: canCraft ? l10n.forge_button_start : l10n.forge_button_insufficient,
                         type: canCraft ? AppButtonType.primary : AppButtonType.secondary,
                       ),
                     ),
@@ -536,7 +536,7 @@ class _ForgeScreenSimpleState extends State<ForgeScreenSimple> {
                 children: [
                   // 材料需求
                   Text(
-                    '需要材料',
+                    l10n.forge_materials_required,
                     style: AppTextStyles.h3.copyWith(
                       color: AppColors.textPrimary,
                       fontWeight: FontWeight.bold,
@@ -670,7 +670,7 @@ class _ForgeScreenSimpleState extends State<ForgeScreenSimple> {
                   CircularProgressIndicator(color: AppColors.goldPrimary),
                   SizedBox(height: AppSpacing.sm),
                   Text(
-                    '锻造中...',
+                    l10n.forge_crafting,
                     style: AppTextStyles.body.copyWith(
                       color: AppColors.goldPrimary,
                     ),

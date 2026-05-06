@@ -280,6 +280,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       // 游戏标题
                       Text(
                         l10n.login_game_title,
+                        textAlign: TextAlign.center,
                         style: AppTextStyles.h1.copyWith(
                           fontSize: 36,
                           letterSpacing: 4,
@@ -295,12 +296,15 @@ class _LoginScreenState extends State<LoginScreen> {
                           ],
                         ),
                       ),
-                      SizedBox(height: AppSpacing.sm),
+                      SizedBox(height: AppSpacing.md),
                       Text(
                         l10n.login_welcome,
-                        style: AppTextStyles.h3.copyWith(
-                          color: AppColors.goldLight.withValues(alpha: 0.7),
-                          letterSpacing: 2,
+                        textAlign: TextAlign.center,
+                        style: AppTextStyles.body.copyWith(
+                          fontSize: 16,
+                          color: AppColors.goldLight.withValues(alpha: 0.8),
+                          letterSpacing: 1,
+                          height: 1.5,
                         ),
                       ),
                       SizedBox(height: AppSpacing.xxl),

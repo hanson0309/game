@@ -817,7 +817,9 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get technique_button_upgrade => '升级';
+  String technique_button_upgrade(int cost) {
+    return '升级 ($cost 修炼点)';
+  }
 
   @override
   String get technique_all_learned => '已学会所有功法！';
@@ -831,7 +833,9 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get technique_button_learn => '学习';
+  String technique_button_learn(int cost) {
+    return '学习 ($cost 修炼点)';
+  }
 
   @override
   String get technique_resource_cultivation_points => '修炼点';
@@ -1348,4 +1352,686 @@ class AppLocalizationsZh extends AppLocalizations {
   String technique_upgrade_button(int cost) {
     return '升级 ($cost 修炼点)';
   }
+
+  @override
+  String get inventory_title => '背包';
+
+  @override
+  String get inventory_tab_equipment => '装备';
+
+  @override
+  String get inventory_tab_items => '道具';
+
+  @override
+  String get inventory_tab_materials => '材料';
+
+  @override
+  String get inventory_equipped_label => '已装备';
+
+  @override
+  String get forge_material_iron_ore => '铁矿';
+
+  @override
+  String get forge_material_steel => '钢材';
+
+  @override
+  String get map_area_beginner_forest => '新手森林';
+
+  @override
+  String get cultivation_realm_refinement_void => '炼虚期';
+
+  @override
+  String get cultivation_breakthrough_return => '突破回层';
+
+  @override
+  String get technique_basic_breathing => '基础吐纳术';
+
+  @override
+  String get technique_basic_breathing_desc => '最基础的修炼功法，提升修炼效率';
+
+  @override
+  String get technique_qi_gathering => '聚气诀';
+
+  @override
+  String get technique_qi_gathering_desc => '聚集天地灵气，大幅提升修炼速度';
+
+  @override
+  String get technique_spirit_impact => '灵力冲击';
+
+  @override
+  String get technique_spirit_impact_desc => '凝聚灵力进行攻击';
+
+  @override
+  String get technique_flame_burst => '烈焰爆发';
+
+  @override
+  String get technique_flame_burst_desc => '释放强大的火焰爆击';
+
+  @override
+  String get technique_meditation => '冥想术';
+
+  @override
+  String get technique_meditation_desc => '通过灵魂冥想来提升修为';
+
+  @override
+  String get equipment_rarity_bronze => '[青铜]';
+
+  @override
+  String get equipment_rarity_common => '[普通]';
+
+  @override
+  String get equipment_rarity_legendary => '[传说]';
+
+  @override
+  String get equipment_iron_sword => '铁剑';
+
+  @override
+  String get equipment_bronze_armor => '铜甲';
+
+  @override
+  String get equipment_combat_boots => '战靴';
+
+  @override
+  String get equipment_elemental_talisman => '元素护符';
+
+  @override
+  String get map_area_name => '新手森林';
+
+  @override
+  String get map_enemies_label => '敌人:';
+
+  @override
+  String get map_nearest_enemy_label => '最近敌人距离:';
+
+  @override
+  String get equipment_quality_common => '普通';
+
+  @override
+  String get equipment_quality_uncommon => '精良';
+
+  @override
+  String get equipment_quality_rare => '稀有';
+
+  @override
+  String get equipment_quality_epic => '史诗';
+
+  @override
+  String get equipment_quality_legendary => '传说';
+
+  @override
+  String get equipment_type_weapon => '武器';
+
+  @override
+  String get equipment_type_armor => '护甲';
+
+  @override
+  String get equipment_type_shoes => '鞋子';
+
+  @override
+  String get equipment_type_hat => '帽子';
+
+  @override
+  String get equipment_type_gloves => '护腕';
+
+  @override
+  String get equipment_type_accessory => '饰品';
+
+  @override
+  String get character_creation_title => '修仙之路';
+
+  @override
+  String get character_creation_subtitle => '为你的角色取个名字';
+
+  @override
+  String get character_creation_card_title => '创建角色';
+
+  @override
+  String character_creation_account_label(String username) {
+    return '账号：$username';
+  }
+
+  @override
+  String get character_creation_name_label => '角色名字';
+
+  @override
+  String get character_creation_name_hint => '请输入2-12个字符';
+
+  @override
+  String get character_creation_button => '开始修仙';
+
+  @override
+  String get character_creation_hint => '角色名字创建后不可修改';
+
+  @override
+  String get character_creation_error_empty => '请输入角色名字';
+
+  @override
+  String get character_creation_error_length => '角色名字长度应在2-12个字符之间';
+
+  @override
+  String get character_creation_error_failed => '创建角色失败：无法连接到服务器';
+
+  @override
+  String achievement_reward_claimed(String rewards) {
+    return '🎉 成就奖励：$rewards';
+  }
+
+  @override
+  String task_progress(String progress) {
+    return '进度: $progress';
+  }
+
+  @override
+  String item_usage_insufficient(String itemName) {
+    return '❌ $itemName 数量不足';
+  }
+
+  @override
+  String item_usage_title(String itemName) {
+    return '使用 $itemName';
+  }
+
+  @override
+  String item_usage_current_count(int count) {
+    return '当前拥有: $count 个';
+  }
+
+  @override
+  String item_usage_selected_count(int count) {
+    return '使用数量: $count';
+  }
+
+  @override
+  String get item_usage_effect_label => '使用效果';
+
+  @override
+  String get item_usage_button_cancel => '取消';
+
+  @override
+  String get item_usage_button_confirm => '确认使用';
+
+  @override
+  String item_usage_success(int count, String itemName) {
+    return '✅ 成功使用了 $count 个 $itemName';
+  }
+
+  @override
+  String item_usage_failed(String itemName) {
+    return '❌ 使用 $itemName 失败';
+  }
+
+  @override
+  String item_effect_healing_pill(int amount) {
+    return '恢复 $amount 点生命值';
+  }
+
+  @override
+  String item_effect_mana_pill(int amount) {
+    return '恢复 $amount 点法力值';
+  }
+
+  @override
+  String item_effect_exp_pill(int amount) {
+    return '获得 $amount 点经验值';
+  }
+
+  @override
+  String get item_effect_unknown => '使用效果未知';
+
+  @override
+  String get technique_effect_label => '功法效果';
+
+  @override
+  String get technique_upgrade_progress => '升级进度';
+
+  @override
+  String get technique_max_level => '已满级';
+
+  @override
+  String get shop_title => '修仙商店';
+
+  @override
+  String get shop_forge_tooltip => '锻造坊';
+
+  @override
+  String get shop_tab_general => '杂货铺';
+
+  @override
+  String get shop_tab_weapons => '兵器坊';
+
+  @override
+  String get shop_tab_techniques => '功法阁';
+
+  @override
+  String get shop_tab_pills => '丹药房';
+
+  @override
+  String get shop_tab_treasures => '奇珍阁';
+
+  @override
+  String get shop_closed => '商店暂时关闭';
+
+  @override
+  String get shop_empty => '商店暂时没有商品\n请稍后再来看看';
+
+  @override
+  String get character_creation_main_title => '修仙之路';
+
+  @override
+  String get statistics_title => '数据统计';
+
+  @override
+  String get statistics_tab_overview => '总览';
+
+  @override
+  String get statistics_tab_cultivation => '修炼';
+
+  @override
+  String get statistics_tab_combat => '战斗';
+
+  @override
+  String get statistics_tab_achievement => '成就';
+
+  @override
+  String get statistics_no_data => '暂无数据';
+
+  @override
+  String get statistics_character_info => '角色信息';
+
+  @override
+  String get statistics_character_name => '角色名称';
+
+  @override
+  String get statistics_current_realm => '当前境界';
+
+  @override
+  String get statistics_total_power => '总战力';
+
+  @override
+  String get statistics_spirit_stones => '灵石';
+
+  @override
+  String get statistics_cultivation_points => '修炼点';
+
+  @override
+  String get statistics_attributes => '属性统计';
+
+  @override
+  String get statistics_attack => '攻击力';
+
+  @override
+  String get statistics_defense => '防御力';
+
+  @override
+  String get statistics_health => '生命值';
+
+  @override
+  String get statistics_mana => '法力值';
+
+  @override
+  String get statistics_progress => '进度统计';
+
+  @override
+  String get statistics_realm_progress => '境界进度';
+
+  @override
+  String get statistics_total_exp => '总经验值';
+
+  @override
+  String get statistics_current_exp => '当前经验';
+
+  @override
+  String get statistics_exp_needed => '升级所需';
+
+  @override
+  String get statistics_achievement_stats => '成就统计';
+
+  @override
+  String get statistics_achievement_completion => '成就完成度';
+
+  @override
+  String get statistics_achievements_completed => '已完成成就';
+
+  @override
+  String get statistics_rewards_available => '可领取奖励';
+
+  @override
+  String get statistics_realm_cultivation => '境界修炼';
+
+  @override
+  String get statistics_current_layer => '当前层数';
+
+  @override
+  String statistics_layer_format(int current, int total) {
+    return '第$current层 / 共$total层';
+  }
+
+  @override
+  String get statistics_next_realm => '下一境界';
+
+  @override
+  String get statistics_layer_progress => '当前层进度';
+
+  @override
+  String get statistics_layer_exp => '当前层经验';
+
+  @override
+  String get statistics_overall_realm_progress => '整体境界进度';
+
+  @override
+  String get statistics_cultivation_efficiency => '修炼效率';
+
+  @override
+  String get statistics_exp_bonus => '经验加成';
+
+  @override
+  String get statistics_cultivation_speed => '修炼速度';
+
+  @override
+  String get statistics_health_regen => '生命恢复';
+
+  @override
+  String get statistics_mana_regen => '法力恢复';
+
+  @override
+  String get statistics_technique_stats => '功法统计';
+
+  @override
+  String get statistics_learned_techniques => '已学功法';
+
+  @override
+  String get statistics_total_cultivation_count => '总修炼次数';
+
+  @override
+  String get statistics_unknown_technique => '未知功法';
+
+  @override
+  String statistics_level_format(int level) {
+    return '等级 $level';
+  }
+
+  @override
+  String get statistics_realm_history => '境界历程';
+
+  @override
+  String get statistics_current_badge => '当前';
+
+  @override
+  String get statistics_combat_attributes => '战斗属性';
+
+  @override
+  String get statistics_critical_rate => '暴击率';
+
+  @override
+  String get statistics_critical_damage => '暴击伤害';
+
+  @override
+  String get statistics_special_attributes => '特殊属性';
+
+  @override
+  String get statistics_skill_damage => '技能伤害';
+
+  @override
+  String get statistics_damage_reduction => '伤害减免';
+
+  @override
+  String get statistics_dodge_rate => '闪避率';
+
+  @override
+  String get statistics_defense_bonus => '防御加成';
+
+  @override
+  String get statistics_health_bonus => '生命加成';
+
+  @override
+  String get statistics_equipment_stats => '装备统计';
+
+  @override
+  String get statistics_equipped => '已装备';
+
+  @override
+  String get statistics_inventory_items => '背包物品';
+
+  @override
+  String get statistics_equipment_disabled => '装备系统已禁用';
+
+  @override
+  String get statistics_achievement_overview => '成就总览';
+
+  @override
+  String get statistics_total_achievements => '总成就数';
+
+  @override
+  String get statistics_completed => '已完成';
+
+  @override
+  String get statistics_completion_rate => '完成率';
+
+  @override
+  String get statistics_claimable => '可领取';
+
+  @override
+  String get statistics_claimed => '已领取';
+
+  @override
+  String get statistics_total_count => '总数';
+
+  @override
+  String get statistics_completion_degree => '完成度';
+
+  @override
+  String get statistics_achievement_cultivation => '修炼成就';
+
+  @override
+  String get statistics_achievement_combat => '战斗成就';
+
+  @override
+  String get statistics_achievement_technique => '功法成就';
+
+  @override
+  String get statistics_achievement_equipment => '装备成就';
+
+  @override
+  String get statistics_achievement_general => '通用成就';
+
+  @override
+  String get realm_mortal => '凡人';
+
+  @override
+  String get realm_qi_refining => '练气期';
+
+  @override
+  String get realm_foundation => '筑基期';
+
+  @override
+  String get realm_golden_core => '金丹期';
+
+  @override
+  String get realm_nascent_soul => '元婴期';
+
+  @override
+  String get realm_spirit_transformation => '化神期';
+
+  @override
+  String get realm_void_refinement => '炼虚期';
+
+  @override
+  String get realm_unity => '合体期';
+
+  @override
+  String get realm_mahayana => '大乘期';
+
+  @override
+  String get realm_tribulation => '渡劫期';
+
+  @override
+  String get realm_earth_immortal => '地仙';
+
+  @override
+  String get realm_heaven_immortal => '天仙';
+
+  @override
+  String get realm_mystic_immortal => '玄仙';
+
+  @override
+  String get realm_golden_immortal => '金仙';
+
+  @override
+  String get realm_taiyi_golden_immortal => '太乙金仙';
+
+  @override
+  String get realm_daluo_golden_immortal => '大罗金仙';
+
+  @override
+  String get realm_quasi_sage => '准圣';
+
+  @override
+  String get realm_hunyuan_daluo => '混元大罗金仙';
+
+  @override
+  String get realm_sage => '圣人';
+
+  @override
+  String get realm_heavenly_dao_sage => '天道圣人';
+
+  @override
+  String get realm_great_dao_sage => '大道圣人';
+
+  @override
+  String get realm_chaos_sovereign => '混沌主宰';
+
+  @override
+  String get realm_eternal_supreme => '永恒至尊';
+
+  @override
+  String get realm_supreme_celestial => '无上天尊';
+
+  @override
+  String get realm_stage_mortal => '凡人';
+
+  @override
+  String get realm_stage_cultivator => '修士';
+
+  @override
+  String get realm_stage_immortal => '仙人';
+
+  @override
+  String get realm_stage_deity => '神灵';
+
+  @override
+  String get realm_layer_early => '初期';
+
+  @override
+  String get realm_layer_middle => '中期';
+
+  @override
+  String get realm_layer_late => '后期';
+
+  @override
+  String get realm_layer_layer => '层';
+
+  @override
+  String get realm_layer_heaven => '重天';
+
+  @override
+  String get material_beast_hide => '兽皮';
+
+  @override
+  String get material_beast_bone => '兽骨';
+
+  @override
+  String get material_beast_fang => '兽牙';
+
+  @override
+  String get material_beast_blood => '妖兽精血';
+
+  @override
+  String get material_beast_core => '妖兽内丹';
+
+  @override
+  String get material_magic_crystal => '魔晶';
+
+  @override
+  String get material_magic_essence => '魔族精华';
+
+  @override
+  String get material_demon_horn => '魔角';
+
+  @override
+  String get material_iron_ore => '铁矿';
+
+  @override
+  String get material_copper_ore => '铜矿';
+
+  @override
+  String get material_silver_ore => '银矿';
+
+  @override
+  String get material_gold_ore => '金矿';
+
+  @override
+  String get material_mithril_ore => '秘银矿';
+
+  @override
+  String get material_adamantite_ore => '精金矿';
+
+  @override
+  String get material_spirit_wood => '灵木';
+
+  @override
+  String get material_spirit_stone_fragment => '灵石碎片';
+
+  @override
+  String get material_jade_essence => '玉髓';
+
+  @override
+  String get material_phoenix_feather => '凤凰羽毛';
+
+  @override
+  String get material_dragon_scale => '龙鳞';
+
+  @override
+  String get material_spirit_herb => '灵草';
+
+  @override
+  String get material_ginseng => '人参';
+
+  @override
+  String get material_lingzhi => '灵芝';
+
+  @override
+  String get equipment_steel_sword => '钢剑';
+
+  @override
+  String get equipment_spirit_sword => '灵剑';
+
+  @override
+  String get equipment_leather_armor => '皮甲';
+
+  @override
+  String get equipment_iron_armor => '铁甲';
+
+  @override
+  String get equipment_steel_armor => '钢甲';
+
+  @override
+  String get equipment_jade_pendant => '玉佩';
+
+  @override
+  String get equipment_spirit_ring => '灵戒';
+
+  @override
+  String get item_healing_pill => '疗伤丹';
+
+  @override
+  String get item_mana_pill => '回灵丹';
+
+  @override
+  String get item_exp_pill => '经验丹';
+
+  @override
+  String get item_spirit_stone => '灵石';
+
+  @override
+  String get item_basic_manual => '基础修炼手册';
 }

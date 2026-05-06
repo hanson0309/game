@@ -7,6 +7,8 @@ import '../providers/game_provider.dart';
 import '../widgets/swipe_back_wrapper.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common/app_progress_bar.dart';
+import '../l10n/app_localizations.dart';
+import '../utils/model_localizations.dart';
 
 class StatisticsScreen extends StatefulWidget {
   const StatisticsScreen({super.key});
@@ -33,11 +35,12 @@ class _StatisticsScreenState extends State<StatisticsScreen>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return SwipeBackScaffold(
       backgroundColor: AppColors.primaryDark,
       appBar: AppBar(
         title: Text(
-          '数据统计',
+          l10n.statistics_title,
           style: AppTextStyles.h2,
         ),
         backgroundColor: AppColors.primaryMid,
@@ -49,11 +52,11 @@ class _StatisticsScreenState extends State<StatisticsScreen>
           unselectedLabelColor: AppColors.textSecondary,
           indicatorColor: AppColors.goldPrimary,
           labelStyle: AppTextStyles.body.copyWith(fontWeight: FontWeight.bold),
-          tabs: const [
-            Tab(text: '总览'),
-            Tab(text: '修炼'),
-            Tab(text: '战斗'),
-            Tab(text: '成就'),
+          tabs: [
+            Tab(text: l10n.statistics_tab_overview),
+            Tab(text: l10n.statistics_tab_cultivation),
+            Tab(text: l10n.statistics_tab_combat),
+            Tab(text: l10n.statistics_tab_achievement),
           ],
         ),
       ),
@@ -63,7 +66,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
           if (player == null) {
             return Center(
               child: Text(
-                '暂无数据',
+                l10n.statistics_no_data,
                 style: AppTextStyles.body,
               ),
             );
@@ -84,9 +87,10 @@ class _StatisticsScreenState extends State<StatisticsScreen>
   }
 
   Widget _buildOverviewTab(player, AchievementService achievementService) {
+    final l10n = AppLocalizations.of(context)!;
     final totalPower = player.totalPower;
     final achievementStats = achievementService.getAchievementStats();
-    final completionRate = achievementStats['total']! > 0 
+    final completionRate = achievementStats['total']! > 0
         ? (achievementStats['completed']! / achievementStats['total']! * 100).toInt()
         : 0;
 
@@ -96,49 +100,49 @@ class _StatisticsScreenState extends State<StatisticsScreen>
         children: [
           // 角色基本信息卡片
           _buildInfoCard(
-            '角色信息',
+            l10n.statistics_character_info,
             Icons.person,
             [
-              _buildStatRow('角色名称', player.name, AppColors.textPrimary),
-              _buildStatRow('当前境界', player.fullRealmName, AppColors.getRealmColor(player.level)),
-              _buildStatRow('总战力', _formatNumber(totalPower), AppColors.goldPrimary),
-              _buildStatRow('灵石', _formatNumber(player.spiritStones), AppColors.goldLight),
-              _buildStatRow('修炼点', _formatNumber(player.cultivationPoints), AppColors.spiritBlue),
+              _buildStatRow(l10n.statistics_character_name, player.name, AppColors.textPrimary),
+              _buildStatRow(l10n.statistics_current_realm, player.getLocalizedFullRealmName(l10n), AppColors.getRealmColor(player.level)),
+              _buildStatRow(l10n.statistics_total_power, _formatNumber(totalPower), AppColors.goldPrimary),
+              _buildStatRow(l10n.statistics_spirit_stones, _formatNumber(player.spiritStones), AppColors.goldLight),
+              _buildStatRow(l10n.statistics_cultivation_points, _formatNumber(player.cultivationPoints), AppColors.spiritBlue),
             ],
           ),
           SizedBox(height: AppSpacing.md),
           // 属性统计卡片
           _buildInfoCard(
-            '属性统计',
+            l10n.statistics_attributes,
             Icons.bar_chart,
             [
-              _buildStatRow('攻击力', _formatNumber(player.actualAttack.round()), AppColors.flameRed),
-              _buildStatRow('防御力', _formatNumber(player.actualDefense.round()), AppColors.spiritBlue),
-              _buildStatRow('生命值', '${_formatNumber(player.currentHealth.round())}/${_formatNumber(player.actualMaxHealth.round())}', AppColors.jadeGreen),
-              _buildStatRow('法力值', '${_formatNumber(player.currentMana.round())}/${_formatNumber(player.actualMaxMana.round())}', AppColors.spiritBlue),
+              _buildStatRow(l10n.statistics_attack, _formatNumber(player.actualAttack.round()), AppColors.flameRed),
+              _buildStatRow(l10n.statistics_defense, _formatNumber(player.actualDefense.round()), AppColors.spiritBlue),
+              _buildStatRow(l10n.statistics_health, '${_formatNumber(player.currentHealth.round())}/${_formatNumber(player.actualMaxHealth.round())}', AppColors.jadeGreen),
+              _buildStatRow(l10n.statistics_mana, '${_formatNumber(player.currentMana.round())}/${_formatNumber(player.actualMaxMana.round())}', AppColors.spiritBlue),
             ],
           ),
           SizedBox(height: AppSpacing.md),
           // 进度统计卡片
           _buildInfoCard(
-            '进度统计',
+            l10n.statistics_progress,
             Icons.trending_up,
             [
-              _buildProgressRow('境界进度', player.levelProgress, AppColors.goldPrimary),
-              _buildStatRow('总经验值', _formatNumber(player.totalExp), AppColors.goldLight),
-              _buildStatRow('当前经验', _formatNumber(player.currentExp), AppColors.jadeGreen),
-              _buildStatRow('升级所需', _formatNumber(player.expToNextLevel), AppColors.spiritBlue),
+              _buildProgressRow(l10n.statistics_realm_progress, player.levelProgress, AppColors.goldPrimary),
+              _buildStatRow(l10n.statistics_total_exp, _formatNumber(player.totalExp), AppColors.goldLight),
+              _buildStatRow(l10n.statistics_current_exp, _formatNumber(player.currentExp), AppColors.jadeGreen),
+              _buildStatRow(l10n.statistics_exp_needed, _formatNumber(player.expToNextLevel), AppColors.spiritBlue),
             ],
           ),
           SizedBox(height: AppSpacing.md),
           // 成就统计卡片
           _buildInfoCard(
-            '成就统计',
+            l10n.statistics_achievement_stats,
             Icons.emoji_events,
             [
-              _buildStatRow('成就完成度', '$completionRate%', AppColors.goldPrimary),
-              _buildStatRow('已完成成就', '${achievementStats['completed']}/${achievementStats['total']}', AppColors.jadeGreen),
-              _buildStatRow('可领取奖励', '${achievementStats['unclaimed']}', AppColors.goldPrimary),
+              _buildStatRow(l10n.statistics_achievement_completion, '$completionRate%', AppColors.goldPrimary),
+              _buildStatRow(l10n.statistics_achievements_completed, '${achievementStats['completed']}/${achievementStats['total']}', AppColors.jadeGreen),
+              _buildStatRow(l10n.statistics_rewards_available, '${achievementStats['unclaimed']}', AppColors.goldPrimary),
             ],
           ),
         ],
@@ -147,51 +151,52 @@ class _StatisticsScreenState extends State<StatisticsScreen>
   }
 
   Widget _buildCultivationTab(player) {
+    final l10n = AppLocalizations.of(context)!;
     final nextRealm = player.nextRealm;
-    
+
     return SingleChildScrollView(
       padding: AppSpacing.paddingMd,
       child: Column(
         children: [
           // 境界进度卡片
           _buildInfoCard(
-            '境界修炼',
+            l10n.statistics_realm_cultivation,
             Icons.self_improvement,
             [
-              _buildStatRow('当前境界', player.fullRealmName, AppColors.getRealmColor(player.level)),
-              _buildStatRow('当前层数', '第${player.currentLayer}层 / 共${player.currentRealm.layers}层', AppColors.spiritBlue),
+              _buildStatRow(l10n.statistics_current_realm, player.getLocalizedFullRealmName(l10n), AppColors.getRealmColor(player.level)),
+              _buildStatRow(l10n.statistics_current_layer, l10n.statistics_layer_format(player.currentLayer, player.currentRealm.layers), AppColors.spiritBlue),
               if (nextRealm != null)
-                _buildStatRow('下一境界', nextRealm.name, AppColors.getRealmColor(player.level + 1)),
-              _buildProgressRow('当前层进度', player.levelProgress, AppColors.goldPrimary),
-              _buildStatRow('当前层经验', '${_formatNumber(player.currentExp)} / ${_formatNumber(player.expForCurrentLayer)}', AppColors.goldLight),
-              _buildProgressRow('整体境界进度', player.realmProgress, AppColors.spiritBlue),
+                _buildStatRow(l10n.statistics_next_realm, nextRealm.getLocalizedName(l10n), AppColors.getRealmColor(player.level + 1)),
+              _buildProgressRow(l10n.statistics_layer_progress, player.levelProgress, AppColors.goldPrimary),
+              _buildStatRow(l10n.statistics_layer_exp, '${_formatNumber(player.currentExp)} / ${_formatNumber(player.expForCurrentLayer)}', AppColors.goldLight),
+              _buildProgressRow(l10n.statistics_overall_realm_progress, player.realmProgress, AppColors.spiritBlue),
             ],
           ),
           SizedBox(height: AppSpacing.md),
           // 修炼效率卡片
           _buildInfoCard(
-            '修炼效率',
+            l10n.statistics_cultivation_efficiency,
             Icons.speed,
             [
-              _buildStatRow('经验加成', '${((player.expBonusMultiplier - 1) * 100).toStringAsFixed(1)}%', AppColors.jadeGreen),
-              _buildStatRow('修炼速度', '${((player.cultivationSpeedMultiplier - 1) * 100).toStringAsFixed(1)}%', AppColors.spiritBlue),
-              _buildStatRow('生命恢复', '${((player.healthRegenMultiplier - 1) * 100).toStringAsFixed(1)}%', AppColors.flameRed),
-              _buildStatRow('法力恢复', '${((player.manaRegenMultiplier - 1) * 100).toStringAsFixed(1)}%', AppColors.spiritBlue),
+              _buildStatRow(l10n.statistics_exp_bonus, '${((player.expBonusMultiplier - 1) * 100).toStringAsFixed(1)}%', AppColors.jadeGreen),
+              _buildStatRow(l10n.statistics_cultivation_speed, '${((player.cultivationSpeedMultiplier - 1) * 100).toStringAsFixed(1)}%', AppColors.spiritBlue),
+              _buildStatRow(l10n.statistics_health_regen, '${((player.healthRegenMultiplier - 1) * 100).toStringAsFixed(1)}%', AppColors.flameRed),
+              _buildStatRow(l10n.statistics_mana_regen, '${((player.manaRegenMultiplier - 1) * 100).toStringAsFixed(1)}%', AppColors.spiritBlue),
             ],
           ),
           SizedBox(height: AppSpacing.md),
           // 功法统计卡片
           _buildInfoCard(
-            '功法统计',
+            l10n.statistics_technique_stats,
             Icons.auto_fix_high,
             [
-              _buildStatRow('已学功法', '${player.learnedTechniques.length}', AppColors.spiritBlue),
-              _buildStatRow('总修炼次数', _formatNumber(player.cultivationPoints), AppColors.goldPrimary),
+              _buildStatRow(l10n.statistics_learned_techniques, '${player.learnedTechniques.length}', AppColors.spiritBlue),
+              _buildStatRow(l10n.statistics_total_cultivation_count, _formatNumber(player.cultivationPoints), AppColors.goldPrimary),
               if (player.learnedTechniques.isNotEmpty)
                 ...player.learnedTechniques.map((lt) =>
                   _buildStatRow(
-                    lt.technique?.name ?? '未知功法',
-                    '等级 ${lt.level}',
+                    lt.technique?.name ?? l10n.statistics_unknown_technique,
+                    l10n.statistics_level_format(lt.level),
                     AppColors.spiritBlue
                   )
                 ),
@@ -206,33 +211,34 @@ class _StatisticsScreenState extends State<StatisticsScreen>
   }
 
   Widget _buildCombatTab(player) {
+    final l10n = AppLocalizations.of(context)!;
     return SingleChildScrollView(
       padding: AppSpacing.paddingMd,
       child: Column(
         children: [
           // 战斗属性卡片
           _buildInfoCard(
-            '战斗属性',
+            l10n.statistics_combat_attributes,
             Icons.sports_martial_arts,
             [
-              _buildStatRow('总战力', _formatNumber(player.totalPower), AppColors.goldPrimary),
-              _buildStatRow('攻击力', _formatNumber(player.actualAttack.round()), AppColors.flameRed),
-              _buildStatRow('防御力', _formatNumber(player.actualDefense.round()), AppColors.spiritBlue),
-              _buildStatRow('暴击率', '${(player.criticalRate * 100).toStringAsFixed(1)}%', AppColors.goldLight),
-              _buildStatRow('暴击伤害', '${(player.criticalDamage * 100).toStringAsFixed(1)}%', AppColors.goldPrimary),
+              _buildStatRow(l10n.statistics_total_power, _formatNumber(player.totalPower), AppColors.goldPrimary),
+              _buildStatRow(l10n.statistics_attack, _formatNumber(player.actualAttack.round()), AppColors.flameRed),
+              _buildStatRow(l10n.statistics_defense, _formatNumber(player.actualDefense.round()), AppColors.spiritBlue),
+              _buildStatRow(l10n.statistics_critical_rate, '${(player.criticalRate * 100).toStringAsFixed(1)}%', AppColors.goldLight),
+              _buildStatRow(l10n.statistics_critical_damage, '${(player.criticalDamage * 100).toStringAsFixed(1)}%', AppColors.goldPrimary),
             ],
           ),
           SizedBox(height: AppSpacing.md),
           // 特殊属性卡片
           _buildInfoCard(
-            '特殊属性',
+            l10n.statistics_special_attributes,
             Icons.shield,
             [
-              _buildStatRow('技能伤害', '${(player.skillDamageBonus * 100).toStringAsFixed(1)}%', AppColors.spiritBlue),
-              _buildStatRow('伤害减免', '${(player.damageReduction * 100).toStringAsFixed(1)}%', AppColors.jadeGreen),
-              _buildStatRow('闪避率', '${(player.dodgeRate * 100).toStringAsFixed(1)}%', AppColors.spiritBlue),
-              _buildStatRow('防御加成', '${((player.defenseMultiplier - 1) * 100).toStringAsFixed(1)}%', AppColors.spiritBlue),
-              _buildStatRow('生命加成', '${((player.healthMultiplier - 1) * 100).toStringAsFixed(1)}%', AppColors.flameRed),
+              _buildStatRow(l10n.statistics_skill_damage, '${(player.skillDamageBonus * 100).toStringAsFixed(1)}%', AppColors.spiritBlue),
+              _buildStatRow(l10n.statistics_damage_reduction, '${(player.damageReduction * 100).toStringAsFixed(1)}%', AppColors.jadeGreen),
+              _buildStatRow(l10n.statistics_dodge_rate, '${(player.dodgeRate * 100).toStringAsFixed(1)}%', AppColors.spiritBlue),
+              _buildStatRow(l10n.statistics_defense_bonus, '${((player.defenseMultiplier - 1) * 100).toStringAsFixed(1)}%', AppColors.spiritBlue),
+              _buildStatRow(l10n.statistics_health_bonus, '${((player.healthMultiplier - 1) * 100).toStringAsFixed(1)}%', AppColors.flameRed),
             ],
           ),
           SizedBox(height: AppSpacing.md),
@@ -244,23 +250,24 @@ class _StatisticsScreenState extends State<StatisticsScreen>
   }
 
   Widget _buildAchievementTab(AchievementService achievementService) {
+    final l10n = AppLocalizations.of(context)!;
     final stats = achievementService.getAchievementStats();
     final statsByType = achievementService.getAchievementStatsByType();
-    
+
     return SingleChildScrollView(
       padding: AppSpacing.paddingMd,
       child: Column(
         children: [
           // 总体成就统计
           _buildInfoCard(
-            '成就总览',
+            l10n.statistics_achievement_overview,
             Icons.emoji_events,
             [
-              _buildStatRow('总成就数', '${stats['total']}', AppColors.textPrimary),
-              _buildStatRow('已完成', '${stats['completed']}', AppColors.jadeGreen),
-              _buildStatRow('完成率', '${stats['total']! > 0 ? (stats['completed']! / stats['total']! * 100).toInt() : 0}%', AppColors.goldPrimary),
-              _buildStatRow('可领取', '${stats['unclaimed']}', AppColors.goldPrimary),
-              _buildStatRow('已领取', '${stats['claimed']}', AppColors.spiritBlue),
+              _buildStatRow(l10n.statistics_total_achievements, '${stats['total']}', AppColors.textPrimary),
+              _buildStatRow(l10n.statistics_completed, '${stats['completed']}', AppColors.jadeGreen),
+              _buildStatRow(l10n.statistics_completion_rate, '${stats['total']! > 0 ? (stats['completed']! / stats['total']! * 100).toInt() : 0}%', AppColors.goldPrimary),
+              _buildStatRow(l10n.statistics_claimable, '${stats['unclaimed']}', AppColors.goldPrimary),
+              _buildStatRow(l10n.statistics_claimed, '${stats['claimed']}', AppColors.spiritBlue),
             ],
           ),
           SizedBox(height: AppSpacing.md),
@@ -277,10 +284,10 @@ class _StatisticsScreenState extends State<StatisticsScreen>
                 typeName,
                 typeIcon,
                 [
-                  _buildStatRow('总数', '${typeStats['total']}', AppColors.textPrimary),
-                  _buildStatRow('已完成', '${typeStats['completed']}', AppColors.jadeGreen),
+                  _buildStatRow(l10n.statistics_total_count, '${typeStats['total']}', AppColors.textPrimary),
+                  _buildStatRow(l10n.statistics_completed, '${typeStats['completed']}', AppColors.jadeGreen),
                   _buildProgressRow(
-                    '完成度',
+                    l10n.statistics_completion_degree,
                     typeStats['total']! > 0 ? typeStats['completed']! / typeStats['total']! : 0.0,
                     AppColors.goldPrimary
                   ),
@@ -393,8 +400,9 @@ class _StatisticsScreenState extends State<StatisticsScreen>
   }
 
   Widget _buildRealmHistoryCard(player) {
+    final l10n = AppLocalizations.of(context)!;
     return _buildInfoCard(
-      '境界历程',
+      l10n.statistics_realm_history,
       Icons.timeline,
       [
         SizedBox(
@@ -405,7 +413,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
               final realm = CultivationRealm.realms[index];
               final isCurrentRealm = player.level == index;
               final isCompleted = player.level > index;
-              
+
               return Container(
                 margin: const EdgeInsets.symmetric(vertical: 4),
                 padding: const EdgeInsets.all(12),
@@ -453,7 +461,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
                     SizedBox(width: AppSpacing.sm),
                     Expanded(
                       child: Text(
-                        realm.name,
+                        realm.getLocalizedName(l10n),
                         style: AppTextStyles.body.copyWith(
                           color: isCurrentRealm || isCompleted
                               ? AppColors.textPrimary
@@ -464,7 +472,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
                     ),
                     if (isCurrentRealm)
                       Text(
-                        '当前',
+                        l10n.statistics_current_badge,
                         style: AppTextStyles.caption.copyWith(
                           color: AppColors.goldPrimary,
                           fontWeight: FontWeight.bold,
@@ -481,15 +489,16 @@ class _StatisticsScreenState extends State<StatisticsScreen>
   }
 
   Widget _buildEquipmentStatsCard(player) {
+    final l10n = AppLocalizations.of(context)!;
     return _buildInfoCard(
-      '装备统计',
+      l10n.statistics_equipment_stats,
       Icons.inventory,
       [
-        _buildStatRow('已装备', '0/0', AppColors.spiritBlue),
-        _buildStatRow('背包物品', '0', AppColors.goldPrimary),
+        _buildStatRow(l10n.statistics_equipped, '0/0', AppColors.spiritBlue),
+        _buildStatRow(l10n.statistics_inventory_items, '0', AppColors.goldPrimary),
         SizedBox(height: AppSpacing.sm),
         Text(
-          '装备系统已禁用',
+          l10n.statistics_equipment_disabled,
           style: AppTextStyles.caption.copyWith(
             color: AppColors.textSecondary,
           ),
@@ -500,17 +509,18 @@ class _StatisticsScreenState extends State<StatisticsScreen>
 
 
   String _getAchievementTypeName(AchievementType type) {
+    final l10n = AppLocalizations.of(context)!;
     switch (type) {
       case AchievementType.cultivation:
-        return '修炼成就';
+        return l10n.statistics_achievement_cultivation;
       case AchievementType.combat:
-        return '战斗成就';
+        return l10n.statistics_achievement_combat;
       case AchievementType.technique:
-        return '功法成就';
+        return l10n.statistics_achievement_technique;
       case AchievementType.equipment:
-        return '装备成就';
+        return l10n.statistics_achievement_equipment;
       case AchievementType.general:
-        return '通用成就';
+        return l10n.statistics_achievement_general;
     }
   }
 

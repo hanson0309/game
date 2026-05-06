@@ -10,6 +10,7 @@ import '../theme/app_theme.dart';
 import '../widgets/common/app_card.dart';
 import '../widgets/common/app_button.dart';
 import '../utils/game_icons.dart';
+import '../utils/technique_localizer.dart';
 
 class TechniqueScreen extends StatefulWidget {
   const TechniqueScreen({super.key});
@@ -126,6 +127,7 @@ class _TechniqueScreenState extends State<TechniqueScreen>
     final rarityColor = _getTechniqueRarityColor(technique.rarity);
     final isLearned = learnedTech != null;
     final canUpgrade = isLearned && learnedTech.level < technique.maxLevel;
+    final upgradeCost = isLearned ? (technique.baseCost * (technique.levelCostMultiplier * learnedTech.level)).toInt() : technique.baseCost;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
@@ -189,12 +191,12 @@ class _TechniqueScreenState extends State<TechniqueScreen>
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            technique.name,
+                            TechniqueLocalizer.getTechniqueName(l10n, technique.id),
                             style: AppTextStyles.h3.copyWith(color: rarityColor),
                           ),
                           AppSpacing.gapXs,
                           Text(
-                            technique.description,
+                            TechniqueLocalizer.getTechniqueDescription(l10n, technique.id),
                             style: AppTextStyles.caption.copyWith(
                               color: AppColors.textSecondary,
                             ),
@@ -246,7 +248,7 @@ class _TechniqueScreenState extends State<TechniqueScreen>
                       AppSpacing.hGapMd,
                       if (canUpgrade)
                         AppButton(
-                          text: l10n.technique_button_upgrade,
+                          text: l10n.technique_button_upgrade(upgradeCost),
                           type: AppButtonType.primary,
                           size: AppButtonSize.small,
                           onPressed: () => _upgradeTechnique(technique.id),
@@ -379,12 +381,12 @@ class _TechniqueScreenState extends State<TechniqueScreen>
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        technique.name,
+                        TechniqueLocalizer.getTechniqueName(l10n, technique.id),
                         style: AppTextStyles.h3.copyWith(color: rarityColor),
                       ),
                       AppSpacing.gapXs,
                       Text(
-                        technique.description,
+                        TechniqueLocalizer.getTechniqueDescription(l10n, technique.id),
                         style: AppTextStyles.caption,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
@@ -411,7 +413,7 @@ class _TechniqueScreenState extends State<TechniqueScreen>
                 ),
                 const Spacer(),
                 AppButton(
-                  text: l10n.technique_button_learn,
+                  text: l10n.technique_button_learn(technique.baseCost),
                   type: AppButtonType.primary,
                   size: AppButtonSize.small,
                   onPressed: () => _learnTechnique(technique.id),
@@ -516,12 +518,12 @@ class _TechniqueScreenState extends State<TechniqueScreen>
           child: Card(
             color: const Color(0xFF2a2a3e),
             child: ListTile(
-              title: Text(technique.name, style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+              title: Text(TechniqueLocalizer.getTechniqueName(l10n, technique.id), style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
               subtitle: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    technique.description,
+                    TechniqueLocalizer.getTechniqueDescription(l10n, technique.id),
                     style: const TextStyle(color: Colors.white70, fontSize: 14),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
@@ -539,7 +541,7 @@ class _TechniqueScreenState extends State<TechniqueScreen>
                   backgroundColor: const Color(0xFFe94560),
                   foregroundColor: Colors.white,
                 ),
-                child: Text(l10n.technique_button_learn),
+                child: Text(l10n.technique_button_learn(technique.baseCost)),
               ),
               onTap: () => _showTechniqueDetails(technique),
             ),
@@ -585,7 +587,7 @@ class _TechniqueScreenState extends State<TechniqueScreen>
         return AlertDialog(
           backgroundColor: const Color(0xFF2a2a3e),
           title: Text(
-            technique.name,
+            TechniqueLocalizer.getTechniqueName(l10n, technique.id),
             style: const TextStyle(color: Colors.white),
           ),
           content: Column(
@@ -593,7 +595,7 @@ class _TechniqueScreenState extends State<TechniqueScreen>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                technique.description,
+                TechniqueLocalizer.getTechniqueDescription(l10n, technique.id),
                 style: const TextStyle(color: Colors.white70),
               ),
               const SizedBox(height: 16),
@@ -624,7 +626,7 @@ class _TechniqueScreenState extends State<TechniqueScreen>
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFFe94560),
               ),
-              child: Text(l10n.technique_button_learn),
+              child: Text(l10n.technique_button_learn(technique.baseCost)),
             ),
           ],
         );

@@ -7,6 +7,7 @@ import '../providers/game_provider.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common/app_button.dart';
 import '../widgets/common/app_progress_bar.dart';
+import '../utils/model_localizations.dart';
 
 class BossRoomScreen extends StatefulWidget {
   const BossRoomScreen({super.key});
@@ -241,7 +242,7 @@ class _BossRoomScreenState extends State<BossRoomScreen> {
           ),
           SizedBox(height: AppSpacing.xs),
           Text(
-            l10n.boss_room_realm(player.fullRealmName),
+            l10n.boss_room_realm(player.getLocalizedFullRealmName(l10n)),
             style: AppTextStyles.body.copyWith(color: AppColors.goldPrimary),
           ),
         ],

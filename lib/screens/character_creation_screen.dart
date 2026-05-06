@@ -5,6 +5,7 @@ import '../services/api_service.dart';
 import '../services/socket_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common/app_button.dart';
+import '../l10n/app_localizations.dart';
 
 /// 角色创建界面（注册后创建角色名）
 class CharacterCreationScreen extends StatefulWidget {
@@ -34,19 +35,20 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
   }
 
   Future<void> _createCharacter() async {
+    final l10n = AppLocalizations.of(context)!;
     final playerName = _nameController.text.trim();
-    
+
     // 验证名字
     if (playerName.isEmpty) {
       setState(() {
-        _errorMessage = '请输入角色名字';
+        _errorMessage = l10n.character_creation_error_empty;
       });
       return;
     }
-    
+
     if (playerName.length < 2 || playerName.length > 12) {
       setState(() {
-        _errorMessage = '角色名字长度应在2-12个字符之间';
+        _errorMessage = l10n.character_creation_error_length;
       });
       return;
     }
@@ -104,25 +106,14 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
       } else {
         print('❌ 角色创建失败');
         setState(() {
-          _errorMessage = '创建角色失败：无法连接到服务器';
+          _errorMessage = l10n.character_creation_error_failed;
           _isLoading = false;
         });
       }
     } catch (e) {
       debugPrint('❌ 创建角色异常: $e');
-      String errorMsg = '创建角色失败: ';
-      if (e.toString().contains('用户名已存在')) {
-        errorMsg = '用户名已被占用，请返回重新选择';
-      } else if (e.toString().contains('SocketException') || e.toString().contains('连接')) {
-        errorMsg += '无法连接到服务器\n请检查网络连接';
-      } else if (e.toString().contains('超时')) {
-        errorMsg += '连接超时\n请检查网络状态';
-      } else {
-        errorMsg += e.toString();
-      }
-      
       setState(() {
-        _errorMessage = errorMsg;
+        _errorMessage = l10n.character_creation_error_failed;
         _isLoading = false;
       });
     }
@@ -130,6 +121,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       body: Container(
         decoration: BoxDecoration(
@@ -158,7 +150,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                   ),
                   SizedBox(height: AppSpacing.md),
                   Text(
-                    '修仙之路',
+                    l10n.character_creation_main_title,
                     style: AppTextStyles.h1.copyWith(
                       fontSize: 48,
                       shadows: [
@@ -171,7 +163,8 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                   ),
                   SizedBox(height: AppSpacing.xs),
                   Text(
-                    '为你的角色取个名字',
+                    l10n.character_creation_subtitle,
+                    textAlign: TextAlign.center,
                     style: AppTextStyles.body.copyWith(
                       color: AppColors.textSecondary,
                     ),
@@ -208,7 +201,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                       children: [
                         // 标题
                         Text(
-                          '创建角色',
+                          l10n.character_creation_card_title,
                           textAlign: TextAlign.center,
                           style: AppTextStyles.h2.copyWith(
                             color: AppColors.goldPrimary,
@@ -216,14 +209,14 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                         ),
                         SizedBox(height: AppSpacing.xs),
                         Text(
-                          '账号：${widget.username}',
+                          l10n.character_creation_account_label(widget.username),
                           textAlign: TextAlign.center,
                           style: AppTextStyles.caption.copyWith(
                             color: AppColors.textSecondary,
                           ),
                         ),
                         SizedBox(height: AppSpacing.lg),
-                        
+
                         // 名字输入框
                         TextField(
                           controller: _nameController,
@@ -231,11 +224,11 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                           maxLength: 12,
                           style: AppTextStyles.body,
                           decoration: InputDecoration(
-                            labelText: '角色名字',
+                            labelText: l10n.character_creation_name_label,
                             labelStyle: AppTextStyles.body.copyWith(
                               color: AppColors.goldLight,
                             ),
-                            hintText: '请输入2-12个字符',
+                            hintText: l10n.character_creation_name_hint,
                             hintStyle: AppTextStyles.body.copyWith(
                               color: AppColors.textSecondary.withValues(alpha: 0.5),
                             ),
@@ -307,7 +300,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
                         AppButton(
                           onPressed: _isLoading ? null : _createCharacter,
                           type: AppButtonType.primary,
-                          text: '开始修仙',
+                          text: l10n.character_creation_button,
                           isLoading: _isLoading,
                         ),
                       ],
@@ -318,7 +311,8 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
 
                   // 提示文字
                   Text(
-                    '角色名字创建后不可修改',
+                    l10n.character_creation_hint,
+                    textAlign: TextAlign.center,
                     style: AppTextStyles.caption.copyWith(
                       color: AppColors.textSecondary,
                     ),

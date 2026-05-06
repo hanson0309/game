@@ -22,6 +22,7 @@ class TechniqueCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final tech = technique ?? learnedTechnique?.technique;
     if (tech == null) return const SizedBox.shrink();
 
@@ -140,9 +141,9 @@ class TechniqueCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    '功法效果',
-                    style: TextStyle(
+                  Text(
+                    l10n.technique_effect_label,
+                    style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
@@ -216,9 +217,9 @@ class TechniqueCard extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text(
-                        '升级进度',
-                        style: TextStyle(
+                      Text(
+                        l10n.technique_upgrade_progress,
+                        style: const TextStyle(
                           fontSize: 12,
                           color: Colors.white70,
                         ),
@@ -252,10 +253,10 @@ class TechniqueCard extends StatelessWidget {
                     child: ElevatedButton.icon(
                       onPressed: canAfford ? onLearn : null,
                       icon: const Icon(Icons.school, size: 16),
-                      label: Text('学习 (${tech.baseCost} 修炼点)'),
+                      label: Text(l10n.technique_button_learn(tech.baseCost)),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: canAfford 
-                            ? const Color(0xFFe94560) 
+                        backgroundColor: canAfford
+                            ? const Color(0xFFe94560)
                             : Colors.grey,
                         foregroundColor: Colors.white,
                         padding: const EdgeInsets.symmetric(vertical: 8),
@@ -270,7 +271,7 @@ class TechniqueCard extends StatelessWidget {
                     child: ElevatedButton.icon(
                       onPressed: onUpgrade,
                       icon: const Icon(Icons.upgrade, size: 16),
-                      label: Text('升级 (${tech.baseCost * (tech.levelCostMultiplier * learnedTechnique!.level)} 修炼点)'),
+                      label: Text(l10n.technique_button_upgrade((tech.baseCost * (tech.levelCostMultiplier * learnedTechnique!.level)).toInt())),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFF0f4c75),
                         foregroundColor: Colors.white,
@@ -290,14 +291,14 @@ class TechniqueCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(color: Colors.green),
                       ),
-                      child: const Row(
+                      child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.check_circle, color: Colors.green, size: 16),
-                          SizedBox(width: 8),
+                          const Icon(Icons.check_circle, color: Colors.green, size: 16),
+                          const SizedBox(width: 8),
                           Text(
-                            '已满级',
-                            style: TextStyle(
+                            l10n.technique_max_level,
+                            style: const TextStyle(
                               color: Colors.green,
                               fontWeight: FontWeight.bold,
                             ),

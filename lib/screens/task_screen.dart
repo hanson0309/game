@@ -9,6 +9,7 @@ import '../widgets/floating_notification.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common/app_button.dart';
 import '../widgets/common/app_progress_bar.dart';
+import '../l10n/app_localizations.dart';
 
 class TaskScreen extends StatefulWidget {
   const TaskScreen({super.key});
@@ -406,8 +407,9 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
   }
 
   Widget _buildProgressText(Task task, PlayerTask playerTask) {
+    final l10n = AppLocalizations.of(context)!;
     return Text(
-      '进度: ${playerTask.getProgressText(task)}',
+      l10n.task_progress(playerTask.getProgressText(task)),
       style: AppTextStyles.bodySmall.copyWith(color: AppColors.textSecondary),
     );
   }

@@ -1979,5 +1979,975 @@
         "type": "int"
       }
     }
+  },
+  "inventory_title": "背包",
+  "@inventory_title": {
+    "description": "Inventory dialog title"
+  },
+  "inventory_tab_equipment": "装备",
+  "@inventory_tab_equipment": {
+    "description": "Equipment tab in inventory"
+  },
+  "inventory_tab_items": "道具",
+  "@inventory_tab_items": {
+    "description": "Items tab in inventory"
+  },
+  "inventory_tab_materials": "材料",
+  "@inventory_tab_materials": {
+    "description": "Materials tab in inventory"
+  },
+  "inventory_equipped_label": "已装备",
+  "@inventory_equipped_label": {
+    "description": "Equipped status label"
+  },
+  "forge_material_iron_ore": "铁矿",
+  "@forge_material_iron_ore": {
+    "description": "Iron ore material"
+  },
+  "forge_material_steel": "钢材",
+  "@forge_material_steel": {
+    "description": "Steel material"
+  },
+  "map_area_beginner_forest": "新手森林",
+  "@map_area_beginner_forest": {
+    "description": "Beginner forest map area"
+  },
+  "cultivation_realm_refinement_void": "炼虚期",
+  "@cultivation_realm_refinement_void": {
+    "description": "Refinement Void cultivation realm"
+  },
+  "cultivation_breakthrough_return": "突破回层",
+  "@cultivation_breakthrough_return": {
+    "description": "Breakthrough return/regression"
+  },
+  "technique_basic_breathing": "基础吐纳术",
+  "@technique_basic_breathing": {
+    "description": "Basic Breathing Technique"
+  },
+  "technique_basic_breathing_desc": "最基础的修炼功法，提升修炼效率",
+  "@technique_basic_breathing_desc": {
+    "description": "Basic Breathing Technique description"
+  },
+  "technique_qi_gathering": "聚气诀",
+  "@technique_qi_gathering": {
+    "description": "Qi Gathering Technique"
+  },
+  "technique_qi_gathering_desc": "聚集天地灵气，大幅提升修炼速度",
+  "@technique_qi_gathering_desc": {
+    "description": "Qi Gathering Technique description"
+  },
+  "technique_spirit_impact": "灵力冲击",
+  "@technique_spirit_impact": {
+    "description": "Spirit Impact skill"
+  },
+  "technique_spirit_impact_desc": "凝聚灵力进行攻击",
+  "@technique_spirit_impact_desc": {
+    "description": "Spirit Impact skill description"
+  },
+  "technique_flame_burst": "烈焰爆发",
+  "@technique_flame_burst": {
+    "description": "Flame Burst skill"
+  },
+  "technique_flame_burst_desc": "释放强大的火焰爆击",
+  "@technique_flame_burst_desc": {
+    "description": "Flame Burst skill description"
+  },
+  "technique_meditation": "冥想术",
+  "@technique_meditation": {
+    "description": "Meditation Technique"
+  },
+  "technique_meditation_desc": "通过灵魂冥想来提升修为",
+  "@technique_meditation_desc": {
+    "description": "Meditation Technique description"
+  },
+  "equipment_rarity_bronze": "[青铜]",
+  "@equipment_rarity_bronze": {
+    "description": "Bronze rarity prefix"
+  },
+  "equipment_rarity_common": "[普通]",
+  "@equipment_rarity_common": {
+    "description": "Common rarity prefix"
+  },
+  "equipment_rarity_legendary": "[传说]",
+  "@equipment_rarity_legendary": {
+    "description": "Legendary rarity prefix"
+  },
+  "equipment_iron_sword": "铁剑",
+  "@equipment_iron_sword": {
+    "description": "Iron Sword equipment name"
+  },
+  "equipment_bronze_armor": "铜甲",
+  "@equipment_bronze_armor": {
+    "description": "Bronze Armor equipment name"
+  },
+  "equipment_combat_boots": "战靴",
+  "@equipment_combat_boots": {
+    "description": "Combat Boots equipment name"
+  },
+  "equipment_elemental_talisman": "元素护符",
+  "@equipment_elemental_talisman": {
+    "description": "Elemental Talisman equipment name"
+  },
+  "map_area_name": "新手森林",
+  "@map_area_name": {
+    "description": "Map area name display"
+  },
+  "map_enemies_label": "敌人:",
+  "@map_enemies_label": {
+    "description": "Enemies label on map"
+  },
+  "map_nearest_enemy_label": "最近敌人距离:",
+  "@map_nearest_enemy_label": {
+    "description": "Nearest enemy distance label"
+  },
+  "equipment_quality_common": "普通",
+  "@equipment_quality_common": {
+    "description": "Common quality"
+  },
+  "equipment_quality_uncommon": "精良",
+  "@equipment_quality_uncommon": {
+    "description": "Uncommon quality"
+  },
+  "equipment_quality_rare": "稀有",
+  "@equipment_quality_rare": {
+    "description": "Rare quality"
+  },
+  "equipment_quality_epic": "史诗",
+  "@equipment_quality_epic": {
+    "description": "Epic quality"
+  },
+  "equipment_quality_legendary": "传说",
+  "@equipment_quality_legendary": {
+    "description": "Legendary quality"
+  },
+  "equipment_type_weapon": "武器",
+  "@equipment_type_weapon": {
+    "description": "Weapon type"
+  },
+  "equipment_type_armor": "护甲",
+  "@equipment_type_armor": {
+    "description": "Armor type"
+  },
+  "equipment_type_shoes": "鞋子",
+  "@equipment_type_shoes": {
+    "description": "Shoes type"
+  },
+  "equipment_type_hat": "帽子",
+  "@equipment_type_hat": {
+    "description": "Hat type"
+  },
+  "equipment_type_gloves": "护腕",
+  "@equipment_type_gloves": {
+    "description": "Gloves type"
+  },
+  "equipment_type_accessory": "饰品",
+  "@equipment_type_accessory": {
+    "description": "Accessory type"
+  },
+  "character_creation_title": "修仙之路",
+  "@character_creation_title": {
+    "description": "Character creation screen title"
+  },
+  "character_creation_subtitle": "为你的角色取个名字",
+  "@character_creation_subtitle": {
+    "description": "Character creation subtitle"
+  },
+  "character_creation_card_title": "创建角色",
+  "@character_creation_card_title": {
+    "description": "Create character card title"
+  },
+  "character_creation_account_label": "账号：{username}",
+  "@character_creation_account_label": {
+    "description": "Account label with username",
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "character_creation_name_label": "角色名字",
+  "@character_creation_name_label": {
+    "description": "Character name input label"
+  },
+  "character_creation_name_hint": "请输入2-12个字符",
+  "@character_creation_name_hint": {
+    "description": "Character name input hint"
+  },
+  "character_creation_button": "开始修仙",
+  "@character_creation_button": {
+    "description": "Start cultivation button"
+  },
+  "character_creation_hint": "角色名字创建后不可修改",
+  "@character_creation_hint": {
+    "description": "Character name cannot be changed hint"
+  },
+  "character_creation_error_empty": "请输入角色名字",
+  "@character_creation_error_empty": {
+    "description": "Empty name error"
+  },
+  "character_creation_error_length": "角色名字长度应在2-12个字符之间",
+  "@character_creation_error_length": {
+    "description": "Name length error"
+  },
+  "character_creation_error_failed": "创建角色失败：无法连接到服务器",
+  "@character_creation_error_failed": {
+    "description": "Character creation failed error"
+  },
+  "achievement_reward_claimed": "🎉 成就奖励：{rewards}",
+  "@achievement_reward_claimed": {
+    "description": "Achievement reward claimed notification",
+    "placeholders": {
+      "rewards": {
+        "type": "String"
+      }
+    }
+  },
+  "task_progress": "进度: {progress}",
+  "@task_progress": {
+    "description": "Task progress label",
+    "placeholders": {
+      "progress": {
+        "type": "String"
+      }
+    }
+  },
+  "item_usage_insufficient": "❌ {itemName} 数量不足",
+  "@item_usage_insufficient": {
+    "description": "Insufficient item quantity error",
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "item_usage_title": "使用 {itemName}",
+  "@item_usage_title": {
+    "description": "Item usage dialog title",
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "item_usage_current_count": "当前拥有: {count} 个",
+  "@item_usage_current_count": {
+    "description": "Current item count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "item_usage_selected_count": "使用数量: {count}",
+  "@item_usage_selected_count": {
+    "description": "Selected usage count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "item_usage_effect_label": "使用效果",
+  "@item_usage_effect_label": {
+    "description": "Usage effect label"
+  },
+  "item_usage_button_cancel": "取消",
+  "@item_usage_button_cancel": {
+    "description": "Cancel button"
+  },
+  "item_usage_button_confirm": "确认使用",
+  "@item_usage_button_confirm": {
+    "description": "Confirm usage button"
+  },
+  "item_usage_success": "✅ 成功使用了 {count} 个 {itemName}",
+  "@item_usage_success": {
+    "description": "Item usage success message",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "item_usage_failed": "❌ 使用 {itemName} 失败",
+  "@item_usage_failed": {
+    "description": "Item usage failed message",
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "item_effect_healing_pill": "恢复 {amount} 点生命值",
+  "@item_effect_healing_pill": {
+    "description": "Healing pill effect",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "item_effect_mana_pill": "恢复 {amount} 点法力值",
+  "@item_effect_mana_pill": {
+    "description": "Mana pill effect",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "item_effect_exp_pill": "获得 {amount} 点经验值",
+  "@item_effect_exp_pill": {
+    "description": "Experience pill effect",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "item_effect_unknown": "使用效果未知",
+  "@item_effect_unknown": {
+    "description": "Unknown item effect"
+  },
+  "technique_effect_label": "功法效果",
+  "@technique_effect_label": {
+    "description": "Technique effect label"
+  },
+  "technique_upgrade_progress": "升级进度",
+  "@technique_upgrade_progress": {
+    "description": "Technique upgrade progress"
+  },
+  "technique_button_learn": "学习 ({cost} 修炼点)",
+  "@technique_button_learn": {
+    "description": "Learn technique button",
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "technique_button_upgrade": "升级 ({cost} 修炼点)",
+  "@technique_button_upgrade": {
+    "description": "Upgrade technique button",
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "technique_max_level": "已满级",
+  "@technique_max_level": {
+    "description": "Max level reached"
+  },
+  "shop_title": "修仙商店",
+  "@shop_title": {
+    "description": "Shop screen title"
+  },
+  "shop_forge_tooltip": "锻造坊",
+  "@shop_forge_tooltip": {
+    "description": "Forge tooltip"
+  },
+  "shop_tab_general": "杂货铺",
+  "@shop_tab_general": {
+    "description": "General store tab"
+  },
+  "shop_tab_weapons": "兵器坊",
+  "@shop_tab_weapons": {
+    "description": "Weapons shop tab"
+  },
+  "shop_tab_techniques": "功法阁",
+  "@shop_tab_techniques": {
+    "description": "Techniques pavilion tab"
+  },
+  "shop_tab_pills": "丹药房",
+  "@shop_tab_pills": {
+    "description": "Pills pharmacy tab"
+  },
+  "shop_tab_treasures": "奇珍阁",
+  "@shop_tab_treasures": {
+    "description": "Treasures pavilion tab"
+  },
+  "shop_closed": "商店暂时关闭",
+  "@shop_closed": {
+    "description": "Shop closed message"
+  },
+  "shop_empty": "商店暂时没有商品\n请稍后再来看看",
+  "@shop_empty": {
+    "description": "Shop empty message"
+  },
+  "character_creation_main_title": "修仙之路",
+  "@character_creation_main_title": {
+    "description": "Character creation main title"
+  },
+  "statistics_title": "数据统计",
+  "@statistics_title": {
+    "description": "Statistics screen title"
+  },
+  "statistics_tab_overview": "总览",
+  "@statistics_tab_overview": {
+    "description": "Overview tab"
+  },
+  "statistics_tab_cultivation": "修炼",
+  "@statistics_tab_cultivation": {
+    "description": "Cultivation tab"
+  },
+  "statistics_tab_combat": "战斗",
+  "@statistics_tab_combat": {
+    "description": "Combat tab"
+  },
+  "statistics_tab_achievement": "成就",
+  "@statistics_tab_achievement": {
+    "description": "Achievement tab"
+  },
+  "statistics_no_data": "暂无数据",
+  "@statistics_no_data": {
+    "description": "No data available"
+  },
+  "statistics_character_info": "角色信息",
+  "@statistics_character_info": {
+    "description": "Character info card title"
+  },
+  "statistics_character_name": "角色名称",
+  "@statistics_character_name": {
+    "description": "Character name label"
+  },
+  "statistics_current_realm": "当前境界",
+  "@statistics_current_realm": {
+    "description": "Current realm label"
+  },
+  "statistics_total_power": "总战力",
+  "@statistics_total_power": {
+    "description": "Total power label"
+  },
+  "statistics_spirit_stones": "灵石",
+  "@statistics_spirit_stones": {
+    "description": "Spirit stones label"
+  },
+  "statistics_cultivation_points": "修炼点",
+  "@statistics_cultivation_points": {
+    "description": "Cultivation points label"
+  },
+  "statistics_attributes": "属性统计",
+  "@statistics_attributes": {
+    "description": "Attributes card title"
+  },
+  "statistics_attack": "攻击力",
+  "@statistics_attack": {
+    "description": "Attack label"
+  },
+  "statistics_defense": "防御力",
+  "@statistics_defense": {
+    "description": "Defense label"
+  },
+  "statistics_health": "生命值",
+  "@statistics_health": {
+    "description": "Health label"
+  },
+  "statistics_mana": "法力值",
+  "@statistics_mana": {
+    "description": "Mana label"
+  },
+  "statistics_progress": "进度统计",
+  "@statistics_progress": {
+    "description": "Progress card title"
+  },
+  "statistics_realm_progress": "境界进度",
+  "@statistics_realm_progress": {
+    "description": "Realm progress label"
+  },
+  "statistics_total_exp": "总经验值",
+  "@statistics_total_exp": {
+    "description": "Total experience label"
+  },
+  "statistics_current_exp": "当前经验",
+  "@statistics_current_exp": {
+    "description": "Current experience label"
+  },
+  "statistics_exp_needed": "升级所需",
+  "@statistics_exp_needed": {
+    "description": "Experience needed label"
+  },
+  "statistics_achievement_stats": "成就统计",
+  "@statistics_achievement_stats": {
+    "description": "Achievement stats card title"
+  },
+  "statistics_achievement_completion": "成就完成度",
+  "@statistics_achievement_completion": {
+    "description": "Achievement completion label"
+  },
+  "statistics_achievements_completed": "已完成成就",
+  "@statistics_achievements_completed": {
+    "description": "Completed achievements label"
+  },
+  "statistics_rewards_available": "可领取奖励",
+  "@statistics_rewards_available": {
+    "description": "Available rewards label"
+  },
+  "statistics_realm_cultivation": "境界修炼",
+  "@statistics_realm_cultivation": {
+    "description": "Realm cultivation card title"
+  },
+  "statistics_current_layer": "当前层数",
+  "@statistics_current_layer": {
+    "description": "Current layer label"
+  },
+  "statistics_layer_format": "第{current}层 / 共{total}层",
+  "@statistics_layer_format": {
+    "description": "Layer format",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "statistics_next_realm": "下一境界",
+  "@statistics_next_realm": {
+    "description": "Next realm label"
+  },
+  "statistics_layer_progress": "当前层进度",
+  "@statistics_layer_progress": {
+    "description": "Layer progress label"
+  },
+  "statistics_layer_exp": "当前层经验",
+  "@statistics_layer_exp": {
+    "description": "Layer experience label"
+  },
+  "statistics_overall_realm_progress": "整体境界进度",
+  "@statistics_overall_realm_progress": {
+    "description": "Overall realm progress label"
+  },
+  "statistics_cultivation_efficiency": "修炼效率",
+  "@statistics_cultivation_efficiency": {
+    "description": "Cultivation efficiency card title"
+  },
+  "statistics_exp_bonus": "经验加成",
+  "@statistics_exp_bonus": {
+    "description": "Experience bonus label"
+  },
+  "statistics_cultivation_speed": "修炼速度",
+  "@statistics_cultivation_speed": {
+    "description": "Cultivation speed label"
+  },
+  "statistics_health_regen": "生命恢复",
+  "@statistics_health_regen": {
+    "description": "Health regeneration label"
+  },
+  "statistics_mana_regen": "法力恢复",
+  "@statistics_mana_regen": {
+    "description": "Mana regeneration label"
+  },
+  "statistics_technique_stats": "功法统计",
+  "@statistics_technique_stats": {
+    "description": "Technique stats card title"
+  },
+  "statistics_learned_techniques": "已学功法",
+  "@statistics_learned_techniques": {
+    "description": "Learned techniques label"
+  },
+  "statistics_total_cultivation_count": "总修炼次数",
+  "@statistics_total_cultivation_count": {
+    "description": "Total cultivation count label"
+  },
+  "statistics_unknown_technique": "未知功法",
+  "@statistics_unknown_technique": {
+    "description": "Unknown technique"
+  },
+  "statistics_level_format": "等级 {level}",
+  "@statistics_level_format": {
+    "description": "Level format",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "statistics_realm_history": "境界历程",
+  "@statistics_realm_history": {
+    "description": "Realm history card title"
+  },
+  "statistics_current_badge": "当前",
+  "@statistics_current_badge": {
+    "description": "Current badge"
+  },
+  "statistics_combat_attributes": "战斗属性",
+  "@statistics_combat_attributes": {
+    "description": "Combat attributes card title"
+  },
+  "statistics_critical_rate": "暴击率",
+  "@statistics_critical_rate": {
+    "description": "Critical rate label"
+  },
+  "statistics_critical_damage": "暴击伤害",
+  "@statistics_critical_damage": {
+    "description": "Critical damage label"
+  },
+  "statistics_special_attributes": "特殊属性",
+  "@statistics_special_attributes": {
+    "description": "Special attributes card title"
+  },
+  "statistics_skill_damage": "技能伤害",
+  "@statistics_skill_damage": {
+    "description": "Skill damage label"
+  },
+  "statistics_damage_reduction": "伤害减免",
+  "@statistics_damage_reduction": {
+    "description": "Damage reduction label"
+  },
+  "statistics_dodge_rate": "闪避率",
+  "@statistics_dodge_rate": {
+    "description": "Dodge rate label"
+  },
+  "statistics_defense_bonus": "防御加成",
+  "@statistics_defense_bonus": {
+    "description": "Defense bonus label"
+  },
+  "statistics_health_bonus": "生命加成",
+  "@statistics_health_bonus": {
+    "description": "Health bonus label"
+  },
+  "statistics_equipment_stats": "装备统计",
+  "@statistics_equipment_stats": {
+    "description": "Equipment stats card title"
+  },
+  "statistics_equipped": "已装备",
+  "@statistics_equipped": {
+    "description": "Equipped label"
+  },
+  "statistics_inventory_items": "背包物品",
+  "@statistics_inventory_items": {
+    "description": "Inventory items label"
+  },
+  "statistics_equipment_disabled": "装备系统已禁用",
+  "@statistics_equipment_disabled": {
+    "description": "Equipment system disabled message"
+  },
+  "statistics_achievement_overview": "成就总览",
+  "@statistics_achievement_overview": {
+    "description": "Achievement overview card title"
+  },
+  "statistics_total_achievements": "总成就数",
+  "@statistics_total_achievements": {
+    "description": "Total achievements label"
+  },
+  "statistics_completed": "已完成",
+  "@statistics_completed": {
+    "description": "Completed label"
+  },
+  "statistics_completion_rate": "完成率",
+  "@statistics_completion_rate": {
+    "description": "Completion rate label"
+  },
+  "statistics_claimable": "可领取",
+  "@statistics_claimable": {
+    "description": "Claimable label"
+  },
+  "statistics_claimed": "已领取",
+  "@statistics_claimed": {
+    "description": "Claimed label"
+  },
+  "statistics_total_count": "总数",
+  "@statistics_total_count": {
+    "description": "Total count label"
+  },
+  "statistics_completion_degree": "完成度",
+  "@statistics_completion_degree": {
+    "description": "Completion degree label"
+  },
+  "statistics_achievement_cultivation": "修炼成就",
+  "@statistics_achievement_cultivation": {
+    "description": "Cultivation achievements"
+  },
+  "statistics_achievement_combat": "战斗成就",
+  "@statistics_achievement_combat": {
+    "description": "Combat achievements"
+  },
+  "statistics_achievement_technique": "功法成就",
+  "@statistics_achievement_technique": {
+    "description": "Technique achievements"
+  },
+  "statistics_achievement_equipment": "装备成就",
+  "@statistics_achievement_equipment": {
+    "description": "Equipment achievements"
+  },
+  "statistics_achievement_general": "通用成就",
+  "@statistics_achievement_general": {
+    "description": "General achievements"
+  },
+  "realm_mortal": "凡人",
+  "@realm_mortal": {
+    "description": "Mortal realm"
+  },
+  "realm_qi_refining": "练气期",
+  "@realm_qi_refining": {
+    "description": "Qi Refining realm"
+  },
+  "realm_foundation": "筑基期",
+  "@realm_foundation": {
+    "description": "Foundation Establishment realm"
+  },
+  "realm_golden_core": "金丹期",
+  "@realm_golden_core": {
+    "description": "Golden Core realm"
+  },
+  "realm_nascent_soul": "元婴期",
+  "@realm_nascent_soul": {
+    "description": "Nascent Soul realm"
+  },
+  "realm_spirit_transformation": "化神期",
+  "@realm_spirit_transformation": {
+    "description": "Spirit Transformation realm"
+  },
+  "realm_void_refinement": "炼虚期",
+  "@realm_void_refinement": {
+    "description": "Void Refinement realm"
+  },
+  "realm_unity": "合体期",
+  "@realm_unity": {
+    "description": "Unity realm"
+  },
+  "realm_mahayana": "大乘期",
+  "@realm_mahayana": {
+    "description": "Mahayana realm"
+  },
+  "realm_tribulation": "渡劫期",
+  "@realm_tribulation": {
+    "description": "Tribulation realm"
+  },
+  "realm_earth_immortal": "地仙",
+  "@realm_earth_immortal": {
+    "description": "Earth Immortal realm"
+  },
+  "realm_heaven_immortal": "天仙",
+  "@realm_heaven_immortal": {
+    "description": "Heaven Immortal realm"
+  },
+  "realm_mystic_immortal": "玄仙",
+  "@realm_mystic_immortal": {
+    "description": "Mystic Immortal realm"
+  },
+  "realm_golden_immortal": "金仙",
+  "@realm_golden_immortal": {
+    "description": "Golden Immortal realm"
+  },
+  "realm_taiyi_golden_immortal": "太乙金仙",
+  "@realm_taiyi_golden_immortal": {
+    "description": "Taiyi Golden Immortal realm"
+  },
+  "realm_daluo_golden_immortal": "大罗金仙",
+  "@realm_daluo_golden_immortal": {
+    "description": "Daluo Golden Immortal realm"
+  },
+  "realm_quasi_sage": "准圣",
+  "@realm_quasi_sage": {
+    "description": "Quasi-Sage realm"
+  },
+  "realm_hunyuan_daluo": "混元大罗金仙",
+  "@realm_hunyuan_daluo": {
+    "description": "Hunyuan Daluo Golden Immortal realm"
+  },
+  "realm_sage": "圣人",
+  "@realm_sage": {
+    "description": "Sage realm"
+  },
+  "realm_heavenly_dao_sage": "天道圣人",
+  "@realm_heavenly_dao_sage": {
+    "description": "Heavenly Dao Sage realm"
+  },
+  "realm_great_dao_sage": "大道圣人",
+  "@realm_great_dao_sage": {
+    "description": "Great Dao Sage realm"
+  },
+  "realm_chaos_sovereign": "混沌主宰",
+  "@realm_chaos_sovereign": {
+    "description": "Chaos Sovereign realm"
+  },
+  "realm_eternal_supreme": "永恒至尊",
+  "@realm_eternal_supreme": {
+    "description": "Eternal Supreme realm"
+  },
+  "realm_supreme_celestial": "无上天尊",
+  "@realm_supreme_celestial": {
+    "description": "Supreme Celestial realm"
+  },
+  "realm_stage_mortal": "凡人",
+  "@realm_stage_mortal": {
+    "description": "Mortal stage"
+  },
+  "realm_stage_cultivator": "修士",
+  "@realm_stage_cultivator": {
+    "description": "Cultivator stage"
+  },
+  "realm_stage_immortal": "仙人",
+  "@realm_stage_immortal": {
+    "description": "Immortal stage"
+  },
+  "realm_stage_deity": "神灵",
+  "@realm_stage_deity": {
+    "description": "Deity stage"
+  },
+  "realm_layer_early": "初期",
+  "@realm_layer_early": {
+    "description": "Early layer"
+  },
+  "realm_layer_middle": "中期",
+  "@realm_layer_middle": {
+    "description": "Middle layer"
+  },
+  "realm_layer_late": "后期",
+  "@realm_layer_late": {
+    "description": "Late layer"
+  },
+  "realm_layer_layer": "层",
+  "@realm_layer_layer": {
+    "description": "Layer suffix"
+  },
+  "realm_layer_heaven": "重天",
+  "@realm_layer_heaven": {
+    "description": "Heaven suffix"
+  },
+  "material_beast_hide": "兽皮",
+  "@material_beast_hide": {
+    "description": "Beast hide material"
+  },
+  "material_beast_bone": "兽骨",
+  "@material_beast_bone": {
+    "description": "Beast bone material"
+  },
+  "material_beast_fang": "兽牙",
+  "@material_beast_fang": {
+    "description": "Beast fang material"
+  },
+  "material_beast_blood": "妖兽精血",
+  "@material_beast_blood": {
+    "description": "Beast blood material"
+  },
+  "material_beast_core": "妖兽内丹",
+  "@material_beast_core": {
+    "description": "Beast core material"
+  },
+  "material_magic_crystal": "魔晶",
+  "@material_magic_crystal": {
+    "description": "Magic crystal material"
+  },
+  "material_magic_essence": "魔族精华",
+  "@material_magic_essence": {
+    "description": "Magic essence material"
+  },
+  "material_demon_horn": "魔角",
+  "@material_demon_horn": {
+    "description": "Demon horn material"
+  },
+  "material_iron_ore": "铁矿",
+  "@material_iron_ore": {
+    "description": "Iron ore material"
+  },
+  "material_copper_ore": "铜矿",
+  "@material_copper_ore": {
+    "description": "Copper ore material"
+  },
+  "material_silver_ore": "银矿",
+  "@material_silver_ore": {
+    "description": "Silver ore material"
+  },
+  "material_gold_ore": "金矿",
+  "@material_gold_ore": {
+    "description": "Gold ore material"
+  },
+  "material_mithril_ore": "秘银矿",
+  "@material_mithril_ore": {
+    "description": "Mithril ore material"
+  },
+  "material_adamantite_ore": "精金矿",
+  "@material_adamantite_ore": {
+    "description": "Adamantite ore material"
+  },
+  "material_spirit_wood": "灵木",
+  "@material_spirit_wood": {
+    "description": "Spirit wood material"
+  },
+  "material_spirit_stone_fragment": "灵石碎片",
+  "@material_spirit_stone_fragment": {
+    "description": "Spirit stone fragment material"
+  },
+  "material_jade_essence": "玉髓",
+  "@material_jade_essence": {
+    "description": "Jade essence material"
+  },
+  "material_phoenix_feather": "凤凰羽毛",
+  "@material_phoenix_feather": {
+    "description": "Phoenix feather material"
+  },
+  "material_dragon_scale": "龙鳞",
+  "@material_dragon_scale": {
+    "description": "Dragon scale material"
+  },
+  "material_spirit_herb": "灵草",
+  "@material_spirit_herb": {
+    "description": "Spirit herb material"
+  },
+  "material_ginseng": "人参",
+  "@material_ginseng": {
+    "description": "Ginseng material"
+  },
+  "material_lingzhi": "灵芝",
+  "@material_lingzhi": {
+    "description": "Lingzhi material"
+  },
+  "equipment_iron_sword": "铁剑",
+  "@equipment_iron_sword": {
+    "description": "Iron sword equipment"
+  },
+  "equipment_steel_sword": "钢剑",
+  "@equipment_steel_sword": {
+    "description": "Steel sword equipment"
+  },
+  "equipment_spirit_sword": "灵剑",
+  "@equipment_spirit_sword": {
+    "description": "Spirit sword equipment"
+  },
+  "equipment_leather_armor": "皮甲",
+  "@equipment_leather_armor": {
+    "description": "Leather armor equipment"
+  },
+  "equipment_iron_armor": "铁甲",
+  "@equipment_iron_armor": {
+    "description": "Iron armor equipment"
+  },
+  "equipment_steel_armor": "钢甲",
+  "@equipment_steel_armor": {
+    "description": "Steel armor equipment"
+  },
+  "equipment_jade_pendant": "玉佩",
+  "@equipment_jade_pendant": {
+    "description": "Jade pendant equipment"
+  },
+  "equipment_spirit_ring": "灵戒",
+  "@equipment_spirit_ring": {
+    "description": "Spirit ring equipment"
+  },
+  "item_healing_pill": "疗伤丹",
+  "@item_healing_pill": {
+    "description": "Healing pill item"
+  },
+  "item_mana_pill": "回灵丹",
+  "@item_mana_pill": {
+    "description": "Mana pill item"
+  },
+  "item_exp_pill": "经验丹",
+  "@item_exp_pill": {
+    "description": "Experience pill item"
+  },
+  "item_spirit_stone": "灵石",
+  "@item_spirit_stone": {
+    "description": "Spirit stone item"
+  },
+  "item_basic_manual": "基础修炼手册",
+  "@item_basic_manual": {
+    "description": "Basic cultivation manual item"
   }
 }

@@ -13,6 +13,7 @@ import '../widgets/common/app_card.dart';
 import '../widgets/common/app_button.dart';
 import '../widgets/common/rarity_badge.dart';
 import '../widgets/common/stat_row.dart';
+import '../l10n/app_localizations.dart';
 import 'forge_screen_simple.dart';
 
 class ShopScreen extends StatefulWidget {
@@ -39,12 +40,13 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return SwipeBackScaffold(
       backgroundColor: AppColors.inkDark,
       appBar: AppBar(
         automaticallyImplyLeading: false,
         title: Text(
-          '修仙商店',
+          l10n.shop_title,
           style: AppTextStyles.h2,
         ),
         backgroundColor: AppColors.inkMid,
@@ -59,7 +61,7 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
                 MaterialPageRoute(builder: (context) => const ForgeScreenSimple()),
               );
             },
-            tooltip: '锻造坊',
+            tooltip: l10n.shop_forge_tooltip,
           ),
         ],
         bottom: TabBar(
@@ -70,12 +72,12 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
           unselectedLabelColor: AppColors.textSecondary,
           labelStyle: AppTextStyles.body.copyWith(fontWeight: FontWeight.bold),
           isScrollable: true,
-          tabs: const [
-            Tab(text: '杂货铺'),
-            Tab(text: '兵器坊'),
-            Tab(text: '功法阁'),
-            Tab(text: '丹药房'),
-            Tab(text: '奇珍阁'),
+          tabs: [
+            Tab(text: l10n.shop_tab_general),
+            Tab(text: l10n.shop_tab_weapons),
+            Tab(text: l10n.shop_tab_techniques),
+            Tab(text: l10n.shop_tab_pills),
+            Tab(text: l10n.shop_tab_treasures),
           ],
         ),
       ),
@@ -97,11 +99,12 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
   }
 
   Widget _buildShopView(ShopService shopService, GameProvider gameProvider, String shopId) {
+    final l10n = AppLocalizations.of(context)!;
     final shop = shopService.getShop(shopId);
     final player = gameProvider.player;
-    
+
     if (shop == null || player == null) {
-      return _buildEmptyState('商店暂时关闭');
+      return _buildEmptyState(l10n.shop_closed);
     }
 
     // 检查商店是否解锁
@@ -110,9 +113,9 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
     }
 
     final items = shopService.getShopItems(shopId, player);
-    
+
     if (items.isEmpty) {
-      return _buildEmptyState('商店暂时没有商品\n请稍后再来看看');
+      return _buildEmptyState(l10n.shop_empty);
     }
 
     return Column(

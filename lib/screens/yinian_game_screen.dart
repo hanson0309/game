@@ -6,6 +6,7 @@ import '../l10n/app_localizations.dart';
 import '../providers/game_provider.dart';
 import '../utils/image_assets.dart';
 import '../utils/game_icons.dart';
+import '../utils/model_localizations.dart';
 import '../screens/technique_screen.dart';
 import '../screens/task_screen.dart';
 import '../screens/achievement_screen.dart';
@@ -515,7 +516,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                     Stack(
                       children: [
                         Text(
-                          player.fullRealmName,
+                          player.getLocalizedFullRealmName(l10n),
                           style: GoogleFonts.stick(
                             fontSize: 40,
                             fontWeight: FontWeight.bold,
@@ -526,7 +527,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                           ),
                         ),
                         Text(
-                          player.fullRealmName,
+                          player.getLocalizedFullRealmName(l10n),
                           style: GoogleFonts.stick(
                             color: const Color.fromARGB(255, 7, 114, 255),
                             fontWeight: FontWeight.bold,

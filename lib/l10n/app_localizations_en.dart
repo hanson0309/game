@@ -834,7 +834,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get technique_button_upgrade => 'Upgrade';
+  String technique_button_upgrade(int cost) {
+    return 'Upgrade ($cost Points)';
+  }
 
   @override
   String get technique_all_learned => 'Learned all techniques!';
@@ -849,7 +851,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get technique_button_learn => 'Learn';
+  String technique_button_learn(int cost) {
+    return 'Learn ($cost Points)';
+  }
 
   @override
   String get technique_resource_cultivation_points => 'Cultivation Points';
@@ -1375,4 +1379,693 @@ class AppLocalizationsEn extends AppLocalizations {
   String technique_upgrade_button(int cost) {
     return 'Upgrade ($cost Cultivation Points)';
   }
+
+  @override
+  String get inventory_title => 'Inventory';
+
+  @override
+  String get inventory_tab_equipment => 'Equipment';
+
+  @override
+  String get inventory_tab_items => 'Items';
+
+  @override
+  String get inventory_tab_materials => 'Materials';
+
+  @override
+  String get inventory_equipped_label => 'Equipped';
+
+  @override
+  String get forge_material_iron_ore => 'Iron Ore';
+
+  @override
+  String get forge_material_steel => 'Steel';
+
+  @override
+  String get map_area_beginner_forest => 'Beginner Forest';
+
+  @override
+  String get cultivation_realm_refinement_void => 'Refinement Void';
+
+  @override
+  String get cultivation_breakthrough_return => 'Breakthrough Return';
+
+  @override
+  String get technique_basic_breathing => 'Basic Breathing Technique';
+
+  @override
+  String get technique_basic_breathing_desc =>
+      'The most basic cultivation method, improves cultivation efficiency';
+
+  @override
+  String get technique_qi_gathering => 'Qi Gathering Art';
+
+  @override
+  String get technique_qi_gathering_desc =>
+      'Gather spiritual energy from heaven and earth, greatly increases cultivation speed';
+
+  @override
+  String get technique_spirit_impact => 'Spirit Impact';
+
+  @override
+  String get technique_spirit_impact_desc =>
+      'Condense spiritual power to attack';
+
+  @override
+  String get technique_flame_burst => 'Flame Burst';
+
+  @override
+  String get technique_flame_burst_desc => 'Release a powerful flame explosion';
+
+  @override
+  String get technique_meditation => 'Meditation Art';
+
+  @override
+  String get technique_meditation_desc =>
+      'Improve cultivation through soul meditation';
+
+  @override
+  String get equipment_rarity_bronze => '[Bronze]';
+
+  @override
+  String get equipment_rarity_common => '[Common]';
+
+  @override
+  String get equipment_rarity_legendary => '[Legendary]';
+
+  @override
+  String get equipment_iron_sword => 'Iron Sword';
+
+  @override
+  String get equipment_bronze_armor => 'Bronze Armor';
+
+  @override
+  String get equipment_combat_boots => 'Combat Boots';
+
+  @override
+  String get equipment_elemental_talisman => 'Elemental Talisman';
+
+  @override
+  String get map_area_name => 'Beginner Forest';
+
+  @override
+  String get map_enemies_label => 'Enemies:';
+
+  @override
+  String get map_nearest_enemy_label => 'Nearest Enemy:';
+
+  @override
+  String get equipment_quality_common => 'Common';
+
+  @override
+  String get equipment_quality_uncommon => 'Uncommon';
+
+  @override
+  String get equipment_quality_rare => 'Rare';
+
+  @override
+  String get equipment_quality_epic => 'Epic';
+
+  @override
+  String get equipment_quality_legendary => 'Legendary';
+
+  @override
+  String get equipment_type_weapon => 'Weapon';
+
+  @override
+  String get equipment_type_armor => 'Armor';
+
+  @override
+  String get equipment_type_shoes => 'Shoes';
+
+  @override
+  String get equipment_type_hat => 'Hat';
+
+  @override
+  String get equipment_type_gloves => 'Gloves';
+
+  @override
+  String get equipment_type_accessory => 'Accessory';
+
+  @override
+  String get character_creation_title => 'Immortal Cultivation';
+
+  @override
+  String get character_creation_subtitle => 'Name Your Character';
+
+  @override
+  String get character_creation_card_title => 'Create Character';
+
+  @override
+  String character_creation_account_label(String username) {
+    return 'Account: $username';
+  }
+
+  @override
+  String get character_creation_name_label => 'Character Name';
+
+  @override
+  String get character_creation_name_hint => 'Enter 2-12 characters';
+
+  @override
+  String get character_creation_button => 'Begin Cultivation';
+
+  @override
+  String get character_creation_hint =>
+      'Character name cannot be changed after creation';
+
+  @override
+  String get character_creation_error_empty => 'Please enter a character name';
+
+  @override
+  String get character_creation_error_length =>
+      'Character name must be 2-12 characters long';
+
+  @override
+  String get character_creation_error_failed =>
+      'Character creation failed: Unable to connect to server';
+
+  @override
+  String achievement_reward_claimed(String rewards) {
+    return '🎉 Achievement Rewards: $rewards';
+  }
+
+  @override
+  String task_progress(String progress) {
+    return 'Progress: $progress';
+  }
+
+  @override
+  String item_usage_insufficient(String itemName) {
+    return '❌ Insufficient $itemName';
+  }
+
+  @override
+  String item_usage_title(String itemName) {
+    return 'Use $itemName';
+  }
+
+  @override
+  String item_usage_current_count(int count) {
+    return 'Current: $count';
+  }
+
+  @override
+  String item_usage_selected_count(int count) {
+    return 'Use Amount: $count';
+  }
+
+  @override
+  String get item_usage_effect_label => 'Effect';
+
+  @override
+  String get item_usage_button_cancel => 'Cancel';
+
+  @override
+  String get item_usage_button_confirm => 'Confirm';
+
+  @override
+  String item_usage_success(int count, String itemName) {
+    return '✅ Successfully used $count $itemName';
+  }
+
+  @override
+  String item_usage_failed(String itemName) {
+    return '❌ Failed to use $itemName';
+  }
+
+  @override
+  String item_effect_healing_pill(int amount) {
+    return 'Restore $amount HP';
+  }
+
+  @override
+  String item_effect_mana_pill(int amount) {
+    return 'Restore $amount MP';
+  }
+
+  @override
+  String item_effect_exp_pill(int amount) {
+    return 'Gain $amount EXP';
+  }
+
+  @override
+  String get item_effect_unknown => 'Unknown effect';
+
+  @override
+  String get technique_effect_label => 'Technique Effect';
+
+  @override
+  String get technique_upgrade_progress => 'Upgrade Progress';
+
+  @override
+  String get technique_max_level => 'Max Level';
+
+  @override
+  String get shop_title => 'Cultivation Shop';
+
+  @override
+  String get shop_forge_tooltip => 'Forge';
+
+  @override
+  String get shop_tab_general => 'General Store';
+
+  @override
+  String get shop_tab_weapons => 'Weapons';
+
+  @override
+  String get shop_tab_techniques => 'Techniques';
+
+  @override
+  String get shop_tab_pills => 'Pills';
+
+  @override
+  String get shop_tab_treasures => 'Treasures';
+
+  @override
+  String get shop_closed => 'Shop Temporarily Closed';
+
+  @override
+  String get shop_empty => 'No items available\nPlease check back later';
+
+  @override
+  String get character_creation_main_title => 'Immortal Cultivation';
+
+  @override
+  String get statistics_title => 'Statistics';
+
+  @override
+  String get statistics_tab_overview => 'Overview';
+
+  @override
+  String get statistics_tab_cultivation => 'Cultivation';
+
+  @override
+  String get statistics_tab_combat => 'Combat';
+
+  @override
+  String get statistics_tab_achievement => 'Achievements';
+
+  @override
+  String get statistics_no_data => 'No Data Available';
+
+  @override
+  String get statistics_character_info => 'Character Info';
+
+  @override
+  String get statistics_character_name => 'Name';
+
+  @override
+  String get statistics_current_realm => 'Current Realm';
+
+  @override
+  String get statistics_total_power => 'Total Power';
+
+  @override
+  String get statistics_spirit_stones => 'Spirit Stones';
+
+  @override
+  String get statistics_cultivation_points => 'Cultivation Points';
+
+  @override
+  String get statistics_attributes => 'Attributes';
+
+  @override
+  String get statistics_attack => 'Attack';
+
+  @override
+  String get statistics_defense => 'Defense';
+
+  @override
+  String get statistics_health => 'Health';
+
+  @override
+  String get statistics_mana => 'Mana';
+
+  @override
+  String get statistics_progress => 'Progress';
+
+  @override
+  String get statistics_realm_progress => 'Realm Progress';
+
+  @override
+  String get statistics_total_exp => 'Total EXP';
+
+  @override
+  String get statistics_current_exp => 'Current EXP';
+
+  @override
+  String get statistics_exp_needed => 'EXP Needed';
+
+  @override
+  String get statistics_achievement_stats => 'Achievement Stats';
+
+  @override
+  String get statistics_achievement_completion => 'Completion Rate';
+
+  @override
+  String get statistics_achievements_completed => 'Completed';
+
+  @override
+  String get statistics_rewards_available => 'Rewards Available';
+
+  @override
+  String get statistics_realm_cultivation => 'Realm Cultivation';
+
+  @override
+  String get statistics_current_layer => 'Current Layer';
+
+  @override
+  String statistics_layer_format(int current, int total) {
+    return 'Layer $current / $total';
+  }
+
+  @override
+  String get statistics_next_realm => 'Next Realm';
+
+  @override
+  String get statistics_layer_progress => 'Layer Progress';
+
+  @override
+  String get statistics_layer_exp => 'Layer EXP';
+
+  @override
+  String get statistics_overall_realm_progress => 'Overall Realm Progress';
+
+  @override
+  String get statistics_cultivation_efficiency => 'Cultivation Efficiency';
+
+  @override
+  String get statistics_exp_bonus => 'EXP Bonus';
+
+  @override
+  String get statistics_cultivation_speed => 'Cultivation Speed';
+
+  @override
+  String get statistics_health_regen => 'Health Regen';
+
+  @override
+  String get statistics_mana_regen => 'Mana Regen';
+
+  @override
+  String get statistics_technique_stats => 'Technique Stats';
+
+  @override
+  String get statistics_learned_techniques => 'Learned Techniques';
+
+  @override
+  String get statistics_total_cultivation_count => 'Total Cultivations';
+
+  @override
+  String get statistics_unknown_technique => 'Unknown Technique';
+
+  @override
+  String statistics_level_format(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String get statistics_realm_history => 'Realm History';
+
+  @override
+  String get statistics_current_badge => 'Current';
+
+  @override
+  String get statistics_combat_attributes => 'Combat Attributes';
+
+  @override
+  String get statistics_critical_rate => 'Critical Rate';
+
+  @override
+  String get statistics_critical_damage => 'Critical Damage';
+
+  @override
+  String get statistics_special_attributes => 'Special Attributes';
+
+  @override
+  String get statistics_skill_damage => 'Skill Damage';
+
+  @override
+  String get statistics_damage_reduction => 'Damage Reduction';
+
+  @override
+  String get statistics_dodge_rate => 'Dodge Rate';
+
+  @override
+  String get statistics_defense_bonus => 'Defense Bonus';
+
+  @override
+  String get statistics_health_bonus => 'Health Bonus';
+
+  @override
+  String get statistics_equipment_stats => 'Equipment Stats';
+
+  @override
+  String get statistics_equipped => 'Equipped';
+
+  @override
+  String get statistics_inventory_items => 'Inventory Items';
+
+  @override
+  String get statistics_equipment_disabled => 'Equipment System Disabled';
+
+  @override
+  String get statistics_achievement_overview => 'Achievement Overview';
+
+  @override
+  String get statistics_total_achievements => 'Total Achievements';
+
+  @override
+  String get statistics_completed => 'Completed';
+
+  @override
+  String get statistics_completion_rate => 'Completion Rate';
+
+  @override
+  String get statistics_claimable => 'Claimable';
+
+  @override
+  String get statistics_claimed => 'Claimed';
+
+  @override
+  String get statistics_total_count => 'Total';
+
+  @override
+  String get statistics_completion_degree => 'Completion';
+
+  @override
+  String get statistics_achievement_cultivation => 'Cultivation Achievements';
+
+  @override
+  String get statistics_achievement_combat => 'Combat Achievements';
+
+  @override
+  String get statistics_achievement_technique => 'Technique Achievements';
+
+  @override
+  String get statistics_achievement_equipment => 'Equipment Achievements';
+
+  @override
+  String get statistics_achievement_general => 'General Achievements';
+
+  @override
+  String get realm_mortal => 'Mortal';
+
+  @override
+  String get realm_qi_refining => 'Qi Refining';
+
+  @override
+  String get realm_foundation => 'Foundation Establishment';
+
+  @override
+  String get realm_golden_core => 'Golden Core';
+
+  @override
+  String get realm_nascent_soul => 'Nascent Soul';
+
+  @override
+  String get realm_spirit_transformation => 'Spirit Transformation';
+
+  @override
+  String get realm_void_refinement => 'Void Refinement';
+
+  @override
+  String get realm_unity => 'Unity';
+
+  @override
+  String get realm_mahayana => 'Mahayana';
+
+  @override
+  String get realm_tribulation => 'Tribulation Transcendence';
+
+  @override
+  String get realm_earth_immortal => 'Earth Immortal';
+
+  @override
+  String get realm_heaven_immortal => 'Heaven Immortal';
+
+  @override
+  String get realm_mystic_immortal => 'Mystic Immortal';
+
+  @override
+  String get realm_golden_immortal => 'Golden Immortal';
+
+  @override
+  String get realm_taiyi_golden_immortal => 'Taiyi Golden Immortal';
+
+  @override
+  String get realm_daluo_golden_immortal => 'Daluo Golden Immortal';
+
+  @override
+  String get realm_quasi_sage => 'Quasi-Sage';
+
+  @override
+  String get realm_hunyuan_daluo => 'Hunyuan Daluo Golden Immortal';
+
+  @override
+  String get realm_sage => 'Sage';
+
+  @override
+  String get realm_heavenly_dao_sage => 'Heavenly Dao Sage';
+
+  @override
+  String get realm_great_dao_sage => 'Great Dao Sage';
+
+  @override
+  String get realm_chaos_sovereign => 'Chaos Sovereign';
+
+  @override
+  String get realm_eternal_supreme => 'Eternal Supreme';
+
+  @override
+  String get realm_supreme_celestial => 'Supreme Celestial';
+
+  @override
+  String get realm_stage_mortal => 'Mortal';
+
+  @override
+  String get realm_stage_cultivator => 'Cultivator';
+
+  @override
+  String get realm_stage_immortal => 'Immortal';
+
+  @override
+  String get realm_stage_deity => 'Deity';
+
+  @override
+  String get realm_layer_early => 'Early';
+
+  @override
+  String get realm_layer_middle => 'Middle';
+
+  @override
+  String get realm_layer_late => 'Late';
+
+  @override
+  String get realm_layer_layer => 'Layer';
+
+  @override
+  String get realm_layer_heaven => 'Heaven';
+
+  @override
+  String get material_beast_hide => 'Beast Hide';
+
+  @override
+  String get material_beast_bone => 'Beast Bone';
+
+  @override
+  String get material_beast_fang => 'Beast Fang';
+
+  @override
+  String get material_beast_blood => 'Beast Blood Essence';
+
+  @override
+  String get material_beast_core => 'Beast Core';
+
+  @override
+  String get material_magic_crystal => 'Magic Crystal';
+
+  @override
+  String get material_magic_essence => 'Magic Essence';
+
+  @override
+  String get material_demon_horn => 'Demon Horn';
+
+  @override
+  String get material_iron_ore => 'Iron Ore';
+
+  @override
+  String get material_copper_ore => 'Copper Ore';
+
+  @override
+  String get material_silver_ore => 'Silver Ore';
+
+  @override
+  String get material_gold_ore => 'Gold Ore';
+
+  @override
+  String get material_mithril_ore => 'Mithril Ore';
+
+  @override
+  String get material_adamantite_ore => 'Adamantite Ore';
+
+  @override
+  String get material_spirit_wood => 'Spirit Wood';
+
+  @override
+  String get material_spirit_stone_fragment => 'Spirit Stone Fragment';
+
+  @override
+  String get material_jade_essence => 'Jade Essence';
+
+  @override
+  String get material_phoenix_feather => 'Phoenix Feather';
+
+  @override
+  String get material_dragon_scale => 'Dragon Scale';
+
+  @override
+  String get material_spirit_herb => 'Spirit Herb';
+
+  @override
+  String get material_ginseng => 'Ginseng';
+
+  @override
+  String get material_lingzhi => 'Lingzhi Mushroom';
+
+  @override
+  String get equipment_steel_sword => 'Steel Sword';
+
+  @override
+  String get equipment_spirit_sword => 'Spirit Sword';
+
+  @override
+  String get equipment_leather_armor => 'Leather Armor';
+
+  @override
+  String get equipment_iron_armor => 'Iron Armor';
+
+  @override
+  String get equipment_steel_armor => 'Steel Armor';
+
+  @override
+  String get equipment_jade_pendant => 'Jade Pendant';
+
+  @override
+  String get equipment_spirit_ring => 'Spirit Ring';
+
+  @override
+  String get item_healing_pill => 'Healing Pill';
+
+  @override
+  String get item_mana_pill => 'Mana Pill';
+
+  @override
+  String get item_exp_pill => 'Experience Pill';
+
+  @override
+  String get item_spirit_stone => 'Spirit Stone';
+
+  @override
+  String get item_basic_manual => 'Basic Cultivation Manual';
 }

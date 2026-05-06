@@ -483,7 +483,7 @@ class _AchievementScreenState extends State<AchievementScreen>
     // 显示浮动通知
     FloatingNotification.showReward(
       context,
-      '🎉 成就奖励：${rewardMessages.join('，')}',
+      l10n.achievement_reward_claimed(rewardMessages.join(', ')),
     );
   }
 }

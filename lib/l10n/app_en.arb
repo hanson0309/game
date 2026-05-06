@@ -1979,5 +1979,975 @@
         "type": "int"
       }
     }
+  },
+  "inventory_title": "Inventory",
+  "@inventory_title": {
+    "description": "Inventory dialog title"
+  },
+  "inventory_tab_equipment": "Equipment",
+  "@inventory_tab_equipment": {
+    "description": "Equipment tab in inventory"
+  },
+  "inventory_tab_items": "Items",
+  "@inventory_tab_items": {
+    "description": "Items tab in inventory"
+  },
+  "inventory_tab_materials": "Materials",
+  "@inventory_tab_materials": {
+    "description": "Materials tab in inventory"
+  },
+  "inventory_equipped_label": "Equipped",
+  "@inventory_equipped_label": {
+    "description": "Equipped status label"
+  },
+  "forge_material_iron_ore": "Iron Ore",
+  "@forge_material_iron_ore": {
+    "description": "Iron ore material"
+  },
+  "forge_material_steel": "Steel",
+  "@forge_material_steel": {
+    "description": "Steel material"
+  },
+  "map_area_beginner_forest": "Beginner Forest",
+  "@map_area_beginner_forest": {
+    "description": "Beginner forest map area"
+  },
+  "cultivation_realm_refinement_void": "Refinement Void",
+  "@cultivation_realm_refinement_void": {
+    "description": "Refinement Void cultivation realm"
+  },
+  "cultivation_breakthrough_return": "Breakthrough Return",
+  "@cultivation_breakthrough_return": {
+    "description": "Breakthrough return/regression"
+  },
+  "technique_basic_breathing": "Basic Breathing Technique",
+  "@technique_basic_breathing": {
+    "description": "Basic Breathing Technique"
+  },
+  "technique_basic_breathing_desc": "The most basic cultivation method, improves cultivation efficiency",
+  "@technique_basic_breathing_desc": {
+    "description": "Basic Breathing Technique description"
+  },
+  "technique_qi_gathering": "Qi Gathering Art",
+  "@technique_qi_gathering": {
+    "description": "Qi Gathering Technique"
+  },
+  "technique_qi_gathering_desc": "Gather spiritual energy from heaven and earth, greatly increases cultivation speed",
+  "@technique_qi_gathering_desc": {
+    "description": "Qi Gathering Technique description"
+  },
+  "technique_spirit_impact": "Spirit Impact",
+  "@technique_spirit_impact": {
+    "description": "Spirit Impact skill"
+  },
+  "technique_spirit_impact_desc": "Condense spiritual power to attack",
+  "@technique_spirit_impact_desc": {
+    "description": "Spirit Impact skill description"
+  },
+  "technique_flame_burst": "Flame Burst",
+  "@technique_flame_burst": {
+    "description": "Flame Burst skill"
+  },
+  "technique_flame_burst_desc": "Release a powerful flame explosion",
+  "@technique_flame_burst_desc": {
+    "description": "Flame Burst skill description"
+  },
+  "technique_meditation": "Meditation Art",
+  "@technique_meditation": {
+    "description": "Meditation Technique"
+  },
+  "technique_meditation_desc": "Improve cultivation through soul meditation",
+  "@technique_meditation_desc": {
+    "description": "Meditation Technique description"
+  },
+  "equipment_rarity_bronze": "[Bronze]",
+  "@equipment_rarity_bronze": {
+    "description": "Bronze rarity prefix"
+  },
+  "equipment_rarity_common": "[Common]",
+  "@equipment_rarity_common": {
+    "description": "Common rarity prefix"
+  },
+  "equipment_rarity_legendary": "[Legendary]",
+  "@equipment_rarity_legendary": {
+    "description": "Legendary rarity prefix"
+  },
+  "equipment_iron_sword": "Iron Sword",
+  "@equipment_iron_sword": {
+    "description": "Iron Sword equipment name"
+  },
+  "equipment_bronze_armor": "Bronze Armor",
+  "@equipment_bronze_armor": {
+    "description": "Bronze Armor equipment name"
+  },
+  "equipment_combat_boots": "Combat Boots",
+  "@equipment_combat_boots": {
+    "description": "Combat Boots equipment name"
+  },
+  "equipment_elemental_talisman": "Elemental Talisman",
+  "@equipment_elemental_talisman": {
+    "description": "Elemental Talisman equipment name"
+  },
+  "map_area_name": "Beginner Forest",
+  "@map_area_name": {
+    "description": "Map area name display"
+  },
+  "map_enemies_label": "Enemies:",
+  "@map_enemies_label": {
+    "description": "Enemies label on map"
+  },
+  "map_nearest_enemy_label": "Nearest Enemy:",
+  "@map_nearest_enemy_label": {
+    "description": "Nearest enemy distance label"
+  },
+  "equipment_quality_common": "Common",
+  "@equipment_quality_common": {
+    "description": "Common quality"
+  },
+  "equipment_quality_uncommon": "Uncommon",
+  "@equipment_quality_uncommon": {
+    "description": "Uncommon quality"
+  },
+  "equipment_quality_rare": "Rare",
+  "@equipment_quality_rare": {
+    "description": "Rare quality"
+  },
+  "equipment_quality_epic": "Epic",
+  "@equipment_quality_epic": {
+    "description": "Epic quality"
+  },
+  "equipment_quality_legendary": "Legendary",
+  "@equipment_quality_legendary": {
+    "description": "Legendary quality"
+  },
+  "equipment_type_weapon": "Weapon",
+  "@equipment_type_weapon": {
+    "description": "Weapon type"
+  },
+  "equipment_type_armor": "Armor",
+  "@equipment_type_armor": {
+    "description": "Armor type"
+  },
+  "equipment_type_shoes": "Shoes",
+  "@equipment_type_shoes": {
+    "description": "Shoes type"
+  },
+  "equipment_type_hat": "Hat",
+  "@equipment_type_hat": {
+    "description": "Hat type"
+  },
+  "equipment_type_gloves": "Gloves",
+  "@equipment_type_gloves": {
+    "description": "Gloves type"
+  },
+  "equipment_type_accessory": "Accessory",
+  "@equipment_type_accessory": {
+    "description": "Accessory type"
+  },
+  "character_creation_title": "Immortal Cultivation",
+  "@character_creation_title": {
+    "description": "Character creation screen title"
+  },
+  "character_creation_subtitle": "Name Your Character",
+  "@character_creation_subtitle": {
+    "description": "Character creation subtitle"
+  },
+  "character_creation_card_title": "Create Character",
+  "@character_creation_card_title": {
+    "description": "Create character card title"
+  },
+  "character_creation_account_label": "Account: {username}",
+  "@character_creation_account_label": {
+    "description": "Account label with username",
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "character_creation_name_label": "Character Name",
+  "@character_creation_name_label": {
+    "description": "Character name input label"
+  },
+  "character_creation_name_hint": "Enter 2-12 characters",
+  "@character_creation_name_hint": {
+    "description": "Character name input hint"
+  },
+  "character_creation_button": "Begin Cultivation",
+  "@character_creation_button": {
+    "description": "Start cultivation button"
+  },
+  "character_creation_hint": "Character name cannot be changed after creation",
+  "@character_creation_hint": {
+    "description": "Character name cannot be changed hint"
+  },
+  "character_creation_error_empty": "Please enter a character name",
+  "@character_creation_error_empty": {
+    "description": "Empty name error"
+  },
+  "character_creation_error_length": "Character name must be 2-12 characters long",
+  "@character_creation_error_length": {
+    "description": "Name length error"
+  },
+  "character_creation_error_failed": "Character creation failed: Unable to connect to server",
+  "@character_creation_error_failed": {
+    "description": "Character creation failed error"
+  },
+  "achievement_reward_claimed": "🎉 Achievement Rewards: {rewards}",
+  "@achievement_reward_claimed": {
+    "description": "Achievement reward claimed notification",
+    "placeholders": {
+      "rewards": {
+        "type": "String"
+      }
+    }
+  },
+  "task_progress": "Progress: {progress}",
+  "@task_progress": {
+    "description": "Task progress label",
+    "placeholders": {
+      "progress": {
+        "type": "String"
+      }
+    }
+  },
+  "item_usage_insufficient": "❌ Insufficient {itemName}",
+  "@item_usage_insufficient": {
+    "description": "Insufficient item quantity error",
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "item_usage_title": "Use {itemName}",
+  "@item_usage_title": {
+    "description": "Item usage dialog title",
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "item_usage_current_count": "Current: {count}",
+  "@item_usage_current_count": {
+    "description": "Current item count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "item_usage_selected_count": "Use Amount: {count}",
+  "@item_usage_selected_count": {
+    "description": "Selected usage count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "item_usage_effect_label": "Effect",
+  "@item_usage_effect_label": {
+    "description": "Usage effect label"
+  },
+  "item_usage_button_cancel": "Cancel",
+  "@item_usage_button_cancel": {
+    "description": "Cancel button"
+  },
+  "item_usage_button_confirm": "Confirm",
+  "@item_usage_button_confirm": {
+    "description": "Confirm usage button"
+  },
+  "item_usage_success": "✅ Successfully used {count} {itemName}",
+  "@item_usage_success": {
+    "description": "Item usage success message",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "item_usage_failed": "❌ Failed to use {itemName}",
+  "@item_usage_failed": {
+    "description": "Item usage failed message",
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "item_effect_healing_pill": "Restore {amount} HP",
+  "@item_effect_healing_pill": {
+    "description": "Healing pill effect",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "item_effect_mana_pill": "Restore {amount} MP",
+  "@item_effect_mana_pill": {
+    "description": "Mana pill effect",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "item_effect_exp_pill": "Gain {amount} EXP",
+  "@item_effect_exp_pill": {
+    "description": "Experience pill effect",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "item_effect_unknown": "Unknown effect",
+  "@item_effect_unknown": {
+    "description": "Unknown item effect"
+  },
+  "technique_effect_label": "Technique Effect",
+  "@technique_effect_label": {
+    "description": "Technique effect label"
+  },
+  "technique_upgrade_progress": "Upgrade Progress",
+  "@technique_upgrade_progress": {
+    "description": "Technique upgrade progress"
+  },
+  "technique_button_learn": "Learn ({cost} Points)",
+  "@technique_button_learn": {
+    "description": "Learn technique button",
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "technique_button_upgrade": "Upgrade ({cost} Points)",
+  "@technique_button_upgrade": {
+    "description": "Upgrade technique button",
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "technique_max_level": "Max Level",
+  "@technique_max_level": {
+    "description": "Max level reached"
+  },
+  "shop_title": "Cultivation Shop",
+  "@shop_title": {
+    "description": "Shop screen title"
+  },
+  "shop_forge_tooltip": "Forge",
+  "@shop_forge_tooltip": {
+    "description": "Forge tooltip"
+  },
+  "shop_tab_general": "General Store",
+  "@shop_tab_general": {
+    "description": "General store tab"
+  },
+  "shop_tab_weapons": "Weapons",
+  "@shop_tab_weapons": {
+    "description": "Weapons shop tab"
+  },
+  "shop_tab_techniques": "Techniques",
+  "@shop_tab_techniques": {
+    "description": "Techniques pavilion tab"
+  },
+  "shop_tab_pills": "Pills",
+  "@shop_tab_pills": {
+    "description": "Pills pharmacy tab"
+  },
+  "shop_tab_treasures": "Treasures",
+  "@shop_tab_treasures": {
+    "description": "Treasures pavilion tab"
+  },
+  "shop_closed": "Shop Temporarily Closed",
+  "@shop_closed": {
+    "description": "Shop closed message"
+  },
+  "shop_empty": "No items available\nPlease check back later",
+  "@shop_empty": {
+    "description": "Shop empty message"
+  },
+  "character_creation_main_title": "Immortal Cultivation",
+  "@character_creation_main_title": {
+    "description": "Character creation main title"
+  },
+  "statistics_title": "Statistics",
+  "@statistics_title": {
+    "description": "Statistics screen title"
+  },
+  "statistics_tab_overview": "Overview",
+  "@statistics_tab_overview": {
+    "description": "Overview tab"
+  },
+  "statistics_tab_cultivation": "Cultivation",
+  "@statistics_tab_cultivation": {
+    "description": "Cultivation tab"
+  },
+  "statistics_tab_combat": "Combat",
+  "@statistics_tab_combat": {
+    "description": "Combat tab"
+  },
+  "statistics_tab_achievement": "Achievements",
+  "@statistics_tab_achievement": {
+    "description": "Achievement tab"
+  },
+  "statistics_no_data": "No Data Available",
+  "@statistics_no_data": {
+    "description": "No data available"
+  },
+  "statistics_character_info": "Character Info",
+  "@statistics_character_info": {
+    "description": "Character info card title"
+  },
+  "statistics_character_name": "Name",
+  "@statistics_character_name": {
+    "description": "Character name label"
+  },
+  "statistics_current_realm": "Current Realm",
+  "@statistics_current_realm": {
+    "description": "Current realm label"
+  },
+  "statistics_total_power": "Total Power",
+  "@statistics_total_power": {
+    "description": "Total power label"
+  },
+  "statistics_spirit_stones": "Spirit Stones",
+  "@statistics_spirit_stones": {
+    "description": "Spirit stones label"
+  },
+  "statistics_cultivation_points": "Cultivation Points",
+  "@statistics_cultivation_points": {
+    "description": "Cultivation points label"
+  },
+  "statistics_attributes": "Attributes",
+  "@statistics_attributes": {
+    "description": "Attributes card title"
+  },
+  "statistics_attack": "Attack",
+  "@statistics_attack": {
+    "description": "Attack label"
+  },
+  "statistics_defense": "Defense",
+  "@statistics_defense": {
+    "description": "Defense label"
+  },
+  "statistics_health": "Health",
+  "@statistics_health": {
+    "description": "Health label"
+  },
+  "statistics_mana": "Mana",
+  "@statistics_mana": {
+    "description": "Mana label"
+  },
+  "statistics_progress": "Progress",
+  "@statistics_progress": {
+    "description": "Progress card title"
+  },
+  "statistics_realm_progress": "Realm Progress",
+  "@statistics_realm_progress": {
+    "description": "Realm progress label"
+  },
+  "statistics_total_exp": "Total EXP",
+  "@statistics_total_exp": {
+    "description": "Total experience label"
+  },
+  "statistics_current_exp": "Current EXP",
+  "@statistics_current_exp": {
+    "description": "Current experience label"
+  },
+  "statistics_exp_needed": "EXP Needed",
+  "@statistics_exp_needed": {
+    "description": "Experience needed label"
+  },
+  "statistics_achievement_stats": "Achievement Stats",
+  "@statistics_achievement_stats": {
+    "description": "Achievement stats card title"
+  },
+  "statistics_achievement_completion": "Completion Rate",
+  "@statistics_achievement_completion": {
+    "description": "Achievement completion label"
+  },
+  "statistics_achievements_completed": "Completed",
+  "@statistics_achievements_completed": {
+    "description": "Completed achievements label"
+  },
+  "statistics_rewards_available": "Rewards Available",
+  "@statistics_rewards_available": {
+    "description": "Available rewards label"
+  },
+  "statistics_realm_cultivation": "Realm Cultivation",
+  "@statistics_realm_cultivation": {
+    "description": "Realm cultivation card title"
+  },
+  "statistics_current_layer": "Current Layer",
+  "@statistics_current_layer": {
+    "description": "Current layer label"
+  },
+  "statistics_layer_format": "Layer {current} / {total}",
+  "@statistics_layer_format": {
+    "description": "Layer format",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "statistics_next_realm": "Next Realm",
+  "@statistics_next_realm": {
+    "description": "Next realm label"
+  },
+  "statistics_layer_progress": "Layer Progress",
+  "@statistics_layer_progress": {
+    "description": "Layer progress label"
+  },
+  "statistics_layer_exp": "Layer EXP",
+  "@statistics_layer_exp": {
+    "description": "Layer experience label"
+  },
+  "statistics_overall_realm_progress": "Overall Realm Progress",
+  "@statistics_overall_realm_progress": {
+    "description": "Overall realm progress label"
+  },
+  "statistics_cultivation_efficiency": "Cultivation Efficiency",
+  "@statistics_cultivation_efficiency": {
+    "description": "Cultivation efficiency card title"
+  },
+  "statistics_exp_bonus": "EXP Bonus",
+  "@statistics_exp_bonus": {
+    "description": "Experience bonus label"
+  },
+  "statistics_cultivation_speed": "Cultivation Speed",
+  "@statistics_cultivation_speed": {
+    "description": "Cultivation speed label"
+  },
+  "statistics_health_regen": "Health Regen",
+  "@statistics_health_regen": {
+    "description": "Health regeneration label"
+  },
+  "statistics_mana_regen": "Mana Regen",
+  "@statistics_mana_regen": {
+    "description": "Mana regeneration label"
+  },
+  "statistics_technique_stats": "Technique Stats",
+  "@statistics_technique_stats": {
+    "description": "Technique stats card title"
+  },
+  "statistics_learned_techniques": "Learned Techniques",
+  "@statistics_learned_techniques": {
+    "description": "Learned techniques label"
+  },
+  "statistics_total_cultivation_count": "Total Cultivations",
+  "@statistics_total_cultivation_count": {
+    "description": "Total cultivation count label"
+  },
+  "statistics_unknown_technique": "Unknown Technique",
+  "@statistics_unknown_technique": {
+    "description": "Unknown technique"
+  },
+  "statistics_level_format": "Level {level}",
+  "@statistics_level_format": {
+    "description": "Level format",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "statistics_realm_history": "Realm History",
+  "@statistics_realm_history": {
+    "description": "Realm history card title"
+  },
+  "statistics_current_badge": "Current",
+  "@statistics_current_badge": {
+    "description": "Current badge"
+  },
+  "statistics_combat_attributes": "Combat Attributes",
+  "@statistics_combat_attributes": {
+    "description": "Combat attributes card title"
+  },
+  "statistics_critical_rate": "Critical Rate",
+  "@statistics_critical_rate": {
+    "description": "Critical rate label"
+  },
+  "statistics_critical_damage": "Critical Damage",
+  "@statistics_critical_damage": {
+    "description": "Critical damage label"
+  },
+  "statistics_special_attributes": "Special Attributes",
+  "@statistics_special_attributes": {
+    "description": "Special attributes card title"
+  },
+  "statistics_skill_damage": "Skill Damage",
+  "@statistics_skill_damage": {
+    "description": "Skill damage label"
+  },
+  "statistics_damage_reduction": "Damage Reduction",
+  "@statistics_damage_reduction": {
+    "description": "Damage reduction label"
+  },
+  "statistics_dodge_rate": "Dodge Rate",
+  "@statistics_dodge_rate": {
+    "description": "Dodge rate label"
+  },
+  "statistics_defense_bonus": "Defense Bonus",
+  "@statistics_defense_bonus": {
+    "description": "Defense bonus label"
+  },
+  "statistics_health_bonus": "Health Bonus",
+  "@statistics_health_bonus": {
+    "description": "Health bonus label"
+  },
+  "statistics_equipment_stats": "Equipment Stats",
+  "@statistics_equipment_stats": {
+    "description": "Equipment stats card title"
+  },
+  "statistics_equipped": "Equipped",
+  "@statistics_equipped": {
+    "description": "Equipped label"
+  },
+  "statistics_inventory_items": "Inventory Items",
+  "@statistics_inventory_items": {
+    "description": "Inventory items label"
+  },
+  "statistics_equipment_disabled": "Equipment System Disabled",
+  "@statistics_equipment_disabled": {
+    "description": "Equipment system disabled message"
+  },
+  "statistics_achievement_overview": "Achievement Overview",
+  "@statistics_achievement_overview": {
+    "description": "Achievement overview card title"
+  },
+  "statistics_total_achievements": "Total Achievements",
+  "@statistics_total_achievements": {
+    "description": "Total achievements label"
+  },
+  "statistics_completed": "Completed",
+  "@statistics_completed": {
+    "description": "Completed label"
+  },
+  "statistics_completion_rate": "Completion Rate",
+  "@statistics_completion_rate": {
+    "description": "Completion rate label"
+  },
+  "statistics_claimable": "Claimable",
+  "@statistics_claimable": {
+    "description": "Claimable label"
+  },
+  "statistics_claimed": "Claimed",
+  "@statistics_claimed": {
+    "description": "Claimed label"
+  },
+  "statistics_total_count": "Total",
+  "@statistics_total_count": {
+    "description": "Total count label"
+  },
+  "statistics_completion_degree": "Completion",
+  "@statistics_completion_degree": {
+    "description": "Completion degree label"
+  },
+  "statistics_achievement_cultivation": "Cultivation Achievements",
+  "@statistics_achievement_cultivation": {
+    "description": "Cultivation achievements"
+  },
+  "statistics_achievement_combat": "Combat Achievements",
+  "@statistics_achievement_combat": {
+    "description": "Combat achievements"
+  },
+  "statistics_achievement_technique": "Technique Achievements",
+  "@statistics_achievement_technique": {
+    "description": "Technique achievements"
+  },
+  "statistics_achievement_equipment": "Equipment Achievements",
+  "@statistics_achievement_equipment": {
+    "description": "Equipment achievements"
+  },
+  "statistics_achievement_general": "General Achievements",
+  "@statistics_achievement_general": {
+    "description": "General achievements"
+  },
+  "realm_mortal": "Mortal",
+  "@realm_mortal": {
+    "description": "Mortal realm"
+  },
+  "realm_qi_refining": "Qi Refining",
+  "@realm_qi_refining": {
+    "description": "Qi Refining realm"
+  },
+  "realm_foundation": "Foundation Establishment",
+  "@realm_foundation": {
+    "description": "Foundation Establishment realm"
+  },
+  "realm_golden_core": "Golden Core",
+  "@realm_golden_core": {
+    "description": "Golden Core realm"
+  },
+  "realm_nascent_soul": "Nascent Soul",
+  "@realm_nascent_soul": {
+    "description": "Nascent Soul realm"
+  },
+  "realm_spirit_transformation": "Spirit Transformation",
+  "@realm_spirit_transformation": {
+    "description": "Spirit Transformation realm"
+  },
+  "realm_void_refinement": "Void Refinement",
+  "@realm_void_refinement": {
+    "description": "Void Refinement realm"
+  },
+  "realm_unity": "Unity",
+  "@realm_unity": {
+    "description": "Unity realm"
+  },
+  "realm_mahayana": "Mahayana",
+  "@realm_mahayana": {
+    "description": "Mahayana realm"
+  },
+  "realm_tribulation": "Tribulation Transcendence",
+  "@realm_tribulation": {
+    "description": "Tribulation realm"
+  },
+  "realm_earth_immortal": "Earth Immortal",
+  "@realm_earth_immortal": {
+    "description": "Earth Immortal realm"
+  },
+  "realm_heaven_immortal": "Heaven Immortal",
+  "@realm_heaven_immortal": {
+    "description": "Heaven Immortal realm"
+  },
+  "realm_mystic_immortal": "Mystic Immortal",
+  "@realm_mystic_immortal": {
+    "description": "Mystic Immortal realm"
+  },
+  "realm_golden_immortal": "Golden Immortal",
+  "@realm_golden_immortal": {
+    "description": "Golden Immortal realm"
+  },
+  "realm_taiyi_golden_immortal": "Taiyi Golden Immortal",
+  "@realm_taiyi_golden_immortal": {
+    "description": "Taiyi Golden Immortal realm"
+  },
+  "realm_daluo_golden_immortal": "Daluo Golden Immortal",
+  "@realm_daluo_golden_immortal": {
+    "description": "Daluo Golden Immortal realm"
+  },
+  "realm_quasi_sage": "Quasi-Sage",
+  "@realm_quasi_sage": {
+    "description": "Quasi-Sage realm"
+  },
+  "realm_hunyuan_daluo": "Hunyuan Daluo Golden Immortal",
+  "@realm_hunyuan_daluo": {
+    "description": "Hunyuan Daluo Golden Immortal realm"
+  },
+  "realm_sage": "Sage",
+  "@realm_sage": {
+    "description": "Sage realm"
+  },
+  "realm_heavenly_dao_sage": "Heavenly Dao Sage",
+  "@realm_heavenly_dao_sage": {
+    "description": "Heavenly Dao Sage realm"
+  },
+  "realm_great_dao_sage": "Great Dao Sage",
+  "@realm_great_dao_sage": {
+    "description": "Great Dao Sage realm"
+  },
+  "realm_chaos_sovereign": "Chaos Sovereign",
+  "@realm_chaos_sovereign": {
+    "description": "Chaos Sovereign realm"
+  },
+  "realm_eternal_supreme": "Eternal Supreme",
+  "@realm_eternal_supreme": {
+    "description": "Eternal Supreme realm"
+  },
+  "realm_supreme_celestial": "Supreme Celestial",
+  "@realm_supreme_celestial": {
+    "description": "Supreme Celestial realm"
+  },
+  "realm_stage_mortal": "Mortal",
+  "@realm_stage_mortal": {
+    "description": "Mortal stage"
+  },
+  "realm_stage_cultivator": "Cultivator",
+  "@realm_stage_cultivator": {
+    "description": "Cultivator stage"
+  },
+  "realm_stage_immortal": "Immortal",
+  "@realm_stage_immortal": {
+    "description": "Immortal stage"
+  },
+  "realm_stage_deity": "Deity",
+  "@realm_stage_deity": {
+    "description": "Deity stage"
+  },
+  "realm_layer_early": "Early",
+  "@realm_layer_early": {
+    "description": "Early layer"
+  },
+  "realm_layer_middle": "Middle",
+  "@realm_layer_middle": {
+    "description": "Middle layer"
+  },
+  "realm_layer_late": "Late",
+  "@realm_layer_late": {
+    "description": "Late layer"
+  },
+  "realm_layer_layer": "Layer",
+  "@realm_layer_layer": {
+    "description": "Layer suffix"
+  },
+  "realm_layer_heaven": "Heaven",
+  "@realm_layer_heaven": {
+    "description": "Heaven suffix"
+  },
+  "material_beast_hide": "Beast Hide",
+  "@material_beast_hide": {
+    "description": "Beast hide material"
+  },
+  "material_beast_bone": "Beast Bone",
+  "@material_beast_bone": {
+    "description": "Beast bone material"
+  },
+  "material_beast_fang": "Beast Fang",
+  "@material_beast_fang": {
+    "description": "Beast fang material"
+  },
+  "material_beast_blood": "Beast Blood Essence",
+  "@material_beast_blood": {
+    "description": "Beast blood material"
+  },
+  "material_beast_core": "Beast Core",
+  "@material_beast_core": {
+    "description": "Beast core material"
+  },
+  "material_magic_crystal": "Magic Crystal",
+  "@material_magic_crystal": {
+    "description": "Magic crystal material"
+  },
+  "material_magic_essence": "Magic Essence",
+  "@material_magic_essence": {
+    "description": "Magic essence material"
+  },
+  "material_demon_horn": "Demon Horn",
+  "@material_demon_horn": {
+    "description": "Demon horn material"
+  },
+  "material_iron_ore": "Iron Ore",
+  "@material_iron_ore": {
+    "description": "Iron ore material"
+  },
+  "material_copper_ore": "Copper Ore",
+  "@material_copper_ore": {
+    "description": "Copper ore material"
+  },
+  "material_silver_ore": "Silver Ore",
+  "@material_silver_ore": {
+    "description": "Silver ore material"
+  },
+  "material_gold_ore": "Gold Ore",
+  "@material_gold_ore": {
+    "description": "Gold ore material"
+  },
+  "material_mithril_ore": "Mithril Ore",
+  "@material_mithril_ore": {
+    "description": "Mithril ore material"
+  },
+  "material_adamantite_ore": "Adamantite Ore",
+  "@material_adamantite_ore": {
+    "description": "Adamantite ore material"
+  },
+  "material_spirit_wood": "Spirit Wood",
+  "@material_spirit_wood": {
+    "description": "Spirit wood material"
+  },
+  "material_spirit_stone_fragment": "Spirit Stone Fragment",
+  "@material_spirit_stone_fragment": {
+    "description": "Spirit stone fragment material"
+  },
+  "material_jade_essence": "Jade Essence",
+  "@material_jade_essence": {
+    "description": "Jade essence material"
+  },
+  "material_phoenix_feather": "Phoenix Feather",
+  "@material_phoenix_feather": {
+    "description": "Phoenix feather material"
+  },
+  "material_dragon_scale": "Dragon Scale",
+  "@material_dragon_scale": {
+    "description": "Dragon scale material"
+  },
+  "material_spirit_herb": "Spirit Herb",
+  "@material_spirit_herb": {
+    "description": "Spirit herb material"
+  },
+  "material_ginseng": "Ginseng",
+  "@material_ginseng": {
+    "description": "Ginseng material"
+  },
+  "material_lingzhi": "Lingzhi Mushroom",
+  "@material_lingzhi": {
+    "description": "Lingzhi material"
+  },
+  "equipment_iron_sword": "Iron Sword",
+  "@equipment_iron_sword": {
+    "description": "Iron sword equipment"
+  },
+  "equipment_steel_sword": "Steel Sword",
+  "@equipment_steel_sword": {
+    "description": "Steel sword equipment"
+  },
+  "equipment_spirit_sword": "Spirit Sword",
+  "@equipment_spirit_sword": {
+    "description": "Spirit sword equipment"
+  },
+  "equipment_leather_armor": "Leather Armor",
+  "@equipment_leather_armor": {
+    "description": "Leather armor equipment"
+  },
+  "equipment_iron_armor": "Iron Armor",
+  "@equipment_iron_armor": {
+    "description": "Iron armor equipment"
+  },
+  "equipment_steel_armor": "Steel Armor",
+  "@equipment_steel_armor": {
+    "description": "Steel armor equipment"
+  },
+  "equipment_jade_pendant": "Jade Pendant",
+  "@equipment_jade_pendant": {
+    "description": "Jade pendant equipment"
+  },
+  "equipment_spirit_ring": "Spirit Ring",
+  "@equipment_spirit_ring": {
+    "description": "Spirit ring equipment"
+  },
+  "item_healing_pill": "Healing Pill",
+  "@item_healing_pill": {
+    "description": "Healing pill item"
+  },
+  "item_mana_pill": "Mana Pill",
+  "@item_mana_pill": {
+    "description": "Mana pill item"
+  },
+  "item_exp_pill": "Experience Pill",
+  "@item_exp_pill": {
+    "description": "Experience pill item"
+  },
+  "item_spirit_stone": "Spirit Stone",
+  "@item_spirit_stone": {
+    "description": "Spirit stone item"
+  },
+  "item_basic_manual": "Basic Cultivation Manual",
+  "@item_basic_manual": {
+    "description": "Basic cultivation manual item"
   }
 }

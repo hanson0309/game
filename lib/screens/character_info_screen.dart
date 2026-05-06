@@ -6,6 +6,8 @@ import '../widgets/equipment_panel.dart';
 import '../widgets/inventory_dialog.dart';
 import '../widgets/character_stats_panel.dart';
 import '../widgets/health_mana_bar.dart';
+import '../l10n/app_localizations.dart';
+import '../utils/model_localizations.dart';
 
 class CharacterInfoScreen extends StatefulWidget {
   const CharacterInfoScreen({super.key});
@@ -97,7 +99,7 @@ class _CharacterInfoScreenState extends State<CharacterInfoScreen> with TickerPr
                           const SizedBox(width: 8),
                           // 等级信息
                           Text(
-                            '${player.fullRealmName} ${(player.levelProgress * 100).toStringAsFixed(1)}%',
+                            '${player.getLocalizedFullRealmName(AppLocalizations.of(context)!)} ${(player.levelProgress * 100).toStringAsFixed(1)}%',
                             style: const TextStyle(
                               color: Colors.cyan,
                               fontSize: 16,

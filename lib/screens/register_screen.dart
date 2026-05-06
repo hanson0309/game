@@ -190,6 +190,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             // 游戏标题
                             Text(
                               l10n.register_game_title,
+                              textAlign: TextAlign.center,
                               style: AppTextStyles.h1.copyWith(
                                 fontSize: 32,
                                 letterSpacing: 4,
@@ -205,12 +206,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 ],
                               ),
                             ),
-                            SizedBox(height: AppSpacing.sm),
+                            SizedBox(height: AppSpacing.md),
                             Text(
                               l10n.register_subtitle,
-                              style: AppTextStyles.h3.copyWith(
-                                color: AppColors.goldLight.withValues(alpha: 0.7),
-                                letterSpacing: 2,
+                              textAlign: TextAlign.center,
+                              style: AppTextStyles.body.copyWith(
+                                fontSize: 16,
+                                color: AppColors.goldLight.withValues(alpha: 0.8),
+                                letterSpacing: 1,
+                                height: 1.5,
                               ),
                             ),
                             SizedBox(height: AppSpacing.xxl),
@@ -226,15 +230,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   Row(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
-                                      Container(
-                                        width: 40,
-                                        height: 1,
-                                        decoration: BoxDecoration(
-                                          gradient: LinearGradient(
-                                            colors: [
-                                              Colors.transparent,
-                                              AppColors.goldPrimary.withValues(alpha: 0.6),
-                                            ],
+                                      Expanded(
+                                        child: Container(
+                                          height: 1,
+                                          decoration: BoxDecoration(
+                                            gradient: LinearGradient(
+                                              colors: [
+                                                Colors.transparent,
+                                                AppColors.goldPrimary.withValues(alpha: 0.6),
+                                              ],
+                                            ),
                                           ),
                                         ),
                                       ),
@@ -242,21 +247,24 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                         padding: EdgeInsets.symmetric(horizontal: AppSpacing.md),
                                         child: Text(
                                           l10n.register_card_title,
+                                          textAlign: TextAlign.center,
                                           style: AppTextStyles.h2.copyWith(
                                             color: AppColors.goldPrimary,
-                                            letterSpacing: 3,
+                                            fontSize: 20,
+                                            letterSpacing: 2,
                                           ),
                                         ),
                                       ),
-                                      Container(
-                                        width: 40,
-                                        height: 1,
-                                        decoration: BoxDecoration(
-                                          gradient: LinearGradient(
-                                            colors: [
-                                              AppColors.goldPrimary.withValues(alpha: 0.6),
-                                              Colors.transparent,
-                                            ],
+                                      Expanded(
+                                        child: Container(
+                                          height: 1,
+                                          decoration: BoxDecoration(
+                                            gradient: LinearGradient(
+                                              colors: [
+                                                AppColors.goldPrimary.withValues(alpha: 0.6),
+                                                Colors.transparent,
+                                              ],
+                                            ),
                                           ),
                                         ),
                                       ),

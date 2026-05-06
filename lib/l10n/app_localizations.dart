@@ -1559,8 +1559,8 @@ abstract class AppLocalizations {
   /// Upgrade technique button
   ///
   /// In zh, this message translates to:
-  /// **'升级'**
-  String get technique_button_upgrade;
+  /// **'升级 ({cost} 修炼点)'**
+  String technique_button_upgrade(int cost);
 
   /// All techniques learned message
   ///
@@ -1583,8 +1583,8 @@ abstract class AppLocalizations {
   /// Learn technique button
   ///
   /// In zh, this message translates to:
-  /// **'学习'**
-  String get technique_button_learn;
+  /// **'学习 ({cost} 修炼点)'**
+  String technique_button_learn(int cost);
 
   /// Cultivation points resource label
   ///
@@ -2503,6 +2503,1314 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'升级 ({cost} 修炼点)'**
   String technique_upgrade_button(int cost);
+
+  /// Inventory dialog title
+  ///
+  /// In zh, this message translates to:
+  /// **'背包'**
+  String get inventory_title;
+
+  /// Equipment tab in inventory
+  ///
+  /// In zh, this message translates to:
+  /// **'装备'**
+  String get inventory_tab_equipment;
+
+  /// Items tab in inventory
+  ///
+  /// In zh, this message translates to:
+  /// **'道具'**
+  String get inventory_tab_items;
+
+  /// Materials tab in inventory
+  ///
+  /// In zh, this message translates to:
+  /// **'材料'**
+  String get inventory_tab_materials;
+
+  /// Equipped status label
+  ///
+  /// In zh, this message translates to:
+  /// **'已装备'**
+  String get inventory_equipped_label;
+
+  /// Iron ore material
+  ///
+  /// In zh, this message translates to:
+  /// **'铁矿'**
+  String get forge_material_iron_ore;
+
+  /// Steel material
+  ///
+  /// In zh, this message translates to:
+  /// **'钢材'**
+  String get forge_material_steel;
+
+  /// Beginner forest map area
+  ///
+  /// In zh, this message translates to:
+  /// **'新手森林'**
+  String get map_area_beginner_forest;
+
+  /// Refinement Void cultivation realm
+  ///
+  /// In zh, this message translates to:
+  /// **'炼虚期'**
+  String get cultivation_realm_refinement_void;
+
+  /// Breakthrough return/regression
+  ///
+  /// In zh, this message translates to:
+  /// **'突破回层'**
+  String get cultivation_breakthrough_return;
+
+  /// Basic Breathing Technique
+  ///
+  /// In zh, this message translates to:
+  /// **'基础吐纳术'**
+  String get technique_basic_breathing;
+
+  /// Basic Breathing Technique description
+  ///
+  /// In zh, this message translates to:
+  /// **'最基础的修炼功法，提升修炼效率'**
+  String get technique_basic_breathing_desc;
+
+  /// Qi Gathering Technique
+  ///
+  /// In zh, this message translates to:
+  /// **'聚气诀'**
+  String get technique_qi_gathering;
+
+  /// Qi Gathering Technique description
+  ///
+  /// In zh, this message translates to:
+  /// **'聚集天地灵气，大幅提升修炼速度'**
+  String get technique_qi_gathering_desc;
+
+  /// Spirit Impact skill
+  ///
+  /// In zh, this message translates to:
+  /// **'灵力冲击'**
+  String get technique_spirit_impact;
+
+  /// Spirit Impact skill description
+  ///
+  /// In zh, this message translates to:
+  /// **'凝聚灵力进行攻击'**
+  String get technique_spirit_impact_desc;
+
+  /// Flame Burst skill
+  ///
+  /// In zh, this message translates to:
+  /// **'烈焰爆发'**
+  String get technique_flame_burst;
+
+  /// Flame Burst skill description
+  ///
+  /// In zh, this message translates to:
+  /// **'释放强大的火焰爆击'**
+  String get technique_flame_burst_desc;
+
+  /// Meditation Technique
+  ///
+  /// In zh, this message translates to:
+  /// **'冥想术'**
+  String get technique_meditation;
+
+  /// Meditation Technique description
+  ///
+  /// In zh, this message translates to:
+  /// **'通过灵魂冥想来提升修为'**
+  String get technique_meditation_desc;
+
+  /// Bronze rarity prefix
+  ///
+  /// In zh, this message translates to:
+  /// **'[青铜]'**
+  String get equipment_rarity_bronze;
+
+  /// Common rarity prefix
+  ///
+  /// In zh, this message translates to:
+  /// **'[普通]'**
+  String get equipment_rarity_common;
+
+  /// Legendary rarity prefix
+  ///
+  /// In zh, this message translates to:
+  /// **'[传说]'**
+  String get equipment_rarity_legendary;
+
+  /// Iron sword equipment
+  ///
+  /// In zh, this message translates to:
+  /// **'铁剑'**
+  String get equipment_iron_sword;
+
+  /// Bronze Armor equipment name
+  ///
+  /// In zh, this message translates to:
+  /// **'铜甲'**
+  String get equipment_bronze_armor;
+
+  /// Combat Boots equipment name
+  ///
+  /// In zh, this message translates to:
+  /// **'战靴'**
+  String get equipment_combat_boots;
+
+  /// Elemental Talisman equipment name
+  ///
+  /// In zh, this message translates to:
+  /// **'元素护符'**
+  String get equipment_elemental_talisman;
+
+  /// Map area name display
+  ///
+  /// In zh, this message translates to:
+  /// **'新手森林'**
+  String get map_area_name;
+
+  /// Enemies label on map
+  ///
+  /// In zh, this message translates to:
+  /// **'敌人:'**
+  String get map_enemies_label;
+
+  /// Nearest enemy distance label
+  ///
+  /// In zh, this message translates to:
+  /// **'最近敌人距离:'**
+  String get map_nearest_enemy_label;
+
+  /// Common quality
+  ///
+  /// In zh, this message translates to:
+  /// **'普通'**
+  String get equipment_quality_common;
+
+  /// Uncommon quality
+  ///
+  /// In zh, this message translates to:
+  /// **'精良'**
+  String get equipment_quality_uncommon;
+
+  /// Rare quality
+  ///
+  /// In zh, this message translates to:
+  /// **'稀有'**
+  String get equipment_quality_rare;
+
+  /// Epic quality
+  ///
+  /// In zh, this message translates to:
+  /// **'史诗'**
+  String get equipment_quality_epic;
+
+  /// Legendary quality
+  ///
+  /// In zh, this message translates to:
+  /// **'传说'**
+  String get equipment_quality_legendary;
+
+  /// Weapon type
+  ///
+  /// In zh, this message translates to:
+  /// **'武器'**
+  String get equipment_type_weapon;
+
+  /// Armor type
+  ///
+  /// In zh, this message translates to:
+  /// **'护甲'**
+  String get equipment_type_armor;
+
+  /// Shoes type
+  ///
+  /// In zh, this message translates to:
+  /// **'鞋子'**
+  String get equipment_type_shoes;
+
+  /// Hat type
+  ///
+  /// In zh, this message translates to:
+  /// **'帽子'**
+  String get equipment_type_hat;
+
+  /// Gloves type
+  ///
+  /// In zh, this message translates to:
+  /// **'护腕'**
+  String get equipment_type_gloves;
+
+  /// Accessory type
+  ///
+  /// In zh, this message translates to:
+  /// **'饰品'**
+  String get equipment_type_accessory;
+
+  /// Character creation screen title
+  ///
+  /// In zh, this message translates to:
+  /// **'修仙之路'**
+  String get character_creation_title;
+
+  /// Character creation subtitle
+  ///
+  /// In zh, this message translates to:
+  /// **'为你的角色取个名字'**
+  String get character_creation_subtitle;
+
+  /// Create character card title
+  ///
+  /// In zh, this message translates to:
+  /// **'创建角色'**
+  String get character_creation_card_title;
+
+  /// Account label with username
+  ///
+  /// In zh, this message translates to:
+  /// **'账号：{username}'**
+  String character_creation_account_label(String username);
+
+  /// Character name input label
+  ///
+  /// In zh, this message translates to:
+  /// **'角色名字'**
+  String get character_creation_name_label;
+
+  /// Character name input hint
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入2-12个字符'**
+  String get character_creation_name_hint;
+
+  /// Start cultivation button
+  ///
+  /// In zh, this message translates to:
+  /// **'开始修仙'**
+  String get character_creation_button;
+
+  /// Character name cannot be changed hint
+  ///
+  /// In zh, this message translates to:
+  /// **'角色名字创建后不可修改'**
+  String get character_creation_hint;
+
+  /// Empty name error
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入角色名字'**
+  String get character_creation_error_empty;
+
+  /// Name length error
+  ///
+  /// In zh, this message translates to:
+  /// **'角色名字长度应在2-12个字符之间'**
+  String get character_creation_error_length;
+
+  /// Character creation failed error
+  ///
+  /// In zh, this message translates to:
+  /// **'创建角色失败：无法连接到服务器'**
+  String get character_creation_error_failed;
+
+  /// Achievement reward claimed notification
+  ///
+  /// In zh, this message translates to:
+  /// **'🎉 成就奖励：{rewards}'**
+  String achievement_reward_claimed(String rewards);
+
+  /// Task progress label
+  ///
+  /// In zh, this message translates to:
+  /// **'进度: {progress}'**
+  String task_progress(String progress);
+
+  /// Insufficient item quantity error
+  ///
+  /// In zh, this message translates to:
+  /// **'❌ {itemName} 数量不足'**
+  String item_usage_insufficient(String itemName);
+
+  /// Item usage dialog title
+  ///
+  /// In zh, this message translates to:
+  /// **'使用 {itemName}'**
+  String item_usage_title(String itemName);
+
+  /// Current item count
+  ///
+  /// In zh, this message translates to:
+  /// **'当前拥有: {count} 个'**
+  String item_usage_current_count(int count);
+
+  /// Selected usage count
+  ///
+  /// In zh, this message translates to:
+  /// **'使用数量: {count}'**
+  String item_usage_selected_count(int count);
+
+  /// Usage effect label
+  ///
+  /// In zh, this message translates to:
+  /// **'使用效果'**
+  String get item_usage_effect_label;
+
+  /// Cancel button
+  ///
+  /// In zh, this message translates to:
+  /// **'取消'**
+  String get item_usage_button_cancel;
+
+  /// Confirm usage button
+  ///
+  /// In zh, this message translates to:
+  /// **'确认使用'**
+  String get item_usage_button_confirm;
+
+  /// Item usage success message
+  ///
+  /// In zh, this message translates to:
+  /// **'✅ 成功使用了 {count} 个 {itemName}'**
+  String item_usage_success(int count, String itemName);
+
+  /// Item usage failed message
+  ///
+  /// In zh, this message translates to:
+  /// **'❌ 使用 {itemName} 失败'**
+  String item_usage_failed(String itemName);
+
+  /// Healing pill effect
+  ///
+  /// In zh, this message translates to:
+  /// **'恢复 {amount} 点生命值'**
+  String item_effect_healing_pill(int amount);
+
+  /// Mana pill effect
+  ///
+  /// In zh, this message translates to:
+  /// **'恢复 {amount} 点法力值'**
+  String item_effect_mana_pill(int amount);
+
+  /// Experience pill effect
+  ///
+  /// In zh, this message translates to:
+  /// **'获得 {amount} 点经验值'**
+  String item_effect_exp_pill(int amount);
+
+  /// Unknown item effect
+  ///
+  /// In zh, this message translates to:
+  /// **'使用效果未知'**
+  String get item_effect_unknown;
+
+  /// Technique effect label
+  ///
+  /// In zh, this message translates to:
+  /// **'功法效果'**
+  String get technique_effect_label;
+
+  /// Technique upgrade progress
+  ///
+  /// In zh, this message translates to:
+  /// **'升级进度'**
+  String get technique_upgrade_progress;
+
+  /// Max level reached
+  ///
+  /// In zh, this message translates to:
+  /// **'已满级'**
+  String get technique_max_level;
+
+  /// Shop screen title
+  ///
+  /// In zh, this message translates to:
+  /// **'修仙商店'**
+  String get shop_title;
+
+  /// Forge tooltip
+  ///
+  /// In zh, this message translates to:
+  /// **'锻造坊'**
+  String get shop_forge_tooltip;
+
+  /// General store tab
+  ///
+  /// In zh, this message translates to:
+  /// **'杂货铺'**
+  String get shop_tab_general;
+
+  /// Weapons shop tab
+  ///
+  /// In zh, this message translates to:
+  /// **'兵器坊'**
+  String get shop_tab_weapons;
+
+  /// Techniques pavilion tab
+  ///
+  /// In zh, this message translates to:
+  /// **'功法阁'**
+  String get shop_tab_techniques;
+
+  /// Pills pharmacy tab
+  ///
+  /// In zh, this message translates to:
+  /// **'丹药房'**
+  String get shop_tab_pills;
+
+  /// Treasures pavilion tab
+  ///
+  /// In zh, this message translates to:
+  /// **'奇珍阁'**
+  String get shop_tab_treasures;
+
+  /// Shop closed message
+  ///
+  /// In zh, this message translates to:
+  /// **'商店暂时关闭'**
+  String get shop_closed;
+
+  /// Shop empty message
+  ///
+  /// In zh, this message translates to:
+  /// **'商店暂时没有商品\n请稍后再来看看'**
+  String get shop_empty;
+
+  /// Character creation main title
+  ///
+  /// In zh, this message translates to:
+  /// **'修仙之路'**
+  String get character_creation_main_title;
+
+  /// Statistics screen title
+  ///
+  /// In zh, this message translates to:
+  /// **'数据统计'**
+  String get statistics_title;
+
+  /// Overview tab
+  ///
+  /// In zh, this message translates to:
+  /// **'总览'**
+  String get statistics_tab_overview;
+
+  /// Cultivation tab
+  ///
+  /// In zh, this message translates to:
+  /// **'修炼'**
+  String get statistics_tab_cultivation;
+
+  /// Combat tab
+  ///
+  /// In zh, this message translates to:
+  /// **'战斗'**
+  String get statistics_tab_combat;
+
+  /// Achievement tab
+  ///
+  /// In zh, this message translates to:
+  /// **'成就'**
+  String get statistics_tab_achievement;
+
+  /// No data available
+  ///
+  /// In zh, this message translates to:
+  /// **'暂无数据'**
+  String get statistics_no_data;
+
+  /// Character info card title
+  ///
+  /// In zh, this message translates to:
+  /// **'角色信息'**
+  String get statistics_character_info;
+
+  /// Character name label
+  ///
+  /// In zh, this message translates to:
+  /// **'角色名称'**
+  String get statistics_character_name;
+
+  /// Current realm label
+  ///
+  /// In zh, this message translates to:
+  /// **'当前境界'**
+  String get statistics_current_realm;
+
+  /// Total power label
+  ///
+  /// In zh, this message translates to:
+  /// **'总战力'**
+  String get statistics_total_power;
+
+  /// Spirit stones label
+  ///
+  /// In zh, this message translates to:
+  /// **'灵石'**
+  String get statistics_spirit_stones;
+
+  /// Cultivation points label
+  ///
+  /// In zh, this message translates to:
+  /// **'修炼点'**
+  String get statistics_cultivation_points;
+
+  /// Attributes card title
+  ///
+  /// In zh, this message translates to:
+  /// **'属性统计'**
+  String get statistics_attributes;
+
+  /// Attack label
+  ///
+  /// In zh, this message translates to:
+  /// **'攻击力'**
+  String get statistics_attack;
+
+  /// Defense label
+  ///
+  /// In zh, this message translates to:
+  /// **'防御力'**
+  String get statistics_defense;
+
+  /// Health label
+  ///
+  /// In zh, this message translates to:
+  /// **'生命值'**
+  String get statistics_health;
+
+  /// Mana label
+  ///
+  /// In zh, this message translates to:
+  /// **'法力值'**
+  String get statistics_mana;
+
+  /// Progress card title
+  ///
+  /// In zh, this message translates to:
+  /// **'进度统计'**
+  String get statistics_progress;
+
+  /// Realm progress label
+  ///
+  /// In zh, this message translates to:
+  /// **'境界进度'**
+  String get statistics_realm_progress;
+
+  /// Total experience label
+  ///
+  /// In zh, this message translates to:
+  /// **'总经验值'**
+  String get statistics_total_exp;
+
+  /// Current experience label
+  ///
+  /// In zh, this message translates to:
+  /// **'当前经验'**
+  String get statistics_current_exp;
+
+  /// Experience needed label
+  ///
+  /// In zh, this message translates to:
+  /// **'升级所需'**
+  String get statistics_exp_needed;
+
+  /// Achievement stats card title
+  ///
+  /// In zh, this message translates to:
+  /// **'成就统计'**
+  String get statistics_achievement_stats;
+
+  /// Achievement completion label
+  ///
+  /// In zh, this message translates to:
+  /// **'成就完成度'**
+  String get statistics_achievement_completion;
+
+  /// Completed achievements label
+  ///
+  /// In zh, this message translates to:
+  /// **'已完成成就'**
+  String get statistics_achievements_completed;
+
+  /// Available rewards label
+  ///
+  /// In zh, this message translates to:
+  /// **'可领取奖励'**
+  String get statistics_rewards_available;
+
+  /// Realm cultivation card title
+  ///
+  /// In zh, this message translates to:
+  /// **'境界修炼'**
+  String get statistics_realm_cultivation;
+
+  /// Current layer label
+  ///
+  /// In zh, this message translates to:
+  /// **'当前层数'**
+  String get statistics_current_layer;
+
+  /// Layer format
+  ///
+  /// In zh, this message translates to:
+  /// **'第{current}层 / 共{total}层'**
+  String statistics_layer_format(int current, int total);
+
+  /// Next realm label
+  ///
+  /// In zh, this message translates to:
+  /// **'下一境界'**
+  String get statistics_next_realm;
+
+  /// Layer progress label
+  ///
+  /// In zh, this message translates to:
+  /// **'当前层进度'**
+  String get statistics_layer_progress;
+
+  /// Layer experience label
+  ///
+  /// In zh, this message translates to:
+  /// **'当前层经验'**
+  String get statistics_layer_exp;
+
+  /// Overall realm progress label
+  ///
+  /// In zh, this message translates to:
+  /// **'整体境界进度'**
+  String get statistics_overall_realm_progress;
+
+  /// Cultivation efficiency card title
+  ///
+  /// In zh, this message translates to:
+  /// **'修炼效率'**
+  String get statistics_cultivation_efficiency;
+
+  /// Experience bonus label
+  ///
+  /// In zh, this message translates to:
+  /// **'经验加成'**
+  String get statistics_exp_bonus;
+
+  /// Cultivation speed label
+  ///
+  /// In zh, this message translates to:
+  /// **'修炼速度'**
+  String get statistics_cultivation_speed;
+
+  /// Health regeneration label
+  ///
+  /// In zh, this message translates to:
+  /// **'生命恢复'**
+  String get statistics_health_regen;
+
+  /// Mana regeneration label
+  ///
+  /// In zh, this message translates to:
+  /// **'法力恢复'**
+  String get statistics_mana_regen;
+
+  /// Technique stats card title
+  ///
+  /// In zh, this message translates to:
+  /// **'功法统计'**
+  String get statistics_technique_stats;
+
+  /// Learned techniques label
+  ///
+  /// In zh, this message translates to:
+  /// **'已学功法'**
+  String get statistics_learned_techniques;
+
+  /// Total cultivation count label
+  ///
+  /// In zh, this message translates to:
+  /// **'总修炼次数'**
+  String get statistics_total_cultivation_count;
+
+  /// Unknown technique
+  ///
+  /// In zh, this message translates to:
+  /// **'未知功法'**
+  String get statistics_unknown_technique;
+
+  /// Level format
+  ///
+  /// In zh, this message translates to:
+  /// **'等级 {level}'**
+  String statistics_level_format(int level);
+
+  /// Realm history card title
+  ///
+  /// In zh, this message translates to:
+  /// **'境界历程'**
+  String get statistics_realm_history;
+
+  /// Current badge
+  ///
+  /// In zh, this message translates to:
+  /// **'当前'**
+  String get statistics_current_badge;
+
+  /// Combat attributes card title
+  ///
+  /// In zh, this message translates to:
+  /// **'战斗属性'**
+  String get statistics_combat_attributes;
+
+  /// Critical rate label
+  ///
+  /// In zh, this message translates to:
+  /// **'暴击率'**
+  String get statistics_critical_rate;
+
+  /// Critical damage label
+  ///
+  /// In zh, this message translates to:
+  /// **'暴击伤害'**
+  String get statistics_critical_damage;
+
+  /// Special attributes card title
+  ///
+  /// In zh, this message translates to:
+  /// **'特殊属性'**
+  String get statistics_special_attributes;
+
+  /// Skill damage label
+  ///
+  /// In zh, this message translates to:
+  /// **'技能伤害'**
+  String get statistics_skill_damage;
+
+  /// Damage reduction label
+  ///
+  /// In zh, this message translates to:
+  /// **'伤害减免'**
+  String get statistics_damage_reduction;
+
+  /// Dodge rate label
+  ///
+  /// In zh, this message translates to:
+  /// **'闪避率'**
+  String get statistics_dodge_rate;
+
+  /// Defense bonus label
+  ///
+  /// In zh, this message translates to:
+  /// **'防御加成'**
+  String get statistics_defense_bonus;
+
+  /// Health bonus label
+  ///
+  /// In zh, this message translates to:
+  /// **'生命加成'**
+  String get statistics_health_bonus;
+
+  /// Equipment stats card title
+  ///
+  /// In zh, this message translates to:
+  /// **'装备统计'**
+  String get statistics_equipment_stats;
+
+  /// Equipped label
+  ///
+  /// In zh, this message translates to:
+  /// **'已装备'**
+  String get statistics_equipped;
+
+  /// Inventory items label
+  ///
+  /// In zh, this message translates to:
+  /// **'背包物品'**
+  String get statistics_inventory_items;
+
+  /// Equipment system disabled message
+  ///
+  /// In zh, this message translates to:
+  /// **'装备系统已禁用'**
+  String get statistics_equipment_disabled;
+
+  /// Achievement overview card title
+  ///
+  /// In zh, this message translates to:
+  /// **'成就总览'**
+  String get statistics_achievement_overview;
+
+  /// Total achievements label
+  ///
+  /// In zh, this message translates to:
+  /// **'总成就数'**
+  String get statistics_total_achievements;
+
+  /// Completed label
+  ///
+  /// In zh, this message translates to:
+  /// **'已完成'**
+  String get statistics_completed;
+
+  /// Completion rate label
+  ///
+  /// In zh, this message translates to:
+  /// **'完成率'**
+  String get statistics_completion_rate;
+
+  /// Claimable label
+  ///
+  /// In zh, this message translates to:
+  /// **'可领取'**
+  String get statistics_claimable;
+
+  /// Claimed label
+  ///
+  /// In zh, this message translates to:
+  /// **'已领取'**
+  String get statistics_claimed;
+
+  /// Total count label
+  ///
+  /// In zh, this message translates to:
+  /// **'总数'**
+  String get statistics_total_count;
+
+  /// Completion degree label
+  ///
+  /// In zh, this message translates to:
+  /// **'完成度'**
+  String get statistics_completion_degree;
+
+  /// Cultivation achievements
+  ///
+  /// In zh, this message translates to:
+  /// **'修炼成就'**
+  String get statistics_achievement_cultivation;
+
+  /// Combat achievements
+  ///
+  /// In zh, this message translates to:
+  /// **'战斗成就'**
+  String get statistics_achievement_combat;
+
+  /// Technique achievements
+  ///
+  /// In zh, this message translates to:
+  /// **'功法成就'**
+  String get statistics_achievement_technique;
+
+  /// Equipment achievements
+  ///
+  /// In zh, this message translates to:
+  /// **'装备成就'**
+  String get statistics_achievement_equipment;
+
+  /// General achievements
+  ///
+  /// In zh, this message translates to:
+  /// **'通用成就'**
+  String get statistics_achievement_general;
+
+  /// Mortal realm
+  ///
+  /// In zh, this message translates to:
+  /// **'凡人'**
+  String get realm_mortal;
+
+  /// Qi Refining realm
+  ///
+  /// In zh, this message translates to:
+  /// **'练气期'**
+  String get realm_qi_refining;
+
+  /// Foundation Establishment realm
+  ///
+  /// In zh, this message translates to:
+  /// **'筑基期'**
+  String get realm_foundation;
+
+  /// Golden Core realm
+  ///
+  /// In zh, this message translates to:
+  /// **'金丹期'**
+  String get realm_golden_core;
+
+  /// Nascent Soul realm
+  ///
+  /// In zh, this message translates to:
+  /// **'元婴期'**
+  String get realm_nascent_soul;
+
+  /// Spirit Transformation realm
+  ///
+  /// In zh, this message translates to:
+  /// **'化神期'**
+  String get realm_spirit_transformation;
+
+  /// Void Refinement realm
+  ///
+  /// In zh, this message translates to:
+  /// **'炼虚期'**
+  String get realm_void_refinement;
+
+  /// Unity realm
+  ///
+  /// In zh, this message translates to:
+  /// **'合体期'**
+  String get realm_unity;
+
+  /// Mahayana realm
+  ///
+  /// In zh, this message translates to:
+  /// **'大乘期'**
+  String get realm_mahayana;
+
+  /// Tribulation realm
+  ///
+  /// In zh, this message translates to:
+  /// **'渡劫期'**
+  String get realm_tribulation;
+
+  /// Earth Immortal realm
+  ///
+  /// In zh, this message translates to:
+  /// **'地仙'**
+  String get realm_earth_immortal;
+
+  /// Heaven Immortal realm
+  ///
+  /// In zh, this message translates to:
+  /// **'天仙'**
+  String get realm_heaven_immortal;
+
+  /// Mystic Immortal realm
+  ///
+  /// In zh, this message translates to:
+  /// **'玄仙'**
+  String get realm_mystic_immortal;
+
+  /// Golden Immortal realm
+  ///
+  /// In zh, this message translates to:
+  /// **'金仙'**
+  String get realm_golden_immortal;
+
+  /// Taiyi Golden Immortal realm
+  ///
+  /// In zh, this message translates to:
+  /// **'太乙金仙'**
+  String get realm_taiyi_golden_immortal;
+
+  /// Daluo Golden Immortal realm
+  ///
+  /// In zh, this message translates to:
+  /// **'大罗金仙'**
+  String get realm_daluo_golden_immortal;
+
+  /// Quasi-Sage realm
+  ///
+  /// In zh, this message translates to:
+  /// **'准圣'**
+  String get realm_quasi_sage;
+
+  /// Hunyuan Daluo Golden Immortal realm
+  ///
+  /// In zh, this message translates to:
+  /// **'混元大罗金仙'**
+  String get realm_hunyuan_daluo;
+
+  /// Sage realm
+  ///
+  /// In zh, this message translates to:
+  /// **'圣人'**
+  String get realm_sage;
+
+  /// Heavenly Dao Sage realm
+  ///
+  /// In zh, this message translates to:
+  /// **'天道圣人'**
+  String get realm_heavenly_dao_sage;
+
+  /// Great Dao Sage realm
+  ///
+  /// In zh, this message translates to:
+  /// **'大道圣人'**
+  String get realm_great_dao_sage;
+
+  /// Chaos Sovereign realm
+  ///
+  /// In zh, this message translates to:
+  /// **'混沌主宰'**
+  String get realm_chaos_sovereign;
+
+  /// Eternal Supreme realm
+  ///
+  /// In zh, this message translates to:
+  /// **'永恒至尊'**
+  String get realm_eternal_supreme;
+
+  /// Supreme Celestial realm
+  ///
+  /// In zh, this message translates to:
+  /// **'无上天尊'**
+  String get realm_supreme_celestial;
+
+  /// Mortal stage
+  ///
+  /// In zh, this message translates to:
+  /// **'凡人'**
+  String get realm_stage_mortal;
+
+  /// Cultivator stage
+  ///
+  /// In zh, this message translates to:
+  /// **'修士'**
+  String get realm_stage_cultivator;
+
+  /// Immortal stage
+  ///
+  /// In zh, this message translates to:
+  /// **'仙人'**
+  String get realm_stage_immortal;
+
+  /// Deity stage
+  ///
+  /// In zh, this message translates to:
+  /// **'神灵'**
+  String get realm_stage_deity;
+
+  /// Early layer
+  ///
+  /// In zh, this message translates to:
+  /// **'初期'**
+  String get realm_layer_early;
+
+  /// Middle layer
+  ///
+  /// In zh, this message translates to:
+  /// **'中期'**
+  String get realm_layer_middle;
+
+  /// Late layer
+  ///
+  /// In zh, this message translates to:
+  /// **'后期'**
+  String get realm_layer_late;
+
+  /// Layer suffix
+  ///
+  /// In zh, this message translates to:
+  /// **'层'**
+  String get realm_layer_layer;
+
+  /// Heaven suffix
+  ///
+  /// In zh, this message translates to:
+  /// **'重天'**
+  String get realm_layer_heaven;
+
+  /// Beast hide material
+  ///
+  /// In zh, this message translates to:
+  /// **'兽皮'**
+  String get material_beast_hide;
+
+  /// Beast bone material
+  ///
+  /// In zh, this message translates to:
+  /// **'兽骨'**
+  String get material_beast_bone;
+
+  /// Beast fang material
+  ///
+  /// In zh, this message translates to:
+  /// **'兽牙'**
+  String get material_beast_fang;
+
+  /// Beast blood material
+  ///
+  /// In zh, this message translates to:
+  /// **'妖兽精血'**
+  String get material_beast_blood;
+
+  /// Beast core material
+  ///
+  /// In zh, this message translates to:
+  /// **'妖兽内丹'**
+  String get material_beast_core;
+
+  /// Magic crystal material
+  ///
+  /// In zh, this message translates to:
+  /// **'魔晶'**
+  String get material_magic_crystal;
+
+  /// Magic essence material
+  ///
+  /// In zh, this message translates to:
+  /// **'魔族精华'**
+  String get material_magic_essence;
+
+  /// Demon horn material
+  ///
+  /// In zh, this message translates to:
+  /// **'魔角'**
+  String get material_demon_horn;
+
+  /// Iron ore material
+  ///
+  /// In zh, this message translates to:
+  /// **'铁矿'**
+  String get material_iron_ore;
+
+  /// Copper ore material
+  ///
+  /// In zh, this message translates to:
+  /// **'铜矿'**
+  String get material_copper_ore;
+
+  /// Silver ore material
+  ///
+  /// In zh, this message translates to:
+  /// **'银矿'**
+  String get material_silver_ore;
+
+  /// Gold ore material
+  ///
+  /// In zh, this message translates to:
+  /// **'金矿'**
+  String get material_gold_ore;
+
+  /// Mithril ore material
+  ///
+  /// In zh, this message translates to:
+  /// **'秘银矿'**
+  String get material_mithril_ore;
+
+  /// Adamantite ore material
+  ///
+  /// In zh, this message translates to:
+  /// **'精金矿'**
+  String get material_adamantite_ore;
+
+  /// Spirit wood material
+  ///
+  /// In zh, this message translates to:
+  /// **'灵木'**
+  String get material_spirit_wood;
+
+  /// Spirit stone fragment material
+  ///
+  /// In zh, this message translates to:
+  /// **'灵石碎片'**
+  String get material_spirit_stone_fragment;
+
+  /// Jade essence material
+  ///
+  /// In zh, this message translates to:
+  /// **'玉髓'**
+  String get material_jade_essence;
+
+  /// Phoenix feather material
+  ///
+  /// In zh, this message translates to:
+  /// **'凤凰羽毛'**
+  String get material_phoenix_feather;
+
+  /// Dragon scale material
+  ///
+  /// In zh, this message translates to:
+  /// **'龙鳞'**
+  String get material_dragon_scale;
+
+  /// Spirit herb material
+  ///
+  /// In zh, this message translates to:
+  /// **'灵草'**
+  String get material_spirit_herb;
+
+  /// Ginseng material
+  ///
+  /// In zh, this message translates to:
+  /// **'人参'**
+  String get material_ginseng;
+
+  /// Lingzhi material
+  ///
+  /// In zh, this message translates to:
+  /// **'灵芝'**
+  String get material_lingzhi;
+
+  /// Steel sword equipment
+  ///
+  /// In zh, this message translates to:
+  /// **'钢剑'**
+  String get equipment_steel_sword;
+
+  /// Spirit sword equipment
+  ///
+  /// In zh, this message translates to:
+  /// **'灵剑'**
+  String get equipment_spirit_sword;
+
+  /// Leather armor equipment
+  ///
+  /// In zh, this message translates to:
+  /// **'皮甲'**
+  String get equipment_leather_armor;
+
+  /// Iron armor equipment
+  ///
+  /// In zh, this message translates to:
+  /// **'铁甲'**
+  String get equipment_iron_armor;
+
+  /// Steel armor equipment
+  ///
+  /// In zh, this message translates to:
+  /// **'钢甲'**
+  String get equipment_steel_armor;
+
+  /// Jade pendant equipment
+  ///
+  /// In zh, this message translates to:
+  /// **'玉佩'**
+  String get equipment_jade_pendant;
+
+  /// Spirit ring equipment
+  ///
+  /// In zh, this message translates to:
+  /// **'灵戒'**
+  String get equipment_spirit_ring;
+
+  /// Healing pill item
+  ///
+  /// In zh, this message translates to:
+  /// **'疗伤丹'**
+  String get item_healing_pill;
+
+  /// Mana pill item
+  ///
+  /// In zh, this message translates to:
+  /// **'回灵丹'**
+  String get item_mana_pill;
+
+  /// Experience pill item
+  ///
+  /// In zh, this message translates to:
+  /// **'经验丹'**
+  String get item_exp_pill;
+
+  /// Spirit stone item
+  ///
+  /// In zh, this message translates to:
+  /// **'灵石'**
+  String get item_spirit_stone;
+
+  /// Basic cultivation manual item
+  ///
+  /// In zh, this message translates to:
+  /// **'基础修炼手册'**
+  String get item_basic_manual;
 }
 
 class _AppLocalizationsDelegate

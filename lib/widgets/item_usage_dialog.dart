@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../providers/game_provider.dart';
 import '../widgets/floating_notification.dart';
+import '../l10n/app_localizations.dart';
 
 class ItemUsageDialog extends StatefulWidget {
   final String itemName;
@@ -13,11 +14,12 @@ class ItemUsageDialog extends StatefulWidget {
   });
 
   static void show(BuildContext context, String itemName, GameProvider gameProvider) {
+    final l10n = AppLocalizations.of(context)!;
     final maxCount = gameProvider.getItemCount(itemName);
     if (maxCount <= 0) {
       FloatingNotification.showError(
         context,
-        '❌ $itemName 数量不足',
+        l10n.item_usage_insufficient(itemName),
       );
       return;
     }
@@ -97,6 +99,7 @@ class _ItemUsageDialogState extends State<ItemUsageDialog> {
   }
 
   Widget _buildTitle() {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 20),
       decoration: BoxDecoration(
@@ -116,7 +119,7 @@ class _ItemUsageDialogState extends State<ItemUsageDialog> {
           ),
           const SizedBox(width: 8),
           Text(
-            '使用 ${widget.itemName}',
+            l10n.item_usage_title(widget.itemName),
             style: const TextStyle(
               color: Colors.white,
               fontSize: 18,
@@ -129,6 +132,7 @@ class _ItemUsageDialogState extends State<ItemUsageDialog> {
   }
 
   Widget _buildInventoryCount(int maxCount) {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -142,7 +146,7 @@ class _ItemUsageDialogState extends State<ItemUsageDialog> {
           const Icon(Icons.inventory, color: Colors.amber, size: 20),
           const SizedBox(width: 8),
           Text(
-            '当前拥有: $maxCount 个',
+            l10n.item_usage_current_count(maxCount),
             style: const TextStyle(
               color: Colors.white70,
               fontSize: 16,
@@ -154,6 +158,7 @@ class _ItemUsageDialogState extends State<ItemUsageDialog> {
   }
 
   Widget _buildCountSelector(int maxCount) {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -169,7 +174,7 @@ class _ItemUsageDialogState extends State<ItemUsageDialog> {
       child: Column(
         children: [
           Text(
-            '使用数量: $selectedCount',
+            l10n.item_usage_selected_count(selectedCount),
             style: const TextStyle(
               color: Colors.white,
               fontSize: 18,
@@ -257,9 +262,9 @@ class _ItemUsageDialogState extends State<ItemUsageDialog> {
                 ),
               ),
               const SizedBox(width: 12),
-              const Text(
-                '使用效果',
-                style: TextStyle(
+              Text(
+                l10n.item_usage_effect_label,
+                style: const TextStyle(
                   color: Colors.white70,
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
@@ -302,6 +307,7 @@ class _ItemUsageDialogState extends State<ItemUsageDialog> {
   }
 
   Widget _buildActionButtons() {
+    final l10n = AppLocalizations.of(context)!;
     return Row(
       children: [
         Expanded(
@@ -325,10 +331,10 @@ class _ItemUsageDialogState extends State<ItemUsageDialog> {
               child: InkWell(
                 borderRadius: BorderRadius.circular(12),
                 onTap: () => Navigator.of(context).pop(),
-                child: const Center(
+                child: Center(
                   child: Text(
-                    '取消',
-                    style: TextStyle(
+                    l10n.item_usage_button_cancel,
+                    style: const TextStyle(
                       color: Colors.white70,
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
@@ -371,10 +377,10 @@ class _ItemUsageDialogState extends State<ItemUsageDialog> {
                   Navigator.of(context).pop();
                   _confirmUseItem();
                 },
-                child: const Center(
+                child: Center(
                   child: Text(
-                    '确认使用',
-                    style: TextStyle(
+                    l10n.item_usage_button_confirm,
+                    style: const TextStyle(
                       color: Colors.white,
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
@@ -390,6 +396,7 @@ class _ItemUsageDialogState extends State<ItemUsageDialog> {
   }
 
   void _confirmUseItem() {
+    final l10n = AppLocalizations.of(context)!;
     int successCount = 0;
 
     for (int i = 0; i < selectedCount; i++) {
@@ -404,35 +411,36 @@ class _ItemUsageDialogState extends State<ItemUsageDialog> {
     if (successCount > 0) {
       FloatingNotification.showSuccess(
         context,
-        '✅ 成功使用了 $successCount 个 ${widget.itemName}',
+        l10n.item_usage_success(successCount, widget.itemName),
       );
     } else {
       FloatingNotification.showError(
         context,
-        '❌ 使用 ${widget.itemName} 失败',
+        l10n.item_usage_failed(widget.itemName),
       );
     }
   }
 
   Widget _getItemEffectDescription(String itemName, int count) {
+    final l10n = AppLocalizations.of(context)!;
     String effect = '';
     Color color = Colors.white70;
 
     switch (itemName) {
       case '疗伤丹':
-        effect = '恢复 ${100 * count} 点生命值';
+        effect = l10n.item_effect_healing_pill(100 * count);
         color = Colors.red;
         break;
       case '回灵丹':
-        effect = '恢复 ${80 * count} 点法力值';
+        effect = l10n.item_effect_mana_pill(80 * count);
         color = Colors.blue;
         break;
       case '经验丹':
-        effect = '获得 ${50 * count} 点经验值';
+        effect = l10n.item_effect_exp_pill(50 * count);
         color = Colors.yellow;
         break;
       default:
-        effect = '使用效果未知';
+        effect = l10n.item_effect_unknown;
     }
 
     return Text(

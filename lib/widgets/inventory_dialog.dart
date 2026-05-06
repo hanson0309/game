@@ -8,6 +8,9 @@ import '../widgets/floating_notification.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common/app_button.dart';
 import '../utils/game_icons.dart';
+import '../utils/equipment_localizer.dart';
+import '../utils/item_localizer.dart';
+import '../utils/model_localizations.dart';
 
 class InventoryDialog extends StatelessWidget {
   const InventoryDialog({super.key});
@@ -29,7 +32,7 @@ class InventoryDialog extends StatelessWidget {
           backgroundColor: AppColors.primaryMid,
           shape: RoundedRectangleBorder(borderRadius: AppRadius.dialog),
           title: Text(
-            '背包',
+            AppLocalizations.of(context)!.inventory_title,
             style: AppTextStyles.h2,
           ),
           content: SizedBox(
@@ -44,10 +47,10 @@ class InventoryDialog extends StatelessWidget {
                     labelColor: AppColors.goldPrimary,
                     unselectedLabelColor: AppColors.textSecondary,
                     labelStyle: AppTextStyles.body.copyWith(fontWeight: FontWeight.bold),
-                    tabs: const [
-                      Tab(text: '装备'),
-                      Tab(text: '道具'),
-                      Tab(text: '材料'),
+                    tabs: [
+                      Tab(text: AppLocalizations.of(context)!.inventory_tab_equipment),
+                      Tab(text: AppLocalizations.of(context)!.inventory_tab_items),
+                      Tab(text: AppLocalizations.of(context)!.inventory_tab_materials),
                     ],
                   ),
                   SizedBox(height: AppSpacing.md),
@@ -68,7 +71,7 @@ class InventoryDialog extends StatelessWidget {
             AppButton(
               onPressed: () => Navigator.of(context).pop(),
               type: AppButtonType.secondary,
-              text: '关闭',
+              text: AppLocalizations.of(context)!.common_close,
               size: AppButtonSize.small,
             ),
           ],
@@ -263,7 +266,7 @@ class _GroupedEquipmentItem extends StatelessWidget {
                             children: [
                               Expanded(
                                 child: Text(
-                                  item.displayName,
+                                  EquipmentLocalizer.getDisplayName(AppLocalizations.of(context)!, item),
                                   style: AppTextStyles.body.copyWith(
                                     color: item.qualityColor,
                                     fontWeight: FontWeight.bold,
@@ -278,7 +281,7 @@ class _GroupedEquipmentItem extends StatelessWidget {
                                     borderRadius: BorderRadius.circular(AppRadius.xs),
                                   ),
                                   child: Text(
-                                    '已装备',
+                                    AppLocalizations.of(context)!.inventory_equipped_label,
                                     style: AppTextStyles.small.copyWith(
                                       color: Colors.white,
                                       fontWeight: FontWeight.bold,
@@ -506,6 +509,7 @@ class _InventoryItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     String description;
     IconData icon;
     Color color;
@@ -513,6 +517,9 @@ class _InventoryItem extends StatelessWidget {
 
     // 尝试从 GameIcons 获取图片路径
     iconPath = GameIcons.getIconPath(itemName);
+
+    // 获取本地化的物品名称
+    final localizedItemName = ItemLocalizer.getConsumableName(l10n, itemName);
 
     switch (itemName) {
       case '疗伤丹':
@@ -625,7 +632,7 @@ class _InventoryItem extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      itemName,
+                      localizedItemName,
                       style: AppTextStyles.body.copyWith(
                         color: color,
                         fontWeight: FontWeight.bold,
@@ -818,8 +825,9 @@ class _MaterialItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final material = MaterialItem.getMaterialById(materialId);
-    final materialName = material?.name ?? materialId;
+    final materialName = material != null ? material.getLocalizedName(l10n) : materialId;
     final iconPath = material?.iconPath;
 
     return Container(

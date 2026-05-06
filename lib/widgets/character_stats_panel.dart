@@ -4,6 +4,7 @@ import '../models/player.dart';
 import '../providers/game_provider.dart';
 import '../theme/app_theme.dart';
 import '../utils/game_icons.dart';
+import '../utils/model_localizations.dart';
 import 'common/stat_row.dart';
 import 'common/app_progress_bar.dart';
 
@@ -118,7 +119,7 @@ class CharacterStatsPanel extends StatelessWidget {
           AppSpacing.gapMd,
           StatRow(
             label: l10n.character_cultivation_realm,
-            value: player.fullRealmName,
+            value: player.getLocalizedFullRealmName(l10n),
             icon: Icons.stars,
             iconColor: realmColor,
             valueColor: realmColor,
