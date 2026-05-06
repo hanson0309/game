@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../models/technique.dart';
 // import '../services/technique_service.dart'; // 临时注释掉，文件不存在
 import '../providers/game_provider.dart';
@@ -35,12 +36,13 @@ class _TechniqueScreenState extends State<TechniqueScreen>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return SwipeBackScaffold(
       backgroundColor: AppColors.inkDark,
       appBar: AppBar(
         automaticallyImplyLeading: false,
         title: Text(
-          '功法秘籍',
+          l10n.technique_title,
           style: AppTextStyles.h1.copyWith(fontSize: 24),
         ),
         backgroundColor: AppColors.inkMid,
@@ -54,10 +56,10 @@ class _TechniqueScreenState extends State<TechniqueScreen>
           unselectedLabelColor: AppColors.textSecondary,
           labelStyle: AppTextStyles.tab.copyWith(fontWeight: FontWeight.bold),
           unselectedLabelStyle: AppTextStyles.tab,
-          tabs: const [
-            Tab(text: '已学功法'),
-            Tab(text: '可学功法'),
-            Tab(text: '功法商店'),
+          tabs: [
+            Tab(text: l10n.technique_tab_learned),
+            Tab(text: l10n.technique_tab_available),
+            Tab(text: l10n.technique_tab_shop),
           ],
         ),
       ),
@@ -79,6 +81,7 @@ class _TechniqueScreenState extends State<TechniqueScreen>
   }
 
   Widget _buildLearnedTechniques(player) {
+    final l10n = AppLocalizations.of(context)!;
     if (player.learnedTechniques.isEmpty) {
       return Center(
         child: Column(
@@ -91,12 +94,12 @@ class _TechniqueScreenState extends State<TechniqueScreen>
             ),
             AppSpacing.gapMd,
             Text(
-              '还没有学会任何功法',
+              l10n.technique_empty_learned,
               style: AppTextStyles.h3.copyWith(color: AppColors.textSecondary),
             ),
             AppSpacing.gapSm,
             Text(
-              '去功法商店学习一些基础功法吧！',
+              l10n.technique_empty_learned_hint,
               style: AppTextStyles.caption,
             ),
           ],
@@ -119,6 +122,7 @@ class _TechniqueScreenState extends State<TechniqueScreen>
   }
 
   Widget _buildTechniqueCard(Technique technique, LearnedTechnique? learnedTech) {
+    final l10n = AppLocalizations.of(context)!;
     final rarityColor = _getTechniqueRarityColor(technique.rarity);
     final isLearned = learnedTech != null;
     final canUpgrade = isLearned && learnedTech.level < technique.maxLevel;
@@ -213,7 +217,7 @@ class _TechniqueScreenState extends State<TechniqueScreen>
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              '等级: ${learnedTech.level}/${technique.maxLevel}',
+                              l10n.technique_level_progress(learnedTech.level, technique.maxLevel),
                               style: AppTextStyles.bodySmall.copyWith(
                                 color: AppColors.goldPrimary,
                               ),
@@ -242,7 +246,7 @@ class _TechniqueScreenState extends State<TechniqueScreen>
                       AppSpacing.hGapMd,
                       if (canUpgrade)
                         AppButton(
-                          text: '升级',
+                          text: l10n.technique_button_upgrade,
                           type: AppButtonType.primary,
                           size: AppButtonSize.small,
                           onPressed: () => _upgradeTechnique(technique.id),
@@ -265,6 +269,7 @@ class _TechniqueScreenState extends State<TechniqueScreen>
   }
 
   Widget _buildAvailableTechniques(player, GameProvider gameProvider) {
+    final l10n = AppLocalizations.of(context)!;
     final availableTechniques = Technique.availableTechniques
         .where((tech) => !player.hasLearnedTechnique(tech.id))
         .toList();
@@ -281,12 +286,12 @@ class _TechniqueScreenState extends State<TechniqueScreen>
             ),
             AppSpacing.gapMd,
             Text(
-              '已学会所有功法！',
+              l10n.technique_all_learned,
               style: AppTextStyles.h3.copyWith(color: AppColors.success),
             ),
             AppSpacing.gapSm,
             Text(
-              '你已经掌握了所有的功法秘籍',
+              l10n.technique_all_learned_desc,
               style: AppTextStyles.caption,
             ),
           ],
@@ -305,6 +310,7 @@ class _TechniqueScreenState extends State<TechniqueScreen>
   }
 
   Widget _buildAvailableTechniqueCard(Technique technique) {
+    final l10n = AppLocalizations.of(context)!;
     final rarityColor = _getTechniqueRarityColor(technique.rarity);
 
     return Container(
@@ -398,14 +404,14 @@ class _TechniqueScreenState extends State<TechniqueScreen>
                 ),
                 AppSpacing.hGapXs,
                 Text(
-                  '消耗: ${technique.baseCost} 修炼点',
+                  l10n.technique_cost(technique.baseCost),
                   style: AppTextStyles.bodySmall.copyWith(
                     color: AppColors.goldPrimary,
                   ),
                 ),
                 const Spacer(),
                 AppButton(
-                  text: '学习',
+                  text: l10n.technique_button_learn,
                   type: AppButtonType.primary,
                   size: AppButtonSize.small,
                   onPressed: () => _learnTechnique(technique.id),
@@ -419,6 +425,7 @@ class _TechniqueScreenState extends State<TechniqueScreen>
   }
 
   Widget _buildTechniqueShop(player, GameProvider gameProvider) {
+    final l10n = AppLocalizations.of(context)!;
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -433,13 +440,13 @@ class _TechniqueScreenState extends State<TechniqueScreen>
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
                   _buildResourceDisplay(
-                    '修炼点',
+                    l10n.technique_resource_cultivation_points,
                     player.cultivationPoints.toString(),
                     Icons.star,
                     Colors.amber,
                   ),
                   _buildResourceDisplay(
-                    '灵石',
+                    l10n.technique_resource_spirit_stones,
                     player.spiritStones.toString(),
                     Icons.diamond,
                     Colors.blue,
@@ -448,15 +455,15 @@ class _TechniqueScreenState extends State<TechniqueScreen>
               ),
             ),
           ),
-          
+
           const SizedBox(height: 16),
-          
+
           // 功法分类
-          _buildTechniqueCategory('修炼功法', TechniqueType.cultivation, player),
+          _buildTechniqueCategory(l10n.technique_category_cultivation, TechniqueType.cultivation, player),
           const SizedBox(height: 16),
-          _buildTechniqueCategory('战斗技能', TechniqueType.combat, player),
+          _buildTechniqueCategory(l10n.technique_category_combat, TechniqueType.combat, player),
           const SizedBox(height: 16),
-          _buildTechniqueCategory('辅助技能', TechniqueType.support, player),
+          _buildTechniqueCategory(l10n.technique_category_support, TechniqueType.support, player),
         ],
       ),
     );
@@ -487,6 +494,7 @@ class _TechniqueScreenState extends State<TechniqueScreen>
   }
 
   Widget _buildTechniqueCategory(String title, TechniqueType type, player) {
+    final l10n = AppLocalizations.of(context)!;
     final techniques = Technique.availableTechniques
         .where((tech) => tech.type == type)
         .toList();
@@ -520,7 +528,7 @@ class _TechniqueScreenState extends State<TechniqueScreen>
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    '消耗: ${technique.baseCost} 修炼点 | ${_getTechniqueRarityName(technique.rarity)}',
+                    '${l10n.technique_cost(technique.baseCost)} | ${_getTechniqueRarityName(technique.rarity)}',
                     style: const TextStyle(color: Colors.orange, fontSize: 12),
                   ),
                 ],
@@ -531,7 +539,7 @@ class _TechniqueScreenState extends State<TechniqueScreen>
                   backgroundColor: const Color(0xFFe94560),
                   foregroundColor: Colors.white,
                 ),
-                child: const Text('学习'),
+                child: Text(l10n.technique_button_learn),
               ),
               onTap: () => _showTechniqueDetails(technique),
             ),
@@ -542,32 +550,35 @@ class _TechniqueScreenState extends State<TechniqueScreen>
   }
 
   void _learnTechnique(String techniqueId) {
+    final l10n = AppLocalizations.of(context)!;
     final gameProvider = context.read<GameProvider>();
     final player = gameProvider.player!;
-    
+
     if (player.learnTechnique(techniqueId)) {
       FloatingNotification.showSuccess(
         context,
-        '成功学会 ${Technique.getTechniqueById(techniqueId)?.name}！',
+        l10n.technique_learn_success(Technique.getTechniqueById(techniqueId)?.name ?? ''),
       );
       gameProvider.saveGameData();
     } else {
       FloatingNotification.showError(
         context,
-        '学习失败，修炼点不足或已学会该功法',
+        l10n.technique_learn_failed,
       );
     }
   }
 
   void _upgradeTechnique(String techniqueId) {
+    final l10n = AppLocalizations.of(context)!;
     // 升级功法的逻辑
     FloatingNotification.showInfo(
       context,
-      '功法升级功能开发中...',
+      l10n.technique_upgrade_coming_soon,
     );
   }
 
   void _showTechniqueDetails(Technique technique) {
+    final l10n = AppLocalizations.of(context)!;
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -587,15 +598,15 @@ class _TechniqueScreenState extends State<TechniqueScreen>
               ),
               const SizedBox(height: 16),
               Text(
-                '类型: ${_getTechniqueTypeName(technique.type)}',
+                l10n.technique_dialog_type(_getTechniqueTypeName(technique.type)),
                 style: const TextStyle(color: Colors.white),
               ),
               Text(
-                '稀有度: ${_getTechniqueRarityName(technique.rarity)}',
+                l10n.technique_dialog_rarity(_getTechniqueRarityName(technique.rarity)),
                 style: const TextStyle(color: Colors.orange),
               ),
               Text(
-                '消耗: ${technique.baseCost} 修炼点',
+                l10n.technique_dialog_cost(technique.baseCost),
                 style: const TextStyle(color: Colors.green),
               ),
             ],
@@ -603,7 +614,7 @@ class _TechniqueScreenState extends State<TechniqueScreen>
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text('关闭', style: TextStyle(color: Colors.white)),
+              child: Text(l10n.common_close, style: const TextStyle(color: Colors.white)),
             ),
             ElevatedButton(
               onPressed: () {
@@ -613,7 +624,7 @@ class _TechniqueScreenState extends State<TechniqueScreen>
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFFe94560),
               ),
-              child: const Text('学习'),
+              child: Text(l10n.technique_button_learn),
             ),
           ],
         );
@@ -622,28 +633,30 @@ class _TechniqueScreenState extends State<TechniqueScreen>
   }
 
   String _getTechniqueTypeName(TechniqueType type) {
+    final l10n = AppLocalizations.of(context)!;
     switch (type) {
       case TechniqueType.cultivation:
-        return '修炼功法';
+        return l10n.technique_type_cultivation;
       case TechniqueType.combat:
-        return '战斗技能';
+        return l10n.technique_type_combat;
       case TechniqueType.support:
-        return '辅助技能';
+        return l10n.technique_type_support;
     }
   }
 
   String _getTechniqueRarityName(TechniqueRarity rarity) {
+    final l10n = AppLocalizations.of(context)!;
     switch (rarity) {
       case TechniqueRarity.common:
-        return '普通';
+        return l10n.technique_rarity_common;
       case TechniqueRarity.rare:
-        return '稀有';
+        return l10n.technique_rarity_rare;
       case TechniqueRarity.epic:
-        return '史诗';
+        return l10n.technique_rarity_epic;
       case TechniqueRarity.legendary:
-        return '传说';
+        return l10n.technique_rarity_legendary;
       case TechniqueRarity.mythic:
-        return '神话';
+        return l10n.technique_rarity_mythic;
     }
   }
 

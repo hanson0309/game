@@ -988,5 +988,440 @@
   "achievement_rarity_epic": "Epic",
   "achievement_rarity_legendary": "Legendary",
   "achievement_reward_name_spirit_stones": "Spirit Stones",
-  "achievement_reward_name_cultivation_points": "Cultivation Points"
+  "achievement_reward_name_cultivation_points": "Cultivation Points",
+  "technique_title": "Technique Manual",
+  "@technique_title": {
+    "description": "Technique screen title"
+  },
+  "technique_tab_learned": "Learned",
+  "@technique_tab_learned": {
+    "description": "Learned techniques tab"
+  },
+  "technique_tab_available": "Available",
+  "@technique_tab_available": {
+    "description": "Available techniques tab"
+  },
+  "technique_tab_shop": "Shop",
+  "@technique_tab_shop": {
+    "description": "Technique shop tab"
+  },
+  "technique_empty_learned": "Haven't learned any techniques yet",
+  "@technique_empty_learned": {
+    "description": "No learned techniques message"
+  },
+  "technique_empty_learned_hint": "Go to the technique shop to learn some basic techniques!",
+  "@technique_empty_learned_hint": {
+    "description": "Hint to visit technique shop"
+  },
+  "technique_level_progress": "Level: {current}/{max}",
+  "@technique_level_progress": {
+    "description": "Technique level progress",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "technique_button_upgrade": "Upgrade",
+  "@technique_button_upgrade": {
+    "description": "Upgrade technique button"
+  },
+  "technique_all_learned": "Learned all techniques!",
+  "@technique_all_learned": {
+    "description": "All techniques learned message"
+  },
+  "technique_all_learned_desc": "You have mastered all technique manuals",
+  "@technique_all_learned_desc": {
+    "description": "All techniques learned description"
+  },
+  "technique_cost": "Cost: {cost} Cultivation Points",
+  "@technique_cost": {
+    "description": "Technique cost display",
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "technique_button_learn": "Learn",
+  "@technique_button_learn": {
+    "description": "Learn technique button"
+  },
+  "technique_resource_cultivation_points": "Cultivation Points",
+  "@technique_resource_cultivation_points": {
+    "description": "Cultivation points resource label"
+  },
+  "technique_resource_spirit_stones": "Spirit Stones",
+  "@technique_resource_spirit_stones": {
+    "description": "Spirit stones resource label"
+  },
+  "technique_category_cultivation": "Cultivation Techniques",
+  "@technique_category_cultivation": {
+    "description": "Cultivation techniques category"
+  },
+  "technique_category_combat": "Combat Skills",
+  "@technique_category_combat": {
+    "description": "Combat skills category"
+  },
+  "technique_category_support": "Support Skills",
+  "@technique_category_support": {
+    "description": "Support skills category"
+  },
+  "technique_learn_success": "Successfully learned {name}!",
+  "@technique_learn_success": {
+    "description": "Technique learned success message",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "technique_learn_failed": "Learning failed, insufficient cultivation points or already learned",
+  "@technique_learn_failed": {
+    "description": "Technique learning failed message"
+  },
+  "technique_upgrade_coming_soon": "Technique upgrade feature in development...",
+  "@technique_upgrade_coming_soon": {
+    "description": "Upgrade feature coming soon message"
+  },
+  "technique_dialog_type": "Type: {type}",
+  "@technique_dialog_type": {
+    "description": "Technique type in dialog",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "technique_dialog_rarity": "Rarity: {rarity}",
+  "@technique_dialog_rarity": {
+    "description": "Technique rarity in dialog",
+    "placeholders": {
+      "rarity": {
+        "type": "String"
+      }
+    }
+  },
+  "technique_dialog_cost": "Cost: {cost} Cultivation Points",
+  "@technique_dialog_cost": {
+    "description": "Technique cost in dialog",
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "technique_type_cultivation": "Cultivation Technique",
+  "@technique_type_cultivation": {
+    "description": "Cultivation technique type name"
+  },
+  "technique_type_combat": "Combat Skill",
+  "@technique_type_combat": {
+    "description": "Combat skill type name"
+  },
+  "technique_type_support": "Support Skill",
+  "@technique_type_support": {
+    "description": "Support skill type name"
+  },
+  "technique_rarity_common": "Common",
+  "@technique_rarity_common": {
+    "description": "Common rarity"
+  },
+  "technique_rarity_rare": "Rare",
+  "@technique_rarity_rare": {
+    "description": "Rare rarity"
+  },
+  "technique_rarity_epic": "Epic",
+  "@technique_rarity_epic": {
+    "description": "Epic rarity"
+  },
+  "technique_rarity_legendary": "Legendary",
+  "@technique_rarity_legendary": {
+    "description": "Legendary rarity"
+  },
+  "technique_rarity_mythic": "Mythic",
+  "@technique_rarity_mythic": {
+    "description": "Mythic rarity"
+  },
+  "guild_title": "Guild",
+  "@guild_title": {
+    "description": "Guild screen title"
+  },
+  "guild_tab_my_guild": "My Guild",
+  "@guild_tab_my_guild": {
+    "description": "My guild tab"
+  },
+  "guild_tab_search": "Search Guild",
+  "@guild_tab_search": {
+    "description": "Search guild tab"
+  },
+  "guild_tab_ranking": "Ranking",
+  "@guild_tab_ranking": {
+    "description": "Guild ranking tab"
+  },
+  "guild_error_retry": "Retry",
+  "@guild_error_retry": {
+    "description": "Retry button"
+  },
+  "guild_empty_not_joined": "You haven't joined a guild yet",
+  "@guild_empty_not_joined": {
+    "description": "Not joined guild message"
+  },
+  "guild_button_create": "Create Guild",
+  "@guild_button_create": {
+    "description": "Create guild button"
+  },
+  "guild_button_search": "Search Guild",
+  "@guild_button_search": {
+    "description": "Search guild button"
+  },
+  "guild_info_name": "Guild: {name}",
+  "@guild_info_name": {
+    "description": "Guild name display",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "guild_info_level_members": "Level {level} | Members {current}/{max}",
+  "@guild_info_level_members": {
+    "description": "Guild level and member count",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "guild_button_view_details": "View Details",
+  "@guild_button_view_details": {
+    "description": "View guild details button"
+  },
+  "guild_button_leave": "Leave Guild",
+  "@guild_button_leave": {
+    "description": "Leave guild button"
+  },
+  "guild_dialog_create_title": "Create Guild",
+  "@guild_dialog_create_title": {
+    "description": "Create guild dialog title"
+  },
+  "guild_dialog_create_cost": "Creating a guild costs {cost} spirit stones",
+  "@guild_dialog_create_cost": {
+    "description": "Guild creation cost message",
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "guild_dialog_name_label": "Guild Name",
+  "@guild_dialog_name_label": {
+    "description": "Guild name input label"
+  },
+  "guild_dialog_name_hint": "Enter guild name",
+  "@guild_dialog_name_hint": {
+    "description": "Guild name input hint"
+  },
+  "guild_dialog_create_button": "Create",
+  "@guild_dialog_create_button": {
+    "description": "Create button in dialog"
+  },
+  "guild_notif_insufficient_stones": "Insufficient spirit stones! Creating a guild requires {cost} spirit stones",
+  "@guild_notif_insufficient_stones": {
+    "description": "Insufficient spirit stones notification",
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "guild_notif_sync_failed": "Failed to sync player data, please check network connection",
+  "@guild_notif_sync_failed": {
+    "description": "Sync failed notification"
+  },
+  "guild_notif_create_success": "Guild created successfully!",
+  "@guild_notif_create_success": {
+    "description": "Guild creation success notification"
+  },
+  "guild_notif_create_failed": "Failed to create guild, please try again",
+  "@guild_notif_create_failed": {
+    "description": "Guild creation failed notification"
+  },
+  "guild_dialog_join_title": "Join Guild",
+  "@guild_dialog_join_title": {
+    "description": "Join guild dialog title"
+  },
+  "guild_dialog_join_confirm": "Are you sure you want to join {name}?",
+  "@guild_dialog_join_confirm": {
+    "description": "Join guild confirmation message",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "guild_notif_join_success": "Successfully joined guild!",
+  "@guild_notif_join_success": {
+    "description": "Join guild success notification"
+  },
+  "guild_notif_join_failed": "Failed to join guild, please try again",
+  "@guild_notif_join_failed": {
+    "description": "Join guild failed notification"
+  },
+  "guild_dialog_apply_title": "Apply to Join Guild",
+  "@guild_dialog_apply_title": {
+    "description": "Apply to guild dialog title"
+  },
+  "guild_dialog_apply_guild": "Guild: {name}",
+  "@guild_dialog_apply_guild": {
+    "description": "Guild name in apply dialog",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "guild_dialog_apply_message_label": "Application Message (Optional)",
+  "@guild_dialog_apply_message_label": {
+    "description": "Application message input label"
+  },
+  "guild_dialog_apply_message_hint": "Introduce yourself to the guild leader",
+  "@guild_dialog_apply_message_hint": {
+    "description": "Application message input hint"
+  },
+  "guild_dialog_apply_button": "Submit Application",
+  "@guild_dialog_apply_button": {
+    "description": "Submit application button"
+  },
+  "guild_notif_apply_submitted": "Application submitted! Please wait for guild leader approval\n(This feature requires backend support, currently using direct join)",
+  "@guild_notif_apply_submitted": {
+    "description": "Application submitted notification"
+  },
+  "guild_dialog_leave_title": "Leave Guild",
+  "@guild_dialog_leave_title": {
+    "description": "Leave guild dialog title"
+  },
+  "guild_dialog_leave_confirm": "Are you sure you want to leave {name}?",
+  "@guild_dialog_leave_confirm": {
+    "description": "Leave guild confirmation message",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "guild_notif_leader_cannot_leave": "Guild leader cannot leave, please transfer leadership or disband the guild first",
+  "@guild_notif_leader_cannot_leave": {
+    "description": "Leader cannot leave notification"
+  },
+  "guild_notif_leave_success": "Left guild",
+  "@guild_notif_leave_success": {
+    "description": "Leave guild success notification"
+  },
+  "guild_notif_leave_failed": "Failed to leave guild, please try again",
+  "@guild_notif_leave_failed": {
+    "description": "Leave guild failed notification"
+  },
+  "guild_search_label": "Search Guild",
+  "@guild_search_label": {
+    "description": "Search guild input label"
+  },
+  "guild_search_hint": "Enter guild name",
+  "@guild_search_hint": {
+    "description": "Search guild input hint"
+  },
+  "guild_search_button": "Search",
+  "@guild_search_button": {
+    "description": "Search button"
+  },
+  "guild_search_empty": "No results, try searching for other guilds",
+  "@guild_search_empty": {
+    "description": "Empty search results message"
+  },
+  "guild_search_level_members": "Level {level} | Members {current}/{max}",
+  "@guild_search_level_members": {
+    "description": "Guild level and members in search results",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "guild_search_total_power": "Total Power: {power}",
+  "@guild_search_total_power": {
+    "description": "Guild total power display",
+    "placeholders": {
+      "power": {
+        "type": "int"
+      }
+    }
+  },
+  "guild_search_status_joined": "Joined",
+  "@guild_search_status_joined": {
+    "description": "Already joined status label"
+  },
+  "guild_search_status_full": "Full",
+  "@guild_search_status_full": {
+    "description": "Guild full status label"
+  },
+  "guild_search_button_join": "Join",
+  "@guild_search_button_join": {
+    "description": "Join button in search results"
+  },
+  "guild_search_button_apply": "Apply",
+  "@guild_search_button_apply": {
+    "description": "Apply button in search results"
+  },
+  "guild_ranking_empty": "No data",
+  "@guild_ranking_empty": {
+    "description": "Empty ranking message"
+  },
+  "guild_ranking_leader": "Leader: {name}",
+  "@guild_ranking_leader": {
+    "description": "Guild leader display",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "guild_ranking_level_members": "Level {level} | Members {count}",
+  "@guild_ranking_level_members": {
+    "description": "Guild level and member count in ranking",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "guild_ranking_total_power": "Total Power",
+  "@guild_ranking_total_power": {
+    "description": "Total power label in ranking"
+  },
+  "guild_ranking_unknown_guild": "Unknown Guild",
+  "@guild_ranking_unknown_guild": {
+    "description": "Unknown guild name"
+  },
+  "guild_ranking_unknown_leader": "Unknown",
+  "@guild_ranking_unknown_leader": {
+    "description": "Unknown leader name"
+  }
 }

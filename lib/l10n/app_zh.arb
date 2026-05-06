@@ -1151,5 +1151,440 @@
   "achievement_reward_name_cultivation_points": "修炼点",
   "@achievement_reward_name_cultivation_points": {
     "description": "Cultivation points reward name"
+  },
+  "technique_title": "功法秘籍",
+  "@technique_title": {
+    "description": "Technique screen title"
+  },
+  "technique_tab_learned": "已学功法",
+  "@technique_tab_learned": {
+    "description": "Learned techniques tab"
+  },
+  "technique_tab_available": "可学功法",
+  "@technique_tab_available": {
+    "description": "Available techniques tab"
+  },
+  "technique_tab_shop": "功法商店",
+  "@technique_tab_shop": {
+    "description": "Technique shop tab"
+  },
+  "technique_empty_learned": "还没有学会任何功法",
+  "@technique_empty_learned": {
+    "description": "No learned techniques message"
+  },
+  "technique_empty_learned_hint": "去功法商店学习一些基础功法吧！",
+  "@technique_empty_learned_hint": {
+    "description": "Hint to visit technique shop"
+  },
+  "technique_level_progress": "等级: {current}/{max}",
+  "@technique_level_progress": {
+    "description": "Technique level progress",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "technique_button_upgrade": "升级",
+  "@technique_button_upgrade": {
+    "description": "Upgrade technique button"
+  },
+  "technique_all_learned": "已学会所有功法！",
+  "@technique_all_learned": {
+    "description": "All techniques learned message"
+  },
+  "technique_all_learned_desc": "你已经掌握了所有的功法秘籍",
+  "@technique_all_learned_desc": {
+    "description": "All techniques learned description"
+  },
+  "technique_cost": "消耗: {cost} 修炼点",
+  "@technique_cost": {
+    "description": "Technique cost display",
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "technique_button_learn": "学习",
+  "@technique_button_learn": {
+    "description": "Learn technique button"
+  },
+  "technique_resource_cultivation_points": "修炼点",
+  "@technique_resource_cultivation_points": {
+    "description": "Cultivation points resource label"
+  },
+  "technique_resource_spirit_stones": "灵石",
+  "@technique_resource_spirit_stones": {
+    "description": "Spirit stones resource label"
+  },
+  "technique_category_cultivation": "修炼功法",
+  "@technique_category_cultivation": {
+    "description": "Cultivation techniques category"
+  },
+  "technique_category_combat": "战斗技能",
+  "@technique_category_combat": {
+    "description": "Combat skills category"
+  },
+  "technique_category_support": "辅助技能",
+  "@technique_category_support": {
+    "description": "Support skills category"
+  },
+  "technique_learn_success": "成功学会 {name}！",
+  "@technique_learn_success": {
+    "description": "Technique learned success message",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "technique_learn_failed": "学习失败，修炼点不足或已学会该功法",
+  "@technique_learn_failed": {
+    "description": "Technique learning failed message"
+  },
+  "technique_upgrade_coming_soon": "功法升级功能开发中...",
+  "@technique_upgrade_coming_soon": {
+    "description": "Upgrade feature coming soon message"
+  },
+  "technique_dialog_type": "类型: {type}",
+  "@technique_dialog_type": {
+    "description": "Technique type in dialog",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "technique_dialog_rarity": "稀有度: {rarity}",
+  "@technique_dialog_rarity": {
+    "description": "Technique rarity in dialog",
+    "placeholders": {
+      "rarity": {
+        "type": "String"
+      }
+    }
+  },
+  "technique_dialog_cost": "消耗: {cost} 修炼点",
+  "@technique_dialog_cost": {
+    "description": "Technique cost in dialog",
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "technique_type_cultivation": "修炼功法",
+  "@technique_type_cultivation": {
+    "description": "Cultivation technique type name"
+  },
+  "technique_type_combat": "战斗技能",
+  "@technique_type_combat": {
+    "description": "Combat skill type name"
+  },
+  "technique_type_support": "辅助技能",
+  "@technique_type_support": {
+    "description": "Support skill type name"
+  },
+  "technique_rarity_common": "普通",
+  "@technique_rarity_common": {
+    "description": "Common rarity"
+  },
+  "technique_rarity_rare": "稀有",
+  "@technique_rarity_rare": {
+    "description": "Rare rarity"
+  },
+  "technique_rarity_epic": "史诗",
+  "@technique_rarity_epic": {
+    "description": "Epic rarity"
+  },
+  "technique_rarity_legendary": "传说",
+  "@technique_rarity_legendary": {
+    "description": "Legendary rarity"
+  },
+  "technique_rarity_mythic": "神话",
+  "@technique_rarity_mythic": {
+    "description": "Mythic rarity"
+  },
+  "guild_title": "工会",
+  "@guild_title": {
+    "description": "Guild screen title"
+  },
+  "guild_tab_my_guild": "我的工会",
+  "@guild_tab_my_guild": {
+    "description": "My guild tab"
+  },
+  "guild_tab_search": "搜索工会",
+  "@guild_tab_search": {
+    "description": "Search guild tab"
+  },
+  "guild_tab_ranking": "排行榜",
+  "@guild_tab_ranking": {
+    "description": "Guild ranking tab"
+  },
+  "guild_error_retry": "重试",
+  "@guild_error_retry": {
+    "description": "Retry button"
+  },
+  "guild_empty_not_joined": "你还没有加入工会",
+  "@guild_empty_not_joined": {
+    "description": "Not joined guild message"
+  },
+  "guild_button_create": "创建工会",
+  "@guild_button_create": {
+    "description": "Create guild button"
+  },
+  "guild_button_search": "搜索工会",
+  "@guild_button_search": {
+    "description": "Search guild button"
+  },
+  "guild_info_name": "工会: {name}",
+  "@guild_info_name": {
+    "description": "Guild name display",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "guild_info_level_members": "等级 {level} | 成员 {current}/{max}",
+  "@guild_info_level_members": {
+    "description": "Guild level and member count",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "guild_button_view_details": "查看详情",
+  "@guild_button_view_details": {
+    "description": "View guild details button"
+  },
+  "guild_button_leave": "退出工会",
+  "@guild_button_leave": {
+    "description": "Leave guild button"
+  },
+  "guild_dialog_create_title": "创建工会",
+  "@guild_dialog_create_title": {
+    "description": "Create guild dialog title"
+  },
+  "guild_dialog_create_cost": "创建工会需要消耗 {cost} 灵石",
+  "@guild_dialog_create_cost": {
+    "description": "Guild creation cost message",
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "guild_dialog_name_label": "工会名称",
+  "@guild_dialog_name_label": {
+    "description": "Guild name input label"
+  },
+  "guild_dialog_name_hint": "请输入工会名称",
+  "@guild_dialog_name_hint": {
+    "description": "Guild name input hint"
+  },
+  "guild_dialog_create_button": "创建",
+  "@guild_dialog_create_button": {
+    "description": "Create button in dialog"
+  },
+  "guild_notif_insufficient_stones": "灵石不足！创建工会需要 {cost} 灵石",
+  "@guild_notif_insufficient_stones": {
+    "description": "Insufficient spirit stones notification",
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "guild_notif_sync_failed": "同步玩家数据失败，请检查网络连接",
+  "@guild_notif_sync_failed": {
+    "description": "Sync failed notification"
+  },
+  "guild_notif_create_success": "工会创建成功！",
+  "@guild_notif_create_success": {
+    "description": "Guild creation success notification"
+  },
+  "guild_notif_create_failed": "创建工会失败，请重试",
+  "@guild_notif_create_failed": {
+    "description": "Guild creation failed notification"
+  },
+  "guild_dialog_join_title": "加入工会",
+  "@guild_dialog_join_title": {
+    "description": "Join guild dialog title"
+  },
+  "guild_dialog_join_confirm": "确定要直接加入 {name} 吗？",
+  "@guild_dialog_join_confirm": {
+    "description": "Join guild confirmation message",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "guild_notif_join_success": "加入工会成功！",
+  "@guild_notif_join_success": {
+    "description": "Join guild success notification"
+  },
+  "guild_notif_join_failed": "加入工会失败，请重试",
+  "@guild_notif_join_failed": {
+    "description": "Join guild failed notification"
+  },
+  "guild_dialog_apply_title": "申请加入工会",
+  "@guild_dialog_apply_title": {
+    "description": "Apply to guild dialog title"
+  },
+  "guild_dialog_apply_guild": "工会：{name}",
+  "@guild_dialog_apply_guild": {
+    "description": "Guild name in apply dialog",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "guild_dialog_apply_message_label": "申请留言（可选）",
+  "@guild_dialog_apply_message_label": {
+    "description": "Application message input label"
+  },
+  "guild_dialog_apply_message_hint": "向会长介绍一下自己吧",
+  "@guild_dialog_apply_message_hint": {
+    "description": "Application message input hint"
+  },
+  "guild_dialog_apply_button": "提交申请",
+  "@guild_dialog_apply_button": {
+    "description": "Submit application button"
+  },
+  "guild_notif_apply_submitted": "申请已提交！请等待会长审核\n（此功能需要后端支持，暂时使用直接加入）",
+  "@guild_notif_apply_submitted": {
+    "description": "Application submitted notification"
+  },
+  "guild_dialog_leave_title": "退出工会",
+  "@guild_dialog_leave_title": {
+    "description": "Leave guild dialog title"
+  },
+  "guild_dialog_leave_confirm": "确定要退出 {name} 吗？",
+  "@guild_dialog_leave_confirm": {
+    "description": "Leave guild confirmation message",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "guild_notif_leader_cannot_leave": "会长不能退出工会，请先转让会长或解散工会",
+  "@guild_notif_leader_cannot_leave": {
+    "description": "Leader cannot leave notification"
+  },
+  "guild_notif_leave_success": "已退出工会",
+  "@guild_notif_leave_success": {
+    "description": "Leave guild success notification"
+  },
+  "guild_notif_leave_failed": "退出工会失败，请重试",
+  "@guild_notif_leave_failed": {
+    "description": "Leave guild failed notification"
+  },
+  "guild_search_label": "搜索工会",
+  "@guild_search_label": {
+    "description": "Search guild input label"
+  },
+  "guild_search_hint": "输入工会名称",
+  "@guild_search_hint": {
+    "description": "Search guild input hint"
+  },
+  "guild_search_button": "搜索",
+  "@guild_search_button": {
+    "description": "Search button"
+  },
+  "guild_search_empty": "暂无结果，试试搜索其他工会",
+  "@guild_search_empty": {
+    "description": "Empty search results message"
+  },
+  "guild_search_level_members": "等级 {level} | 成员 {current}/{max}",
+  "@guild_search_level_members": {
+    "description": "Guild level and members in search results",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "guild_search_total_power": "总战力: {power}",
+  "@guild_search_total_power": {
+    "description": "Guild total power display",
+    "placeholders": {
+      "power": {
+        "type": "int"
+      }
+    }
+  },
+  "guild_search_status_joined": "已加入",
+  "@guild_search_status_joined": {
+    "description": "Already joined status label"
+  },
+  "guild_search_status_full": "已满",
+  "@guild_search_status_full": {
+    "description": "Guild full status label"
+  },
+  "guild_search_button_join": "加入",
+  "@guild_search_button_join": {
+    "description": "Join button in search results"
+  },
+  "guild_search_button_apply": "申请",
+  "@guild_search_button_apply": {
+    "description": "Apply button in search results"
+  },
+  "guild_ranking_empty": "暂无数据",
+  "@guild_ranking_empty": {
+    "description": "Empty ranking message"
+  },
+  "guild_ranking_leader": "会长: {name}",
+  "@guild_ranking_leader": {
+    "description": "Guild leader display",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "guild_ranking_level_members": "等级 {level} | 成员 {count}",
+  "@guild_ranking_level_members": {
+    "description": "Guild level and member count in ranking",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "guild_ranking_total_power": "总战力",
+  "@guild_ranking_total_power": {
+    "description": "Total power label in ranking"
+  },
+  "guild_ranking_unknown_guild": "未知工会",
+  "@guild_ranking_unknown_guild": {
+    "description": "Unknown guild name"
+  },
+  "guild_ranking_unknown_leader": "未知",
+  "@guild_ranking_unknown_leader": {
+    "description": "Unknown leader name"
   }
 }

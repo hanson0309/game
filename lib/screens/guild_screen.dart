@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../models/guild.dart';
 import '../services/api_service.dart';
 import '../providers/game_provider.dart';
@@ -61,7 +62,7 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
     } catch (e) {
       if (mounted) {
         setState(() {
-          _errorMessage = '加载失败: $e';
+          _errorMessage = '${AppLocalizations.of(context)!.guild_notif_sync_failed}: $e';
           _isLoading = false;
         });
       }
@@ -96,7 +97,7 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
     } catch (e) {
       if (mounted) {
         setState(() {
-          _errorMessage = '搜索失败: $e';
+          _errorMessage = '${AppLocalizations.of(context)!.guild_notif_sync_failed}: $e';
           _isSearching = false;
         });
       }
@@ -105,14 +106,15 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
 
   /// 创建工会对话框
   Future<void> _showCreateGuildDialog() async {
+    final l10n = AppLocalizations.of(context)!;
     final gameProvider = Provider.of<GameProvider>(context, listen: false);
     final player = gameProvider.player;
-    
+
     if (player == null) return;
 
     const int createCost = 1000;
     if (player.spiritStones < createCost) {
-      _showMessage('灵石不足！创建工会需要 $createCost 灵石');
+      _showMessage(l10n.guild_notif_insufficient_stones(createCost));
       return;
     }
 
@@ -123,13 +125,13 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
       builder: (context) => AlertDialog(
         backgroundColor: AppColors.primaryMid,
         shape: RoundedRectangleBorder(borderRadius: AppRadius.dialog),
-        title: Text('创建工会', style: AppTextStyles.h3),
+        title: Text(l10n.guild_dialog_create_title, style: AppTextStyles.h3),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              '创建工会需要消耗 $createCost 灵石',
+              l10n.guild_dialog_create_cost(createCost),
               style: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
             ),
             SizedBox(height: AppSpacing.md),
@@ -137,9 +139,9 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
               controller: nameController,
               style: AppTextStyles.body,
               decoration: InputDecoration(
-                labelText: '工会名称',
+                labelText: l10n.guild_dialog_name_label,
                 labelStyle: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
-                hintText: '请输入工会名称',
+                hintText: l10n.guild_dialog_name_hint,
                 hintStyle: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
                 border: OutlineInputBorder(
                   borderRadius: AppRadius.button,
@@ -162,13 +164,13 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
           AppButton(
             onPressed: () => Navigator.pop(context, false),
             type: AppButtonType.secondary,
-            text: '取消',
+            text: l10n.common_cancel,
             size: AppButtonSize.small,
           ),
           AppButton(
             onPressed: () => Navigator.pop(context, true),
             type: AppButtonType.primary,
-            text: '创建',
+            text: l10n.guild_dialog_create_button,
             size: AppButtonSize.small,
           ),
         ],
@@ -176,6 +178,7 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
     );
 
     if (result == true && nameController.text.trim().isNotEmpty) {
+      final l10n = AppLocalizations.of(context)!;
       setState(() => _isLoading = true);
 
       final syncSuccess = await _apiService.syncPlayerToCloud(
@@ -186,29 +189,30 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
 
       if (!syncSuccess) {
         setState(() => _isLoading = false);
-        _showMessage('同步玩家数据失败，请检查网络连接');
+        _showMessage(l10n.guild_notif_sync_failed);
         return;
       }
 
       final guild = await _apiService.createGuild(nameController.text.trim());
-      
+
       setState(() => _isLoading = false);
 
       if (guild != null) {
         player.spiritStones -= createCost;
         await gameProvider.saveGameData();
-        
+
         setState(() => _myGuild = guild);
-        _showMessage('工会创建成功！');
+        _showMessage(l10n.guild_notif_create_success);
         _tabController.animateTo(0);
       } else {
-        _showMessage('创建工会失败，请重试');
+        _showMessage(l10n.guild_notif_create_failed);
       }
     }
   }
 
   /// 加入工会（直接加入）
   Future<void> _joinGuild(Guild guild) async {
+    final l10n = AppLocalizations.of(context)!;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -220,22 +224,22 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
             width: 1,
           ),
         ),
-        title: Text('加入工会', style: AppTextStyles.h3),
+        title: Text(l10n.guild_dialog_join_title, style: AppTextStyles.h3),
         content: Text(
-          '确定要直接加入 ${guild.name} 吗？',
+          l10n.guild_dialog_join_confirm(guild.name),
           style: AppTextStyles.body,
         ),
         actions: [
           AppButton(
             onPressed: () => Navigator.pop(context, false),
             type: AppButtonType.secondary,
-            text: '取消',
+            text: l10n.common_cancel,
             size: AppButtonSize.small,
           ),
           AppButton(
             onPressed: () => Navigator.pop(context, true),
             type: AppButtonType.primary,
-            text: '确定',
+            text: l10n.common_confirm,
             size: AppButtonSize.small,
           ),
         ],
@@ -250,19 +254,20 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
       setState(() => _isLoading = false);
 
       if (success) {
-        _showMessage('加入工会成功！');
+        _showMessage(l10n.guild_notif_join_success);
         await _loadMyGuild();
         _tabController.animateTo(0);
       } else {
-        _showMessage('加入工会失败，请重试');
+        _showMessage(l10n.guild_notif_join_failed);
       }
     }
   }
 
   /// 申请加入工会
   Future<void> _applyToGuild(Guild guild) async {
+    final l10n = AppLocalizations.of(context)!;
     final TextEditingController messageController = TextEditingController();
-    
+
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -274,13 +279,13 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
             width: 1,
           ),
         ),
-        title: Text('申请加入工会', style: AppTextStyles.h3),
+        title: Text(l10n.guild_dialog_apply_title, style: AppTextStyles.h3),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              '工会：${guild.name}',
+              l10n.guild_dialog_apply_guild(guild.name),
               style: AppTextStyles.body,
             ),
             SizedBox(height: AppSpacing.md),
@@ -288,9 +293,9 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
               controller: messageController,
               style: AppTextStyles.body,
               decoration: InputDecoration(
-                labelText: '申请留言（可选）',
+                labelText: l10n.guild_dialog_apply_message_label,
                 labelStyle: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
-                hintText: '向会长介绍一下自己吧',
+                hintText: l10n.guild_dialog_apply_message_hint,
                 hintStyle: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
                 border: OutlineInputBorder(
                   borderRadius: AppRadius.button,
@@ -314,13 +319,13 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
           AppButton(
             onPressed: () => Navigator.pop(context, false),
             type: AppButtonType.secondary,
-            text: '取消',
+            text: l10n.common_cancel,
             size: AppButtonSize.small,
           ),
           AppButton(
             onPressed: () => Navigator.pop(context, true),
             type: AppButtonType.primary,
-            text: '提交申请',
+            text: l10n.guild_dialog_apply_button,
             size: AppButtonSize.small,
           ),
         ],
@@ -330,8 +335,8 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
     if (confirmed == true) {
       // TODO: 这里需要后端支持申请功能
       // 暂时显示提示信息
-      _showMessage('申请已提交！请等待会长审核\n（此功能需要后端支持，暂时使用直接加入）');
-      
+      _showMessage(l10n.guild_notif_apply_submitted);
+
       // 暂时使用直接加入的方式
       setState(() => _isLoading = true);
       final success = await _apiService.joinGuild(guild.guildId);
@@ -342,12 +347,13 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
         _tabController.animateTo(0);
       }
     }
-    
+
     messageController.dispose();
   }
 
   /// 退出工会
   Future<void> _leaveGuild() async {
+    final l10n = AppLocalizations.of(context)!;
     if (_myGuild == null) return;
 
     final playerId = await _apiService.getCloudPlayerId();
@@ -355,7 +361,7 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
 
     // 检查是否是会长
     if (_myGuild!.isLeader(playerId)) {
-      _showMessage('会长不能退出工会，请先转让会长或解散工会');
+      _showMessage(l10n.guild_notif_leader_cannot_leave);
       return;
     }
 
@@ -370,22 +376,22 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
             width: 1,
           ),
         ),
-        title: Text('退出工会', style: AppTextStyles.h3),
+        title: Text(l10n.guild_dialog_leave_title, style: AppTextStyles.h3),
         content: Text(
-          '确定要退出 ${_myGuild!.name} 吗？',
+          l10n.guild_dialog_leave_confirm(_myGuild!.name),
           style: AppTextStyles.body,
         ),
         actions: [
           AppButton(
             onPressed: () => Navigator.pop(context, false),
             type: AppButtonType.secondary,
-            text: '取消',
+            text: l10n.common_cancel,
             size: AppButtonSize.small,
           ),
           AppButton(
             onPressed: () => Navigator.pop(context, true),
             type: AppButtonType.danger,
-            text: '退出',
+            text: l10n.guild_button_leave,
             size: AppButtonSize.small,
           ),
         ],
@@ -396,14 +402,14 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
       setState(() => _isLoading = true);
 
       final success = await _apiService.leaveGuild(_myGuild!.guildId);
-      
+
       setState(() => _isLoading = false);
 
       if (success) {
         setState(() => _myGuild = null);
-        _showMessage('已退出工会');
+        _showMessage(l10n.guild_notif_leave_success);
       } else {
-        _showMessage('退出工会失败，请重试');
+        _showMessage(l10n.guild_notif_leave_failed);
       }
     }
   }
@@ -416,12 +422,13 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: AppColors.inkDark,
       appBar: AppBar(
         automaticallyImplyLeading: false,
         title: Text(
-          '工会',
+          l10n.guild_title,
           style: AppTextStyles.h2,
         ),
         backgroundColor: AppColors.inkMid,
@@ -433,10 +440,10 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
           indicatorColor: AppColors.goldPrimary,
           indicatorWeight: 3,
           labelStyle: AppTextStyles.body.copyWith(fontWeight: FontWeight.bold),
-          tabs: const [
-            Tab(text: '我的工会'),
-            Tab(text: '搜索工会'),
-            Tab(text: '排行榜'),
+          tabs: [
+            Tab(text: l10n.guild_tab_my_guild),
+            Tab(text: l10n.guild_tab_search),
+            Tab(text: l10n.guild_tab_ranking),
           ],
         ),
       ),
@@ -453,6 +460,7 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
 
   /// 我的工会标签页
   Widget _buildMyGuildTab() {
+    final l10n = AppLocalizations.of(context)!;
     if (_isLoading) {
       return const Center(child: CircularProgressIndicator());
     }
@@ -470,7 +478,7 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
             AppButton(
               onPressed: _loadMyGuild,
               type: AppButtonType.primary,
-              text: '重试',
+              text: l10n.guild_error_retry,
             ),
           ],
         ),
@@ -485,14 +493,14 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
             Icon(Icons.groups_outlined, size: 80, color: AppColors.textSecondary),
             SizedBox(height: AppSpacing.md),
             Text(
-              '你还没有加入工会',
+              l10n.guild_empty_not_joined,
               style: AppTextStyles.h3.copyWith(color: AppColors.textSecondary),
             ),
             SizedBox(height: AppSpacing.xl),
             AppButton(
               onPressed: _showCreateGuildDialog,
               type: AppButtonType.primary,
-              text: '创建工会',
+              text: l10n.guild_button_create,
               icon: Icons.add,
             ),
             SizedBox(height: AppSpacing.md),
@@ -500,7 +508,7 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
               onPressed: () => _tabController.animateTo(1),
               icon: Icon(Icons.search, color: AppColors.goldPrimary),
               label: Text(
-                '搜索工会',
+                l10n.guild_button_search,
                 style: AppTextStyles.body.copyWith(color: AppColors.goldPrimary),
               ),
               style: OutlinedButton.styleFrom(
@@ -523,26 +531,26 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
           Image.asset('assets/guild/guild_badge.png', width: 80, height: 80),
           SizedBox(height: AppSpacing.md),
           Text(
-            '工会: ${_myGuild!.name}',
+            l10n.guild_info_name(_myGuild!.name),
             style: AppTextStyles.h2.copyWith(color: AppColors.textPrimary),
           ),
           SizedBox(height: AppSpacing.sm),
           Text(
-            '等级 ${_myGuild!.level} | 成员 ${_myGuild!.memberCount}/${_myGuild!.maxMembers}',
+            l10n.guild_info_level_members(_myGuild!.level, _myGuild!.memberCount, _myGuild!.maxMembers),
             style: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
           ),
           SizedBox(height: AppSpacing.lg),
           AppButton(
             onPressed: () => _openGuildDetail(_myGuild!),
             type: AppButtonType.primary,
-            text: '查看详情',
+            text: l10n.guild_button_view_details,
             icon: Icons.info,
           ),
           SizedBox(height: AppSpacing.sm),
           AppButton(
             onPressed: _leaveGuild,
             type: AppButtonType.danger,
-            text: '退出工会',
+            text: l10n.guild_button_leave,
             icon: Icons.exit_to_app,
           ),
         ],
@@ -566,6 +574,7 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
 
   /// 搜索工会标签页
   Widget _buildSearchTab() {
+    final l10n = AppLocalizations.of(context)!;
     return Column(
       children: [
         Padding(
@@ -577,9 +586,9 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
                   controller: _searchController,
                   style: AppTextStyles.body,
                   decoration: InputDecoration(
-                    labelText: '搜索工会',
+                    labelText: l10n.guild_search_label,
                     labelStyle: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
-                    hintText: '输入工会名称',
+                    hintText: l10n.guild_search_hint,
                     hintStyle: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
                     prefixIcon: Icon(Icons.search, color: AppColors.goldPrimary),
                     border: OutlineInputBorder(
@@ -602,7 +611,7 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
               AppButton(
                 onPressed: _searchGuilds,
                 type: AppButtonType.primary,
-                text: '搜索',
+                text: l10n.guild_search_button,
                 size: AppButtonSize.small,
               ),
             ],
@@ -614,7 +623,7 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
               : _searchResults.isEmpty
                   ? Center(
                       child: Text(
-                        '暂无结果，试试搜索其他工会',
+                        l10n.guild_search_empty,
                         style: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
                       ),
                     )
@@ -658,13 +667,13 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
                                       ),
                                       SizedBox(height: AppSpacing.xs),
                                       Text(
-                                        '等级 ${guild.level} | 成员 ${guild.memberCount}/${guild.maxMembers}',
+                                        l10n.guild_search_level_members(guild.level, guild.memberCount, guild.maxMembers),
                                         style: AppTextStyles.bodySmall.copyWith(
                                           color: AppColors.textSecondary,
                                         ),
                                       ),
                                       Text(
-                                        '总战力: ${guild.stats.totalPower}',
+                                        l10n.guild_search_total_power(guild.stats.totalPower),
                                         style: AppTextStyles.bodySmall.copyWith(
                                           color: AppColors.goldPrimary,
                                         ),
@@ -686,7 +695,7 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
                                           border: Border.all(color: AppColors.jadeGreen),
                                         ),
                                         child: Text(
-                                          '已加入',
+                                          l10n.guild_search_status_joined,
                                           style: AppTextStyles.caption.copyWith(
                                             color: AppColors.jadeGreen,
                                           ),
@@ -705,7 +714,7 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
                                               border: Border.all(color: AppColors.textSecondary),
                                             ),
                                             child: Text(
-                                              '已满',
+                                              l10n.guild_search_status_full,
                                               style: AppTextStyles.caption.copyWith(
                                                 color: AppColors.textSecondary,
                                               ),
@@ -718,14 +727,14 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
                                               AppButton(
                                                 onPressed: () => _joinGuild(guild),
                                                 type: AppButtonType.primary,
-                                                text: '加入',
+                                                text: l10n.guild_search_button_join,
                                                 size: AppButtonSize.small,
                                               ),
                                               SizedBox(height: AppSpacing.xs),
                                               AppButton(
                                                 onPressed: () => _applyToGuild(guild),
                                                 type: AppButtonType.secondary,
-                                                text: '申请',
+                                                text: l10n.guild_search_button_apply,
                                                 size: AppButtonSize.small,
                                               ),
                                             ],
@@ -743,12 +752,13 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
 
   /// 排行榜标签页
   Widget _buildRankingTab() {
+    final l10n = AppLocalizations.of(context)!;
     return RefreshIndicator(
       onRefresh: _loadGuildRanking,
       child: _guildRanking.isEmpty
           ? Center(
               child: Text(
-                '暂无数据',
+                l10n.guild_ranking_empty,
                 style: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
               ),
             )
@@ -825,7 +835,7 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                guild['name'] ?? '未知工会',
+                                guild['name'] ?? l10n.guild_ranking_unknown_guild,
                                 style: AppTextStyles.body.copyWith(
                                   fontWeight: FontWeight.bold,
                                   color: AppColors.textPrimary,
@@ -833,13 +843,13 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
                               ),
                               SizedBox(height: AppSpacing.xs),
                               Text(
-                                '会长: ${guild['leaderName'] ?? (guild['members'] as List?)?.cast<Map<String, dynamic>>().firstWhere((m) => m['role'] == 'leader', orElse: () => const {})['name'] ?? guild['leaderId'] ?? '未知'}',
+                                l10n.guild_ranking_leader(guild['leaderName'] ?? (guild['members'] as List?)?.cast<Map<String, dynamic>>().firstWhere((m) => m['role'] == 'leader', orElse: () => const {})['name'] ?? guild['leaderId'] ?? l10n.guild_ranking_unknown_leader),
                                 style: AppTextStyles.bodySmall.copyWith(
                                   color: AppColors.textSecondary,
                                 ),
                               ),
                               Text(
-                                '等级 ${guild['level'] ?? 1} | 成员 ${guild['stats']?['memberCount'] ?? 0}',
+                                l10n.guild_ranking_level_members(guild['level'] ?? 1, guild['stats']?['memberCount'] ?? 0),
                                 style: AppTextStyles.bodySmall.copyWith(
                                   color: AppColors.textSecondary,
                                 ),
@@ -852,7 +862,7 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
                             Text(
-                              '总战力',
+                              l10n.guild_ranking_total_power,
                               style: AppTextStyles.caption.copyWith(
                                 color: AppColors.textSecondary,
                               ),

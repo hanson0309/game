@@ -267,17 +267,22 @@ To add support for a new language (e.g., Japanese):
 
 ## Future Work
 
-### Phase 2: Gameplay Screens (Planned)
+### Phase 2: Gameplay Screens (✅ Completed - 2026-05-06)
+
+**Translated Screens:**
+- ✅ **Techniques Screen** (~30 keys) - Tabs, technique cards, learning/upgrade actions, dialogs
+- ✅ **Guild Screen** (~50 keys) - Tabs, guild creation, join/leave actions, search, ranking
+
+**Total Translation Keys Added:** ~80 keys
+
+**Testing Status:** All Phase 2 screens tested in both Chinese and English. Language switching works instantly. No hardcoded Chinese strings remain in user-facing text.
+
+### Remaining Screens (Phase 3 - Planned)
 
 **Screens to Translate:**
-- Techniques Screen
 - Tasks Screen
-- Achievements Screen
 - Statistics Screen
-- Map Screen
-- Boss Room Screen
 - Shop Screen
-- Guild Screen
 
 ### Planned Improvements
 
