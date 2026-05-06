@@ -1664,5 +1664,123 @@
   "guild_detail_leave_failed": "Failed to leave guild",
   "@guild_detail_leave_failed": {
     "description": "Leave guild failed notification"
+  },
+  "forge_title": "Forge",
+  "@forge_title": {
+    "description": "Forge screen title"
+  },
+  "forge_loading": "Loading player data...",
+  "@forge_loading": {
+    "description": "Loading player data message"
+  },
+  "forge_realm_qi_refining": "Qi Refining",
+  "@forge_realm_qi_refining": {
+    "description": "Qi Refining realm"
+  },
+  "forge_realm_foundation": "Foundation Establishment",
+  "@forge_realm_foundation": {
+    "description": "Foundation Establishment realm"
+  },
+  "forge_realm_golden_core": "Golden Core",
+  "@forge_realm_golden_core": {
+    "description": "Golden Core realm"
+  },
+  "forge_success_rate": "Success Rate: {rate}%",
+  "@forge_success_rate": {
+    "description": "Crafting success rate",
+    "placeholders": {
+      "rate": {
+        "type": "int"
+      }
+    }
+  },
+  "forge_spirit_stones": "{amount} Spirit Stones",
+  "@forge_spirit_stones": {
+    "description": "Spirit stones cost",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "forge_materials_required": "Required Materials",
+  "@forge_materials_required": {
+    "description": "Required materials section title"
+  },
+  "forge_spirit_stone_cost": "Spirit Stone Cost",
+  "@forge_spirit_stone_cost": {
+    "description": "Spirit stone cost label"
+  },
+  "forge_crafting": "Crafting...",
+  "@forge_crafting": {
+    "description": "Crafting in progress message"
+  },
+  "forge_button_start": "Start Crafting",
+  "@forge_button_start": {
+    "description": "Start crafting button"
+  },
+  "forge_button_insufficient": "Insufficient Materials",
+  "@forge_button_insufficient": {
+    "description": "Insufficient materials button"
+  },
+  "forge_select_recipe": "Select a Recipe",
+  "@forge_select_recipe": {
+    "description": "Empty state message"
+  },
+  "forge_material_beast_hide": "Beast Hide",
+  "@forge_material_beast_hide": {
+    "description": "Beast hide material"
+  },
+  "forge_material_beast_bone": "Beast Bone",
+  "@forge_material_beast_bone": {
+    "description": "Beast bone material"
+  },
+  "forge_material_beast_fang": "Beast Fang",
+  "@forge_material_beast_fang": {
+    "description": "Beast fang material"
+  },
+  "forge_material_beast_blood": "Beast Blood Essence",
+  "@forge_material_beast_blood": {
+    "description": "Beast blood essence material"
+  },
+  "forge_material_beast_core": "Beast Core",
+  "@forge_material_beast_core": {
+    "description": "Beast core material"
+  },
+  "forge_material_magic_crystal": "Magic Crystal",
+  "@forge_material_magic_crystal": {
+    "description": "Magic crystal material"
+  },
+  "forge_material_demon_core": "Demon Core",
+  "@forge_material_demon_core": {
+    "description": "Demon core material"
+  },
+  "forge_material_shadow_essence": "Shadow Essence",
+  "@forge_material_shadow_essence": {
+    "description": "Shadow essence material"
+  },
+  "forge_material_spirit_herbs": "Spirit Herbs",
+  "@forge_material_spirit_herbs": {
+    "description": "Spirit herbs material"
+  },
+  "forge_material_pill_fragment": "Pill Fragment",
+  "@forge_material_pill_fragment": {
+    "description": "Pill fragment material"
+  },
+  "forge_material_technique_fragment": "Technique Fragment",
+  "@forge_material_technique_fragment": {
+    "description": "Technique fragment material"
+  },
+  "forge_material_spirit_stone_fragment": "Spirit Stone Fragment",
+  "@forge_material_spirit_stone_fragment": {
+    "description": "Spirit stone fragment material"
+  },
+  "forge_material_elemental_essence": "Elemental Essence",
+  "@forge_material_elemental_essence": {
+    "description": "Elemental essence material"
+  },
+  "forge_material_soul_crystal": "Soul Crystal",
+  "@forge_material_soul_crystal": {
+    "description": "Soul crystal material"
   }
 }

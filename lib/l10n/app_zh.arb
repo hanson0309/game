@@ -1827,5 +1827,123 @@
   "guild_detail_leave_failed": "退出失败",
   "@guild_detail_leave_failed": {
     "description": "Leave guild failed notification"
+  },
+  "forge_title": "锻造坊",
+  "@forge_title": {
+    "description": "Forge screen title"
+  },
+  "forge_loading": "玩家数据加载中...",
+  "@forge_loading": {
+    "description": "Loading player data message"
+  },
+  "forge_realm_qi_refining": "练气期",
+  "@forge_realm_qi_refining": {
+    "description": "Qi Refining realm"
+  },
+  "forge_realm_foundation": "筑基期",
+  "@forge_realm_foundation": {
+    "description": "Foundation Establishment realm"
+  },
+  "forge_realm_golden_core": "金丹期",
+  "@forge_realm_golden_core": {
+    "description": "Golden Core realm"
+  },
+  "forge_success_rate": "成功率: {rate}%",
+  "@forge_success_rate": {
+    "description": "Crafting success rate",
+    "placeholders": {
+      "rate": {
+        "type": "int"
+      }
+    }
+  },
+  "forge_spirit_stones": "{amount} 灵石",
+  "@forge_spirit_stones": {
+    "description": "Spirit stones cost",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "forge_materials_required": "需要材料",
+  "@forge_materials_required": {
+    "description": "Required materials section title"
+  },
+  "forge_spirit_stone_cost": "灵石消耗",
+  "@forge_spirit_stone_cost": {
+    "description": "Spirit stone cost label"
+  },
+  "forge_crafting": "锻造中...",
+  "@forge_crafting": {
+    "description": "Crafting in progress message"
+  },
+  "forge_button_start": "开始锻造",
+  "@forge_button_start": {
+    "description": "Start crafting button"
+  },
+  "forge_button_insufficient": "材料不足",
+  "@forge_button_insufficient": {
+    "description": "Insufficient materials button"
+  },
+  "forge_select_recipe": "请选择配方",
+  "@forge_select_recipe": {
+    "description": "Empty state message"
+  },
+  "forge_material_beast_hide": "兽皮",
+  "@forge_material_beast_hide": {
+    "description": "Beast hide material"
+  },
+  "forge_material_beast_bone": "兽骨",
+  "@forge_material_beast_bone": {
+    "description": "Beast bone material"
+  },
+  "forge_material_beast_fang": "兽牙",
+  "@forge_material_beast_fang": {
+    "description": "Beast fang material"
+  },
+  "forge_material_beast_blood": "妖兽精血",
+  "@forge_material_beast_blood": {
+    "description": "Beast blood essence material"
+  },
+  "forge_material_beast_core": "妖兽内丹",
+  "@forge_material_beast_core": {
+    "description": "Beast core material"
+  },
+  "forge_material_magic_crystal": "魔晶",
+  "@forge_material_magic_crystal": {
+    "description": "Magic crystal material"
+  },
+  "forge_material_demon_core": "魔核",
+  "@forge_material_demon_core": {
+    "description": "Demon core material"
+  },
+  "forge_material_shadow_essence": "暗影精华",
+  "@forge_material_shadow_essence": {
+    "description": "Shadow essence material"
+  },
+  "forge_material_spirit_herbs": "灵草",
+  "@forge_material_spirit_herbs": {
+    "description": "Spirit herbs material"
+  },
+  "forge_material_pill_fragment": "丹药残片",
+  "@forge_material_pill_fragment": {
+    "description": "Pill fragment material"
+  },
+  "forge_material_technique_fragment": "功法碎片",
+  "@forge_material_technique_fragment": {
+    "description": "Technique fragment material"
+  },
+  "forge_material_spirit_stone_fragment": "灵石碎片",
+  "@forge_material_spirit_stone_fragment": {
+    "description": "Spirit stone fragment material"
+  },
+  "forge_material_elemental_essence": "元素精华",
+  "@forge_material_elemental_essence": {
+    "description": "Elemental essence material"
+  },
+  "forge_material_soul_crystal": "灵魂结晶",
+  "@forge_material_soul_crystal": {
+    "description": "Soul crystal material"
   }
 }

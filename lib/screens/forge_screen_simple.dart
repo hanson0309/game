@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../providers/game_provider.dart';
 import '../services/crafting_service.dart';
 import '../models/crafting_recipe.dart';
@@ -22,6 +23,7 @@ class _ForgeScreenSimpleState extends State<ForgeScreenSimple> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Consumer<GameProvider>(
       builder: (context, gameProvider, child) {
         final player = gameProvider.player;
@@ -29,10 +31,10 @@ class _ForgeScreenSimpleState extends State<ForgeScreenSimple> {
           return Scaffold(
             backgroundColor: AppColors.inkDark,
             appBar: AppBar(
-              title: Text('🔨 锻造坊', style: AppTextStyles.h2),
+              title: Text('🔨 ${l10n.forge_title}', style: AppTextStyles.h2),
               backgroundColor: AppColors.inkMid,
             ),
-            body: Center(child: Text('玩家数据加载中...', style: AppTextStyles.body)),
+            body: Center(child: Text(l10n.forge_loading, style: AppTextStyles.body)),
           );
         }
 
@@ -42,9 +44,9 @@ class _ForgeScreenSimpleState extends State<ForgeScreenSimple> {
 
         // 按等级分组
         final groupedRecipes = <String, List<CraftingRecipe>>{
-          '练气期': recipes.where((r) => r.playerLevelRequired <= 1).toList(),
-          '筑基期': recipes.where((r) => r.playerLevelRequired == 2).toList(),
-          '金丹期': recipes.where((r) => r.playerLevelRequired >= 3).toList(),
+          l10n.forge_realm_qi_refining: recipes.where((r) => r.playerLevelRequired <= 1).toList(),
+          l10n.forge_realm_foundation: recipes.where((r) => r.playerLevelRequired == 2).toList(),
+          l10n.forge_realm_golden_core: recipes.where((r) => r.playerLevelRequired >= 3).toList(),
         };
 
         return Scaffold(
@@ -54,7 +56,7 @@ class _ForgeScreenSimpleState extends State<ForgeScreenSimple> {
               children: [
                 Icon(Icons.construction, color: AppColors.goldPrimary),
                 SizedBox(width: AppSpacing.sm),
-                Text('锻造坊', style: AppTextStyles.h2),
+                Text(l10n.forge_title, style: AppTextStyles.h2),
               ],
             ),
             backgroundColor: AppColors.inkMid,
@@ -168,7 +170,7 @@ class _ForgeScreenSimpleState extends State<ForgeScreenSimple> {
                                   ),
                                   SizedBox(height: 4),
                                   Text(
-                                    '成功率: ${(recipe.successRate * 100).toInt()}%',
+                                    l10n.forge_success_rate((recipe.successRate * 100).toInt()),
                                     style: AppTextStyles.bodySmall.copyWith(
                                       color: _getSuccessRateColor(recipe.successRate),
                                     ),
@@ -177,7 +179,7 @@ class _ForgeScreenSimpleState extends State<ForgeScreenSimple> {
                               ),
                             ),
                             Text(
-                              '${recipe.spiritStoneCost} 灵石',
+                              l10n.forge_spirit_stones(recipe.spiritStoneCost),
                               style: AppTextStyles.bodySmall.copyWith(
                                 color: AppColors.goldPrimary,
                                 fontWeight: FontWeight.bold,
@@ -279,7 +281,7 @@ class _ForgeScreenSimpleState extends State<ForgeScreenSimple> {
                   Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
-                      '需要材料',
+                      l10n.forge_materials_required,
                       style: AppTextStyles.h3.copyWith(
                         color: AppColors.textPrimary,
                         fontWeight: FontWeight.bold,
@@ -349,7 +351,7 @@ class _ForgeScreenSimpleState extends State<ForgeScreenSimple> {
                         Icon(Icons.diamond, color: AppColors.goldPrimary, size: 20),
                         SizedBox(width: AppSpacing.sm),
                         Text(
-                          '灵石消耗',
+                          l10n.forge_spirit_stone_cost,
                           style: AppTextStyles.body.copyWith(
                             color: AppColors.textPrimary,
                           ),
@@ -389,7 +391,7 @@ class _ForgeScreenSimpleState extends State<ForgeScreenSimple> {
                         ),
                         SizedBox(width: AppSpacing.sm),
                         Text(
-                          '成功率: ${(recipe.successRate * 100).toInt()}%',
+                          l10n.forge_success_rate((recipe.successRate * 100).toInt()),
                           style: AppTextStyles.body.copyWith(
                             color: _getSuccessRateColor(recipe.successRate),
                             fontWeight: FontWeight.bold,
@@ -410,7 +412,7 @@ class _ForgeScreenSimpleState extends State<ForgeScreenSimple> {
                           CircularProgressIndicator(color: AppColors.goldPrimary),
                           SizedBox(height: AppSpacing.sm),
                           Text(
-                            '锻造中...',
+                            l10n.forge_crafting,
                             style: AppTextStyles.body.copyWith(
                               color: AppColors.goldPrimary,
                             ),
@@ -439,6 +441,7 @@ class _ForgeScreenSimpleState extends State<ForgeScreenSimple> {
   }
 
   Widget _buildEmptyState() {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       color: AppColors.primaryDark,
       child: Center(
@@ -452,7 +455,7 @@ class _ForgeScreenSimpleState extends State<ForgeScreenSimple> {
             ),
             SizedBox(height: AppSpacing.md),
             Text(
-              '请选择配方',
+              l10n.forge_select_recipe,
               style: AppTextStyles.h3.copyWith(
                 color: AppColors.textSecondary,
               ),
@@ -599,7 +602,7 @@ class _ForgeScreenSimpleState extends State<ForgeScreenSimple> {
                         Icon(Icons.diamond, color: AppColors.goldPrimary, size: 20),
                         SizedBox(width: AppSpacing.sm),
                         Text(
-                          '灵石消耗',
+                          l10n.forge_spirit_stone_cost,
                           style: AppTextStyles.body.copyWith(
                             color: AppColors.textPrimary,
                           ),
@@ -639,7 +642,7 @@ class _ForgeScreenSimpleState extends State<ForgeScreenSimple> {
                         ),
                         SizedBox(width: AppSpacing.sm),
                         Text(
-                          '成功率: ${(recipe.successRate * 100).toInt()}%',
+                          l10n.forge_success_rate((recipe.successRate * 100).toInt()),
                           style: AppTextStyles.body.copyWith(
                             color: _getSuccessRateColor(recipe.successRate),
                             fontWeight: FontWeight.bold,
@@ -679,7 +682,7 @@ class _ForgeScreenSimpleState extends State<ForgeScreenSimple> {
                 onPressed: canCraft
                     ? () => _handleCraft(context, CraftingService(), gameProvider)
                     : null,
-                text: canCraft ? '开始锻造' : '材料不足',
+                text: canCraft ? l10n.forge_button_start : l10n.forge_button_insufficient,
                 type: canCraft ? AppButtonType.primary : AppButtonType.secondary,
               ),
             ),
@@ -696,21 +699,22 @@ class _ForgeScreenSimpleState extends State<ForgeScreenSimple> {
   }
 
   String _getMaterialName(String materialId) {
-    const materialNames = {
-      'beast_hide': '兽皮',
-      'beast_bone': '兽骨',
-      'beast_fang': '兽牙',
-      'beast_blood': '妖兽精血',
-      'beast_core': '妖兽内丹',
-      'magic_crystal': '魔晶',
-      'demon_core': '魔核',
-      'shadow_essence': '暗影精华',
-      'spirit_herbs': '灵草',
-      'pill_fragment': '丹药残片',
-      'technique_fragment': '功法碎片',
-      'spirit_stone_fragment': '灵石碎片',
-      'elemental_essence': '元素精华',
-      'soul_crystal': '灵魂结晶',
+    final l10n = AppLocalizations.of(context)!;
+    final materialNames = {
+      'beast_hide': l10n.forge_material_beast_hide,
+      'beast_bone': l10n.forge_material_beast_bone,
+      'beast_fang': l10n.forge_material_beast_fang,
+      'beast_blood': l10n.forge_material_beast_blood,
+      'beast_core': l10n.forge_material_beast_core,
+      'magic_crystal': l10n.forge_material_magic_crystal,
+      'demon_core': l10n.forge_material_demon_core,
+      'shadow_essence': l10n.forge_material_shadow_essence,
+      'spirit_herbs': l10n.forge_material_spirit_herbs,
+      'pill_fragment': l10n.forge_material_pill_fragment,
+      'technique_fragment': l10n.forge_material_technique_fragment,
+      'spirit_stone_fragment': l10n.forge_material_spirit_stone_fragment,
+      'elemental_essence': l10n.forge_material_elemental_essence,
+      'soul_crystal': l10n.forge_material_soul_crystal,
     };
     return materialNames[materialId] ?? materialId;
   }
