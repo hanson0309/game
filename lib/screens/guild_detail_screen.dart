@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../models/guild.dart';
 import '../services/api_service.dart';
 import '../providers/game_provider.dart';
@@ -81,6 +82,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     if (_guild == null) {
       return const Scaffold(
         body: Center(child: CircularProgressIndicator()),
@@ -94,7 +96,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
         actions: [
           IconButton(
             icon: Icon(Icons.chat_bubble_outline, color: AppColors.goldPrimary),
-            tooltip: '工会聊天',
+            tooltip: l10n.guild_detail_chat_tooltip,
             onPressed: () {
               Navigator.push(
                 context,
@@ -116,10 +118,10 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
           unselectedLabelColor: AppColors.textSecondary,
           indicatorColor: AppColors.goldPrimary,
           labelStyle: AppTextStyles.body,
-          tabs: const [
-            Tab(text: '成员'),
-            Tab(text: '仓库'),
-            Tab(text: '排行'),
+          tabs: [
+            Tab(text: l10n.guild_detail_tab_members),
+            Tab(text: l10n.guild_detail_tab_treasury),
+            Tab(text: l10n.guild_detail_tab_ranking),
           ],
         ),
       ),
@@ -136,6 +138,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
 
   /// 成员列表标签页
   Widget _buildMembersTab() {
+    final l10n = AppLocalizations.of(context)!;
     return RefreshIndicator(
       onRefresh: _refreshGuildInfo,
       child: ListView(
@@ -175,7 +178,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
                             ),
                           ),
                           Text(
-                            '等级 ${_guild!.level}',
+                            l10n.guild_detail_info_level(_guild!.level),
                             style: AppTextStyles.body.copyWith(
                               color: AppColors.textSecondary,
                             ),
@@ -186,13 +189,13 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
                   ],
                 ),
                 Divider(height: AppSpacing.lg * 1.5, color: AppColors.border),
-                _buildInfoRow('会长', _guild!.leader?.name ?? '未知'),
-                _buildInfoRow('成员', '${_guild!.memberCount}/${_guild!.maxMembers}'),
-                _buildInfoRow('总战力', _guild!.stats.totalPower.toString()),
+                _buildInfoRow(l10n.guild_detail_info_leader, _guild!.leader?.name ?? l10n.guild_detail_unknown),
+                _buildInfoRow(l10n.guild_detail_info_members, '${_guild!.memberCount}/${_guild!.maxMembers}'),
+                _buildInfoRow(l10n.guild_detail_info_total_power, _guild!.stats.totalPower.toString()),
                 SizedBox(height: AppSpacing.xs),
                 Row(
                   children: [
-                    Text('公告：', style: AppTextStyles.caption.copyWith(color: AppColors.textSecondary)),
+                    Text(l10n.guild_detail_info_announcement, style: AppTextStyles.caption.copyWith(color: AppColors.textSecondary)),
                     SizedBox(width: AppSpacing.xs),
                     Expanded(
                       child: Text(
@@ -217,7 +220,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
 
           // 成员列表
           Text(
-            '成员列表',
+            l10n.guild_detail_members_list,
             style: AppTextStyles.h3,
           ),
           SizedBox(height: AppSpacing.xs),
@@ -250,7 +253,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
               ),
               title: Text(member.name, style: AppTextStyles.body),
               subtitle: Text(
-                '贡献度: ${member.contribution}',
+                l10n.guild_detail_contribution(member.contribution),
                 style: AppTextStyles.caption.copyWith(color: AppColors.textSecondary),
               ),
               trailing: Row(
@@ -279,20 +282,20 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
                       onSelected: (value) => _handleMemberAction(value, member),
                       itemBuilder: (context) => [
                         if (_isLeader && member.role == 'member')
-                          const PopupMenuItem(
+                          PopupMenuItem(
                             value: 'promote',
-                            child: Text('任命为长老'),
+                            child: Text(l10n.guild_detail_action_promote),
                           ),
                         if (_isLeader && member.role == 'elder')
-                          const PopupMenuItem(
+                          PopupMenuItem(
                             value: 'demote',
-                            child: Text('撤销长老'),
+                            child: Text(l10n.guild_detail_action_demote),
                           ),
                         if (member.role != 'leader')
                           PopupMenuItem(
                             value: 'kick',
                             child: Text(
-                              '踢出工会',
+                              l10n.guild_detail_action_kick,
                               style: TextStyle(color: AppColors.flameRed),
                             ),
                           ),
@@ -309,6 +312,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
 
   /// 仓库标签页
   Widget _buildTreasuryTab() {
+    final l10n = AppLocalizations.of(context)!;
     return RefreshIndicator(
       onRefresh: _loadTreasury,
       child: ListView(
@@ -333,21 +337,21 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '工会仓库',
+                  l10n.guild_detail_treasury_title,
                   style: AppTextStyles.h3,
                 ),
                 Divider(color: AppColors.border),
                 _buildInfoRow(
-                  '灵石',
+                  l10n.guild_detail_treasury_spirit_stones,
                   _treasury != null
                       ? _treasury!['spiritStones'].toString()
-                      : '加载中...',
+                      : l10n.guild_detail_treasury_loading,
                 ),
                 SizedBox(height: AppSpacing.md),
                 AppButton(
                   onPressed: _showDonateDialog,
                   type: AppButtonType.primary,
-                  text: '捐献灵石',
+                  text: l10n.guild_detail_donate_button,
                   icon: Icons.volunteer_activism,
                 ),
               ],
@@ -360,12 +364,13 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
 
   /// 排行榜标签页
   Widget _buildRankingTab() {
+    final l10n = AppLocalizations.of(context)!;
     return RefreshIndicator(
       onRefresh: _loadContributionRanking,
       child: _contributionRanking.isEmpty
           ? Center(
               child: Text(
-                '暂无数据',
+                l10n.guild_detail_ranking_empty,
                 style: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
               ),
             )
@@ -418,14 +423,14 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
                     title: Text(member['name'], style: AppTextStyles.body),
                     subtitle: Text(
                       member['role'] == 'leader'
-                          ? '会长'
+                          ? l10n.guild_detail_role_leader
                           : member['role'] == 'elder'
-                              ? '长老'
-                              : '成员',
+                              ? l10n.guild_detail_role_elder
+                              : l10n.guild_detail_role_member,
                       style: AppTextStyles.caption.copyWith(color: AppColors.textSecondary),
                     ),
                     trailing: Text(
-                      '${member['contribution']} 贡献',
+                      l10n.guild_detail_contribution_amount(member['contribution']),
                       style: AppTextStyles.body.copyWith(
                         fontWeight: FontWeight.bold,
                         color: AppColors.goldLight,
@@ -453,6 +458,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
 
   /// 管理菜单
   void _showManagementMenu() {
+    final l10n = AppLocalizations.of(context)!;
     showModalBottomSheet(
       context: context,
       builder: (context) => SafeArea(
@@ -462,7 +468,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
             if (_hasAdminPermission)
               ListTile(
                 leading: const Icon(Icons.edit),
-                title: const Text('修改公告'),
+                title: Text(l10n.guild_detail_menu_edit_announcement),
                 onTap: () {
                   Navigator.pop(context);
                   _editAnnouncement();
@@ -470,7 +476,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
               ),
             ListTile(
               leading: const Icon(Icons.exit_to_app, color: Colors.red),
-              title: const Text('退出工会', style: TextStyle(color: Colors.red)),
+              title: Text(l10n.guild_detail_menu_leave_guild, style: const TextStyle(color: Colors.red)),
               onTap: () {
                 Navigator.pop(context);
                 _leaveGuild();
@@ -484,20 +490,21 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
 
   /// 修改公告
   Future<void> _editAnnouncement() async {
+    final l10n = AppLocalizations.of(context)!;
     final controller = TextEditingController(text: _guild!.announcement);
 
     final result = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: AppColors.primaryDark,
-        title: Text('修改公告', style: AppTextStyles.h3),
+        title: Text(l10n.guild_detail_dialog_edit_announcement, style: AppTextStyles.h3),
         content: TextField(
           controller: controller,
           maxLines: 3,
           maxLength: 200,
           style: AppTextStyles.body,
           decoration: InputDecoration(
-            hintText: '输入新公告',
+            hintText: l10n.guild_detail_dialog_edit_announcement,
             hintStyle: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
             border: OutlineInputBorder(
               borderRadius: AppRadius.input,
@@ -516,12 +523,12 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: Text('取消', style: AppTextStyles.body.copyWith(color: AppColors.textSecondary)),
+            child: Text(l10n.common_cancel, style: AppTextStyles.body.copyWith(color: AppColors.textSecondary)),
           ),
           AppButton(
             onPressed: () => Navigator.pop(context, true),
             type: AppButtonType.primary,
-            text: '确定',
+            text: l10n.common_confirm,
           ),
         ],
       ),
@@ -536,7 +543,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
       if (success && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('公告已更新', style: AppTextStyles.body),
+            content: Text(l10n.guild_detail_announcement_updated, style: AppTextStyles.body),
             backgroundColor: AppColors.primaryMid,
           ),
         );
@@ -544,7 +551,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
       } else if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('更新失败', style: AppTextStyles.body),
+            content: Text(l10n.guild_detail_update_failed, style: AppTextStyles.body),
             backgroundColor: AppColors.flameRed,
           ),
         );
@@ -554,18 +561,19 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
 
   /// 处理成员操作
   Future<void> _handleMemberAction(String action, GuildMember member) async {
+    final l10n = AppLocalizations.of(context)!;
     bool confirmed = false;
     String actionText = '';
 
     switch (action) {
       case 'kick':
-        actionText = '踢出';
+        actionText = l10n.guild_detail_action_kick;
         break;
       case 'promote':
-        actionText = '任命为长老';
+        actionText = l10n.guild_detail_action_promote;
         break;
       case 'demote':
-        actionText = '撤销长老职位';
+        actionText = l10n.guild_detail_action_demote;
         break;
     }
 
@@ -573,20 +581,20 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: AppColors.primaryDark,
-        title: Text('确认$actionText', style: AppTextStyles.h3),
+        title: Text(l10n.guild_detail_confirm_action(actionText), style: AppTextStyles.h3),
         content: Text(
-          '确定要$actionText ${member.name} 吗？',
+          '${l10n.common_confirm} $actionText ${member.name}?',
           style: AppTextStyles.body,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: Text('取消', style: AppTextStyles.body.copyWith(color: AppColors.textSecondary)),
+            child: Text(l10n.common_cancel, style: AppTextStyles.body.copyWith(color: AppColors.textSecondary)),
           ),
           AppButton(
             onPressed: () => Navigator.pop(context, true),
             type: action == 'kick' ? AppButtonType.danger : AppButtonType.primary,
-            text: '确定',
+            text: l10n.common_confirm,
           ),
         ],
       ),
@@ -610,7 +618,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
     if (success && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('$actionText成功', style: AppTextStyles.body),
+          content: Text(l10n.guild_detail_action_success(actionText), style: AppTextStyles.body),
           backgroundColor: AppColors.primaryMid,
         ),
       );
@@ -619,7 +627,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
     } else if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('$actionText失败', style: AppTextStyles.body),
+          content: Text(l10n.guild_detail_action_failed(actionText), style: AppTextStyles.body),
           backgroundColor: AppColors.flameRed,
         ),
       );
@@ -628,6 +636,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
 
   /// 捐献对话框
   Future<void> _showDonateDialog() async {
+    final l10n = AppLocalizations.of(context)!;
     final gameProvider = Provider.of<GameProvider>(context, listen: false);
     final player = gameProvider.player;
 
@@ -640,17 +649,17 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
       builder: (context) => StatefulBuilder(
         builder: (context, setState) => AlertDialog(
           backgroundColor: AppColors.primaryDark,
-          title: Text('捐献灵石', style: AppTextStyles.h3),
+          title: Text(l10n.guild_detail_donate_dialog_title, style: AppTextStyles.h3),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                '当前灵石: ${player.spiritStones}',
+                '${l10n.guild_detail_treasury_spirit_stones}: ${player.spiritStones}',
                 style: AppTextStyles.body,
               ),
               SizedBox(height: AppSpacing.md),
               Text(
-                '捐献数量: $donateAmount',
+                '${l10n.guild_detail_donate_button}: $donateAmount',
                 style: AppTextStyles.body.copyWith(
                   color: AppColors.goldPrimary,
                   fontWeight: FontWeight.bold,
@@ -669,7 +678,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
                 },
               ),
               Text(
-                '将获得 ${(donateAmount * 0.1).toInt()} 贡献度',
+                '${l10n.guild_detail_contribution((donateAmount * 0.1).toInt())}',
                 style: AppTextStyles.body.copyWith(color: AppColors.jadeGreen),
               ),
             ],
@@ -677,12 +686,12 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: Text('取消', style: AppTextStyles.body.copyWith(color: AppColors.textSecondary)),
+              child: Text(l10n.common_cancel, style: AppTextStyles.body.copyWith(color: AppColors.textSecondary)),
             ),
             AppButton(
               onPressed: () => Navigator.pop(context, true),
               type: AppButtonType.primary,
-              text: '捐献',
+              text: l10n.guild_detail_donate_button,
             ),
           ],
         ),
@@ -693,7 +702,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
       if (player.spiritStones < donateAmount) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('灵石不足', style: AppTextStyles.body),
+            content: Text(l10n.guild_detail_insufficient_stones, style: AppTextStyles.body),
             backgroundColor: AppColors.flameRed,
           ),
         );
@@ -713,7 +722,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              '捐献成功！获得 ${donateResult['contribution']} 贡献度',
+              '${l10n.guild_detail_action_success(l10n.guild_detail_donate_button)}! ${l10n.guild_detail_contribution(donateResult['contribution'])}',
               style: AppTextStyles.body,
             ),
             backgroundColor: AppColors.primaryMid,
@@ -726,7 +735,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
       } else if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('捐献失败', style: AppTextStyles.body),
+            content: Text(l10n.guild_detail_donate_failed, style: AppTextStyles.body),
             backgroundColor: AppColors.flameRed,
           ),
         );
@@ -736,11 +745,12 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
 
   /// 退出工会
   Future<void> _leaveGuild() async {
+    final l10n = AppLocalizations.of(context)!;
     if (_isLeader) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            '会长不能退出工会，请先转让会长或解散工会',
+            l10n.guild_notif_leader_cannot_leave,
             style: AppTextStyles.body,
           ),
           backgroundColor: AppColors.flameRed,
@@ -753,20 +763,20 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: AppColors.primaryDark,
-        title: Text('退出工会', style: AppTextStyles.h3),
+        title: Text(l10n.guild_detail_leave_dialog_title, style: AppTextStyles.h3),
         content: Text(
-          '确定要退出工会吗？',
+          l10n.guild_dialog_leave_confirm(_guild!.name),
           style: AppTextStyles.body,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: Text('取消', style: AppTextStyles.body.copyWith(color: AppColors.textSecondary)),
+            child: Text(l10n.common_cancel, style: AppTextStyles.body.copyWith(color: AppColors.textSecondary)),
           ),
           AppButton(
             onPressed: () => Navigator.pop(context, true),
             type: AppButtonType.danger,
-            text: '确定退出',
+            text: l10n.guild_button_leave,
           ),
         ],
       ),
@@ -778,7 +788,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
       if (success && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('已退出工会', style: AppTextStyles.body),
+            content: Text(l10n.guild_detail_leave_success, style: AppTextStyles.body),
             backgroundColor: AppColors.primaryMid,
           ),
         );
@@ -786,7 +796,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
       } else if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('退出失败', style: AppTextStyles.body),
+            content: Text(l10n.guild_detail_leave_failed, style: AppTextStyles.body),
             backgroundColor: AppColors.flameRed,
           ),
         );

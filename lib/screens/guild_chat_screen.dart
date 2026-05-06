@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../services/api_service.dart';
 import '../services/socket_service.dart';
 import '../models/guild.dart';
@@ -173,9 +174,10 @@ class _GuildChatScreenState extends State<GuildChatScreen> {
         await _loadMessages(silent: true);
       } else {
         if (mounted) {
+          final l10n = AppLocalizations.of(context)!;
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text('发送失败，请重试', style: AppTextStyles.body),
+              content: Text(l10n.guild_chat_send_failed, style: AppTextStyles.body),
               backgroundColor: AppColors.flameRed,
             ),
           );
@@ -187,6 +189,7 @@ class _GuildChatScreenState extends State<GuildChatScreen> {
   }
 
   String _formatTime(dynamic timestamp) {
+    final l10n = AppLocalizations.of(context)!;
     try {
       DateTime time;
       if (timestamp is String) {
@@ -194,16 +197,16 @@ class _GuildChatScreenState extends State<GuildChatScreen> {
       } else {
         return '';
       }
-      
+
       final now = DateTime.now();
       final diff = now.difference(time);
-      
+
       if (diff.inMinutes < 1) {
-        return '刚刚';
+        return l10n.guild_chat_time_just_now;
       } else if (diff.inHours < 1) {
-        return '${diff.inMinutes}分钟前';
+        return l10n.guild_chat_time_minutes_ago(diff.inMinutes);
       } else if (diff.inDays < 1) {
-        return '${diff.inHours}小时前';
+        return l10n.guild_chat_time_hours_ago(diff.inHours);
       } else {
         return '${time.month}/${time.day} ${time.hour}:${time.minute.toString().padLeft(2, '0')}';
       }
@@ -214,11 +217,12 @@ class _GuildChatScreenState extends State<GuildChatScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
         title: Row(
           children: [
-            Text('${widget.guild.name} - 聊天', style: AppTextStyles.h3),
+            Text(l10n.guild_chat_title(widget.guild.name), style: AppTextStyles.h3),
             SizedBox(width: AppSpacing.xs),
             Container(
               padding: EdgeInsets.symmetric(
@@ -233,8 +237,8 @@ class _GuildChatScreenState extends State<GuildChatScreen> {
               ),
               child: Text(
                 _useRealtime && _socketService?.isConnected == true
-                    ? '实时'
-                    : '轮询',
+                    ? l10n.guild_chat_status_realtime
+                    : l10n.guild_chat_status_polling,
                 style: AppTextStyles.small.copyWith(
                   color: AppColors.textPrimary,
                   fontWeight: FontWeight.bold,
@@ -274,14 +278,14 @@ class _GuildChatScreenState extends State<GuildChatScreen> {
                               ),
                               SizedBox(height: AppSpacing.md),
                               Text(
-                                '暂无聊天记录',
+                                l10n.guild_chat_empty_title,
                                 style: AppTextStyles.body.copyWith(
                                   color: AppColors.textSecondary,
                                 ),
                               ),
                               SizedBox(height: AppSpacing.xs),
                               Text(
-                                '发送第一条消息吧！',
+                                l10n.guild_chat_empty_hint,
                                 style: AppTextStyles.caption.copyWith(
                                   color: AppColors.textSecondary.withValues(alpha: 0.7),
                                 ),
@@ -324,7 +328,7 @@ class _GuildChatScreenState extends State<GuildChatScreen> {
                       maxLength: 200,
                       style: AppTextStyles.body,
                       decoration: InputDecoration(
-                        hintText: '输入消息...',
+                        hintText: l10n.guild_chat_input_hint,
                         hintStyle: AppTextStyles.body.copyWith(
                           color: AppColors.textSecondary.withValues(alpha: 0.5),
                         ),
@@ -387,7 +391,8 @@ class _GuildChatScreenState extends State<GuildChatScreen> {
   }
 
   Widget _buildMessageBubble(Map<String, dynamic> message) {
-    final playerName = message['playerName'] ?? '未知';
+    final l10n = AppLocalizations.of(context)!;
+    final playerName = message['playerName'] ?? l10n.guild_chat_unknown_player;
     final content = message['message'] ?? '';
     final timestamp = message['timestamp'];
     final timeStr = _formatTime(timestamp);

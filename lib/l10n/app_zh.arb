@@ -1586,5 +1586,246 @@
   "guild_ranking_unknown_leader": "未知",
   "@guild_ranking_unknown_leader": {
     "description": "Unknown leader name"
+  },
+  "guild_chat_title": "{guildName} - 聊天",
+  "@guild_chat_title": {
+    "description": "Guild chat screen title",
+    "placeholders": {
+      "guildName": {
+        "type": "String"
+      }
+    }
+  },
+  "guild_chat_status_realtime": "实时",
+  "@guild_chat_status_realtime": {
+    "description": "Realtime connection status"
+  },
+  "guild_chat_status_polling": "轮询",
+  "@guild_chat_status_polling": {
+    "description": "Polling connection status"
+  },
+  "guild_chat_empty_title": "暂无聊天记录",
+  "@guild_chat_empty_title": {
+    "description": "Empty chat history message"
+  },
+  "guild_chat_empty_hint": "发送第一条消息吧！",
+  "@guild_chat_empty_hint": {
+    "description": "Hint to send first message"
+  },
+  "guild_chat_input_hint": "输入消息...",
+  "@guild_chat_input_hint": {
+    "description": "Chat input placeholder"
+  },
+  "guild_chat_send_failed": "发送失败，请重试",
+  "@guild_chat_send_failed": {
+    "description": "Message send failed notification"
+  },
+  "guild_chat_time_just_now": "刚刚",
+  "@guild_chat_time_just_now": {
+    "description": "Just now time label"
+  },
+  "guild_chat_time_minutes_ago": "{minutes}分钟前",
+  "@guild_chat_time_minutes_ago": {
+    "description": "Minutes ago time label",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "guild_chat_time_hours_ago": "{hours}小时前",
+  "@guild_chat_time_hours_ago": {
+    "description": "Hours ago time label",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "guild_chat_unknown_player": "未知",
+  "@guild_chat_unknown_player": {
+    "description": "Unknown player name"
+  },
+  "guild_detail_chat_tooltip": "工会聊天",
+  "@guild_detail_chat_tooltip": {
+    "description": "Guild chat button tooltip"
+  },
+  "guild_detail_tab_members": "成员",
+  "@guild_detail_tab_members": {
+    "description": "Members tab"
+  },
+  "guild_detail_tab_treasury": "仓库",
+  "@guild_detail_tab_treasury": {
+    "description": "Treasury tab"
+  },
+  "guild_detail_tab_ranking": "排行",
+  "@guild_detail_tab_ranking": {
+    "description": "Ranking tab"
+  },
+  "guild_detail_info_leader": "会长",
+  "@guild_detail_info_leader": {
+    "description": "Leader label"
+  },
+  "guild_detail_info_members": "成员",
+  "@guild_detail_info_members": {
+    "description": "Members label"
+  },
+  "guild_detail_info_total_power": "总战力",
+  "@guild_detail_info_total_power": {
+    "description": "Total power label"
+  },
+  "guild_detail_info_announcement": "公告：",
+  "@guild_detail_info_announcement": {
+    "description": "Announcement label"
+  },
+  "guild_detail_info_level": "等级 {level}",
+  "@guild_detail_info_level": {
+    "description": "Guild level display",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "guild_detail_unknown": "未知",
+  "@guild_detail_unknown": {
+    "description": "Unknown value placeholder"
+  },
+  "guild_detail_members_list": "成员列表",
+  "@guild_detail_members_list": {
+    "description": "Member list title"
+  },
+  "guild_detail_contribution": "贡献度: {amount}",
+  "@guild_detail_contribution": {
+    "description": "Member contribution display",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "guild_detail_action_promote": "任命为长老",
+  "@guild_detail_action_promote": {
+    "description": "Promote to elder action"
+  },
+  "guild_detail_action_demote": "撤销长老",
+  "@guild_detail_action_demote": {
+    "description": "Demote elder action"
+  },
+  "guild_detail_action_kick": "踢出工会",
+  "@guild_detail_action_kick": {
+    "description": "Kick member action"
+  },
+  "guild_detail_treasury_title": "工会仓库",
+  "@guild_detail_treasury_title": {
+    "description": "Guild treasury title"
+  },
+  "guild_detail_treasury_spirit_stones": "灵石",
+  "@guild_detail_treasury_spirit_stones": {
+    "description": "Spirit stones label"
+  },
+  "guild_detail_treasury_loading": "加载中...",
+  "@guild_detail_treasury_loading": {
+    "description": "Loading treasury data"
+  },
+  "guild_detail_donate_button": "捐献灵石",
+  "@guild_detail_donate_button": {
+    "description": "Donate button"
+  },
+  "guild_detail_ranking_empty": "暂无数据",
+  "@guild_detail_ranking_empty": {
+    "description": "Empty ranking message"
+  },
+  "guild_detail_role_leader": "会长",
+  "@guild_detail_role_leader": {
+    "description": "Leader role"
+  },
+  "guild_detail_role_elder": "长老",
+  "@guild_detail_role_elder": {
+    "description": "Elder role"
+  },
+  "guild_detail_role_member": "成员",
+  "@guild_detail_role_member": {
+    "description": "Member role"
+  },
+  "guild_detail_contribution_amount": "{amount} 贡献",
+  "@guild_detail_contribution_amount": {
+    "description": "Contribution amount display",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "guild_detail_menu_edit_announcement": "修改公告",
+  "@guild_detail_menu_edit_announcement": {
+    "description": "Edit announcement menu item"
+  },
+  "guild_detail_menu_leave_guild": "退出工会",
+  "@guild_detail_menu_leave_guild": {
+    "description": "Leave guild menu item"
+  },
+  "guild_detail_dialog_edit_announcement": "修改公告",
+  "@guild_detail_dialog_edit_announcement": {
+    "description": "Edit announcement dialog title"
+  },
+  "guild_detail_announcement_updated": "公告已更新",
+  "@guild_detail_announcement_updated": {
+    "description": "Announcement updated notification"
+  },
+  "guild_detail_update_failed": "更新失败",
+  "@guild_detail_update_failed": {
+    "description": "Update failed notification"
+  },
+  "guild_detail_confirm_action": "确认{action}",
+  "@guild_detail_confirm_action": {
+    "description": "Confirm action dialog title",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "guild_detail_action_success": "{action}成功",
+  "@guild_detail_action_success": {
+    "description": "Action success notification",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "guild_detail_action_failed": "{action}失败",
+  "@guild_detail_action_failed": {
+    "description": "Action failed notification",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "guild_detail_donate_dialog_title": "捐献灵石",
+  "@guild_detail_donate_dialog_title": {
+    "description": "Donate dialog title"
+  },
+  "guild_detail_insufficient_stones": "灵石不足",
+  "@guild_detail_insufficient_stones": {
+    "description": "Insufficient spirit stones notification"
+  },
+  "guild_detail_donate_failed": "捐献失败",
+  "@guild_detail_donate_failed": {
+    "description": "Donation failed notification"
+  },
+  "guild_detail_leave_dialog_title": "退出工会",
+  "@guild_detail_leave_dialog_title": {
+    "description": "Leave guild dialog title"
+  },
+  "guild_detail_leave_success": "已退出工会",
+  "@guild_detail_leave_success": {
+    "description": "Leave guild success notification"
+  },
+  "guild_detail_leave_failed": "退出失败",
+  "@guild_detail_leave_failed": {
+    "description": "Leave guild failed notification"
   }
 }
