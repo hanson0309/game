@@ -1513,6 +1513,996 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'修炼点'**
   String get achievement_reward_name_cultivation_points;
+
+  /// Technique screen title
+  ///
+  /// In zh, this message translates to:
+  /// **'功法秘籍'**
+  String get technique_title;
+
+  /// Learned techniques tab
+  ///
+  /// In zh, this message translates to:
+  /// **'已学功法'**
+  String get technique_tab_learned;
+
+  /// Available techniques tab
+  ///
+  /// In zh, this message translates to:
+  /// **'可学功法'**
+  String get technique_tab_available;
+
+  /// Technique shop tab
+  ///
+  /// In zh, this message translates to:
+  /// **'功法商店'**
+  String get technique_tab_shop;
+
+  /// No learned techniques message
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有学会任何功法'**
+  String get technique_empty_learned;
+
+  /// Hint to visit technique shop
+  ///
+  /// In zh, this message translates to:
+  /// **'去功法商店学习一些基础功法吧！'**
+  String get technique_empty_learned_hint;
+
+  /// Technique level progress
+  ///
+  /// In zh, this message translates to:
+  /// **'等级: {current}/{max}'**
+  String technique_level_progress(int current, int max);
+
+  /// Upgrade technique button
+  ///
+  /// In zh, this message translates to:
+  /// **'升级'**
+  String get technique_button_upgrade;
+
+  /// All techniques learned message
+  ///
+  /// In zh, this message translates to:
+  /// **'已学会所有功法！'**
+  String get technique_all_learned;
+
+  /// All techniques learned description
+  ///
+  /// In zh, this message translates to:
+  /// **'你已经掌握了所有的功法秘籍'**
+  String get technique_all_learned_desc;
+
+  /// Technique cost display
+  ///
+  /// In zh, this message translates to:
+  /// **'消耗: {cost} 修炼点'**
+  String technique_cost(int cost);
+
+  /// Learn technique button
+  ///
+  /// In zh, this message translates to:
+  /// **'学习'**
+  String get technique_button_learn;
+
+  /// Cultivation points resource label
+  ///
+  /// In zh, this message translates to:
+  /// **'修炼点'**
+  String get technique_resource_cultivation_points;
+
+  /// Spirit stones resource label
+  ///
+  /// In zh, this message translates to:
+  /// **'灵石'**
+  String get technique_resource_spirit_stones;
+
+  /// Cultivation techniques category
+  ///
+  /// In zh, this message translates to:
+  /// **'修炼功法'**
+  String get technique_category_cultivation;
+
+  /// Combat skills category
+  ///
+  /// In zh, this message translates to:
+  /// **'战斗技能'**
+  String get technique_category_combat;
+
+  /// Support skills category
+  ///
+  /// In zh, this message translates to:
+  /// **'辅助技能'**
+  String get technique_category_support;
+
+  /// Technique learned success message
+  ///
+  /// In zh, this message translates to:
+  /// **'成功学会 {name}！'**
+  String technique_learn_success(String name);
+
+  /// Technique learning failed message
+  ///
+  /// In zh, this message translates to:
+  /// **'学习失败，修炼点不足或已学会该功法'**
+  String get technique_learn_failed;
+
+  /// Upgrade feature coming soon message
+  ///
+  /// In zh, this message translates to:
+  /// **'功法升级功能开发中...'**
+  String get technique_upgrade_coming_soon;
+
+  /// Technique type in dialog
+  ///
+  /// In zh, this message translates to:
+  /// **'类型: {type}'**
+  String technique_dialog_type(String type);
+
+  /// Technique rarity in dialog
+  ///
+  /// In zh, this message translates to:
+  /// **'稀有度: {rarity}'**
+  String technique_dialog_rarity(String rarity);
+
+  /// Technique cost in dialog
+  ///
+  /// In zh, this message translates to:
+  /// **'消耗: {cost} 修炼点'**
+  String technique_dialog_cost(int cost);
+
+  /// Cultivation technique type name
+  ///
+  /// In zh, this message translates to:
+  /// **'修炼功法'**
+  String get technique_type_cultivation;
+
+  /// Combat skill type name
+  ///
+  /// In zh, this message translates to:
+  /// **'战斗技能'**
+  String get technique_type_combat;
+
+  /// Support skill type name
+  ///
+  /// In zh, this message translates to:
+  /// **'辅助技能'**
+  String get technique_type_support;
+
+  /// Common rarity
+  ///
+  /// In zh, this message translates to:
+  /// **'普通'**
+  String get technique_rarity_common;
+
+  /// Rare rarity
+  ///
+  /// In zh, this message translates to:
+  /// **'稀有'**
+  String get technique_rarity_rare;
+
+  /// Epic rarity
+  ///
+  /// In zh, this message translates to:
+  /// **'史诗'**
+  String get technique_rarity_epic;
+
+  /// Legendary rarity
+  ///
+  /// In zh, this message translates to:
+  /// **'传说'**
+  String get technique_rarity_legendary;
+
+  /// Mythic rarity
+  ///
+  /// In zh, this message translates to:
+  /// **'神话'**
+  String get technique_rarity_mythic;
+
+  /// Guild screen title
+  ///
+  /// In zh, this message translates to:
+  /// **'工会'**
+  String get guild_title;
+
+  /// My guild tab
+  ///
+  /// In zh, this message translates to:
+  /// **'我的工会'**
+  String get guild_tab_my_guild;
+
+  /// Search guild tab
+  ///
+  /// In zh, this message translates to:
+  /// **'搜索工会'**
+  String get guild_tab_search;
+
+  /// Guild ranking tab
+  ///
+  /// In zh, this message translates to:
+  /// **'排行榜'**
+  String get guild_tab_ranking;
+
+  /// Retry button
+  ///
+  /// In zh, this message translates to:
+  /// **'重试'**
+  String get guild_error_retry;
+
+  /// Not joined guild message
+  ///
+  /// In zh, this message translates to:
+  /// **'你还没有加入工会'**
+  String get guild_empty_not_joined;
+
+  /// Create guild button
+  ///
+  /// In zh, this message translates to:
+  /// **'创建工会'**
+  String get guild_button_create;
+
+  /// Search guild button
+  ///
+  /// In zh, this message translates to:
+  /// **'搜索工会'**
+  String get guild_button_search;
+
+  /// Guild name display
+  ///
+  /// In zh, this message translates to:
+  /// **'工会: {name}'**
+  String guild_info_name(String name);
+
+  /// Guild level and member count
+  ///
+  /// In zh, this message translates to:
+  /// **'等级 {level} | 成员 {current}/{max}'**
+  String guild_info_level_members(int level, int current, int max);
+
+  /// View guild details button
+  ///
+  /// In zh, this message translates to:
+  /// **'查看详情'**
+  String get guild_button_view_details;
+
+  /// Leave guild button
+  ///
+  /// In zh, this message translates to:
+  /// **'退出工会'**
+  String get guild_button_leave;
+
+  /// Create guild dialog title
+  ///
+  /// In zh, this message translates to:
+  /// **'创建工会'**
+  String get guild_dialog_create_title;
+
+  /// Guild creation cost message
+  ///
+  /// In zh, this message translates to:
+  /// **'创建工会需要消耗 {cost} 灵石'**
+  String guild_dialog_create_cost(int cost);
+
+  /// Guild name input label
+  ///
+  /// In zh, this message translates to:
+  /// **'工会名称'**
+  String get guild_dialog_name_label;
+
+  /// Guild name input hint
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入工会名称'**
+  String get guild_dialog_name_hint;
+
+  /// Create button in dialog
+  ///
+  /// In zh, this message translates to:
+  /// **'创建'**
+  String get guild_dialog_create_button;
+
+  /// Insufficient spirit stones notification
+  ///
+  /// In zh, this message translates to:
+  /// **'灵石不足！创建工会需要 {cost} 灵石'**
+  String guild_notif_insufficient_stones(int cost);
+
+  /// Sync failed notification
+  ///
+  /// In zh, this message translates to:
+  /// **'同步玩家数据失败，请检查网络连接'**
+  String get guild_notif_sync_failed;
+
+  /// Guild creation success notification
+  ///
+  /// In zh, this message translates to:
+  /// **'工会创建成功！'**
+  String get guild_notif_create_success;
+
+  /// Guild creation failed notification
+  ///
+  /// In zh, this message translates to:
+  /// **'创建工会失败，请重试'**
+  String get guild_notif_create_failed;
+
+  /// Join guild dialog title
+  ///
+  /// In zh, this message translates to:
+  /// **'加入工会'**
+  String get guild_dialog_join_title;
+
+  /// Join guild confirmation message
+  ///
+  /// In zh, this message translates to:
+  /// **'确定要直接加入 {name} 吗？'**
+  String guild_dialog_join_confirm(String name);
+
+  /// Join guild success notification
+  ///
+  /// In zh, this message translates to:
+  /// **'加入工会成功！'**
+  String get guild_notif_join_success;
+
+  /// Join guild failed notification
+  ///
+  /// In zh, this message translates to:
+  /// **'加入工会失败，请重试'**
+  String get guild_notif_join_failed;
+
+  /// Apply to guild dialog title
+  ///
+  /// In zh, this message translates to:
+  /// **'申请加入工会'**
+  String get guild_dialog_apply_title;
+
+  /// Guild name in apply dialog
+  ///
+  /// In zh, this message translates to:
+  /// **'工会：{name}'**
+  String guild_dialog_apply_guild(String name);
+
+  /// Application message input label
+  ///
+  /// In zh, this message translates to:
+  /// **'申请留言（可选）'**
+  String get guild_dialog_apply_message_label;
+
+  /// Application message input hint
+  ///
+  /// In zh, this message translates to:
+  /// **'向会长介绍一下自己吧'**
+  String get guild_dialog_apply_message_hint;
+
+  /// Submit application button
+  ///
+  /// In zh, this message translates to:
+  /// **'提交申请'**
+  String get guild_dialog_apply_button;
+
+  /// Application submitted notification
+  ///
+  /// In zh, this message translates to:
+  /// **'申请已提交！请等待会长审核\n（此功能需要后端支持，暂时使用直接加入）'**
+  String get guild_notif_apply_submitted;
+
+  /// Leave guild dialog title
+  ///
+  /// In zh, this message translates to:
+  /// **'退出工会'**
+  String get guild_dialog_leave_title;
+
+  /// Leave guild confirmation message
+  ///
+  /// In zh, this message translates to:
+  /// **'确定要退出 {name} 吗？'**
+  String guild_dialog_leave_confirm(String name);
+
+  /// Leader cannot leave notification
+  ///
+  /// In zh, this message translates to:
+  /// **'会长不能退出工会，请先转让会长或解散工会'**
+  String get guild_notif_leader_cannot_leave;
+
+  /// Leave guild success notification
+  ///
+  /// In zh, this message translates to:
+  /// **'已退出工会'**
+  String get guild_notif_leave_success;
+
+  /// Leave guild failed notification
+  ///
+  /// In zh, this message translates to:
+  /// **'退出工会失败，请重试'**
+  String get guild_notif_leave_failed;
+
+  /// Search guild input label
+  ///
+  /// In zh, this message translates to:
+  /// **'搜索工会'**
+  String get guild_search_label;
+
+  /// Search guild input hint
+  ///
+  /// In zh, this message translates to:
+  /// **'输入工会名称'**
+  String get guild_search_hint;
+
+  /// Search button
+  ///
+  /// In zh, this message translates to:
+  /// **'搜索'**
+  String get guild_search_button;
+
+  /// Empty search results message
+  ///
+  /// In zh, this message translates to:
+  /// **'暂无结果，试试搜索其他工会'**
+  String get guild_search_empty;
+
+  /// Guild level and members in search results
+  ///
+  /// In zh, this message translates to:
+  /// **'等级 {level} | 成员 {current}/{max}'**
+  String guild_search_level_members(int level, int current, int max);
+
+  /// Guild total power display
+  ///
+  /// In zh, this message translates to:
+  /// **'总战力: {power}'**
+  String guild_search_total_power(int power);
+
+  /// Already joined status label
+  ///
+  /// In zh, this message translates to:
+  /// **'已加入'**
+  String get guild_search_status_joined;
+
+  /// Guild full status label
+  ///
+  /// In zh, this message translates to:
+  /// **'已满'**
+  String get guild_search_status_full;
+
+  /// Join button in search results
+  ///
+  /// In zh, this message translates to:
+  /// **'加入'**
+  String get guild_search_button_join;
+
+  /// Apply button in search results
+  ///
+  /// In zh, this message translates to:
+  /// **'申请'**
+  String get guild_search_button_apply;
+
+  /// Empty ranking message
+  ///
+  /// In zh, this message translates to:
+  /// **'暂无数据'**
+  String get guild_ranking_empty;
+
+  /// Guild leader display
+  ///
+  /// In zh, this message translates to:
+  /// **'会长: {name}'**
+  String guild_ranking_leader(String name);
+
+  /// Guild level and member count in ranking
+  ///
+  /// In zh, this message translates to:
+  /// **'等级 {level} | 成员 {count}'**
+  String guild_ranking_level_members(int level, int count);
+
+  /// Total power label in ranking
+  ///
+  /// In zh, this message translates to:
+  /// **'总战力'**
+  String get guild_ranking_total_power;
+
+  /// Unknown guild name
+  ///
+  /// In zh, this message translates to:
+  /// **'未知工会'**
+  String get guild_ranking_unknown_guild;
+
+  /// Unknown leader name
+  ///
+  /// In zh, this message translates to:
+  /// **'未知'**
+  String get guild_ranking_unknown_leader;
+
+  /// Guild chat screen title
+  ///
+  /// In zh, this message translates to:
+  /// **'{guildName} - 聊天'**
+  String guild_chat_title(String guildName);
+
+  /// Realtime connection status
+  ///
+  /// In zh, this message translates to:
+  /// **'实时'**
+  String get guild_chat_status_realtime;
+
+  /// Polling connection status
+  ///
+  /// In zh, this message translates to:
+  /// **'轮询'**
+  String get guild_chat_status_polling;
+
+  /// Empty chat history message
+  ///
+  /// In zh, this message translates to:
+  /// **'暂无聊天记录'**
+  String get guild_chat_empty_title;
+
+  /// Hint to send first message
+  ///
+  /// In zh, this message translates to:
+  /// **'发送第一条消息吧！'**
+  String get guild_chat_empty_hint;
+
+  /// Chat input placeholder
+  ///
+  /// In zh, this message translates to:
+  /// **'输入消息...'**
+  String get guild_chat_input_hint;
+
+  /// Message send failed notification
+  ///
+  /// In zh, this message translates to:
+  /// **'发送失败，请重试'**
+  String get guild_chat_send_failed;
+
+  /// Just now time label
+  ///
+  /// In zh, this message translates to:
+  /// **'刚刚'**
+  String get guild_chat_time_just_now;
+
+  /// Minutes ago time label
+  ///
+  /// In zh, this message translates to:
+  /// **'{minutes}分钟前'**
+  String guild_chat_time_minutes_ago(int minutes);
+
+  /// Hours ago time label
+  ///
+  /// In zh, this message translates to:
+  /// **'{hours}小时前'**
+  String guild_chat_time_hours_ago(int hours);
+
+  /// Unknown player name
+  ///
+  /// In zh, this message translates to:
+  /// **'未知'**
+  String get guild_chat_unknown_player;
+
+  /// Guild chat button tooltip
+  ///
+  /// In zh, this message translates to:
+  /// **'工会聊天'**
+  String get guild_detail_chat_tooltip;
+
+  /// Members tab
+  ///
+  /// In zh, this message translates to:
+  /// **'成员'**
+  String get guild_detail_tab_members;
+
+  /// Treasury tab
+  ///
+  /// In zh, this message translates to:
+  /// **'仓库'**
+  String get guild_detail_tab_treasury;
+
+  /// Ranking tab
+  ///
+  /// In zh, this message translates to:
+  /// **'排行'**
+  String get guild_detail_tab_ranking;
+
+  /// Leader label
+  ///
+  /// In zh, this message translates to:
+  /// **'会长'**
+  String get guild_detail_info_leader;
+
+  /// Members label
+  ///
+  /// In zh, this message translates to:
+  /// **'成员'**
+  String get guild_detail_info_members;
+
+  /// Total power label
+  ///
+  /// In zh, this message translates to:
+  /// **'总战力'**
+  String get guild_detail_info_total_power;
+
+  /// Announcement label
+  ///
+  /// In zh, this message translates to:
+  /// **'公告：'**
+  String get guild_detail_info_announcement;
+
+  /// Guild level display
+  ///
+  /// In zh, this message translates to:
+  /// **'等级 {level}'**
+  String guild_detail_info_level(int level);
+
+  /// Unknown value placeholder
+  ///
+  /// In zh, this message translates to:
+  /// **'未知'**
+  String get guild_detail_unknown;
+
+  /// Member list title
+  ///
+  /// In zh, this message translates to:
+  /// **'成员列表'**
+  String get guild_detail_members_list;
+
+  /// Member contribution display
+  ///
+  /// In zh, this message translates to:
+  /// **'贡献度: {amount}'**
+  String guild_detail_contribution(int amount);
+
+  /// Promote to elder action
+  ///
+  /// In zh, this message translates to:
+  /// **'任命为长老'**
+  String get guild_detail_action_promote;
+
+  /// Demote elder action
+  ///
+  /// In zh, this message translates to:
+  /// **'撤销长老'**
+  String get guild_detail_action_demote;
+
+  /// Kick member action
+  ///
+  /// In zh, this message translates to:
+  /// **'踢出工会'**
+  String get guild_detail_action_kick;
+
+  /// Guild treasury title
+  ///
+  /// In zh, this message translates to:
+  /// **'工会仓库'**
+  String get guild_detail_treasury_title;
+
+  /// Spirit stones label
+  ///
+  /// In zh, this message translates to:
+  /// **'灵石'**
+  String get guild_detail_treasury_spirit_stones;
+
+  /// Loading treasury data
+  ///
+  /// In zh, this message translates to:
+  /// **'加载中...'**
+  String get guild_detail_treasury_loading;
+
+  /// Donate button
+  ///
+  /// In zh, this message translates to:
+  /// **'捐献灵石'**
+  String get guild_detail_donate_button;
+
+  /// Empty ranking message
+  ///
+  /// In zh, this message translates to:
+  /// **'暂无数据'**
+  String get guild_detail_ranking_empty;
+
+  /// Leader role
+  ///
+  /// In zh, this message translates to:
+  /// **'会长'**
+  String get guild_detail_role_leader;
+
+  /// Elder role
+  ///
+  /// In zh, this message translates to:
+  /// **'长老'**
+  String get guild_detail_role_elder;
+
+  /// Member role
+  ///
+  /// In zh, this message translates to:
+  /// **'成员'**
+  String get guild_detail_role_member;
+
+  /// Contribution amount display
+  ///
+  /// In zh, this message translates to:
+  /// **'{amount} 贡献'**
+  String guild_detail_contribution_amount(int amount);
+
+  /// Edit announcement menu item
+  ///
+  /// In zh, this message translates to:
+  /// **'修改公告'**
+  String get guild_detail_menu_edit_announcement;
+
+  /// Leave guild menu item
+  ///
+  /// In zh, this message translates to:
+  /// **'退出工会'**
+  String get guild_detail_menu_leave_guild;
+
+  /// Edit announcement dialog title
+  ///
+  /// In zh, this message translates to:
+  /// **'修改公告'**
+  String get guild_detail_dialog_edit_announcement;
+
+  /// Announcement updated notification
+  ///
+  /// In zh, this message translates to:
+  /// **'公告已更新'**
+  String get guild_detail_announcement_updated;
+
+  /// Update failed notification
+  ///
+  /// In zh, this message translates to:
+  /// **'更新失败'**
+  String get guild_detail_update_failed;
+
+  /// Confirm action dialog title
+  ///
+  /// In zh, this message translates to:
+  /// **'确认{action}'**
+  String guild_detail_confirm_action(String action);
+
+  /// Action success notification
+  ///
+  /// In zh, this message translates to:
+  /// **'{action}成功'**
+  String guild_detail_action_success(String action);
+
+  /// Action failed notification
+  ///
+  /// In zh, this message translates to:
+  /// **'{action}失败'**
+  String guild_detail_action_failed(String action);
+
+  /// Donate dialog title
+  ///
+  /// In zh, this message translates to:
+  /// **'捐献灵石'**
+  String get guild_detail_donate_dialog_title;
+
+  /// Insufficient spirit stones notification
+  ///
+  /// In zh, this message translates to:
+  /// **'灵石不足'**
+  String get guild_detail_insufficient_stones;
+
+  /// Donation failed notification
+  ///
+  /// In zh, this message translates to:
+  /// **'捐献失败'**
+  String get guild_detail_donate_failed;
+
+  /// Leave guild dialog title
+  ///
+  /// In zh, this message translates to:
+  /// **'退出工会'**
+  String get guild_detail_leave_dialog_title;
+
+  /// Leave guild success notification
+  ///
+  /// In zh, this message translates to:
+  /// **'已退出工会'**
+  String get guild_detail_leave_success;
+
+  /// Leave guild failed notification
+  ///
+  /// In zh, this message translates to:
+  /// **'退出失败'**
+  String get guild_detail_leave_failed;
+
+  /// Forge screen title
+  ///
+  /// In zh, this message translates to:
+  /// **'锻造坊'**
+  String get forge_title;
+
+  /// Loading player data message
+  ///
+  /// In zh, this message translates to:
+  /// **'玩家数据加载中...'**
+  String get forge_loading;
+
+  /// Qi Refining realm
+  ///
+  /// In zh, this message translates to:
+  /// **'练气期'**
+  String get forge_realm_qi_refining;
+
+  /// Foundation Establishment realm
+  ///
+  /// In zh, this message translates to:
+  /// **'筑基期'**
+  String get forge_realm_foundation;
+
+  /// Golden Core realm
+  ///
+  /// In zh, this message translates to:
+  /// **'金丹期'**
+  String get forge_realm_golden_core;
+
+  /// Crafting success rate
+  ///
+  /// In zh, this message translates to:
+  /// **'成功率: {rate}%'**
+  String forge_success_rate(int rate);
+
+  /// Spirit stones cost
+  ///
+  /// In zh, this message translates to:
+  /// **'{amount} 灵石'**
+  String forge_spirit_stones(int amount);
+
+  /// Required materials section title
+  ///
+  /// In zh, this message translates to:
+  /// **'需要材料'**
+  String get forge_materials_required;
+
+  /// Spirit stone cost label
+  ///
+  /// In zh, this message translates to:
+  /// **'灵石消耗'**
+  String get forge_spirit_stone_cost;
+
+  /// Crafting in progress message
+  ///
+  /// In zh, this message translates to:
+  /// **'锻造中...'**
+  String get forge_crafting;
+
+  /// Start crafting button
+  ///
+  /// In zh, this message translates to:
+  /// **'开始锻造'**
+  String get forge_button_start;
+
+  /// Insufficient materials button
+  ///
+  /// In zh, this message translates to:
+  /// **'材料不足'**
+  String get forge_button_insufficient;
+
+  /// Empty state message
+  ///
+  /// In zh, this message translates to:
+  /// **'请选择配方'**
+  String get forge_select_recipe;
+
+  /// Beast hide material
+  ///
+  /// In zh, this message translates to:
+  /// **'兽皮'**
+  String get forge_material_beast_hide;
+
+  /// Beast bone material
+  ///
+  /// In zh, this message translates to:
+  /// **'兽骨'**
+  String get forge_material_beast_bone;
+
+  /// Beast fang material
+  ///
+  /// In zh, this message translates to:
+  /// **'兽牙'**
+  String get forge_material_beast_fang;
+
+  /// Beast blood essence material
+  ///
+  /// In zh, this message translates to:
+  /// **'妖兽精血'**
+  String get forge_material_beast_blood;
+
+  /// Beast core material
+  ///
+  /// In zh, this message translates to:
+  /// **'妖兽内丹'**
+  String get forge_material_beast_core;
+
+  /// Magic crystal material
+  ///
+  /// In zh, this message translates to:
+  /// **'魔晶'**
+  String get forge_material_magic_crystal;
+
+  /// Demon core material
+  ///
+  /// In zh, this message translates to:
+  /// **'魔核'**
+  String get forge_material_demon_core;
+
+  /// Shadow essence material
+  ///
+  /// In zh, this message translates to:
+  /// **'暗影精华'**
+  String get forge_material_shadow_essence;
+
+  /// Spirit herbs material
+  ///
+  /// In zh, this message translates to:
+  /// **'灵草'**
+  String get forge_material_spirit_herbs;
+
+  /// Pill fragment material
+  ///
+  /// In zh, this message translates to:
+  /// **'丹药残片'**
+  String get forge_material_pill_fragment;
+
+  /// Technique fragment material
+  ///
+  /// In zh, this message translates to:
+  /// **'功法碎片'**
+  String get forge_material_technique_fragment;
+
+  /// Spirit stone fragment material
+  ///
+  /// In zh, this message translates to:
+  /// **'灵石碎片'**
+  String get forge_material_spirit_stone_fragment;
+
+  /// Elemental essence material
+  ///
+  /// In zh, this message translates to:
+  /// **'元素精华'**
+  String get forge_material_elemental_essence;
+
+  /// Soul crystal material
+  ///
+  /// In zh, this message translates to:
+  /// **'灵魂结晶'**
+  String get forge_material_soul_crystal;
+
+  /// Loading inventory message
+  ///
+  /// In zh, this message translates to:
+  /// **'加载中...'**
+  String get inventory_loading;
+
+  /// Empty inventory title
+  ///
+  /// In zh, this message translates to:
+  /// **'暂无材料'**
+  String get inventory_empty_title;
+
+  /// Empty inventory hint
+  ///
+  /// In zh, this message translates to:
+  /// **'通过战斗获取材料！'**
+  String get inventory_empty_hint;
+
+  /// Recycle material dialog title
+  ///
+  /// In zh, this message translates to:
+  /// **'回收材料'**
+  String get inventory_recycle_title;
+
+  /// Learn technique button
+  ///
+  /// In zh, this message translates to:
+  /// **'学习 ({cost} 修炼点)'**
+  String technique_learn_button(int cost);
+
+  /// Upgrade technique button
+  ///
+  /// In zh, this message translates to:
+  /// **'升级 ({cost} 修炼点)'**
+  String technique_upgrade_button(int cost);
 }
 
 class _AppLocalizationsDelegate

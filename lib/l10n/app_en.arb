@@ -951,44 +951,207 @@
     }
   },
   "map_death_title": "You Are Dead",
+  "@map_death_title": {
+    "description": "Death screen title"
+  },
   "map_respawn_countdown": "seconds until respawn",
+  "@map_respawn_countdown": {
+    "description": "Respawn countdown text"
+  },
   "map_enemies_count": "Enemies: {count}",
+  "@map_enemies_count": {
+    "description": "Enemy count display",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "map_nearest_enemy": "Nearest Enemy: {distance}",
+  "@map_nearest_enemy": {
+    "description": "Nearest enemy distance display",
+    "placeholders": {
+      "distance": {
+        "type": "int"
+      }
+    }
+  },
   "boss_room_title": "World Boss Room",
+  "@boss_room_title": {
+    "description": "Boss room screen title"
+  },
   "boss_room_no_character": "Please create or load a character first",
+  "@boss_room_no_character": {
+    "description": "No character warning"
+  },
   "boss_room_damage_ranking": "Damage Ranking",
+  "@boss_room_damage_ranking": {
+    "description": "Damage ranking title"
+  },
   "boss_room_unknown_boss": "Unknown Boss",
+  "@boss_room_unknown_boss": {
+    "description": "Unknown boss name"
+  },
   "boss_room_status_defeated": "Defeated, waiting for respawn",
+  "@boss_room_status_defeated": {
+    "description": "Boss defeated status"
+  },
   "boss_room_status_not_spawned": "Boss not spawned",
+  "@boss_room_status_not_spawned": {
+    "description": "Boss not spawned status"
+  },
   "boss_room_status_fighting": "In Combat",
+  "@boss_room_status_fighting": {
+    "description": "Boss fighting status"
+  },
   "boss_room_my_status": "My Status",
+  "@boss_room_my_status": {
+    "description": "My status section title"
+  },
   "boss_room_health": "HP: {current} / {max}",
+  "@boss_room_health": {
+    "description": "Health display",
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
   "boss_room_realm": "Realm: {realm}",
+  "@boss_room_realm": {
+    "description": "Realm display",
+    "placeholders": {
+      "realm": {
+        "type": "String"
+      }
+    }
+  },
   "boss_room_attack_button": "Attack Boss",
+  "@boss_room_attack_button": {
+    "description": "Attack boss button"
+  },
   "boss_room_auto_attack": "Auto Attack",
+  "@boss_room_auto_attack": {
+    "description": "Auto attack toggle"
+  },
   "boss_room_no_damage_data": "No damage data yet",
+  "@boss_room_no_damage_data": {
+    "description": "No damage data message"
+  },
   "achievement_title": "Achievement System",
+  "@achievement_title": {
+    "description": "Achievement screen title"
+  },
   "achievement_tab_all": "All",
+  "@achievement_tab_all": {
+    "description": "All achievements tab"
+  },
   "achievement_tab_cultivation": "Cultivation",
+  "@achievement_tab_cultivation": {
+    "description": "Cultivation achievements tab"
+  },
   "achievement_tab_combat": "Combat",
+  "@achievement_tab_combat": {
+    "description": "Combat achievements tab"
+  },
   "achievement_tab_technique": "Technique",
+  "@achievement_tab_technique": {
+    "description": "Technique achievements tab"
+  },
   "achievement_tab_equipment": "Equipment",
+  "@achievement_tab_equipment": {
+    "description": "Equipment achievements tab"
+  },
   "achievement_tab_general": "General",
+  "@achievement_tab_general": {
+    "description": "General achievements tab"
+  },
   "achievement_stat_total": "Total",
+  "@achievement_stat_total": {
+    "description": "Total achievements stat"
+  },
   "achievement_stat_completed": "Completed",
+  "@achievement_stat_completed": {
+    "description": "Completed achievements stat"
+  },
   "achievement_stat_unclaimed": "Claimable",
+  "@achievement_stat_unclaimed": {
+    "description": "Unclaimed achievements stat"
+  },
   "achievement_stat_completion": "Completion",
+  "@achievement_stat_completion": {
+    "description": "Completion rate stat"
+  },
   "achievement_claim_button": "Claim",
+  "@achievement_claim_button": {
+    "description": "Claim reward button"
+  },
   "achievement_progress": "Progress: {current} / {target}",
+  "@achievement_progress": {
+    "description": "Achievement progress display",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
   "achievement_reward_spirit_stones": "Spirit Stones +{amount}",
+  "@achievement_reward_spirit_stones": {
+    "description": "Spirit stones reward",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
   "achievement_reward_cultivation_points": "Cultivation Points +{amount}",
+  "@achievement_reward_cultivation_points": {
+    "description": "Cultivation points reward",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
   "achievement_reward_label": "Reward: {rewards}",
+  "@achievement_reward_label": {
+    "description": "Reward label",
+    "placeholders": {
+      "rewards": {
+        "type": "String"
+      }
+    }
+  },
   "achievement_rarity_common": "Common",
+  "@achievement_rarity_common": {
+    "description": "Common rarity"
+  },
   "achievement_rarity_rare": "Rare",
+  "@achievement_rarity_rare": {
+    "description": "Rare rarity"
+  },
   "achievement_rarity_epic": "Epic",
+  "@achievement_rarity_epic": {
+    "description": "Epic rarity"
+  },
   "achievement_rarity_legendary": "Legendary",
+  "@achievement_rarity_legendary": {
+    "description": "Legendary rarity"
+  },
   "achievement_reward_name_spirit_stones": "Spirit Stones",
+  "@achievement_reward_name_spirit_stones": {
+    "description": "Spirit stones reward name"
+  },
   "achievement_reward_name_cultivation_points": "Cultivation Points",
+  "@achievement_reward_name_cultivation_points": {
+    "description": "Cultivation points reward name"
+  },
   "technique_title": "Technique Manual",
   "@technique_title": {
     "description": "Technique screen title"
@@ -1782,5 +1945,39 @@
   "forge_material_soul_crystal": "Soul Crystal",
   "@forge_material_soul_crystal": {
     "description": "Soul crystal material"
+  },
+  "inventory_loading": "Loading...",
+  "@inventory_loading": {
+    "description": "Loading inventory message"
+  },
+  "inventory_empty_title": "No Materials",
+  "@inventory_empty_title": {
+    "description": "Empty inventory title"
+  },
+  "inventory_empty_hint": "Obtain materials through combat!",
+  "@inventory_empty_hint": {
+    "description": "Empty inventory hint"
+  },
+  "inventory_recycle_title": "Recycle Material",
+  "@inventory_recycle_title": {
+    "description": "Recycle material dialog title"
+  },
+  "technique_learn_button": "Learn ({cost} Cultivation Points)",
+  "@technique_learn_button": {
+    "description": "Learn technique button",
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "technique_upgrade_button": "Upgrade ({cost} Cultivation Points)",
+  "@technique_upgrade_button": {
+    "description": "Upgrade technique button",
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
   }
 }

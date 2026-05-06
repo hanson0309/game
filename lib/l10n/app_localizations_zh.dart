@@ -792,4 +792,560 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get achievement_reward_name_cultivation_points => '修炼点';
+
+  @override
+  String get technique_title => '功法秘籍';
+
+  @override
+  String get technique_tab_learned => '已学功法';
+
+  @override
+  String get technique_tab_available => '可学功法';
+
+  @override
+  String get technique_tab_shop => '功法商店';
+
+  @override
+  String get technique_empty_learned => '还没有学会任何功法';
+
+  @override
+  String get technique_empty_learned_hint => '去功法商店学习一些基础功法吧！';
+
+  @override
+  String technique_level_progress(int current, int max) {
+    return '等级: $current/$max';
+  }
+
+  @override
+  String get technique_button_upgrade => '升级';
+
+  @override
+  String get technique_all_learned => '已学会所有功法！';
+
+  @override
+  String get technique_all_learned_desc => '你已经掌握了所有的功法秘籍';
+
+  @override
+  String technique_cost(int cost) {
+    return '消耗: $cost 修炼点';
+  }
+
+  @override
+  String get technique_button_learn => '学习';
+
+  @override
+  String get technique_resource_cultivation_points => '修炼点';
+
+  @override
+  String get technique_resource_spirit_stones => '灵石';
+
+  @override
+  String get technique_category_cultivation => '修炼功法';
+
+  @override
+  String get technique_category_combat => '战斗技能';
+
+  @override
+  String get technique_category_support => '辅助技能';
+
+  @override
+  String technique_learn_success(String name) {
+    return '成功学会 $name！';
+  }
+
+  @override
+  String get technique_learn_failed => '学习失败，修炼点不足或已学会该功法';
+
+  @override
+  String get technique_upgrade_coming_soon => '功法升级功能开发中...';
+
+  @override
+  String technique_dialog_type(String type) {
+    return '类型: $type';
+  }
+
+  @override
+  String technique_dialog_rarity(String rarity) {
+    return '稀有度: $rarity';
+  }
+
+  @override
+  String technique_dialog_cost(int cost) {
+    return '消耗: $cost 修炼点';
+  }
+
+  @override
+  String get technique_type_cultivation => '修炼功法';
+
+  @override
+  String get technique_type_combat => '战斗技能';
+
+  @override
+  String get technique_type_support => '辅助技能';
+
+  @override
+  String get technique_rarity_common => '普通';
+
+  @override
+  String get technique_rarity_rare => '稀有';
+
+  @override
+  String get technique_rarity_epic => '史诗';
+
+  @override
+  String get technique_rarity_legendary => '传说';
+
+  @override
+  String get technique_rarity_mythic => '神话';
+
+  @override
+  String get guild_title => '工会';
+
+  @override
+  String get guild_tab_my_guild => '我的工会';
+
+  @override
+  String get guild_tab_search => '搜索工会';
+
+  @override
+  String get guild_tab_ranking => '排行榜';
+
+  @override
+  String get guild_error_retry => '重试';
+
+  @override
+  String get guild_empty_not_joined => '你还没有加入工会';
+
+  @override
+  String get guild_button_create => '创建工会';
+
+  @override
+  String get guild_button_search => '搜索工会';
+
+  @override
+  String guild_info_name(String name) {
+    return '工会: $name';
+  }
+
+  @override
+  String guild_info_level_members(int level, int current, int max) {
+    return '等级 $level | 成员 $current/$max';
+  }
+
+  @override
+  String get guild_button_view_details => '查看详情';
+
+  @override
+  String get guild_button_leave => '退出工会';
+
+  @override
+  String get guild_dialog_create_title => '创建工会';
+
+  @override
+  String guild_dialog_create_cost(int cost) {
+    return '创建工会需要消耗 $cost 灵石';
+  }
+
+  @override
+  String get guild_dialog_name_label => '工会名称';
+
+  @override
+  String get guild_dialog_name_hint => '请输入工会名称';
+
+  @override
+  String get guild_dialog_create_button => '创建';
+
+  @override
+  String guild_notif_insufficient_stones(int cost) {
+    return '灵石不足！创建工会需要 $cost 灵石';
+  }
+
+  @override
+  String get guild_notif_sync_failed => '同步玩家数据失败，请检查网络连接';
+
+  @override
+  String get guild_notif_create_success => '工会创建成功！';
+
+  @override
+  String get guild_notif_create_failed => '创建工会失败，请重试';
+
+  @override
+  String get guild_dialog_join_title => '加入工会';
+
+  @override
+  String guild_dialog_join_confirm(String name) {
+    return '确定要直接加入 $name 吗？';
+  }
+
+  @override
+  String get guild_notif_join_success => '加入工会成功！';
+
+  @override
+  String get guild_notif_join_failed => '加入工会失败，请重试';
+
+  @override
+  String get guild_dialog_apply_title => '申请加入工会';
+
+  @override
+  String guild_dialog_apply_guild(String name) {
+    return '工会：$name';
+  }
+
+  @override
+  String get guild_dialog_apply_message_label => '申请留言（可选）';
+
+  @override
+  String get guild_dialog_apply_message_hint => '向会长介绍一下自己吧';
+
+  @override
+  String get guild_dialog_apply_button => '提交申请';
+
+  @override
+  String get guild_notif_apply_submitted =>
+      '申请已提交！请等待会长审核\n（此功能需要后端支持，暂时使用直接加入）';
+
+  @override
+  String get guild_dialog_leave_title => '退出工会';
+
+  @override
+  String guild_dialog_leave_confirm(String name) {
+    return '确定要退出 $name 吗？';
+  }
+
+  @override
+  String get guild_notif_leader_cannot_leave => '会长不能退出工会，请先转让会长或解散工会';
+
+  @override
+  String get guild_notif_leave_success => '已退出工会';
+
+  @override
+  String get guild_notif_leave_failed => '退出工会失败，请重试';
+
+  @override
+  String get guild_search_label => '搜索工会';
+
+  @override
+  String get guild_search_hint => '输入工会名称';
+
+  @override
+  String get guild_search_button => '搜索';
+
+  @override
+  String get guild_search_empty => '暂无结果，试试搜索其他工会';
+
+  @override
+  String guild_search_level_members(int level, int current, int max) {
+    return '等级 $level | 成员 $current/$max';
+  }
+
+  @override
+  String guild_search_total_power(int power) {
+    return '总战力: $power';
+  }
+
+  @override
+  String get guild_search_status_joined => '已加入';
+
+  @override
+  String get guild_search_status_full => '已满';
+
+  @override
+  String get guild_search_button_join => '加入';
+
+  @override
+  String get guild_search_button_apply => '申请';
+
+  @override
+  String get guild_ranking_empty => '暂无数据';
+
+  @override
+  String guild_ranking_leader(String name) {
+    return '会长: $name';
+  }
+
+  @override
+  String guild_ranking_level_members(int level, int count) {
+    return '等级 $level | 成员 $count';
+  }
+
+  @override
+  String get guild_ranking_total_power => '总战力';
+
+  @override
+  String get guild_ranking_unknown_guild => '未知工会';
+
+  @override
+  String get guild_ranking_unknown_leader => '未知';
+
+  @override
+  String guild_chat_title(String guildName) {
+    return '$guildName - 聊天';
+  }
+
+  @override
+  String get guild_chat_status_realtime => '实时';
+
+  @override
+  String get guild_chat_status_polling => '轮询';
+
+  @override
+  String get guild_chat_empty_title => '暂无聊天记录';
+
+  @override
+  String get guild_chat_empty_hint => '发送第一条消息吧！';
+
+  @override
+  String get guild_chat_input_hint => '输入消息...';
+
+  @override
+  String get guild_chat_send_failed => '发送失败，请重试';
+
+  @override
+  String get guild_chat_time_just_now => '刚刚';
+
+  @override
+  String guild_chat_time_minutes_ago(int minutes) {
+    return '$minutes分钟前';
+  }
+
+  @override
+  String guild_chat_time_hours_ago(int hours) {
+    return '$hours小时前';
+  }
+
+  @override
+  String get guild_chat_unknown_player => '未知';
+
+  @override
+  String get guild_detail_chat_tooltip => '工会聊天';
+
+  @override
+  String get guild_detail_tab_members => '成员';
+
+  @override
+  String get guild_detail_tab_treasury => '仓库';
+
+  @override
+  String get guild_detail_tab_ranking => '排行';
+
+  @override
+  String get guild_detail_info_leader => '会长';
+
+  @override
+  String get guild_detail_info_members => '成员';
+
+  @override
+  String get guild_detail_info_total_power => '总战力';
+
+  @override
+  String get guild_detail_info_announcement => '公告：';
+
+  @override
+  String guild_detail_info_level(int level) {
+    return '等级 $level';
+  }
+
+  @override
+  String get guild_detail_unknown => '未知';
+
+  @override
+  String get guild_detail_members_list => '成员列表';
+
+  @override
+  String guild_detail_contribution(int amount) {
+    return '贡献度: $amount';
+  }
+
+  @override
+  String get guild_detail_action_promote => '任命为长老';
+
+  @override
+  String get guild_detail_action_demote => '撤销长老';
+
+  @override
+  String get guild_detail_action_kick => '踢出工会';
+
+  @override
+  String get guild_detail_treasury_title => '工会仓库';
+
+  @override
+  String get guild_detail_treasury_spirit_stones => '灵石';
+
+  @override
+  String get guild_detail_treasury_loading => '加载中...';
+
+  @override
+  String get guild_detail_donate_button => '捐献灵石';
+
+  @override
+  String get guild_detail_ranking_empty => '暂无数据';
+
+  @override
+  String get guild_detail_role_leader => '会长';
+
+  @override
+  String get guild_detail_role_elder => '长老';
+
+  @override
+  String get guild_detail_role_member => '成员';
+
+  @override
+  String guild_detail_contribution_amount(int amount) {
+    return '$amount 贡献';
+  }
+
+  @override
+  String get guild_detail_menu_edit_announcement => '修改公告';
+
+  @override
+  String get guild_detail_menu_leave_guild => '退出工会';
+
+  @override
+  String get guild_detail_dialog_edit_announcement => '修改公告';
+
+  @override
+  String get guild_detail_announcement_updated => '公告已更新';
+
+  @override
+  String get guild_detail_update_failed => '更新失败';
+
+  @override
+  String guild_detail_confirm_action(String action) {
+    return '确认$action';
+  }
+
+  @override
+  String guild_detail_action_success(String action) {
+    return '$action成功';
+  }
+
+  @override
+  String guild_detail_action_failed(String action) {
+    return '$action失败';
+  }
+
+  @override
+  String get guild_detail_donate_dialog_title => '捐献灵石';
+
+  @override
+  String get guild_detail_insufficient_stones => '灵石不足';
+
+  @override
+  String get guild_detail_donate_failed => '捐献失败';
+
+  @override
+  String get guild_detail_leave_dialog_title => '退出工会';
+
+  @override
+  String get guild_detail_leave_success => '已退出工会';
+
+  @override
+  String get guild_detail_leave_failed => '退出失败';
+
+  @override
+  String get forge_title => '锻造坊';
+
+  @override
+  String get forge_loading => '玩家数据加载中...';
+
+  @override
+  String get forge_realm_qi_refining => '练气期';
+
+  @override
+  String get forge_realm_foundation => '筑基期';
+
+  @override
+  String get forge_realm_golden_core => '金丹期';
+
+  @override
+  String forge_success_rate(int rate) {
+    return '成功率: $rate%';
+  }
+
+  @override
+  String forge_spirit_stones(int amount) {
+    return '$amount 灵石';
+  }
+
+  @override
+  String get forge_materials_required => '需要材料';
+
+  @override
+  String get forge_spirit_stone_cost => '灵石消耗';
+
+  @override
+  String get forge_crafting => '锻造中...';
+
+  @override
+  String get forge_button_start => '开始锻造';
+
+  @override
+  String get forge_button_insufficient => '材料不足';
+
+  @override
+  String get forge_select_recipe => '请选择配方';
+
+  @override
+  String get forge_material_beast_hide => '兽皮';
+
+  @override
+  String get forge_material_beast_bone => '兽骨';
+
+  @override
+  String get forge_material_beast_fang => '兽牙';
+
+  @override
+  String get forge_material_beast_blood => '妖兽精血';
+
+  @override
+  String get forge_material_beast_core => '妖兽内丹';
+
+  @override
+  String get forge_material_magic_crystal => '魔晶';
+
+  @override
+  String get forge_material_demon_core => '魔核';
+
+  @override
+  String get forge_material_shadow_essence => '暗影精华';
+
+  @override
+  String get forge_material_spirit_herbs => '灵草';
+
+  @override
+  String get forge_material_pill_fragment => '丹药残片';
+
+  @override
+  String get forge_material_technique_fragment => '功法碎片';
+
+  @override
+  String get forge_material_spirit_stone_fragment => '灵石碎片';
+
+  @override
+  String get forge_material_elemental_essence => '元素精华';
+
+  @override
+  String get forge_material_soul_crystal => '灵魂结晶';
+
+  @override
+  String get inventory_loading => '加载中...';
+
+  @override
+  String get inventory_empty_title => '暂无材料';
+
+  @override
+  String get inventory_empty_hint => '通过战斗获取材料！';
+
+  @override
+  String get inventory_recycle_title => '回收材料';
+
+  @override
+  String technique_learn_button(int cost) {
+    return '学习 ($cost 修炼点)';
+  }
+
+  @override
+  String technique_upgrade_button(int cost) {
+    return '升级 ($cost 修炼点)';
+  }
 }

@@ -808,4 +808,571 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get achievement_reward_name_cultivation_points => 'Cultivation Points';
+
+  @override
+  String get technique_title => 'Technique Manual';
+
+  @override
+  String get technique_tab_learned => 'Learned';
+
+  @override
+  String get technique_tab_available => 'Available';
+
+  @override
+  String get technique_tab_shop => 'Shop';
+
+  @override
+  String get technique_empty_learned => 'Haven\'t learned any techniques yet';
+
+  @override
+  String get technique_empty_learned_hint =>
+      'Go to the technique shop to learn some basic techniques!';
+
+  @override
+  String technique_level_progress(int current, int max) {
+    return 'Level: $current/$max';
+  }
+
+  @override
+  String get technique_button_upgrade => 'Upgrade';
+
+  @override
+  String get technique_all_learned => 'Learned all techniques!';
+
+  @override
+  String get technique_all_learned_desc =>
+      'You have mastered all technique manuals';
+
+  @override
+  String technique_cost(int cost) {
+    return 'Cost: $cost Cultivation Points';
+  }
+
+  @override
+  String get technique_button_learn => 'Learn';
+
+  @override
+  String get technique_resource_cultivation_points => 'Cultivation Points';
+
+  @override
+  String get technique_resource_spirit_stones => 'Spirit Stones';
+
+  @override
+  String get technique_category_cultivation => 'Cultivation Techniques';
+
+  @override
+  String get technique_category_combat => 'Combat Skills';
+
+  @override
+  String get technique_category_support => 'Support Skills';
+
+  @override
+  String technique_learn_success(String name) {
+    return 'Successfully learned $name!';
+  }
+
+  @override
+  String get technique_learn_failed =>
+      'Learning failed, insufficient cultivation points or already learned';
+
+  @override
+  String get technique_upgrade_coming_soon =>
+      'Technique upgrade feature in development...';
+
+  @override
+  String technique_dialog_type(String type) {
+    return 'Type: $type';
+  }
+
+  @override
+  String technique_dialog_rarity(String rarity) {
+    return 'Rarity: $rarity';
+  }
+
+  @override
+  String technique_dialog_cost(int cost) {
+    return 'Cost: $cost Cultivation Points';
+  }
+
+  @override
+  String get technique_type_cultivation => 'Cultivation Technique';
+
+  @override
+  String get technique_type_combat => 'Combat Skill';
+
+  @override
+  String get technique_type_support => 'Support Skill';
+
+  @override
+  String get technique_rarity_common => 'Common';
+
+  @override
+  String get technique_rarity_rare => 'Rare';
+
+  @override
+  String get technique_rarity_epic => 'Epic';
+
+  @override
+  String get technique_rarity_legendary => 'Legendary';
+
+  @override
+  String get technique_rarity_mythic => 'Mythic';
+
+  @override
+  String get guild_title => 'Guild';
+
+  @override
+  String get guild_tab_my_guild => 'My Guild';
+
+  @override
+  String get guild_tab_search => 'Search Guild';
+
+  @override
+  String get guild_tab_ranking => 'Ranking';
+
+  @override
+  String get guild_error_retry => 'Retry';
+
+  @override
+  String get guild_empty_not_joined => 'You haven\'t joined a guild yet';
+
+  @override
+  String get guild_button_create => 'Create Guild';
+
+  @override
+  String get guild_button_search => 'Search Guild';
+
+  @override
+  String guild_info_name(String name) {
+    return 'Guild: $name';
+  }
+
+  @override
+  String guild_info_level_members(int level, int current, int max) {
+    return 'Level $level | Members $current/$max';
+  }
+
+  @override
+  String get guild_button_view_details => 'View Details';
+
+  @override
+  String get guild_button_leave => 'Leave Guild';
+
+  @override
+  String get guild_dialog_create_title => 'Create Guild';
+
+  @override
+  String guild_dialog_create_cost(int cost) {
+    return 'Creating a guild costs $cost spirit stones';
+  }
+
+  @override
+  String get guild_dialog_name_label => 'Guild Name';
+
+  @override
+  String get guild_dialog_name_hint => 'Enter guild name';
+
+  @override
+  String get guild_dialog_create_button => 'Create';
+
+  @override
+  String guild_notif_insufficient_stones(int cost) {
+    return 'Insufficient spirit stones! Creating a guild requires $cost spirit stones';
+  }
+
+  @override
+  String get guild_notif_sync_failed =>
+      'Failed to sync player data, please check network connection';
+
+  @override
+  String get guild_notif_create_success => 'Guild created successfully!';
+
+  @override
+  String get guild_notif_create_failed =>
+      'Failed to create guild, please try again';
+
+  @override
+  String get guild_dialog_join_title => 'Join Guild';
+
+  @override
+  String guild_dialog_join_confirm(String name) {
+    return 'Are you sure you want to join $name?';
+  }
+
+  @override
+  String get guild_notif_join_success => 'Successfully joined guild!';
+
+  @override
+  String get guild_notif_join_failed =>
+      'Failed to join guild, please try again';
+
+  @override
+  String get guild_dialog_apply_title => 'Apply to Join Guild';
+
+  @override
+  String guild_dialog_apply_guild(String name) {
+    return 'Guild: $name';
+  }
+
+  @override
+  String get guild_dialog_apply_message_label =>
+      'Application Message (Optional)';
+
+  @override
+  String get guild_dialog_apply_message_hint =>
+      'Introduce yourself to the guild leader';
+
+  @override
+  String get guild_dialog_apply_button => 'Submit Application';
+
+  @override
+  String get guild_notif_apply_submitted =>
+      'Application submitted! Please wait for guild leader approval\n(This feature requires backend support, currently using direct join)';
+
+  @override
+  String get guild_dialog_leave_title => 'Leave Guild';
+
+  @override
+  String guild_dialog_leave_confirm(String name) {
+    return 'Are you sure you want to leave $name?';
+  }
+
+  @override
+  String get guild_notif_leader_cannot_leave =>
+      'Guild leader cannot leave, please transfer leadership or disband the guild first';
+
+  @override
+  String get guild_notif_leave_success => 'Left guild';
+
+  @override
+  String get guild_notif_leave_failed =>
+      'Failed to leave guild, please try again';
+
+  @override
+  String get guild_search_label => 'Search Guild';
+
+  @override
+  String get guild_search_hint => 'Enter guild name';
+
+  @override
+  String get guild_search_button => 'Search';
+
+  @override
+  String get guild_search_empty => 'No results, try searching for other guilds';
+
+  @override
+  String guild_search_level_members(int level, int current, int max) {
+    return 'Level $level | Members $current/$max';
+  }
+
+  @override
+  String guild_search_total_power(int power) {
+    return 'Total Power: $power';
+  }
+
+  @override
+  String get guild_search_status_joined => 'Joined';
+
+  @override
+  String get guild_search_status_full => 'Full';
+
+  @override
+  String get guild_search_button_join => 'Join';
+
+  @override
+  String get guild_search_button_apply => 'Apply';
+
+  @override
+  String get guild_ranking_empty => 'No data';
+
+  @override
+  String guild_ranking_leader(String name) {
+    return 'Leader: $name';
+  }
+
+  @override
+  String guild_ranking_level_members(int level, int count) {
+    return 'Level $level | Members $count';
+  }
+
+  @override
+  String get guild_ranking_total_power => 'Total Power';
+
+  @override
+  String get guild_ranking_unknown_guild => 'Unknown Guild';
+
+  @override
+  String get guild_ranking_unknown_leader => 'Unknown';
+
+  @override
+  String guild_chat_title(String guildName) {
+    return '$guildName - Chat';
+  }
+
+  @override
+  String get guild_chat_status_realtime => 'Realtime';
+
+  @override
+  String get guild_chat_status_polling => 'Polling';
+
+  @override
+  String get guild_chat_empty_title => 'No chat history';
+
+  @override
+  String get guild_chat_empty_hint => 'Send the first message!';
+
+  @override
+  String get guild_chat_input_hint => 'Type a message...';
+
+  @override
+  String get guild_chat_send_failed => 'Failed to send, please try again';
+
+  @override
+  String get guild_chat_time_just_now => 'Just now';
+
+  @override
+  String guild_chat_time_minutes_ago(int minutes) {
+    return '$minutes minutes ago';
+  }
+
+  @override
+  String guild_chat_time_hours_ago(int hours) {
+    return '$hours hours ago';
+  }
+
+  @override
+  String get guild_chat_unknown_player => 'Unknown';
+
+  @override
+  String get guild_detail_chat_tooltip => 'Guild Chat';
+
+  @override
+  String get guild_detail_tab_members => 'Members';
+
+  @override
+  String get guild_detail_tab_treasury => 'Treasury';
+
+  @override
+  String get guild_detail_tab_ranking => 'Ranking';
+
+  @override
+  String get guild_detail_info_leader => 'Leader';
+
+  @override
+  String get guild_detail_info_members => 'Members';
+
+  @override
+  String get guild_detail_info_total_power => 'Total Power';
+
+  @override
+  String get guild_detail_info_announcement => 'Announcement:';
+
+  @override
+  String guild_detail_info_level(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String get guild_detail_unknown => 'Unknown';
+
+  @override
+  String get guild_detail_members_list => 'Member List';
+
+  @override
+  String guild_detail_contribution(int amount) {
+    return 'Contribution: $amount';
+  }
+
+  @override
+  String get guild_detail_action_promote => 'Promote to Elder';
+
+  @override
+  String get guild_detail_action_demote => 'Demote Elder';
+
+  @override
+  String get guild_detail_action_kick => 'Kick from Guild';
+
+  @override
+  String get guild_detail_treasury_title => 'Guild Treasury';
+
+  @override
+  String get guild_detail_treasury_spirit_stones => 'Spirit Stones';
+
+  @override
+  String get guild_detail_treasury_loading => 'Loading...';
+
+  @override
+  String get guild_detail_donate_button => 'Donate Spirit Stones';
+
+  @override
+  String get guild_detail_ranking_empty => 'No data';
+
+  @override
+  String get guild_detail_role_leader => 'Leader';
+
+  @override
+  String get guild_detail_role_elder => 'Elder';
+
+  @override
+  String get guild_detail_role_member => 'Member';
+
+  @override
+  String guild_detail_contribution_amount(int amount) {
+    return '$amount Contribution';
+  }
+
+  @override
+  String get guild_detail_menu_edit_announcement => 'Edit Announcement';
+
+  @override
+  String get guild_detail_menu_leave_guild => 'Leave Guild';
+
+  @override
+  String get guild_detail_dialog_edit_announcement => 'Edit Announcement';
+
+  @override
+  String get guild_detail_announcement_updated => 'Announcement updated';
+
+  @override
+  String get guild_detail_update_failed => 'Update failed';
+
+  @override
+  String guild_detail_confirm_action(String action) {
+    return 'Confirm $action';
+  }
+
+  @override
+  String guild_detail_action_success(String action) {
+    return '$action successful';
+  }
+
+  @override
+  String guild_detail_action_failed(String action) {
+    return '$action failed';
+  }
+
+  @override
+  String get guild_detail_donate_dialog_title => 'Donate Spirit Stones';
+
+  @override
+  String get guild_detail_insufficient_stones => 'Insufficient spirit stones';
+
+  @override
+  String get guild_detail_donate_failed => 'Donation failed';
+
+  @override
+  String get guild_detail_leave_dialog_title => 'Leave Guild';
+
+  @override
+  String get guild_detail_leave_success => 'Left guild';
+
+  @override
+  String get guild_detail_leave_failed => 'Failed to leave guild';
+
+  @override
+  String get forge_title => 'Forge';
+
+  @override
+  String get forge_loading => 'Loading player data...';
+
+  @override
+  String get forge_realm_qi_refining => 'Qi Refining';
+
+  @override
+  String get forge_realm_foundation => 'Foundation Establishment';
+
+  @override
+  String get forge_realm_golden_core => 'Golden Core';
+
+  @override
+  String forge_success_rate(int rate) {
+    return 'Success Rate: $rate%';
+  }
+
+  @override
+  String forge_spirit_stones(int amount) {
+    return '$amount Spirit Stones';
+  }
+
+  @override
+  String get forge_materials_required => 'Required Materials';
+
+  @override
+  String get forge_spirit_stone_cost => 'Spirit Stone Cost';
+
+  @override
+  String get forge_crafting => 'Crafting...';
+
+  @override
+  String get forge_button_start => 'Start Crafting';
+
+  @override
+  String get forge_button_insufficient => 'Insufficient Materials';
+
+  @override
+  String get forge_select_recipe => 'Select a Recipe';
+
+  @override
+  String get forge_material_beast_hide => 'Beast Hide';
+
+  @override
+  String get forge_material_beast_bone => 'Beast Bone';
+
+  @override
+  String get forge_material_beast_fang => 'Beast Fang';
+
+  @override
+  String get forge_material_beast_blood => 'Beast Blood Essence';
+
+  @override
+  String get forge_material_beast_core => 'Beast Core';
+
+  @override
+  String get forge_material_magic_crystal => 'Magic Crystal';
+
+  @override
+  String get forge_material_demon_core => 'Demon Core';
+
+  @override
+  String get forge_material_shadow_essence => 'Shadow Essence';
+
+  @override
+  String get forge_material_spirit_herbs => 'Spirit Herbs';
+
+  @override
+  String get forge_material_pill_fragment => 'Pill Fragment';
+
+  @override
+  String get forge_material_technique_fragment => 'Technique Fragment';
+
+  @override
+  String get forge_material_spirit_stone_fragment => 'Spirit Stone Fragment';
+
+  @override
+  String get forge_material_elemental_essence => 'Elemental Essence';
+
+  @override
+  String get forge_material_soul_crystal => 'Soul Crystal';
+
+  @override
+  String get inventory_loading => 'Loading...';
+
+  @override
+  String get inventory_empty_title => 'No Materials';
+
+  @override
+  String get inventory_empty_hint => 'Obtain materials through combat!';
+
+  @override
+  String get inventory_recycle_title => 'Recycle Material';
+
+  @override
+  String technique_learn_button(int cost) {
+    return 'Learn ($cost Cultivation Points)';
+  }
+
+  @override
+  String technique_upgrade_button(int cost) {
+    return 'Upgrade ($cost Cultivation Points)';
+  }
 }
