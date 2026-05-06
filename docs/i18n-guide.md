@@ -272,17 +272,28 @@ To add support for a new language (e.g., Japanese):
 **Translated Screens:**
 - ✅ **Techniques Screen** (~30 keys) - Tabs, technique cards, learning/upgrade actions, dialogs
 - ✅ **Guild Screen** (~50 keys) - Tabs, guild creation, join/leave actions, search, ranking
+- ✅ **Guild Chat Screen** (~15 keys) - Chat UI, status indicators, time formatting, messages
+- ✅ **Guild Detail Screen** (~30 keys) - Member management, treasury, ranking, dialogs, actions
+- ✅ **Forge Screen** (~30 keys) - Realm categories, materials, crafting UI, success rates, buttons
 
-**Total Translation Keys Added:** ~80 keys
+**Total Translation Keys Added:** ~155 keys
 
 **Testing Status:** All Phase 2 screens tested in both Chinese and English. Language switching works instantly. No hardcoded Chinese strings remain in user-facing text.
 
-### Remaining Screens (Phase 3 - Planned)
+### Translation Complete! 🎉
 
-**Screens to Translate:**
-- Tasks Screen
-- Statistics Screen
-- Shop Screen
+All main game screens have been successfully translated to English. The game now fully supports both Chinese and English languages with instant switching.
+
+**Total Screens Translated:** 13 screens
+**Total Translation Keys:** ~400+ keys
+
+### Remaining Work (Optional)
+
+**Test Screens (Not User-Facing):**
+- Character Animation Test Screen
+- Sprite Test Screen
+
+These are development/testing screens and do not need translation for production use.
 
 ### Planned Improvements
 
