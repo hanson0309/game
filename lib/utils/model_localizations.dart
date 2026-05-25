@@ -3,6 +3,7 @@ import '../models/player.dart';
 import '../models/cultivation_realm.dart';
 import '../models/material_item.dart';
 import '../models/enemy.dart';
+import '../models/achievement.dart';
 import '../l10n/app_localizations.dart';
 import 'realm_localizer.dart';
 import 'item_localizer.dart';
@@ -110,6 +111,109 @@ extension EnemyLocalization on Enemy {
       case EnemyType.demon: return l10n.enemy_type_demon;
       case EnemyType.cultivator: return l10n.enemy_type_cultivator;
       case EnemyType.spirit: return l10n.enemy_type_spirit;
+    }
+  }
+}
+
+/// Achievement模型的本地化扩展
+extension AchievementLocalization on Achievement {
+  /// 获取本地化的成就名称
+  String getName(AppLocalizations l10n) {
+    switch (id) {
+      // Cultivation breakthroughs (7)
+      case 'first_breakthrough': return l10n.achievement_first_breakthrough;
+      case 'foundation_builder': return l10n.achievement_foundation_builder;
+      case 'golden_core': return l10n.achievement_golden_core;
+      case 'nascent_soul': return l10n.achievement_nascent_soul;
+      case 'spirit_transformation': return l10n.achievement_spirit_transformation;
+      case 'void_refinement': return l10n.achievement_void_refinement;
+      case 'immortal_ascension': return l10n.achievement_immortal_ascension;
+
+      // Layer milestones (3)
+      case 'layer_10': return l10n.achievement_layer_10;
+      case 'total_layers_50': return l10n.achievement_total_layers_50;
+      case 'total_layers_100': return l10n.achievement_total_layers_100;
+
+      // Cultivation count (3)
+      case 'cultivate_100': return l10n.achievement_cultivate_100;
+      case 'cultivate_1000': return l10n.achievement_cultivate_1000;
+      case 'cultivate_10000': return l10n.achievement_cultivate_10000;
+
+      // Technique achievements (3)
+      case 'first_technique': return l10n.achievement_first_technique;
+      case 'technique_collector': return l10n.achievement_technique_collector;
+      case 'technique_master': return l10n.achievement_technique_master;
+
+      // Equipment achievements (3)
+      case 'first_equipment': return l10n.achievement_first_equipment;
+      case 'equipment_collector': return l10n.achievement_equipment_collector;
+      case 'equipment_hoarder': return l10n.achievement_equipment_hoarder;
+
+      // Spirit stones (3)
+      case 'spirit_stones_1000': return l10n.achievement_spirit_stones_1000;
+      case 'spirit_stones_10000': return l10n.achievement_spirit_stones_10000;
+      case 'spirit_stones_100000': return l10n.achievement_spirit_stones_100000;
+
+      // Shop purchases (2)
+      case 'shop_purchase_10': return l10n.achievement_shop_purchase_10;
+      case 'shop_purchase_100': return l10n.achievement_shop_purchase_100;
+
+      // Item usage (2)
+      case 'item_user_50': return l10n.achievement_item_user_50;
+      case 'item_user_500': return l10n.achievement_item_user_500;
+
+      default:
+        debugPrint('⚠️ Missing translation for achievement: $id');
+        return id;
+    }
+  }
+
+  /// 获取本地化的成就描述
+  String getDescription(AppLocalizations l10n) {
+    switch (id) {
+      // Cultivation breakthroughs (7)
+      case 'first_breakthrough': return l10n.achievement_first_breakthrough_desc;
+      case 'foundation_builder': return l10n.achievement_foundation_builder_desc;
+      case 'golden_core': return l10n.achievement_golden_core_desc;
+      case 'nascent_soul': return l10n.achievement_nascent_soul_desc;
+      case 'spirit_transformation': return l10n.achievement_spirit_transformation_desc;
+      case 'void_refinement': return l10n.achievement_void_refinement_desc;
+      case 'immortal_ascension': return l10n.achievement_immortal_ascension_desc;
+
+      // Layer milestones (3)
+      case 'layer_10': return l10n.achievement_layer_10_desc;
+      case 'total_layers_50': return l10n.achievement_total_layers_50_desc;
+      case 'total_layers_100': return l10n.achievement_total_layers_100_desc;
+
+      // Cultivation count (3)
+      case 'cultivate_100': return l10n.achievement_cultivate_100_desc;
+      case 'cultivate_1000': return l10n.achievement_cultivate_1000_desc;
+      case 'cultivate_10000': return l10n.achievement_cultivate_10000_desc;
+
+      // Technique achievements (3)
+      case 'first_technique': return l10n.achievement_first_technique_desc;
+      case 'technique_collector': return l10n.achievement_technique_collector_desc;
+      case 'technique_master': return l10n.achievement_technique_master_desc;
+
+      // Equipment achievements (3)
+      case 'first_equipment': return l10n.achievement_first_equipment_desc;
+      case 'equipment_collector': return l10n.achievement_equipment_collector_desc;
+      case 'equipment_hoarder': return l10n.achievement_equipment_hoarder_desc;
+
+      // Spirit stones (3)
+      case 'spirit_stones_1000': return l10n.achievement_spirit_stones_1000_desc;
+      case 'spirit_stones_10000': return l10n.achievement_spirit_stones_10000_desc;
+      case 'spirit_stones_100000': return l10n.achievement_spirit_stones_100000_desc;
+
+      // Shop purchases (2)
+      case 'shop_purchase_10': return l10n.achievement_shop_purchase_10_desc;
+      case 'shop_purchase_100': return l10n.achievement_shop_purchase_100_desc;
+
+      // Item usage (2)
+      case 'item_user_50': return l10n.achievement_item_user_50_desc;
+      case 'item_user_500': return l10n.achievement_item_user_500_desc;
+
+      default: return '';
     }
   }
 }
