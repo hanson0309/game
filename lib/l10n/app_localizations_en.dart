@@ -1418,6 +1418,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'The most basic cultivation method, improves cultivation efficiency';
 
   @override
+  String get technique_basic_cultivation => 'Basic Cultivation Method';
+
+  @override
+  String get technique_basic_cultivation_desc =>
+      'The most basic cultivation method, improves cultivation efficiency';
+
+  @override
   String get technique_qi_gathering => 'Qi Gathering Art';
 
   @override
@@ -1432,6 +1439,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Condense spiritual power to attack';
 
   @override
+  String get technique_spirit_strike => 'Spirit Strike';
+
+  @override
+  String get technique_spirit_strike_desc =>
+      'Condense spiritual power for a powerful attack';
+
+  @override
   String get technique_flame_burst => 'Flame Burst';
 
   @override
@@ -1443,6 +1457,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get technique_meditation_desc =>
       'Improve cultivation through soul meditation';
+
+  @override
+  String get technique_iron_body => 'Iron Body Technique';
+
+  @override
+  String get technique_iron_body_desc =>
+      'Strengthen the body, increase defense and maximum health';
 
   @override
   String get equipment_rarity_bronze => '[Bronze]';

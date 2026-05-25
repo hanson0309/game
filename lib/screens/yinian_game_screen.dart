@@ -488,6 +488,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
         final player = gameProvider.player;
         if (player == null) return const SizedBox.shrink();
 
+        final l10n = AppLocalizations.of(context)!;
         final realmIconPath = GameIcons.getRealmIcon(player.currentRealm.name);
 
         return Positioned(

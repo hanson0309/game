@@ -2038,6 +2038,14 @@
   "@technique_basic_breathing_desc": {
     "description": "Basic Breathing Technique description"
   },
+  "technique_basic_cultivation": "基础吐纳术",
+  "@technique_basic_cultivation": {
+    "description": "Basic Cultivation Technique"
+  },
+  "technique_basic_cultivation_desc": "最基础的修炼功法，提升修炼效率",
+  "@technique_basic_cultivation_desc": {
+    "description": "Basic Cultivation Technique description"
+  },
   "technique_qi_gathering": "聚气诀",
   "@technique_qi_gathering": {
     "description": "Qi Gathering Technique"
@@ -2054,6 +2062,14 @@
   "@technique_spirit_impact_desc": {
     "description": "Spirit Impact skill description"
   },
+  "technique_spirit_strike": "灵力冲击",
+  "@technique_spirit_strike": {
+    "description": "Spirit Strike technique"
+  },
+  "technique_spirit_strike_desc": "凝聚灵力进行强力攻击",
+  "@technique_spirit_strike_desc": {
+    "description": "Spirit Strike technique description"
+  },
   "technique_flame_burst": "烈焰爆发",
   "@technique_flame_burst": {
     "description": "Flame Burst skill"
@@ -2069,6 +2085,14 @@
   "technique_meditation_desc": "通过灵魂冥想来提升修为",
   "@technique_meditation_desc": {
     "description": "Meditation Technique description"
+  },
+  "technique_iron_body": "金刚不坏身",
+  "@technique_iron_body": {
+    "description": "Iron Body Technique"
+  },
+  "technique_iron_body_desc": "强化身体，提升防御力和最大生命值",
+  "@technique_iron_body_desc": {
+    "description": "Iron Body Technique description"
   },
   "equipment_rarity_bronze": "[青铜]",
   "@equipment_rarity_bronze": {

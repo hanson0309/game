@@ -4,6 +4,8 @@ import '../models/cultivation_realm.dart';
 import '../models/material_item.dart';
 import '../models/enemy.dart';
 import '../models/achievement.dart';
+import '../models/technique.dart';
+import '../models/skill.dart';
 import '../l10n/app_localizations.dart';
 import 'realm_localizer.dart';
 import 'item_localizer.dart';
@@ -213,6 +215,66 @@ extension AchievementLocalization on Achievement {
       case 'item_user_50': return l10n.achievement_item_user_50_desc;
       case 'item_user_500': return l10n.achievement_item_user_500_desc;
 
+      default: return '';
+    }
+  }
+}
+
+/// Technique模型的本地化扩展
+extension TechniqueLocalization on Technique {
+  /// 获取本地化的功法名称
+  String getName(AppLocalizations l10n) {
+    switch (id) {
+      case 'basic_cultivation': return l10n.technique_basic_cultivation;
+      case 'qi_gathering': return l10n.technique_qi_gathering;
+      case 'spirit_strike': return l10n.technique_spirit_strike;
+      case 'flame_burst': return l10n.technique_flame_burst;
+      case 'meditation': return l10n.technique_meditation;
+      case 'iron_body': return l10n.technique_iron_body;
+      default:
+        debugPrint('⚠️ Missing translation for technique: $id');
+        return id;
+    }
+  }
+
+  /// 获取本地化的功法描述
+  String getDescription(AppLocalizations l10n) {
+    switch (id) {
+      case 'basic_cultivation': return l10n.technique_basic_cultivation_desc;
+      case 'qi_gathering': return l10n.technique_qi_gathering_desc;
+      case 'spirit_strike': return l10n.technique_spirit_strike_desc;
+      case 'flame_burst': return l10n.technique_flame_burst_desc;
+      case 'meditation': return l10n.technique_meditation_desc;
+      case 'iron_body': return l10n.technique_iron_body_desc;
+      default: return '';
+    }
+  }
+}
+
+/// Skill模型的本地化扩展
+extension SkillLocalization on Skill {
+  /// 获取本地化的技能名称
+  String getName(AppLocalizations l10n) {
+    switch (id) {
+      case 'thunder_breath': return l10n.skill_thunder_breath;
+      case 'spirit_strike': return l10n.skill_spirit_strike;
+      case 'flame_burst': return l10n.skill_flame_burst;
+      case 'meditation': return l10n.skill_meditation;
+      case 'iron_body': return l10n.skill_iron_body;
+      default:
+        debugPrint('⚠️ Missing translation for skill: $id');
+        return id;
+    }
+  }
+
+  /// 获取本地化的技能描述
+  String getDescription(AppLocalizations l10n) {
+    switch (id) {
+      case 'thunder_breath': return l10n.skill_thunder_breath_desc;
+      case 'spirit_strike': return l10n.skill_spirit_strike_desc;
+      case 'flame_burst': return l10n.skill_flame_burst_desc;
+      case 'meditation': return l10n.skill_meditation_desc;
+      case 'iron_body': return l10n.skill_iron_body_desc;
       default: return '';
     }
   }

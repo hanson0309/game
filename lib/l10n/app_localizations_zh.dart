@@ -1390,6 +1390,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get technique_basic_breathing_desc => '最基础的修炼功法，提升修炼效率';
 
   @override
+  String get technique_basic_cultivation => '基础吐纳术';
+
+  @override
+  String get technique_basic_cultivation_desc => '最基础的修炼功法，提升修炼效率';
+
+  @override
   String get technique_qi_gathering => '聚气诀';
 
   @override
@@ -1402,6 +1408,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get technique_spirit_impact_desc => '凝聚灵力进行攻击';
 
   @override
+  String get technique_spirit_strike => '灵力冲击';
+
+  @override
+  String get technique_spirit_strike_desc => '凝聚灵力进行强力攻击';
+
+  @override
   String get technique_flame_burst => '烈焰爆发';
 
   @override
@@ -1412,6 +1424,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get technique_meditation_desc => '通过灵魂冥想来提升修为';
+
+  @override
+  String get technique_iron_body => '金刚不坏身';
+
+  @override
+  String get technique_iron_body_desc => '强化身体，提升防御力和最大生命值';
 
   @override
   String get equipment_rarity_bronze => '[青铜]';

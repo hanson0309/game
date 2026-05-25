@@ -2576,6 +2576,18 @@ abstract class AppLocalizations {
   /// **'最基础的修炼功法，提升修炼效率'**
   String get technique_basic_breathing_desc;
 
+  /// Basic Cultivation Technique
+  ///
+  /// In zh, this message translates to:
+  /// **'基础吐纳术'**
+  String get technique_basic_cultivation;
+
+  /// Basic Cultivation Technique description
+  ///
+  /// In zh, this message translates to:
+  /// **'最基础的修炼功法，提升修炼效率'**
+  String get technique_basic_cultivation_desc;
+
   /// Qi Gathering Technique
   ///
   /// In zh, this message translates to:
@@ -2600,6 +2612,18 @@ abstract class AppLocalizations {
   /// **'凝聚灵力进行攻击'**
   String get technique_spirit_impact_desc;
 
+  /// Spirit Strike technique
+  ///
+  /// In zh, this message translates to:
+  /// **'灵力冲击'**
+  String get technique_spirit_strike;
+
+  /// Spirit Strike technique description
+  ///
+  /// In zh, this message translates to:
+  /// **'凝聚灵力进行强力攻击'**
+  String get technique_spirit_strike_desc;
+
   /// Flame Burst skill
   ///
   /// In zh, this message translates to:
@@ -2623,6 +2647,18 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'通过灵魂冥想来提升修为'**
   String get technique_meditation_desc;
+
+  /// Iron Body Technique
+  ///
+  /// In zh, this message translates to:
+  /// **'金刚不坏身'**
+  String get technique_iron_body;
+
+  /// Iron Body Technique description
+  ///
+  /// In zh, this message translates to:
+  /// **'强化身体，提升防御力和最大生命值'**
+  String get technique_iron_body_desc;
 
   /// Bronze rarity prefix
   ///

@@ -2038,6 +2038,14 @@
   "@technique_basic_breathing_desc": {
     "description": "Basic Breathing Technique description"
   },
+  "technique_basic_cultivation": "Basic Cultivation Method",
+  "@technique_basic_cultivation": {
+    "description": "Basic Cultivation Technique"
+  },
+  "technique_basic_cultivation_desc": "The most basic cultivation method, improves cultivation efficiency",
+  "@technique_basic_cultivation_desc": {
+    "description": "Basic Cultivation Technique description"
+  },
   "technique_qi_gathering": "Qi Gathering Art",
   "@technique_qi_gathering": {
     "description": "Qi Gathering Technique"
@@ -2054,6 +2062,14 @@
   "@technique_spirit_impact_desc": {
     "description": "Spirit Impact skill description"
   },
+  "technique_spirit_strike": "Spirit Strike",
+  "@technique_spirit_strike": {
+    "description": "Spirit Strike technique"
+  },
+  "technique_spirit_strike_desc": "Condense spiritual power for a powerful attack",
+  "@technique_spirit_strike_desc": {
+    "description": "Spirit Strike technique description"
+  },
   "technique_flame_burst": "Flame Burst",
   "@technique_flame_burst": {
     "description": "Flame Burst skill"
@@ -2069,6 +2085,14 @@
   "technique_meditation_desc": "Improve cultivation through soul meditation",
   "@technique_meditation_desc": {
     "description": "Meditation Technique description"
+  },
+  "technique_iron_body": "Iron Body Technique",
+  "@technique_iron_body": {
+    "description": "Iron Body Technique"
+  },
+  "technique_iron_body_desc": "Strengthen the body, increase defense and maximum health",
+  "@technique_iron_body_desc": {
+    "description": "Iron Body Technique description"
   },
   "equipment_rarity_bronze": "[Bronze]",
   "@equipment_rarity_bronze": {

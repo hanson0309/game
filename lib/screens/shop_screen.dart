@@ -14,6 +14,7 @@ import '../widgets/common/app_button.dart';
 import '../widgets/common/rarity_badge.dart';
 import '../widgets/common/stat_row.dart';
 import '../l10n/app_localizations.dart';
+import '../utils/item_localizer.dart';
 import 'forge_screen_simple.dart';
 
 class ShopScreen extends StatefulWidget {
@@ -223,10 +224,23 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
   }
 
   Widget _buildItemCard(ShopItem item, ShopService shopService, GameProvider gameProvider) {
+    final l10n = AppLocalizations.of(context)!;
     final player = gameProvider.player!;
     final price = item.cheapestPrice;
     final canAfford = price != null && _canPlayerAfford(player, price);
     final rarityColor = _getRarityColor(item.rarity);
+
+    // 获取本地化的名称和描述
+    String localizedName = item.name;
+    String localizedDescription = item.description;
+
+    if (item.type == ShopItemType.equipment) {
+      localizedName = ItemLocalizer.getEquipmentName(l10n, item.id);
+      final desc = ItemLocalizer.getEquipmentDescription(l10n, item.id);
+      if (desc.isNotEmpty) {
+        localizedDescription = desc;
+      }
+    }
 
     return Container(
       margin: EdgeInsets.only(bottom: AppSpacing.md),
@@ -303,12 +317,12 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          item.name,
+                          localizedName,
                           style: AppTextStyles.getRarityStyle(_getRarityText(item.rarity)),
                         ),
                         AppSpacing.gapXs,
                         Text(
-                          item.description,
+                          localizedDescription,
                           style: AppTextStyles.caption,
                         ),
                       ],

@@ -68,29 +68,78 @@ class ItemLocalizer {
   static String getEquipmentName(AppLocalizations l10n, String equipmentId) {
     switch (equipmentId) {
       // 武器
+      case 'wooden_sword':
+      case '木剑':
+        return l10n.equipment_wooden_sword;
       case 'iron_sword':
+      case '铁剑':
         return l10n.equipment_iron_sword;
       case 'steel_sword':
+      case '钢剑':
         return l10n.equipment_steel_sword;
       case 'spirit_sword':
+      case '灵剑':
         return l10n.equipment_spirit_sword;
 
       // 护甲
+      case 'cloth_armor':
+      case '布甲':
+        return l10n.equipment_cloth_armor;
       case 'leather_armor':
+      case '皮甲':
         return l10n.equipment_leather_armor;
       case 'iron_armor':
+      case '铁甲':
         return l10n.equipment_iron_armor;
       case 'steel_armor':
+      case '钢甲':
         return l10n.equipment_steel_armor;
 
       // 饰品
       case 'jade_pendant':
+      case '玉佩':
         return l10n.equipment_jade_pendant;
       case 'spirit_ring':
+      case '灵戒':
         return l10n.equipment_spirit_ring;
 
       default:
         return equipmentId;
+    }
+  }
+
+  /// 获取装备描述的本地化版本
+  static String getEquipmentDescription(AppLocalizations l10n, String equipmentId) {
+    switch (equipmentId) {
+      case 'wooden_sword':
+      case '木剑':
+        return l10n.equipment_wooden_sword_desc;
+      case 'iron_sword':
+      case '铁剑':
+        return l10n.equipment_iron_sword_desc;
+      case 'steel_sword':
+      case '钢剑':
+        return l10n.equipment_steel_sword_desc;
+      case 'cloth_armor':
+      case '布甲':
+        return l10n.equipment_cloth_armor_desc;
+      case 'leather_armor':
+      case '皮甲':
+        return l10n.equipment_leather_armor_desc;
+      case 'steel_armor':
+      case '钢甲':
+        return l10n.equipment_steel_armor_desc;
+      case 'spirit_sword':
+      case '灵剑':
+        return l10n.equipment_spirit_sword_desc;
+      case 'jade_pendant':
+      case '玉佩':
+        return l10n.equipment_jade_pendant_desc;
+      case 'spirit_ring':
+      case '灵戒':
+        return l10n.equipment_spirit_ring_desc;
+      default:
+        return '';
     }
   }
 
