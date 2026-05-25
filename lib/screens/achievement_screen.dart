@@ -11,6 +11,7 @@ import '../theme/app_theme.dart';
 import '../widgets/common/app_button.dart';
 import '../widgets/common/app_progress_bar.dart';
 import '../widgets/common/rarity_badge.dart';
+import '../utils/model_localizations.dart';
 
 class AchievementScreen extends StatefulWidget {
   const AchievementScreen({super.key});
@@ -238,7 +239,7 @@ class _AchievementScreenState extends State<AchievementScreen>
           children: [
             Expanded(
               child: Text(
-                achievement.name,
+                achievement.getName(l10n),
                 style: AppTextStyles.body.copyWith(
                   color: isCompleted ? AppColors.textPrimary : AppColors.textSecondary,
                   fontWeight: FontWeight.bold,
@@ -256,7 +257,7 @@ class _AchievementScreenState extends State<AchievementScreen>
           children: [
             SizedBox(height: AppSpacing.xs),
             Text(
-              achievement.description,
+              achievement.getDescription(l10n),
               style: AppTextStyles.bodySmall.copyWith(
                 color: AppColors.textSecondary,
               ),
