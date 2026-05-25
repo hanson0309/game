@@ -35,6 +35,7 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return SwipeBackScaffold(
       backgroundColor: AppColors.primaryDark,
       appBar: AppBar(
@@ -58,11 +59,11 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
           labelColor: AppColors.goldPrimary,
           unselectedLabelColor: AppColors.textSecondary,
           labelStyle: AppTextStyles.body.copyWith(fontWeight: FontWeight.bold),
-          tabs: const [
-            Tab(text: '日常'),
-            Tab(text: '主线'),
-            Tab(text: '周常'),
-            Tab(text: '已完成'),
+          tabs: [
+            Tab(text: l10n.task_type_daily),
+            Tab(text: l10n.task_type_main),
+            Tab(text: l10n.task_type_weekly),
+            Tab(text: l10n.task_type_completed),
           ],
         ),
       ),
@@ -105,6 +106,7 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
   }
 
   Widget _buildCompletedTaskList(TaskService taskService, GameProvider gameProvider) {
+    final l10n = AppLocalizations.of(context)!;
     final completedTasks = taskService.completedTasks;
     final claimedTasks = taskService.allTasks.where((task) {
       final playerTask = taskService.getPlayerTask(task.id);
@@ -114,7 +116,7 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
     final allCompletedTasks = [...completedTasks, ...claimedTasks];
 
     if (allCompletedTasks.isEmpty) {
-      return _buildEmptyState('还没有完成任何任务\n继续努力修炼吧！');
+      return _buildEmptyState(l10n.task_empty_message);
     }
 
     return ListView.builder(
@@ -267,6 +269,7 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
   }
 
   Widget _buildProgressBar(Task task, PlayerTask playerTask) {
+    final l10n = AppLocalizations.of(context)!;
     final progress = playerTask.getProgressPercentage(task);
 
     return Column(
@@ -275,7 +278,7 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              '进度',
+              l10n.task_progress_label,
               style: AppTextStyles.caption.copyWith(color: AppColors.textSecondary),
             ),
             Text(
@@ -372,6 +375,7 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
   }
 
   Widget _buildClaimButton(Task task, TaskService taskService, GameProvider gameProvider) {
+    final l10n = AppLocalizations.of(context)!;
     return AppButton(
       onPressed: () {
         AudioService().playCoinsSound();
@@ -381,12 +385,13 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
         }
       },
       type: AppButtonType.primary,
-      text: '领取奖励',
+      text: l10n.task_claim_reward,
       width: double.infinity,
     );
   }
 
   Widget _buildClaimedIndicator() {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(vertical: AppSpacing.md),
@@ -396,7 +401,7 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
         border: Border.all(color: AppColors.jadeGreen.withValues(alpha: 0.5)),
       ),
       child: Text(
-        '已完成',
+        l10n.task_status_completed,
         textAlign: TextAlign.center,
         style: AppTextStyles.body.copyWith(
           color: AppColors.jadeGreen,
