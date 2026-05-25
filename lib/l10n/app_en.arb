@@ -1188,9 +1188,14 @@
       }
     }
   },
-  "technique_button_upgrade": "Upgrade",
+  "technique_button_upgrade": "Upgrade ({cost} Points)",
   "@technique_button_upgrade": {
-    "description": "Upgrade technique button"
+    "description": "Upgrade technique button",
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
   },
   "technique_all_learned": "Learned all techniques!",
   "@technique_all_learned": {
@@ -1209,9 +1214,14 @@
       }
     }
   },
-  "technique_button_learn": "Learn",
+  "technique_button_learn": "Learn ({cost} Points)",
   "@technique_button_learn": {
-    "description": "Learn technique button"
+    "description": "Learn technique button",
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
   },
   "technique_resource_cultivation_points": "Cultivation Points",
   "@technique_resource_cultivation_points": {
@@ -2315,24 +2325,6 @@
   "@technique_upgrade_progress": {
     "description": "Technique upgrade progress"
   },
-  "technique_button_learn": "Learn ({cost} Points)",
-  "@technique_button_learn": {
-    "description": "Learn technique button",
-    "placeholders": {
-      "cost": {
-        "type": "int"
-      }
-    }
-  },
-  "technique_button_upgrade": "Upgrade ({cost} Points)",
-  "@technique_button_upgrade": {
-    "description": "Upgrade technique button",
-    "placeholders": {
-      "cost": {
-        "type": "int"
-      }
-    }
-  },
   "technique_max_level": "Max Level",
   "@technique_max_level": {
     "description": "Max level reached"
@@ -3380,54 +3372,6 @@
   "@achievement_type_general": {
     "description": "General achievement type"
   },
-  "technique_basic_cultivation": "Basic Breathing Technique",
-  "@technique_basic_cultivation": {
-    "description": "Basic cultivation technique name"
-  },
-  "technique_basic_cultivation_desc": "The most basic cultivation method, improves cultivation efficiency",
-  "@technique_basic_cultivation_desc": {
-    "description": "Basic cultivation technique description"
-  },
-  "technique_qi_gathering_name": "Qi Gathering Art",
-  "@technique_qi_gathering_name": {
-    "description": "Qi gathering technique name"
-  },
-  "technique_qi_gathering_name_desc": "Gather spiritual energy from heaven and earth, greatly increases cultivation speed",
-  "@technique_qi_gathering_name_desc": {
-    "description": "Qi gathering technique description"
-  },
-  "technique_spirit_strike_name": "Spirit Strike",
-  "@technique_spirit_strike_name": {
-    "description": "Spirit strike technique name"
-  },
-  "technique_spirit_strike_name_desc": "Condense spiritual power to attack",
-  "@technique_spirit_strike_name_desc": {
-    "description": "Spirit strike technique description"
-  },
-  "technique_flame_burst_name": "Flame Burst",
-  "@technique_flame_burst_name": {
-    "description": "Flame burst technique name"
-  },
-  "technique_flame_burst_name_desc": "Release a powerful flame attack",
-  "@technique_flame_burst_name_desc": {
-    "description": "Flame burst technique description"
-  },
-  "technique_meditation_name": "Meditation Art",
-  "@technique_meditation_name": {
-    "description": "Meditation technique name"
-  },
-  "technique_meditation_name_desc": "Restore mana through meditation",
-  "@technique_meditation_name_desc": {
-    "description": "Meditation technique description"
-  },
-  "technique_iron_body_name": "Iron Body",
-  "@technique_iron_body_name": {
-    "description": "Iron body technique name"
-  },
-  "technique_iron_body_name_desc": "Strengthen the body, increase defense",
-  "@technique_iron_body_name_desc": {
-    "description": "Iron body technique description"
-  },
   "skill_thunder_breath": "Thunder Breath",
   "@skill_thunder_breath": {
     "description": "Thunder breath skill name"
@@ -3487,54 +3431,6 @@
   "skill_element_metal": "Metal",
   "@skill_element_metal": {
     "description": "Metal element"
-  },
-  "technique_basic_cultivation_name": "Basic Breathing Technique",
-  "@technique_basic_cultivation_name": {
-    "description": "Basic cultivation technique name"
-  },
-  "technique_basic_cultivation_name_desc": "The most basic cultivation method, improves cultivation efficiency",
-  "@technique_basic_cultivation_name_desc": {
-    "description": "Basic cultivation technique description"
-  },
-  "technique_qi_gathering_skill_name": "Qi Gathering Art",
-  "@technique_qi_gathering_skill_name": {
-    "description": "Qi gathering technique name"
-  },
-  "technique_qi_gathering_skill_desc": "Gather spiritual energy from heaven and earth, greatly increases cultivation speed",
-  "@technique_qi_gathering_skill_desc": {
-    "description": "Qi gathering technique description"
-  },
-  "technique_spirit_strike_skill_name": "Spirit Strike",
-  "@technique_spirit_strike_skill_name": {
-    "description": "Spirit strike technique name"
-  },
-  "technique_spirit_strike_skill_desc": "Condense spiritual power to attack",
-  "@technique_spirit_strike_skill_desc": {
-    "description": "Spirit strike technique description"
-  },
-  "technique_flame_burst_skill_name": "Flame Burst",
-  "@technique_flame_burst_skill_name": {
-    "description": "Flame burst technique name"
-  },
-  "technique_flame_burst_skill_desc": "Release a powerful flame attack",
-  "@technique_flame_burst_skill_desc": {
-    "description": "Flame burst technique description"
-  },
-  "technique_meditation_skill_name": "Meditation Art",
-  "@technique_meditation_skill_name": {
-    "description": "Meditation technique name"
-  },
-  "technique_meditation_skill_desc": "Restore mana through meditation",
-  "@technique_meditation_skill_desc": {
-    "description": "Meditation technique description"
-  },
-  "technique_iron_body_skill_name": "Iron Body",
-  "@technique_iron_body_skill_name": {
-    "description": "Iron body technique name"
-  },
-  "technique_iron_body_skill_desc": "Strengthen the body, increase defense",
-  "@technique_iron_body_skill_desc": {
-    "description": "Iron body technique description"
   },
   "skill_type_attack": "Attack",
   "@skill_type_attack": {

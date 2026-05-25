@@ -2358,43 +2358,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get achievement_type_general => '通用';
 
   @override
-  String get technique_basic_cultivation => '基础吐纳术';
-
-  @override
-  String get technique_basic_cultivation_desc => '最基础的修炼功法，提升修炼效率';
-
-  @override
-  String get technique_qi_gathering_name => '聚气诀';
-
-  @override
-  String get technique_qi_gathering_name_desc => '聚集天地灵气，大幅提升修炼速度';
-
-  @override
-  String get technique_spirit_strike_name => '灵力冲击';
-
-  @override
-  String get technique_spirit_strike_name_desc => '凝聚灵力进行攻击';
-
-  @override
-  String get technique_flame_burst_name => '烈焰爆发';
-
-  @override
-  String get technique_flame_burst_name_desc => '释放强大的火焰攻击';
-
-  @override
-  String get technique_meditation_name => '冥想术';
-
-  @override
-  String get technique_meditation_name_desc => '通过冥想恢复法力值';
-
-  @override
-  String get technique_iron_body_name => '金刚不坏身';
-
-  @override
-  String get technique_iron_body_name_desc => '强化身体，提升防御力';
-
-  @override
-  String get skill_thunder_breath => '聚气诀';
+  String get skill_thunder_breath => '雷息术';
 
   @override
   String get skill_thunder_breath_desc => '聚集天地灵气，提升攻击力和攻击速度';
@@ -2437,42 +2401,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get skill_element_metal => '金';
-
-  @override
-  String get technique_basic_cultivation_name => '基础吐纳术';
-
-  @override
-  String get technique_basic_cultivation_name_desc => '最基础的修炼功法，提升修炼效率';
-
-  @override
-  String get technique_qi_gathering_skill_name => '聚气诀';
-
-  @override
-  String get technique_qi_gathering_skill_desc => '聚集天地灵气，大幅提升修炼速度';
-
-  @override
-  String get technique_spirit_strike_skill_name => '灵力冲击';
-
-  @override
-  String get technique_spirit_strike_skill_desc => '凝聚灵力进行攻击';
-
-  @override
-  String get technique_flame_burst_skill_name => '烈焰爆发';
-
-  @override
-  String get technique_flame_burst_skill_desc => '释放强大的火焰攻击';
-
-  @override
-  String get technique_meditation_skill_name => '冥想术';
-
-  @override
-  String get technique_meditation_skill_desc => '通过冥想恢复法力值';
-
-  @override
-  String get technique_iron_body_skill_name => '金刚不坏身';
-
-  @override
-  String get technique_iron_body_skill_desc => '强化身体，提升防御力';
 
   @override
   String get skill_type_attack => '攻击';

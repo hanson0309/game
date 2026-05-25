@@ -4448,82 +4448,10 @@ abstract class AppLocalizations {
   /// **'通用'**
   String get achievement_type_general;
 
-  /// Basic cultivation technique name
-  ///
-  /// In zh, this message translates to:
-  /// **'基础吐纳术'**
-  String get technique_basic_cultivation;
-
-  /// Basic cultivation technique description
-  ///
-  /// In zh, this message translates to:
-  /// **'最基础的修炼功法，提升修炼效率'**
-  String get technique_basic_cultivation_desc;
-
-  /// Qi gathering technique name
-  ///
-  /// In zh, this message translates to:
-  /// **'聚气诀'**
-  String get technique_qi_gathering_name;
-
-  /// Qi gathering technique description
-  ///
-  /// In zh, this message translates to:
-  /// **'聚集天地灵气，大幅提升修炼速度'**
-  String get technique_qi_gathering_name_desc;
-
-  /// Spirit strike technique name
-  ///
-  /// In zh, this message translates to:
-  /// **'灵力冲击'**
-  String get technique_spirit_strike_name;
-
-  /// Spirit strike technique description
-  ///
-  /// In zh, this message translates to:
-  /// **'凝聚灵力进行攻击'**
-  String get technique_spirit_strike_name_desc;
-
-  /// Flame burst technique name
-  ///
-  /// In zh, this message translates to:
-  /// **'烈焰爆发'**
-  String get technique_flame_burst_name;
-
-  /// Flame burst technique description
-  ///
-  /// In zh, this message translates to:
-  /// **'释放强大的火焰攻击'**
-  String get technique_flame_burst_name_desc;
-
-  /// Meditation technique name
-  ///
-  /// In zh, this message translates to:
-  /// **'冥想术'**
-  String get technique_meditation_name;
-
-  /// Meditation technique description
-  ///
-  /// In zh, this message translates to:
-  /// **'通过冥想恢复法力值'**
-  String get technique_meditation_name_desc;
-
-  /// Iron body technique name
-  ///
-  /// In zh, this message translates to:
-  /// **'金刚不坏身'**
-  String get technique_iron_body_name;
-
-  /// Iron body technique description
-  ///
-  /// In zh, this message translates to:
-  /// **'强化身体，提升防御力'**
-  String get technique_iron_body_name_desc;
-
   /// Thunder breath skill name
   ///
   /// In zh, this message translates to:
-  /// **'聚气诀'**
+  /// **'雷息术'**
   String get skill_thunder_breath;
 
   /// Thunder breath skill description
@@ -4609,78 +4537,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'金'**
   String get skill_element_metal;
-
-  /// Basic cultivation technique name
-  ///
-  /// In zh, this message translates to:
-  /// **'基础吐纳术'**
-  String get technique_basic_cultivation_name;
-
-  /// Basic cultivation technique description
-  ///
-  /// In zh, this message translates to:
-  /// **'最基础的修炼功法，提升修炼效率'**
-  String get technique_basic_cultivation_name_desc;
-
-  /// Qi gathering technique name
-  ///
-  /// In zh, this message translates to:
-  /// **'聚气诀'**
-  String get technique_qi_gathering_skill_name;
-
-  /// Qi gathering technique description
-  ///
-  /// In zh, this message translates to:
-  /// **'聚集天地灵气，大幅提升修炼速度'**
-  String get technique_qi_gathering_skill_desc;
-
-  /// Spirit strike technique name
-  ///
-  /// In zh, this message translates to:
-  /// **'灵力冲击'**
-  String get technique_spirit_strike_skill_name;
-
-  /// Spirit strike technique description
-  ///
-  /// In zh, this message translates to:
-  /// **'凝聚灵力进行攻击'**
-  String get technique_spirit_strike_skill_desc;
-
-  /// Flame burst technique name
-  ///
-  /// In zh, this message translates to:
-  /// **'烈焰爆发'**
-  String get technique_flame_burst_skill_name;
-
-  /// Flame burst technique description
-  ///
-  /// In zh, this message translates to:
-  /// **'释放强大的火焰攻击'**
-  String get technique_flame_burst_skill_desc;
-
-  /// Meditation technique name
-  ///
-  /// In zh, this message translates to:
-  /// **'冥想术'**
-  String get technique_meditation_skill_name;
-
-  /// Meditation technique description
-  ///
-  /// In zh, this message translates to:
-  /// **'通过冥想恢复法力值'**
-  String get technique_meditation_skill_desc;
-
-  /// Iron body technique name
-  ///
-  /// In zh, this message translates to:
-  /// **'金刚不坏身'**
-  String get technique_iron_body_skill_name;
-
-  /// Iron body technique description
-  ///
-  /// In zh, this message translates to:
-  /// **'强化身体，提升防御力'**
-  String get technique_iron_body_skill_desc;
 
   /// Attack skill type
   ///
