@@ -3067,5 +3067,93 @@
   "task_generate_ai": "生成任务",
   "@task_generate_ai": {
     "description": "Generate task button"
+  },
+  "enemy_wild_rabbit": "野兔",
+  "@enemy_wild_rabbit": {
+    "description": "Wild Rabbit enemy name"
+  },
+  "enemy_wild_rabbit_desc": "森林中常见的小动物，虽然弱小但动作敏捷",
+  "@enemy_wild_rabbit_desc": {
+    "description": "Wild Rabbit enemy description"
+  },
+  "enemy_forest_wolf": "森林狼",
+  "@enemy_forest_wolf": {
+    "description": "Forest Wolf enemy name"
+  },
+  "enemy_forest_wolf_desc": "凶猛的狼群首领，拥有锋利的爪牙",
+  "@enemy_forest_wolf_desc": {
+    "description": "Forest Wolf enemy description"
+  },
+  "enemy_shadow_cat": "影猫",
+  "@enemy_shadow_cat": {
+    "description": "Shadow Cat enemy name"
+  },
+  "enemy_shadow_cat_desc": "神秘的暗影生物，擅长隐身和偷袭",
+  "@enemy_shadow_cat_desc": {
+    "description": "Shadow Cat enemy description"
+  },
+  "enemy_swamp_crocodile": "沼泽鳄鱼",
+  "@enemy_swamp_crocodile": {
+    "description": "Swamp Crocodile enemy name"
+  },
+  "enemy_swamp_crocodile_desc": "凶猛的沼泽霸主，拥有强大的咬合力和厚实的鳞甲",
+  "@enemy_swamp_crocodile_desc": {
+    "description": "Swamp Crocodile enemy description"
+  },
+  "enemy_iron_golem": "铁傀儡",
+  "@enemy_iron_golem": {
+    "description": "Iron Golem enemy name"
+  },
+  "enemy_iron_golem_desc": "用精铁打造的战斗傀儡，防御力惊人",
+  "@enemy_iron_golem_desc": {
+    "description": "Iron Golem enemy description"
+  },
+  "enemy_fire_spirit": "火灵",
+  "@enemy_fire_spirit": {
+    "description": "Fire Spirit enemy name"
+  },
+  "enemy_fire_spirit_desc": "由纯粹火焰凝聚而成的灵体，攻击带有灼烧效果",
+  "@enemy_fire_spirit_desc": {
+    "description": "Fire Spirit enemy description"
+  },
+  "enemy_rogue_cultivator": "邪修",
+  "@enemy_rogue_cultivator": {
+    "description": "Rogue Cultivator enemy name"
+  },
+  "enemy_rogue_cultivator_desc": "误入歧途的修炼者，使用邪恶的功法",
+  "@enemy_rogue_cultivator_desc": {
+    "description": "Rogue Cultivator enemy description"
+  },
+  "enemy_ancient_dragon": "远古巨龙",
+  "@enemy_ancient_dragon": {
+    "description": "Ancient Dragon enemy name"
+  },
+  "enemy_ancient_dragon_desc": "传说中的强大生物，拥有毁天灭地的力量",
+  "@enemy_ancient_dragon_desc": {
+    "description": "Ancient Dragon enemy description"
+  },
+  "enemy_demon_lord": "魔王",
+  "@enemy_demon_lord": {
+    "description": "Demon Lord enemy name"
+  },
+  "enemy_demon_lord_desc": "来自魔界的强大存在，掌控着黑暗力量",
+  "@enemy_demon_lord_desc": {
+    "description": "Demon Lord enemy description"
+  },
+  "enemy_type_beast": "妖兽",
+  "@enemy_type_beast": {
+    "description": "Beast enemy type"
+  },
+  "enemy_type_demon": "魔族",
+  "@enemy_type_demon": {
+    "description": "Demon enemy type"
+  },
+  "enemy_type_cultivator": "修炼者",
+  "@enemy_type_cultivator": {
+    "description": "Cultivator enemy type"
+  },
+  "enemy_type_spirit": "灵体",
+  "@enemy_type_spirit": {
+    "description": "Spirit enemy type"
   }
 }

@@ -3063,5 +3063,93 @@
   "task_generate_ai": "Generate Task",
   "@task_generate_ai": {
     "description": "Generate task button"
+  },
+  "enemy_wild_rabbit": "Wild Rabbit",
+  "@enemy_wild_rabbit": {
+    "description": "Wild Rabbit enemy name"
+  },
+  "enemy_wild_rabbit_desc": "A common small animal in the forest, weak but agile",
+  "@enemy_wild_rabbit_desc": {
+    "description": "Wild Rabbit enemy description"
+  },
+  "enemy_forest_wolf": "Forest Wolf",
+  "@enemy_forest_wolf": {
+    "description": "Forest Wolf enemy name"
+  },
+  "enemy_forest_wolf_desc": "Fierce pack leader with sharp claws and fangs",
+  "@enemy_forest_wolf_desc": {
+    "description": "Forest Wolf enemy description"
+  },
+  "enemy_shadow_cat": "Shadow Cat",
+  "@enemy_shadow_cat": {
+    "description": "Shadow Cat enemy name"
+  },
+  "enemy_shadow_cat_desc": "Mysterious shadow creature skilled in stealth and ambush",
+  "@enemy_shadow_cat_desc": {
+    "description": "Shadow Cat enemy description"
+  },
+  "enemy_swamp_crocodile": "Swamp Crocodile",
+  "@enemy_swamp_crocodile": {
+    "description": "Swamp Crocodile enemy name"
+  },
+  "enemy_swamp_crocodile_desc": "Fierce swamp predator with powerful bite and thick scales",
+  "@enemy_swamp_crocodile_desc": {
+    "description": "Swamp Crocodile enemy description"
+  },
+  "enemy_iron_golem": "Iron Golem",
+  "@enemy_iron_golem": {
+    "description": "Iron Golem enemy name"
+  },
+  "enemy_iron_golem_desc": "Battle construct forged from refined iron with incredible defense",
+  "@enemy_iron_golem_desc": {
+    "description": "Iron Golem enemy description"
+  },
+  "enemy_fire_spirit": "Fire Spirit",
+  "@enemy_fire_spirit": {
+    "description": "Fire Spirit enemy name"
+  },
+  "enemy_fire_spirit_desc": "Spirit formed from pure flames, attacks inflict burning",
+  "@enemy_fire_spirit_desc": {
+    "description": "Fire Spirit enemy description"
+  },
+  "enemy_rogue_cultivator": "Rogue Cultivator",
+  "@enemy_rogue_cultivator": {
+    "description": "Rogue Cultivator enemy name"
+  },
+  "enemy_rogue_cultivator_desc": "Cultivator who strayed from the path, uses evil techniques",
+  "@enemy_rogue_cultivator_desc": {
+    "description": "Rogue Cultivator enemy description"
+  },
+  "enemy_ancient_dragon": "Ancient Dragon",
+  "@enemy_ancient_dragon": {
+    "description": "Ancient Dragon enemy name"
+  },
+  "enemy_ancient_dragon_desc": "Legendary creature of immense power capable of destruction",
+  "@enemy_ancient_dragon_desc": {
+    "description": "Ancient Dragon enemy description"
+  },
+  "enemy_demon_lord": "Demon Lord",
+  "@enemy_demon_lord": {
+    "description": "Demon Lord enemy name"
+  },
+  "enemy_demon_lord_desc": "Powerful being from the demon realm wielding dark forces",
+  "@enemy_demon_lord_desc": {
+    "description": "Demon Lord enemy description"
+  },
+  "enemy_type_beast": "Beast",
+  "@enemy_type_beast": {
+    "description": "Beast enemy type"
+  },
+  "enemy_type_demon": "Demon",
+  "@enemy_type_demon": {
+    "description": "Demon enemy type"
+  },
+  "enemy_type_cultivator": "Cultivator",
+  "@enemy_type_cultivator": {
+    "description": "Cultivator enemy type"
+  },
+  "enemy_type_spirit": "Spirit",
+  "@enemy_type_spirit": {
+    "description": "Spirit enemy type"
   }
 }
