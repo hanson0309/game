@@ -33,47 +33,46 @@ class CultivationRealm {
   /// 获取层数名称（如"练气三层"、"金丹初期"）
   String getLayerName(int currentLayer) {
     if (layers == 1) return name;
-    
+
     // 3层境界用初期/中期/后期
     if (layers == 3) {
-      if (currentLayer == 1) return '$name初期';
-      if (currentLayer == 2) return '$name中期';
-      return '$name后期';
+      if (currentLayer == 1) return '$name Early';
+      if (currentLayer == 2) return '$name Middle';
+      return '$name Late';
     }
-    
+
     // 5层以上用"X层"或"X重天"
     if (level >= 10) {
       // 仙人阶段用"重天"
-      return '$name${_numberToChinese(currentLayer)}重天';
+      return '$name ${_numberToEnglish(currentLayer)} Heaven';
     } else if (layers >= 6) {
       // 修士阶段用"X层"
-      return '$name${_numberToChinese(currentLayer)}层';
+      return '$name ${_numberToEnglish(currentLayer)} Layer';
     } else {
       // 其他用"初期/X层"
-      return '$name${_numberToChinese(currentLayer)}层';
+      return '$name ${_numberToEnglish(currentLayer)} Layer';
     }
   }
 
-  /// 数字转中文
-  String _numberToChinese(int num) {
-    const chinese = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
-    if (num <= 10) return chinese[num];
-    if (num < 20) return '十${chinese[num - 10]}';
-    if (num == 20) return '二十';
-    return '${chinese[num ~/ 10]}十${num % 10 == 0 ? '' : chinese[num % 10]}';
+  /// 数字转英文
+  String _numberToEnglish(int num) {
+    const english = ['', 'First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth',
+                     'Eleventh', 'Twelfth', 'Thirteenth', 'Fourteenth', 'Fifteenth', 'Sixteenth', 'Seventeenth', 'Eighteenth', 'Nineteenth', 'Twentieth'];
+    if (num <= 20) return english[num];
+    return '${num}th';
   }
 
   /// 完整的境界体系（24境界177层）
   static const List<CultivationRealm> realms = [
     // ========== 凡人阶段 (0-5级, 38层) ==========
     CultivationRealm(
-      name: '凡人',
+      name: 'Mortal',
       level: 0,
       layers: 1,
       maxExp: 100,
       expPerLayer: 100,
-      description: '未踏入修仙之路的普通人',
-      stage: '凡人',
+      description: 'An ordinary person who has not yet stepped onto the path of cultivation',
+      stage: 'Mortal',
       attributeMultipliers: {
         'attack': 1.0,
         'defense': 1.0,
@@ -82,13 +81,13 @@ class CultivationRealm {
       },
     ),
     CultivationRealm(
-      name: '练气期',
+      name: 'Qi Refining',
       level: 1,
       layers: 10,
       maxExp: 5000,
       expPerLayer: 500,
-      description: '初入修仙门槛，开始感应天地灵气',
-      stage: '凡人',
+      description: 'First step into cultivation, beginning to sense the spiritual energy of heaven and earth',
+      stage: 'Mortal',
       attributeMultipliers: {
         'attack': 1.5,
         'defense': 1.3,
@@ -97,13 +96,13 @@ class CultivationRealm {
       },
     ),
     CultivationRealm(
-      name: '筑基期',
+      name: 'Foundation Establishment',
       level: 2,
       layers: 9,
       maxExp: 18000,
       expPerLayer: 2000,
-      description: '筑建修仙根基，实力大幅提升',
-      stage: '凡人',
+      description: 'Building the foundation of cultivation, strength greatly increases',
+      stage: 'Mortal',
       attributeMultipliers: {
         'attack': 2.5,
         'defense': 2.0,
@@ -112,13 +111,13 @@ class CultivationRealm {
       },
     ),
     CultivationRealm(
-      name: '金丹期',
+      name: 'Golden Core',
       level: 3,
       layers: 9,
       maxExp: 72000,
       expPerLayer: 8000,
-      description: '凝结金丹，踏入修仙中阶',
-      stage: '凡人',
+      description: 'Condensing the golden core, stepping into the middle stage of cultivation',
+      stage: 'Mortal',
       attributeMultipliers: {
         'attack': 4.0,
         'defense': 3.5,
@@ -127,13 +126,13 @@ class CultivationRealm {
       },
     ),
     CultivationRealm(
-      name: '元婴期',
+      name: 'Nascent Soul',
       level: 4,
       layers: 6,
       maxExp: 180000,
       expPerLayer: 30000,
-      description: '元婴出窍，神通广大',
-      stage: '凡人',
+      description: 'Nascent soul emerges, divine powers manifest',
+      stage: 'Mortal',
       attributeMultipliers: {
         'attack': 7.0,
         'defense': 6.0,
@@ -142,13 +141,13 @@ class CultivationRealm {
       },
     ),
     CultivationRealm(
-      name: '化神期',
+      name: 'Soul Formation',
       level: 5,
       layers: 3,
       maxExp: 300000,
       expPerLayer: 100000,
-      description: '化神通玄，已是一方强者',
-      stage: '凡人',
+      description: 'Transforming the soul to mystical heights, already a regional powerhouse',
+      stage: 'Mortal',
       attributeMultipliers: {
         'attack': 12.0,
         'defense': 10.0,
@@ -159,13 +158,13 @@ class CultivationRealm {
 
     // ========== 修士阶段 (6-9级, 15层) ==========
     CultivationRealm(
-      name: '炼虚期',
+      name: 'Void Refinement',
       level: 6,
       layers: 6,
       maxExp: 1800000,
       expPerLayer: 300000,
-      description: '炼虚合道，超脱凡俗',
-      stage: '修士',
+      description: 'Refining the void and merging with the Dao, transcending the mortal world',
+      stage: 'Cultivator',
       attributeMultipliers: {
         'attack': 20.0,
         'defense': 16.0,
@@ -174,13 +173,13 @@ class CultivationRealm {
       },
     ),
     CultivationRealm(
-      name: '合体期',
+      name: 'Body Integration',
       level: 7,
       layers: 5,
       maxExp: 4000000,
       expPerLayer: 800000,
-      description: '合体大道，天人合一',
-      stage: '修士',
+      description: 'Integrating with the great Dao, achieving unity of heaven and man',
+      stage: 'Cultivator',
       attributeMultipliers: {
         'attack': 35.0,
         'defense': 28.0,
@@ -189,13 +188,13 @@ class CultivationRealm {
       },
     ),
     CultivationRealm(
-      name: '大乘期',
+      name: 'Mahayana',
       level: 8,
       layers: 3,
       maxExp: 6000000,
       expPerLayer: 2000000,
-      description: '大乘境界，接近仙道',
-      stage: '修士',
+      description: 'Mahayana realm, approaching the immortal path',
+      stage: 'Cultivator',
       attributeMultipliers: {
         'attack': 60.0,
         'defense': 48.0,
@@ -204,13 +203,13 @@ class CultivationRealm {
       },
     ),
     CultivationRealm(
-      name: '渡劫期',
+      name: 'Tribulation Transcendence',
       level: 9,
       layers: 1,
       maxExp: 5000000,
       expPerLayer: 5000000,
-      description: '渡劫成仙，生死一线',
-      stage: '修士',
+      description: 'Transcending tribulation to become immortal, a matter of life and death',
+      stage: 'Cultivator',
       attributeMultipliers: {
         'attack': 100.0,
         'defense': 80.0,
@@ -221,13 +220,13 @@ class CultivationRealm {
 
     // ========== 仙人阶段 (10-15级, 52层) ==========
     CultivationRealm(
-      name: '飞升期',
+      name: 'Ascension',
       level: 10,
       layers: 1,
       maxExp: 12000000,
       expPerLayer: 12000000,
-      description: '飞升仙界，踏入仙道',
-      stage: '仙人',
+      description: 'Ascending to the immortal realm, stepping onto the immortal path',
+      stage: 'Immortal',
       attributeMultipliers: {
         'attack': 170.0,
         'defense': 135.0,
@@ -236,13 +235,13 @@ class CultivationRealm {
       },
     ),
     CultivationRealm(
-      name: '真仙',
+      name: 'True Immortal',
       level: 11,
       layers: 5,
       maxExp: 150000000,
       expPerLayer: 30000000,
-      description: '真正的仙人，掌控仙法',
-      stage: '仙人',
+      description: 'A true immortal, wielding immortal arts',
+      stage: 'Immortal',
       attributeMultipliers: {
         'attack': 280.0,
         'defense': 220.0,
@@ -251,13 +250,13 @@ class CultivationRealm {
       },
     ),
     CultivationRealm(
-      name: '玄仙',
+      name: 'Mystic Immortal',
       level: 12,
       layers: 7,
       maxExp: 490000000,
       expPerLayer: 70000000,
-      description: '玄妙仙境，神通无量',
-      stage: '仙人',
+      description: 'Mystical immortal realm, boundless divine powers',
+      stage: 'Immortal',
       attributeMultipliers: {
         'attack': 450.0,
         'defense': 360.0,
@@ -266,13 +265,13 @@ class CultivationRealm {
       },
     ),
     CultivationRealm(
-      name: '金仙',
+      name: 'Golden Immortal',
       level: 13,
       layers: 9,
       maxExp: 1350000000,
       expPerLayer: 150000000,
-      description: '金仙不朽，万劫不磨',
-      stage: '仙人',
+      description: 'Golden immortal, imperishable through myriad tribulations',
+      stage: 'Immortal',
       attributeMultipliers: {
         'attack': 720.0,
         'defense': 580.0,
@@ -281,13 +280,13 @@ class CultivationRealm {
       },
     ),
     CultivationRealm(
-      name: '太乙真仙',
+      name: 'Taiyi True Immortal',
       level: 14,
       layers: 12,
       maxExp: 4200000000,
       expPerLayer: 350000000,
-      description: '太乙境界，超脱轮回',
-      stage: '仙人',
+      description: 'Taiyi realm, transcending the cycle of reincarnation',
+      stage: 'Immortal',
       attributeMultipliers: {
         'attack': 1200.0,
         'defense': 950.0,
@@ -296,13 +295,13 @@ class CultivationRealm {
       },
     ),
     CultivationRealm(
-      name: '大罗金仙',
+      name: 'Daluo Golden Immortal',
       level: 15,
       layers: 18,
       maxExp: 14400000000,
       expPerLayer: 800000000,
-      description: '大罗天仙，跳出三界',
-      stage: '仙人',
+      description: 'Daluo celestial immortal, leaping beyond the three realms',
+      stage: 'Immortal',
       attributeMultipliers: {
         'attack': 2000.0,
         'defense': 1600.0,
@@ -313,13 +312,13 @@ class CultivationRealm {
 
     // ========== 神灵阶段 (16-23级, 72层) ==========
     CultivationRealm(
-      name: '神君',
+      name: 'Divine Monarch',
       level: 16,
       layers: 3,
       maxExp: 5400000000,
       expPerLayer: 1800000000,
-      description: '神道君主，统御一方',
-      stage: '神灵',
+      description: 'Divine monarch, ruling over a domain',
+      stage: 'Deity',
       attributeMultipliers: {
         'attack': 3300.0,
         'defense': 2650.0,
@@ -328,13 +327,13 @@ class CultivationRealm {
       },
     ),
     CultivationRealm(
-      name: '真神',
+      name: 'True God',
       level: 17,
       layers: 5,
       maxExp: 20000000000,
       expPerLayer: 4000000000,
-      description: '真正神灵，创造法则',
-      stage: '神灵',
+      description: 'True deity, creating laws of existence',
+      stage: 'Deity',
       attributeMultipliers: {
         'attack': 5500.0,
         'defense': 4400.0,
@@ -343,13 +342,13 @@ class CultivationRealm {
       },
     ),
     CultivationRealm(
-      name: '主神',
+      name: 'Sovereign God',
       level: 18,
       layers: 7,
       maxExp: 63000000000,
       expPerLayer: 9000000000,
-      description: '主宰神界，威震诸天',
-      stage: '神灵',
+      description: 'Sovereign of the divine realm, shaking all heavens',
+      stage: 'Deity',
       attributeMultipliers: {
         'attack': 9000.0,
         'defense': 7200.0,
@@ -358,13 +357,13 @@ class CultivationRealm {
       },
     ),
     CultivationRealm(
-      name: '至高神',
+      name: 'Supreme God',
       level: 19,
       layers: 9,
       maxExp: 180000000000,
       expPerLayer: 20000000000,
-      description: '至高无上，神中之神',
-      stage: '神灵',
+      description: 'Supreme and unmatched, god among gods',
+      stage: 'Deity',
       attributeMultipliers: {
         'attack': 15000.0,
         'defense': 12000.0,
@@ -373,13 +372,13 @@ class CultivationRealm {
       },
     ),
     CultivationRealm(
-      name: '混元道祖',
+      name: 'Primordial Dao Ancestor',
       level: 20,
       layers: 12,
       maxExp: 540000000000,
       expPerLayer: 45000000000,
-      description: '混元一体，道之始祖',
-      stage: '神灵',
+      description: 'Primordial unity, ancestor of the Dao',
+      stage: 'Deity',
       attributeMultipliers: {
         'attack': 25000.0,
         'defense': 20000.0,
@@ -388,13 +387,13 @@ class CultivationRealm {
       },
     ),
     CultivationRealm(
-      name: '太初圣尊',
+      name: 'Primeval Saint Sovereign',
       level: 21,
       layers: 15,
       maxExp: 1500000000000,
       expPerLayer: 100000000000,
-      description: '太初之始，圣道之尊',
-      stage: '神灵',
+      description: 'Beginning of primeval times, sovereign of the sacred path',
+      stage: 'Deity',
       attributeMultipliers: {
         'attack': 40000.0,
         'defense': 32000.0,
@@ -403,13 +402,13 @@ class CultivationRealm {
       },
     ),
     CultivationRealm(
-      name: '无上天尊',
+      name: 'Infinite Celestial Sovereign',
       level: 22,
       layers: 20,
       maxExp: 4400000000000,
       expPerLayer: 220000000000,
-      description: '无上境界，天道之尊',
-      stage: '神灵',
+      description: 'Infinite realm, sovereign of the heavenly Dao',
+      stage: 'Deity',
       attributeMultipliers: {
         'attack': 65000.0,
         'defense': 52000.0,
@@ -418,13 +417,13 @@ class CultivationRealm {
       },
     ),
     CultivationRealm(
-      name: '永恒主宰',
+      name: 'Eternal Sovereign',
       level: 23,
       layers: 1,
       maxExp: 500000000000,
       expPerLayer: 500000000000,
-      description: '永恒不灭，主宰万物，修仙之路的终点',
-      stage: '神灵',
+      description: 'Eternally imperishable, sovereign of all things, the ultimate end of the cultivation path',
+      stage: 'Deity',
       attributeMultipliers: {
         'attack': 100000.0,
         'defense': 80000.0,
