@@ -3531,5 +3531,60 @@
   "equipment_rarity_mythic": "神话",
   "@equipment_rarity_mythic": {
     "description": "Mythic rarity"
+  },
+  "shop_purchase_dialog_title": "购买 {itemName}",
+  "@shop_purchase_dialog_title": {
+    "description": "Purchase dialog title",
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "shop_purchase_quantity": "购买数量: {count}",
+  "@shop_purchase_quantity": {
+    "description": "Purchase quantity label",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shop_total_cost": "总费用: {cost} 灵石",
+  "@shop_total_cost": {
+    "description": "Total cost label",
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "shop_confirm_purchase": "确定购买",
+  "@shop_confirm_purchase": {
+    "description": "Confirm purchase button"
+  },
+  "shop_insufficient_spirit_stones": "灵石不足",
+  "@shop_insufficient_spirit_stones": {
+    "description": "Insufficient spirit stones message"
+  },
+  "button_cancel": "取消",
+  "@button_cancel": {
+    "description": "Cancel button"
+  },
+  "button_confirm": "确定",
+  "@button_confirm": {
+    "description": "Confirm button"
+  },
+  "task_generate_ai_button": "生成任务",
+  "@task_generate_ai_button": {
+    "description": "Generate AI task button"
+  },
+  "task_ai_generated_title": "任务生成成功！",
+  "@task_ai_generated_title": {
+    "description": "AI tasks generated success title"
+  },
+  "task_ai_generated_message": "已为你生成3个个性化任务，快去完成吧！",
+  "@task_ai_generated_message": {
+    "description": "AI tasks generated success message"
   }
 }

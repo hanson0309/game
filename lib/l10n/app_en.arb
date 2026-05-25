@@ -3531,5 +3531,60 @@
   "equipment_rarity_mythic": "Mythic",
   "@equipment_rarity_mythic": {
     "description": "Mythic rarity"
+  },
+  "shop_purchase_dialog_title": "Purchase {itemName}",
+  "@shop_purchase_dialog_title": {
+    "description": "Purchase dialog title",
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "shop_purchase_quantity": "Quantity: {count}",
+  "@shop_purchase_quantity": {
+    "description": "Purchase quantity label",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shop_total_cost": "Total Cost: {cost} Spirit Stones",
+  "@shop_total_cost": {
+    "description": "Total cost label",
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "shop_confirm_purchase": "Confirm Purchase",
+  "@shop_confirm_purchase": {
+    "description": "Confirm purchase button"
+  },
+  "shop_insufficient_spirit_stones": "Insufficient Spirit Stones",
+  "@shop_insufficient_spirit_stones": {
+    "description": "Insufficient spirit stones message"
+  },
+  "button_cancel": "Cancel",
+  "@button_cancel": {
+    "description": "Cancel button"
+  },
+  "button_confirm": "Confirm",
+  "@button_confirm": {
+    "description": "Confirm button"
+  },
+  "task_generate_ai_button": "Generate Task",
+  "@task_generate_ai_button": {
+    "description": "Generate AI task button"
+  },
+  "task_ai_generated_title": "Tasks Generated Successfully!",
+  "@task_ai_generated_title": {
+    "description": "AI tasks generated success title"
+  },
+  "task_ai_generated_message": "3 personalized tasks have been generated for you. Go complete them!",
+  "@task_ai_generated_message": {
+    "description": "AI tasks generated success message"
   }
 }

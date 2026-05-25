@@ -2552,4 +2552,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get equipment_rarity_mythic => 'Mythic';
+
+  @override
+  String shop_purchase_dialog_title(String itemName) {
+    return 'Purchase $itemName';
+  }
+
+  @override
+  String shop_purchase_quantity(int count) {
+    return 'Quantity: $count';
+  }
+
+  @override
+  String shop_total_cost(int cost) {
+    return 'Total Cost: $cost Spirit Stones';
+  }
+
+  @override
+  String get shop_confirm_purchase => 'Confirm Purchase';
+
+  @override
+  String get shop_insufficient_spirit_stones => 'Insufficient Spirit Stones';
+
+  @override
+  String get button_cancel => 'Cancel';
+
+  @override
+  String get button_confirm => 'Confirm';
+
+  @override
+  String get task_generate_ai_button => 'Generate Task';
+
+  @override
+  String get task_ai_generated_title => 'Tasks Generated Successfully!';
+
+  @override
+  String get task_ai_generated_message =>
+      '3 personalized tasks have been generated for you. Go complete them!';
 }

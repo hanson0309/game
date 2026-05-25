@@ -545,7 +545,7 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
               _showAITasksGeneratedDialog(context);
             },
             type: AppButtonType.primary,
-            text: '生成任务',
+            text: l10n.task_generate_ai_button,
           ),
         ],
       ),
@@ -553,6 +553,7 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
   }
 
   void _showAITasksGeneratedDialog(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
@@ -563,20 +564,20 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
             Icon(Icons.check_circle, color: AppColors.jadeGreen),
             SizedBox(width: AppSpacing.sm),
             Text(
-              '任务生成成功！',
+              l10n.task_ai_generated_title,
               style: AppTextStyles.h3,
             ),
           ],
         ),
         content: Text(
-          '已为你生成3个个性化任务，快去完成吧！',
+          l10n.task_ai_generated_message,
           style: AppTextStyles.body,
         ),
         actions: [
           AppButton(
             onPressed: () => Navigator.of(context).pop(),
             type: AppButtonType.primary,
-            text: '确定',
+            text: l10n.button_confirm,
           ),
         ],
       ),

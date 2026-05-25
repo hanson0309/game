@@ -2470,4 +2470,40 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get equipment_rarity_mythic => '神话';
+
+  @override
+  String shop_purchase_dialog_title(String itemName) {
+    return '购买 $itemName';
+  }
+
+  @override
+  String shop_purchase_quantity(int count) {
+    return '购买数量: $count';
+  }
+
+  @override
+  String shop_total_cost(int cost) {
+    return '总费用: $cost 灵石';
+  }
+
+  @override
+  String get shop_confirm_purchase => '确定购买';
+
+  @override
+  String get shop_insufficient_spirit_stones => '灵石不足';
+
+  @override
+  String get button_cancel => '取消';
+
+  @override
+  String get button_confirm => '确定';
+
+  @override
+  String get task_generate_ai_button => '生成任务';
+
+  @override
+  String get task_ai_generated_title => '任务生成成功！';
+
+  @override
+  String get task_ai_generated_message => '已为你生成3个个性化任务，快去完成吧！';
 }

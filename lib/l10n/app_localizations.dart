@@ -4675,6 +4675,66 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'神话'**
   String get equipment_rarity_mythic;
+
+  /// Purchase dialog title
+  ///
+  /// In zh, this message translates to:
+  /// **'购买 {itemName}'**
+  String shop_purchase_dialog_title(String itemName);
+
+  /// Purchase quantity label
+  ///
+  /// In zh, this message translates to:
+  /// **'购买数量: {count}'**
+  String shop_purchase_quantity(int count);
+
+  /// Total cost label
+  ///
+  /// In zh, this message translates to:
+  /// **'总费用: {cost} 灵石'**
+  String shop_total_cost(int cost);
+
+  /// Confirm purchase button
+  ///
+  /// In zh, this message translates to:
+  /// **'确定购买'**
+  String get shop_confirm_purchase;
+
+  /// Insufficient spirit stones message
+  ///
+  /// In zh, this message translates to:
+  /// **'灵石不足'**
+  String get shop_insufficient_spirit_stones;
+
+  /// Cancel button
+  ///
+  /// In zh, this message translates to:
+  /// **'取消'**
+  String get button_cancel;
+
+  /// Confirm button
+  ///
+  /// In zh, this message translates to:
+  /// **'确定'**
+  String get button_confirm;
+
+  /// Generate AI task button
+  ///
+  /// In zh, this message translates to:
+  /// **'生成任务'**
+  String get task_generate_ai_button;
+
+  /// AI tasks generated success title
+  ///
+  /// In zh, this message translates to:
+  /// **'任务生成成功！'**
+  String get task_ai_generated_title;
+
+  /// AI tasks generated success message
+  ///
+  /// In zh, this message translates to:
+  /// **'已为你生成3个个性化任务，快去完成吧！'**
+  String get task_ai_generated_message;
 }
 
 class _AppLocalizationsDelegate

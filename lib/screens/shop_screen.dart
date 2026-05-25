@@ -930,7 +930,7 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
                         children: [
                           Expanded(
                             child: AppButton(
-                              text: '取消',
+                              text: l10n.button_cancel,
                               type: AppButtonType.secondary,
                               onPressed: () {
                                 Navigator.of(context).pop();
@@ -940,7 +940,7 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
                           AppSpacing.hGapMd,
                           Expanded(
                             child: AppButton(
-                              text: canAfford ? '确定购买' : '灵石不足',
+                              text: canAfford ? l10n.shop_confirm_purchase : l10n.shop_insufficient_spirit_stones,
                               type: AppButtonType.primary,
                               onPressed: canAfford
                                   ? () {
