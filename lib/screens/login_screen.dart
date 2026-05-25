@@ -202,9 +202,10 @@ class _LoginScreenState extends State<LoginScreen> {
                             SizedBox(width: 8),
                             Consumer<LocaleProvider>(
                               builder: (context, localeProvider, child) {
+                                final l10n = AppLocalizations.of(context)!;
                                 final isZh = localeProvider.locale.languageCode == 'zh';
                                 return Text(
-                                  isZh ? '中文' : 'EN',
+                                  isZh ? l10n.language_toggle_zh : l10n.language_toggle_en,
                                   style: AppTextStyles.body.copyWith(
                                     color: AppColors.goldLight,
                                     fontSize: 14,

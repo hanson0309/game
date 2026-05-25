@@ -3467,5 +3467,69 @@
   "skill_type_heal": "Heal",
   "@skill_type_heal": {
     "description": "Heal skill type"
+  },
+  "shop_item_cannot_afford": "Can't Afford",
+  "@shop_item_cannot_afford": {
+    "description": "Cannot afford item button text"
+  },
+  "shop_technique_learn_fail": "Failed to learn technique: You may have already learned it",
+  "@shop_technique_learn_fail": {
+    "description": "Technique learning failed message"
+  },
+  "shop_technique_data_error": "Technique data error",
+  "@shop_technique_data_error": {
+    "description": "Technique data error message"
+  },
+  "task_daily_all_complete": "All daily tasks completed!\nCome back tomorrow",
+  "@task_daily_all_complete": {
+    "description": "All daily tasks completed message"
+  },
+  "task_main_all_complete": "All main quests completed!\nCongratulations on completing your cultivation journey",
+  "@task_main_all_complete": {
+    "description": "All main quests completed message"
+  },
+  "task_weekly_all_complete": "All weekly tasks completed!\nCome back next week",
+  "@task_weekly_all_complete": {
+    "description": "All weekly tasks completed message"
+  },
+  "task_achievement_all_complete": "All achievement tasks completed!\nYou are a true cultivation genius",
+  "@task_achievement_all_complete": {
+    "description": "All achievement tasks completed message"
+  },
+  "language_chinese_simplified": "Chinese (Simplified)",
+  "@language_chinese_simplified": {
+    "description": "Chinese Simplified language name"
+  },
+  "language_toggle_zh": "中文",
+  "@language_toggle_zh": {
+    "description": "Chinese language toggle button"
+  },
+  "language_toggle_en": "EN",
+  "@language_toggle_en": {
+    "description": "English language toggle button"
+  },
+  "equipment_rarity_common": "Common",
+  "@equipment_rarity_common": {
+    "description": "Common rarity"
+  },
+  "equipment_rarity_uncommon": "Uncommon",
+  "@equipment_rarity_uncommon": {
+    "description": "Uncommon rarity"
+  },
+  "equipment_rarity_rare": "Rare",
+  "@equipment_rarity_rare": {
+    "description": "Rare rarity"
+  },
+  "equipment_rarity_epic": "Epic",
+  "@equipment_rarity_epic": {
+    "description": "Epic rarity"
+  },
+  "equipment_rarity_legendary": "Legendary",
+  "@equipment_rarity_legendary": {
+    "description": "Legendary rarity"
+  },
+  "equipment_rarity_mythic": "Mythic",
+  "@equipment_rarity_mythic": {
+    "description": "Mythic rarity"
   }
 }

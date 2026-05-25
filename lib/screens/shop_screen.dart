@@ -376,7 +376,7 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
                   ],
                   const Spacer(),
                   AppButton(
-                    text: canAfford ? '购买' : '买不起',
+                    text: canAfford ? l10n.shop_item_buy : l10n.shop_item_cannot_afford,
                     type: canAfford ? AppButtonType.primary : AppButtonType.secondary,
                     size: AppButtonSize.small,
                     onPressed: canAfford
@@ -632,19 +632,20 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
   }
 
   String _getRarityText(ItemRarity rarity) {
+    final l10n = AppLocalizations.of(context)!;
     switch (rarity) {
       case ItemRarity.common:
-        return '普通';
+        return l10n.equipment_rarity_common;
       case ItemRarity.uncommon:
-        return '不凡';
+        return l10n.equipment_rarity_uncommon;
       case ItemRarity.rare:
-        return '稀有';
+        return l10n.equipment_rarity_rare;
       case ItemRarity.epic:
-        return '史诗';
+        return l10n.equipment_rarity_epic;
       case ItemRarity.legendary:
-        return '传说';
+        return l10n.equipment_rarity_legendary;
       case ItemRarity.mythic:
-        return '神话';
+        return l10n.equipment_rarity_mythic;
     }
   }
 
@@ -705,12 +706,14 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
             debugPrint('📚 学习功法: ${item.name} (ID: $techniqueId)');
             _showTechniqueLearnedDialog(item);
           } else {
-            _showPurchaseFailDialog('学习功法失败：可能已经学会该功法');
+            final l10n = AppLocalizations.of(context)!;
+            _showPurchaseFailDialog(l10n.shop_technique_learn_fail);
           }
           return;
         } else {
           debugPrint('⚠️ 功法商品缺少techniqueId: ${item.name}');
-          _showPurchaseFailDialog('功法数据错误');
+          final l10n = AppLocalizations.of(context)!;
+          _showPurchaseFailDialog(l10n.shop_technique_data_error);
           return;
         }
       } else {

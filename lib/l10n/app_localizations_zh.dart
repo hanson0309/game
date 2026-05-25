@@ -1435,10 +1435,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get equipment_rarity_bronze => '[青铜]';
 
   @override
-  String get equipment_rarity_common => '[普通]';
+  String get equipment_rarity_common => '普通';
 
   @override
-  String get equipment_rarity_legendary => '[传说]';
+  String get equipment_rarity_legendary => '传说';
 
   @override
   String get equipment_iron_sword => '铁剑';
@@ -2428,4 +2428,46 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get skill_type_heal => '治疗';
+
+  @override
+  String get shop_item_cannot_afford => '买不起';
+
+  @override
+  String get shop_technique_learn_fail => '学习功法失败：可能已经学会该功法';
+
+  @override
+  String get shop_technique_data_error => '功法数据错误';
+
+  @override
+  String get task_daily_all_complete => '今日任务已全部完成！\n明天再来看看吧';
+
+  @override
+  String get task_main_all_complete => '主线任务已全部完成！\n恭喜你完成了修仙之路';
+
+  @override
+  String get task_weekly_all_complete => '本周任务已全部完成！\n下周再来挑战吧';
+
+  @override
+  String get task_achievement_all_complete => '成就任务已全部完成！\n你真是修仙天才';
+
+  @override
+  String get language_chinese_simplified => '中文 (简体)';
+
+  @override
+  String get language_toggle_zh => '中文';
+
+  @override
+  String get language_toggle_en => 'EN';
+
+  @override
+  String get equipment_rarity_uncommon => '不凡';
+
+  @override
+  String get equipment_rarity_rare => '稀有';
+
+  @override
+  String get equipment_rarity_epic => '史诗';
+
+  @override
+  String get equipment_rarity_mythic => '神话';
 }

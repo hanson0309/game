@@ -2666,16 +2666,16 @@ abstract class AppLocalizations {
   /// **'[青铜]'**
   String get equipment_rarity_bronze;
 
-  /// Common rarity prefix
+  /// Common rarity
   ///
   /// In zh, this message translates to:
-  /// **'[普通]'**
+  /// **'普通'**
   String get equipment_rarity_common;
 
-  /// Legendary rarity prefix
+  /// Legendary rarity
   ///
   /// In zh, this message translates to:
-  /// **'[传说]'**
+  /// **'传说'**
   String get equipment_rarity_legendary;
 
   /// Iron sword equipment
@@ -4591,6 +4591,90 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'治疗'**
   String get skill_type_heal;
+
+  /// Cannot afford item button text
+  ///
+  /// In zh, this message translates to:
+  /// **'买不起'**
+  String get shop_item_cannot_afford;
+
+  /// Technique learning failed message
+  ///
+  /// In zh, this message translates to:
+  /// **'学习功法失败：可能已经学会该功法'**
+  String get shop_technique_learn_fail;
+
+  /// Technique data error message
+  ///
+  /// In zh, this message translates to:
+  /// **'功法数据错误'**
+  String get shop_technique_data_error;
+
+  /// All daily tasks completed message
+  ///
+  /// In zh, this message translates to:
+  /// **'今日任务已全部完成！\n明天再来看看吧'**
+  String get task_daily_all_complete;
+
+  /// All main quests completed message
+  ///
+  /// In zh, this message translates to:
+  /// **'主线任务已全部完成！\n恭喜你完成了修仙之路'**
+  String get task_main_all_complete;
+
+  /// All weekly tasks completed message
+  ///
+  /// In zh, this message translates to:
+  /// **'本周任务已全部完成！\n下周再来挑战吧'**
+  String get task_weekly_all_complete;
+
+  /// All achievement tasks completed message
+  ///
+  /// In zh, this message translates to:
+  /// **'成就任务已全部完成！\n你真是修仙天才'**
+  String get task_achievement_all_complete;
+
+  /// Chinese Simplified language name
+  ///
+  /// In zh, this message translates to:
+  /// **'中文 (简体)'**
+  String get language_chinese_simplified;
+
+  /// Chinese language toggle button
+  ///
+  /// In zh, this message translates to:
+  /// **'中文'**
+  String get language_toggle_zh;
+
+  /// English language toggle button
+  ///
+  /// In zh, this message translates to:
+  /// **'EN'**
+  String get language_toggle_en;
+
+  /// Uncommon rarity
+  ///
+  /// In zh, this message translates to:
+  /// **'不凡'**
+  String get equipment_rarity_uncommon;
+
+  /// Rare rarity
+  ///
+  /// In zh, this message translates to:
+  /// **'稀有'**
+  String get equipment_rarity_rare;
+
+  /// Epic rarity
+  ///
+  /// In zh, this message translates to:
+  /// **'史诗'**
+  String get equipment_rarity_epic;
+
+  /// Mythic rarity
+  ///
+  /// In zh, this message translates to:
+  /// **'神话'**
+  String get equipment_rarity_mythic;
 }
 
 class _AppLocalizationsDelegate

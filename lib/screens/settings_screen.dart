@@ -13,10 +13,11 @@ import '../widgets/common/app_button.dart';
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
-  String _getLanguageDisplayName(Locale locale) {
+  String _getLanguageDisplayName(BuildContext context, Locale locale) {
+    final l10n = AppLocalizations.of(context)!;
     switch (locale.languageCode) {
       case 'zh':
-        return '中文 (简体)';
+        return l10n.language_chinese_simplified;
       case 'en':
         return 'English';
       default:
@@ -123,7 +124,7 @@ class SettingsScreen extends StatelessWidget {
                     _buildActionTile(
                       context,
                       l10n.settings_language_current,
-                      _getLanguageDisplayName(localeProvider.locale),
+                      _getLanguageDisplayName(context, localeProvider.locale),
                       Icons.translate,
                       AppColors.spiritBlue,
                       () => _showLanguageDialog(context),

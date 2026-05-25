@@ -443,15 +443,16 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
   }
 
   String _getEmptyMessage(TaskType type) {
+    final l10n = AppLocalizations.of(context)!;
     switch (type) {
       case TaskType.daily:
-        return '今日任务已全部完成！\n明天再来看看吧';
+        return l10n.task_daily_all_complete;
       case TaskType.main:
-        return '主线任务已全部完成！\n恭喜你完成了修仙之路';
+        return l10n.task_main_all_complete;
       case TaskType.weekly:
-        return '本周任务已全部完成！\n下周再来挑战吧';
+        return l10n.task_weekly_all_complete;
       case TaskType.achievement:
-        return '成就任务已全部完成！\n你真是修仙天才';
+        return l10n.task_achievement_all_complete;
     }
   }
 

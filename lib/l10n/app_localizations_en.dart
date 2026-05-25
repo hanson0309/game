@@ -1469,10 +1469,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get equipment_rarity_bronze => '[Bronze]';
 
   @override
-  String get equipment_rarity_common => '[Common]';
+  String get equipment_rarity_common => 'Common';
 
   @override
-  String get equipment_rarity_legendary => '[Legendary]';
+  String get equipment_rarity_legendary => 'Legendary';
 
   @override
   String get equipment_iron_sword => 'Iron Sword';
@@ -2505,4 +2505,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get skill_type_heal => 'Heal';
+
+  @override
+  String get shop_item_cannot_afford => 'Can\'t Afford';
+
+  @override
+  String get shop_technique_learn_fail =>
+      'Failed to learn technique: You may have already learned it';
+
+  @override
+  String get shop_technique_data_error => 'Technique data error';
+
+  @override
+  String get task_daily_all_complete =>
+      'All daily tasks completed!\nCome back tomorrow';
+
+  @override
+  String get task_main_all_complete =>
+      'All main quests completed!\nCongratulations on completing your cultivation journey';
+
+  @override
+  String get task_weekly_all_complete =>
+      'All weekly tasks completed!\nCome back next week';
+
+  @override
+  String get task_achievement_all_complete =>
+      'All achievement tasks completed!\nYou are a true cultivation genius';
+
+  @override
+  String get language_chinese_simplified => 'Chinese (Simplified)';
+
+  @override
+  String get language_toggle_zh => '中文';
+
+  @override
+  String get language_toggle_en => 'EN';
+
+  @override
+  String get equipment_rarity_uncommon => 'Uncommon';
+
+  @override
+  String get equipment_rarity_rare => 'Rare';
+
+  @override
+  String get equipment_rarity_epic => 'Epic';
+
+  @override
+  String get equipment_rarity_mythic => 'Mythic';
 }

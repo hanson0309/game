@@ -3467,5 +3467,69 @@
   "skill_type_heal": "治疗",
   "@skill_type_heal": {
     "description": "Heal skill type"
+  },
+  "shop_item_cannot_afford": "买不起",
+  "@shop_item_cannot_afford": {
+    "description": "Cannot afford item button text"
+  },
+  "shop_technique_learn_fail": "学习功法失败：可能已经学会该功法",
+  "@shop_technique_learn_fail": {
+    "description": "Technique learning failed message"
+  },
+  "shop_technique_data_error": "功法数据错误",
+  "@shop_technique_data_error": {
+    "description": "Technique data error message"
+  },
+  "task_daily_all_complete": "今日任务已全部完成！\n明天再来看看吧",
+  "@task_daily_all_complete": {
+    "description": "All daily tasks completed message"
+  },
+  "task_main_all_complete": "主线任务已全部完成！\n恭喜你完成了修仙之路",
+  "@task_main_all_complete": {
+    "description": "All main quests completed message"
+  },
+  "task_weekly_all_complete": "本周任务已全部完成！\n下周再来挑战吧",
+  "@task_weekly_all_complete": {
+    "description": "All weekly tasks completed message"
+  },
+  "task_achievement_all_complete": "成就任务已全部完成！\n你真是修仙天才",
+  "@task_achievement_all_complete": {
+    "description": "All achievement tasks completed message"
+  },
+  "language_chinese_simplified": "中文 (简体)",
+  "@language_chinese_simplified": {
+    "description": "Chinese Simplified language name"
+  },
+  "language_toggle_zh": "中文",
+  "@language_toggle_zh": {
+    "description": "Chinese language toggle button"
+  },
+  "language_toggle_en": "EN",
+  "@language_toggle_en": {
+    "description": "English language toggle button"
+  },
+  "equipment_rarity_common": "普通",
+  "@equipment_rarity_common": {
+    "description": "Common rarity"
+  },
+  "equipment_rarity_uncommon": "不凡",
+  "@equipment_rarity_uncommon": {
+    "description": "Uncommon rarity"
+  },
+  "equipment_rarity_rare": "稀有",
+  "@equipment_rarity_rare": {
+    "description": "Rare rarity"
+  },
+  "equipment_rarity_epic": "史诗",
+  "@equipment_rarity_epic": {
+    "description": "Epic rarity"
+  },
+  "equipment_rarity_legendary": "传说",
+  "@equipment_rarity_legendary": {
+    "description": "Legendary rarity"
+  },
+  "equipment_rarity_mythic": "神话",
+  "@equipment_rarity_mythic": {
+    "description": "Mythic rarity"
   }
 }
