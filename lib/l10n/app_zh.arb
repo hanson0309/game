@@ -2949,5 +2949,123 @@
   "item_basic_manual": "基础修炼手册",
   "@item_basic_manual": {
     "description": "Basic cultivation manual item"
+  },
+  "equipment_wooden_sword": "木剑",
+  "@equipment_wooden_sword": {
+    "description": "Wooden sword equipment"
+  },
+  "equipment_wooden_sword_desc": "普通的木制长剑，适合初学者使用",
+  "@equipment_wooden_sword_desc": {
+    "description": "Wooden sword description"
+  },
+  "equipment_iron_sword_desc": "锋利的铁制长剑，比木剑更加坚固",
+  "@equipment_iron_sword_desc": {
+    "description": "Iron sword description"
+  },
+  "equipment_cloth_armor": "布甲",
+  "@equipment_cloth_armor": {
+    "description": "Cloth armor equipment"
+  },
+  "equipment_cloth_armor_desc": "简单的布制护甲，提供基础防护",
+  "@equipment_cloth_armor_desc": {
+    "description": "Cloth armor description"
+  },
+  "equipment_leather_armor_desc": "皮革护甲，轻便且坚韧",
+  "@equipment_leather_armor_desc": {
+    "description": "Leather armor description"
+  },
+  "equipment_steel_armor_desc": "坚固的钢制护甲，提供良好的防护",
+  "@equipment_steel_armor_desc": {
+    "description": "Steel armor description"
+  },
+  "equipment_steel_sword_desc": "高品质钢剑，锋利无比",
+  "@equipment_steel_sword_desc": {
+    "description": "Steel sword description"
+  },
+  "equipment_spirit_sword_desc": "蕴含灵力的宝剑",
+  "@equipment_spirit_sword_desc": {
+    "description": "Spirit sword description"
+  },
+  "equipment_jade_pendant_desc": "增强灵力的玉佩",
+  "@equipment_jade_pendant_desc": {
+    "description": "Jade pendant description"
+  },
+  "equipment_spirit_ring_desc": "蕴含灵气的戒指",
+  "@equipment_spirit_ring_desc": {
+    "description": "Spirit ring description"
+  },
+  "shop_item_equipped": "已装备",
+  "@shop_item_equipped": {
+    "description": "Equipped status label in shop"
+  },
+  "shop_item_buy": "购买",
+  "@shop_item_buy": {
+    "description": "Buy button in shop"
+  },
+  "shop_purchase_success": "✅ 成功购买 {itemName}",
+  "@shop_purchase_success": {
+    "description": "Purchase success notification",
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "shop_insufficient_currency": "❌ {currency}不足",
+  "@shop_insufficient_currency": {
+    "description": "Insufficient currency notification",
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "equipment_attack_bonus": "攻击力",
+  "@equipment_attack_bonus": {
+    "description": "Attack bonus label"
+  },
+  "equipment_defense_bonus": "防御力",
+  "@equipment_defense_bonus": {
+    "description": "Defense bonus label"
+  },
+  "equipment_durability": "耐久度",
+  "@equipment_durability": {
+    "description": "Durability label"
+  },
+  "task_type_daily": "日常",
+  "@task_type_daily": {
+    "description": "Daily task tab"
+  },
+  "task_type_main": "主线",
+  "@task_type_main": {
+    "description": "Main quest tab"
+  },
+  "task_type_weekly": "周常",
+  "@task_type_weekly": {
+    "description": "Weekly task tab"
+  },
+  "task_type_completed": "已完成",
+  "@task_type_completed": {
+    "description": "Completed tab"
+  },
+  "task_empty_message": "还没有完成任何任务\n继续努力修炼吧！",
+  "@task_empty_message": {
+    "description": "Empty task message"
+  },
+  "task_progress_label": "进度",
+  "@task_progress_label": {
+    "description": "Progress label"
+  },
+  "task_claim_reward": "领取奖励",
+  "@task_claim_reward": {
+    "description": "Claim reward button"
+  },
+  "task_status_completed": "已完成",
+  "@task_status_completed": {
+    "description": "Completed status"
+  },
+  "task_generate_ai": "生成任务",
+  "@task_generate_ai": {
+    "description": "Generate task button"
   }
 }

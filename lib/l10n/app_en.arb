@@ -2072,10 +2072,6 @@
   "@equipment_rarity_legendary": {
     "description": "Legendary rarity prefix"
   },
-  "equipment_iron_sword": "Iron Sword",
-  "@equipment_iron_sword": {
-    "description": "Iron Sword equipment name"
-  },
   "equipment_bronze_armor": "Bronze Armor",
   "@equipment_bronze_armor": {
     "description": "Bronze Armor equipment name"
@@ -2949,5 +2945,123 @@
   "item_basic_manual": "Basic Cultivation Manual",
   "@item_basic_manual": {
     "description": "Basic cultivation manual item"
+  },
+  "equipment_wooden_sword": "Wooden Sword",
+  "@equipment_wooden_sword": {
+    "description": "Wooden sword equipment"
+  },
+  "equipment_wooden_sword_desc": "Ordinary wooden longsword, suitable for beginners",
+  "@equipment_wooden_sword_desc": {
+    "description": "Wooden sword description"
+  },
+  "equipment_iron_sword_desc": "Sharp iron longsword, more durable than wooden sword",
+  "@equipment_iron_sword_desc": {
+    "description": "Iron sword description"
+  },
+  "equipment_cloth_armor": "Cloth Armor",
+  "@equipment_cloth_armor": {
+    "description": "Cloth armor equipment"
+  },
+  "equipment_cloth_armor_desc": "Simple cloth armor, provides basic protection",
+  "@equipment_cloth_armor_desc": {
+    "description": "Cloth armor description"
+  },
+  "equipment_leather_armor_desc": "Leather armor, light and durable",
+  "@equipment_leather_armor_desc": {
+    "description": "Leather armor description"
+  },
+  "equipment_steel_armor_desc": "Sturdy steel armor, provides good protection",
+  "@equipment_steel_armor_desc": {
+    "description": "Steel armor description"
+  },
+  "equipment_steel_sword_desc": "High-quality steel sword with excellent sharpness",
+  "@equipment_steel_sword_desc": {
+    "description": "Steel sword description"
+  },
+  "equipment_spirit_sword_desc": "Sword imbued with spiritual energy",
+  "@equipment_spirit_sword_desc": {
+    "description": "Spirit sword description"
+  },
+  "equipment_jade_pendant_desc": "Jade pendant that enhances spiritual power",
+  "@equipment_jade_pendant_desc": {
+    "description": "Jade pendant description"
+  },
+  "equipment_spirit_ring_desc": "Ring containing spiritual energy",
+  "@equipment_spirit_ring_desc": {
+    "description": "Spirit ring description"
+  },
+  "shop_item_equipped": "Equipped",
+  "@shop_item_equipped": {
+    "description": "Equipped status label in shop"
+  },
+  "shop_item_buy": "Buy",
+  "@shop_item_buy": {
+    "description": "Buy button in shop"
+  },
+  "shop_purchase_success": "✅ Successfully purchased {itemName}",
+  "@shop_purchase_success": {
+    "description": "Purchase success notification",
+    "placeholders": {
+      "itemName": {
+        "type": "String"
+      }
+    }
+  },
+  "shop_insufficient_currency": "❌ Insufficient {currency}",
+  "@shop_insufficient_currency": {
+    "description": "Insufficient currency notification",
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "equipment_attack_bonus": "Attack",
+  "@equipment_attack_bonus": {
+    "description": "Attack bonus label"
+  },
+  "equipment_defense_bonus": "Defense",
+  "@equipment_defense_bonus": {
+    "description": "Defense bonus label"
+  },
+  "equipment_durability": "Durability",
+  "@equipment_durability": {
+    "description": "Durability label"
+  },
+  "task_type_daily": "Daily",
+  "@task_type_daily": {
+    "description": "Daily task tab"
+  },
+  "task_type_main": "Main Quest",
+  "@task_type_main": {
+    "description": "Main quest tab"
+  },
+  "task_type_weekly": "Weekly",
+  "@task_type_weekly": {
+    "description": "Weekly task tab"
+  },
+  "task_type_completed": "Completed",
+  "@task_type_completed": {
+    "description": "Completed tab"
+  },
+  "task_empty_message": "No tasks completed yet\nKeep cultivating!",
+  "@task_empty_message": {
+    "description": "Empty task message"
+  },
+  "task_progress_label": "Progress",
+  "@task_progress_label": {
+    "description": "Progress label"
+  },
+  "task_claim_reward": "Claim Reward",
+  "@task_claim_reward": {
+    "description": "Claim reward button"
+  },
+  "task_status_completed": "Completed",
+  "@task_status_completed": {
+    "description": "Completed status"
+  },
+  "task_generate_ai": "Generate Task",
+  "@task_generate_ai": {
+    "description": "Generate task button"
   }
 }
