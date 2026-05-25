@@ -3,6 +3,8 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import '../models/enemy.dart';
 import '../models/player.dart';
+import '../l10n/app_localizations.dart';
+import '../utils/model_localizations.dart';
 
 class BattleService extends ChangeNotifier {
   BattleState? _currentBattle;
@@ -21,9 +23,9 @@ class BattleService extends ChangeNotifier {
     _player = player;
   }
 
-  void startBattle(Enemy enemy, Player player) {
+  void startBattle(Enemy enemy, Player player, AppLocalizations l10n) {
     if (kDebugMode) {
-      print('[BattleService] 开始战斗: ${enemy.name}');
+      print('[BattleService] 开始战斗: ${enemy.getName(l10n)}');
     }
     _player = player;
     _currentBattle = BattleState(
@@ -34,11 +36,11 @@ class BattleService extends ChangeNotifier {
       playerCurrentMana: player.currentMana,
       isPlayerTurn: true,
     );
-    _currentBattle!.addLog('遭遇 ${enemy.name}！战斗开始！');
+    _currentBattle!.addLog('遭遇 ${enemy.getName(l10n)}！战斗开始！');
     notifyListeners();
   }
 
-  Future<void> playerAttack() async {
+  Future<void> playerAttack(AppLocalizations l10n) async {
     if (_currentBattle == null || !_currentBattle!.isPlayerTurn || _currentBattle!.isBattleOver) {
       return;
     }
@@ -51,22 +53,22 @@ class BattleService extends ChangeNotifier {
     );
 
     _currentBattle!.enemyCurrentHealth -= damage;
-    _currentBattle!.addLog('你对 ${_currentBattle!.enemy.name} 造成了 ${damage.toStringAsFixed(1)} 点伤害');
+    _currentBattle!.addLog('你对 ${_currentBattle!.enemy.getName(l10n)} 造成了 ${damage.toStringAsFixed(1)} 点伤害');
 
     _triggerHitEffect('enemy');
 
     if (_currentBattle!.isEnemyDefeated) {
-      await _handleVictory();
+      await _handleVictory(l10n);
       return;
     }
 
     _currentBattle!.nextTurn();
     notifyListeners();
 
-    _scheduleEnemyTurn();
+    _scheduleEnemyTurn(l10n);
   }
 
-  Future<void> playerUseSkill(String skillId) async {
+  Future<void> playerUseSkill(String skillId, AppLocalizations l10n) async {
     if (_currentBattle == null || !_currentBattle!.isPlayerTurn || _currentBattle!.isBattleOver) {
       return;
     }
@@ -98,30 +100,30 @@ class BattleService extends ChangeNotifier {
     );
 
     _currentBattle!.enemyCurrentHealth -= damage;
-    _currentBattle!.addLog('你使用 ${skill.name} 对 ${_currentBattle!.enemy.name} 造成了 ${damage.toStringAsFixed(1)} 点伤害');
+    _currentBattle!.addLog('你使用 ${skill.name} 对 ${_currentBattle!.enemy.getName(l10n)} 造成了 ${damage.toStringAsFixed(1)} 点伤害');
 
     _triggerHitEffect('enemy');
 
     if (_currentBattle!.isEnemyDefeated) {
-      await _handleVictory();
+      await _handleVictory(l10n);
       return;
     }
 
     _currentBattle!.nextTurn();
     notifyListeners();
 
-    _scheduleEnemyTurn();
+    _scheduleEnemyTurn(l10n);
   }
 
-  void _scheduleEnemyTurn() {
+  void _scheduleEnemyTurn(AppLocalizations l10n) {
     _enemyTurnTimer?.cancel();
     // 减少敌人回合延迟到800ms，让战斗更流畅
     _enemyTurnTimer = Timer(const Duration(milliseconds: 800), () {
-      _executeEnemyTurn();
+      _executeEnemyTurn(l10n);
     });
   }
 
-  void _executeEnemyTurn() {
+  void _executeEnemyTurn(AppLocalizations l10n) {
     if (_currentBattle == null || _currentBattle!.isPlayerTurn || _currentBattle!.isBattleOver) {
       return;
     }
@@ -141,7 +143,7 @@ class BattleService extends ChangeNotifier {
 
       _currentBattle!.enemyCurrentMana -= 20;
       _currentBattle!.playerCurrentHealth -= damage;
-      _currentBattle!.addLog('${_currentBattle!.enemy.name} 使用 $skillName 对你造成了 ${damage.toStringAsFixed(1)} 点伤害');
+      _currentBattle!.addLog('${_currentBattle!.enemy.getName(l10n)} 使用 $skillName 对你造成了 ${damage.toStringAsFixed(1)} 点伤害');
 
       _triggerHitEffect('player');
     } else {
@@ -153,7 +155,7 @@ class BattleService extends ChangeNotifier {
       );
 
       _currentBattle!.playerCurrentHealth -= damage;
-      _currentBattle!.addLog('${_currentBattle!.enemy.name} 攻击了你，造成 ${damage.toStringAsFixed(1)} 点伤害');
+      _currentBattle!.addLog('${_currentBattle!.enemy.getName(l10n)} 攻击了你，造成 ${damage.toStringAsFixed(1)} 点伤害');
 
       _triggerHitEffect('player');
     }
@@ -175,11 +177,11 @@ class BattleService extends ChangeNotifier {
     return finalDamage.clamp(1, double.infinity);
   }
 
-  Future<void> _handleVictory() async {
+  Future<void> _handleVictory(AppLocalizations l10n) async {
     if (_currentBattle == null || _player == null) return;
 
     final enemy = _currentBattle!.enemy;
-    _currentBattle!.addLog('你击败了 ${enemy.name}！');
+    _currentBattle!.addLog('你击败了 ${enemy.getName(l10n)}！');
 
     final droppedItems = <String>[];
     final rewards = <String>[];
@@ -223,7 +225,7 @@ class BattleService extends ChangeNotifier {
     _currentBattle!.addLog('获得 ${rewards.join("、")}');
 
     if (kDebugMode) {
-      print('[BattleService] 战斗胜利 - 击败: ${enemy.name}');
+      print('[BattleService] 战斗胜利 - 击败: ${enemy.getName(l10n)}');
     }
 
     notifyListeners();
@@ -301,7 +303,7 @@ class BattleService extends ChangeNotifier {
     });
   }
 
-  Future<void> playerFlee() async {
+  Future<void> playerFlee(AppLocalizations l10n) async {
     if (_currentBattle == null || !_currentBattle!.isPlayerTurn) return;
 
     final fleeChance = 0.5 + (_player!.level - _currentBattle!.enemy.level) * 0.1;
@@ -314,7 +316,7 @@ class BattleService extends ChangeNotifier {
       _currentBattle!.addLog('逃跑失败！');
       _currentBattle!.nextTurn();
       notifyListeners();
-      _scheduleEnemyTurn();
+      _scheduleEnemyTurn(l10n);
     }
   }
 
