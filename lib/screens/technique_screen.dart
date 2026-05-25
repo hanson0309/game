@@ -10,7 +10,7 @@ import '../theme/app_theme.dart';
 import '../widgets/common/app_card.dart';
 import '../widgets/common/app_button.dart';
 import '../utils/game_icons.dart';
-import '../utils/technique_localizer.dart';
+import '../utils/model_localizations.dart';
 
 class TechniqueScreen extends StatefulWidget {
   const TechniqueScreen({super.key});
@@ -191,12 +191,12 @@ class _TechniqueScreenState extends State<TechniqueScreen>
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            TechniqueLocalizer.getTechniqueName(l10n, technique.id),
+                            technique.getName(l10n),
                             style: AppTextStyles.h3.copyWith(color: rarityColor),
                           ),
                           AppSpacing.gapXs,
                           Text(
-                            TechniqueLocalizer.getTechniqueDescription(l10n, technique.id),
+                            technique.getDescription(l10n),
                             style: AppTextStyles.caption.copyWith(
                               color: AppColors.textSecondary,
                             ),
@@ -381,12 +381,12 @@ class _TechniqueScreenState extends State<TechniqueScreen>
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        TechniqueLocalizer.getTechniqueName(l10n, technique.id),
+                        technique.getName(l10n),
                         style: AppTextStyles.h3.copyWith(color: rarityColor),
                       ),
                       AppSpacing.gapXs,
                       Text(
-                        TechniqueLocalizer.getTechniqueDescription(l10n, technique.id),
+                        technique.getDescription(l10n),
                         style: AppTextStyles.caption,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
@@ -518,12 +518,12 @@ class _TechniqueScreenState extends State<TechniqueScreen>
           child: Card(
             color: const Color(0xFF2a2a3e),
             child: ListTile(
-              title: Text(TechniqueLocalizer.getTechniqueName(l10n, technique.id), style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+              title: Text(technique.getName(l10n), style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
               subtitle: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    TechniqueLocalizer.getTechniqueDescription(l10n, technique.id),
+                    technique.getDescription(l10n),
                     style: const TextStyle(color: Colors.white70, fontSize: 14),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
@@ -557,9 +557,10 @@ class _TechniqueScreenState extends State<TechniqueScreen>
     final player = gameProvider.player!;
 
     if (player.learnTechnique(techniqueId)) {
+      final technique = Technique.getTechniqueById(techniqueId);
       FloatingNotification.showSuccess(
         context,
-        l10n.technique_learn_success(Technique.getTechniqueById(techniqueId)?.name ?? ''),
+        l10n.technique_learn_success(technique?.getName(l10n) ?? ''),
       );
       gameProvider.saveGameData();
     } else {
@@ -587,7 +588,7 @@ class _TechniqueScreenState extends State<TechniqueScreen>
         return AlertDialog(
           backgroundColor: const Color(0xFF2a2a3e),
           title: Text(
-            TechniqueLocalizer.getTechniqueName(l10n, technique.id),
+            technique.getName(l10n),
             style: const TextStyle(color: Colors.white),
           ),
           content: Column(
@@ -595,7 +596,7 @@ class _TechniqueScreenState extends State<TechniqueScreen>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                TechniqueLocalizer.getTechniqueDescription(l10n, technique.id),
+                technique.getDescription(l10n),
                 style: const TextStyle(color: Colors.white70),
               ),
               const SizedBox(height: 16),
