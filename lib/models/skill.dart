@@ -8,13 +8,13 @@ class Skill {
   final String name;
   final String description;
   final String type; // 'attack', 'buff', 'heal'
-  final int cooldown; // CD时间（秒）
-  final int cost; // 消耗（灵力点数）
-  final double damageMultiplier; // 伤害倍率
-  final double? healAmount; // 治疗量
-  final Map<String, double>? buffEffects; // buff效果
-  final int duration; // 持续时间（秒）
-  final String element; // 元素类型：'thunder', 'spirit', 'fire', 'heal', 'metal'
+  final int cooldown; // Cooldown time (seconds)
+  final int cost; // Cost (spirit points)
+  final double damageMultiplier; // Damage multiplier
+  final double? healAmount; // Heal amount
+  final Map<String, double>? buffEffects; // Buff effects
+  final int duration; // Duration (seconds)
+  final String element; // Element type: 'thunder', 'spirit', 'fire', 'heal', 'metal'
 
   Skill({
     required this.id,
@@ -33,12 +33,12 @@ class Skill {
   factory Skill.fromJson(Map<String, dynamic> json) => _$SkillFromJson(json);
   Map<String, dynamic> toJson() => _$SkillToJson(this);
 
-  // 预定义技能
+  // Predefined skills
   static final List<Skill> allSkills = [
     Skill(
       id: 'thunder_breath',
-      name: '聚气诀',
-      description: '聚集天地灵气，提升攻击力和攻击速度',
+      name: 'Qi Gathering Art',
+      description: 'Gather heaven and earth spiritual energy, increase attack and attack speed',
       type: 'buff',
       cooldown: 120,
       cost: 0,
@@ -48,8 +48,8 @@ class Skill {
     ),
     Skill(
       id: 'spirit_strike',
-      name: '灵力冲击',
-      description: '凝聚灵力进行强力攻击，造成150%伤害',
+      name: 'Spirit Strike',
+      description: 'Condense spiritual energy for a powerful attack, dealing 150% damage',
       type: 'attack',
       cooldown: 8,
       cost: 0,
@@ -58,8 +58,8 @@ class Skill {
     ),
     Skill(
       id: 'flame_burst',
-      name: '烈焰爆发',
-      description: '释放强大的火焰攻击，造成300%伤害并灼烧敌人',
+      name: 'Flame Burst',
+      description: 'Release powerful flame attack, dealing 300% damage and burning enemies',
       type: 'attack',
       cooldown: 15,
       cost: 0,
@@ -68,8 +68,8 @@ class Skill {
     ),
     Skill(
       id: 'meditation',
-      name: '冥想术',
-      description: '通过冥想快速恢复50%生命值',
+      name: 'Meditation',
+      description: 'Quickly recover 50% health through meditation',
       type: 'heal',
       cooldown: 30,
       cost: 0,
@@ -78,8 +78,8 @@ class Skill {
     ),
     Skill(
       id: 'iron_body',
-      name: '金刚不坏身',
-      description: '强化身体，提升200%防御力和50%最大生命值',
+      name: 'Indestructible Vajra Body',
+      description: 'Strengthen body, increase defense by 200% and max health by 50%',
       type: 'buff',
       cooldown: 60,
       cost: 0,
@@ -98,7 +98,7 @@ class Skill {
   }
 }
 
-// 技能冷却状态
+// Skill cooldown state
 class SkillCooldown {
   final String skillId;
   DateTime lastUsed;

@@ -3,38 +3,38 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'shop.g.dart';
 
-// 货币类型枚举
+// Currency type enum
 enum CurrencyType {
-  spiritStones,  // 灵石
-  jadePearls,    // 玉珠（高级货币）
-  contribution,  // 贡献点
+  spiritStones,  // Spirit stones
+  jadePearls,    // Jade pearls (premium currency)
+  contribution,  // Contribution points
 }
 
-// 商品类型枚举
+// Shop item type enum
 enum ShopItemType {
-  equipment,     // 装备
-  technique,     // 功法
-  consumable,    // 消耗品
-  material,      // 材料
-  special,       // 特殊物品
+  equipment,     // Equipment
+  technique,     // Technique
+  consumable,    // Consumable
+  material,      // Material
+  special,       // Special item
 }
 
-// 商品稀有度
+// Item rarity
 enum ItemRarity {
-  common,        // 普通（白色）
-  uncommon,      // 不凡（绿色）
-  rare,          // 稀有（蓝色）
-  epic,          // 史诗（紫色）
-  legendary,     // 传说（橙色）
-  mythic,        // 神话（红色）
+  common,        // Common (white)
+  uncommon,      // Uncommon (green)
+  rare,          // Rare (blue)
+  epic,          // Epic (purple)
+  legendary,     // Legendary (orange)
+  mythic,        // Mythic (red)
 }
 
-// 商品价格
+// Item price
 @JsonSerializable()
 class ItemPrice {
   final CurrencyType currency;
   final int amount;
-  final double? discount; // 折扣，0.8表示8折
+  final double? discount; // Discount, 0.8 means 20% off
 
   ItemPrice({
     required this.currency,
@@ -45,7 +45,7 @@ class ItemPrice {
   factory ItemPrice.fromJson(Map<String, dynamic> json) => _$ItemPriceFromJson(json);
   Map<String, dynamic> toJson() => _$ItemPriceToJson(this);
 
-  // 获取实际价格
+  // Get actual price
   int get actualPrice {
     if (discount != null) {
       return (amount * discount!).round();
@@ -53,29 +53,29 @@ class ItemPrice {
     return amount;
   }
 
-  // 获取货币显示名称
+  // Get currency display name
   String get currencyName {
     switch (currency) {
       case CurrencyType.spiritStones:
-        return '灵石';
+        return 'Spirit Stones';
       case CurrencyType.jadePearls:
-        return '玉珠';
+        return 'Jade Pearls';
       case CurrencyType.contribution:
-        return '贡献点';
+        return 'Contribution Points';
     }
   }
 
-  // 获取价格显示文本
+  // Get price display text
   String get displayText {
     final price = actualPrice;
     if (discount != null && discount! < 1.0) {
-      return '$price $currencyName (${(discount! * 100).round()}折)';
+      return '$price $currencyName (${(discount! * 100).round()}% off)';
     }
     return '$price $currencyName';
   }
 }
 
-// 商店商品
+// Shop item
 @JsonSerializable()
 class ShopItem {
   final String id;
@@ -83,15 +83,15 @@ class ShopItem {
   final String description;
   final ShopItemType type;
   final ItemRarity rarity;
-  final List<ItemPrice> prices; // 支持多种货币购买
+  final List<ItemPrice> prices; // Support multiple currencies
   final String? iconPath;
-  final Map<String, dynamic>? itemData; // 物品具体数据
-  final int maxStock; // 最大库存，-1表示无限
-  final int refreshHours; // 刷新时间（小时），0表示不刷新
-  final List<String> prerequisites; // 购买前置条件
-  final int playerLevelRequired; // 需要的玩家等级
-  final bool isLimited; // 是否限时商品
-  final DateTime? availableUntil; // 可购买截止时间
+  final Map<String, dynamic>? itemData; // Item specific data
+  final int maxStock; // Max stock, -1 means unlimited
+  final int refreshHours; // Refresh time (hours), 0 means no refresh
+  final List<String> prerequisites; // Purchase prerequisites
+  final int playerLevelRequired; // Required player level
+  final bool isLimited; // Whether limited time item
+  final DateTime? availableUntil; // Available until
 
   ShopItem({
     required this.id,
@@ -113,71 +113,71 @@ class ShopItem {
   factory ShopItem.fromJson(Map<String, dynamic> json) => _$ShopItemFromJson(json);
   Map<String, dynamic> toJson() => _$ShopItemToJson(this);
 
-  // 获取稀有度颜色
+  // Get rarity color
   Color get rarityColor {
     switch (rarity) {
       case ItemRarity.common:
-        return const Color(0xFF9E9E9E); // 灰色
+        return const Color(0xFF9E9E9E); // Gray
       case ItemRarity.uncommon:
-        return const Color(0xFF4CAF50); // 绿色
+        return const Color(0xFF4CAF50); // Green
       case ItemRarity.rare:
-        return const Color(0xFF2196F3); // 蓝色
+        return const Color(0xFF2196F3); // Blue
       case ItemRarity.epic:
-        return const Color(0xFF9C27B0); // 紫色
+        return const Color(0xFF9C27B0); // Purple
       case ItemRarity.legendary:
-        return const Color(0xFFFF9800); // 橙色
+        return const Color(0xFFFF9800); // Orange
       case ItemRarity.mythic:
-        return const Color(0xFFF44336); // 红色
+        return const Color(0xFFF44336); // Red
     }
   }
 
-  // 获取稀有度文本
+  // Get rarity text
   String get rarityText {
     switch (rarity) {
       case ItemRarity.common:
-        return '普通';
+        return 'Common';
       case ItemRarity.uncommon:
-        return '不凡';
+        return 'Uncommon';
       case ItemRarity.rare:
-        return '稀有';
+        return 'Rare';
       case ItemRarity.epic:
-        return '史诗';
+        return 'Epic';
       case ItemRarity.legendary:
-        return '传说';
+        return 'Legendary';
       case ItemRarity.mythic:
-        return '神话';
+        return 'Mythic';
     }
   }
 
-  // 获取最便宜的价格
+  // Get cheapest price
   ItemPrice? get cheapestPrice {
     if (prices.isEmpty) return null;
     return prices.reduce((a, b) => a.actualPrice < b.actualPrice ? a : b);
   }
 }
 
-// 商店类型
+// Shop type
 enum ShopType {
-  general,       // 综合商店
-  equipment,     // 装备商店
-  technique,     // 功法商店
-  consumable,    // 消耗品商店
-  limited,       // 限时商店
-  contribution,  // 贡献商店
+  general,       // General shop
+  equipment,     // Equipment shop
+  technique,     // Technique shop
+  consumable,    // Consumable shop
+  limited,       // Limited shop
+  contribution,  // Contribution shop
 }
 
-// 商店
+// Shop
 @JsonSerializable()
 class Shop {
   final String id;
   final String name;
   final String description;
   final ShopType type;
-  final List<String> itemIds; // 商品ID列表
-  final int refreshHours; // 商店刷新时间
-  final bool isUnlocked; // 是否已解锁
-  final List<String> unlockConditions; // 解锁条件
-  final int playerLevelRequired; // 需要的玩家等级
+  final List<String> itemIds; // Item ID list
+  final int refreshHours; // Shop refresh time
+  final bool isUnlocked; // Whether unlocked
+  final List<String> unlockConditions; // Unlock conditions
+  final int playerLevelRequired; // Required player level
 
   Shop({
     required this.id,
@@ -195,13 +195,13 @@ class Shop {
   Map<String, dynamic> toJson() => _$ShopToJson(this);
 }
 
-// 玩家商店数据
+// Player shop data
 @JsonSerializable()
 class PlayerShopData {
   final String shopId;
-  Map<String, int> purchaseCount; // 商品ID -> 购买次数
-  DateTime? lastRefresh; // 上次刷新时间
-  Map<String, int> currentStock; // 当前库存
+  Map<String, int> purchaseCount; // Item ID -> purchase count
+  DateTime? lastRefresh; // Last refresh time
+  Map<String, int> currentStock; // Current stock
 
   PlayerShopData({
     required this.shopId,
@@ -213,46 +213,46 @@ class PlayerShopData {
   factory PlayerShopData.fromJson(Map<String, dynamic> json) => _$PlayerShopDataFromJson(json);
   Map<String, dynamic> toJson() => _$PlayerShopDataToJson(this);
 
-  // 获取商品购买次数
+  // Get item purchase count
   int getPurchaseCount(String itemId) {
     return purchaseCount[itemId] ?? 0;
   }
 
-  // 增加购买次数
+  // Add purchase count
   void addPurchase(String itemId, int count) {
     purchaseCount = Map.from(purchaseCount);
     purchaseCount[itemId] = getPurchaseCount(itemId) + count;
   }
 
-  // 获取当前库存
+  // Get current stock
   int getCurrentStock(String itemId, int maxStock) {
-    if (maxStock == -1) return -1; // 无限库存
+    if (maxStock == -1) return -1; // Unlimited stock
     return currentStock[itemId] ?? maxStock;
   }
 
-  // 减少库存
+  // Reduce stock
   void reduceStock(String itemId, int count) {
     currentStock = Map.from(currentStock);
     final current = currentStock[itemId] ?? 0;
     currentStock[itemId] = (current - count).clamp(0, 999999);
   }
 
-  // 检查是否需要刷新
+  // Check if needs refresh
   bool needsRefresh(int refreshHours) {
     if (refreshHours <= 0) return false;
     if (lastRefresh == null) return true;
-    
+
     final now = DateTime.now();
     final refreshTime = lastRefresh!.add(Duration(hours: refreshHours));
     return now.isAfter(refreshTime);
   }
 
-  // 刷新商店
+  // Refresh shop
   void refresh(List<ShopItem> items) {
     lastRefresh = DateTime.now();
     currentStock = {};
-    
-    // 重置库存
+
+    // Reset stock
     for (final item in items) {
       if (item.maxStock > 0) {
         currentStock[item.id] = item.maxStock;
@@ -261,7 +261,7 @@ class PlayerShopData {
   }
 }
 
-// 购买结果
+// Purchase result
 class PurchaseResult {
   final bool success;
   final String message;

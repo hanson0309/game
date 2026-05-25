@@ -2,36 +2,36 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'task.g.dart';
 
-// 任务类型枚举
+// Task type enum
 enum TaskType {
-  daily,    // 日常任务
-  main,     // 主线任务
-  weekly,   // 周常任务
-  achievement, // 成就任务
+  daily,    // Daily task
+  main,     // Main quest
+  weekly,   // Weekly task
+  achievement, // Achievement task
 }
 
-// 任务状态枚举
+// Task status enum
 enum TaskStatus {
-  active,     // 进行中
-  completed,  // 已完成
-  claimed,    // 已领取奖励
-  locked,     // 未解锁
+  active,     // Active
+  completed,  // Completed
+  claimed,    // Reward claimed
+  locked,     // Locked
 }
 
-// 任务奖励类型
+// Task reward type
 enum RewardType {
-  spiritStones, // 灵石
-  experience,   // 经验值
-  equipment,    // 装备
-  technique,    // 功法
+  spiritStones, // Spirit stones
+  experience,   // Experience
+  equipment,    // Equipment
+  technique,    // Technique
 }
 
-// 任务奖励
+// Task reward
 @JsonSerializable()
 class TaskReward {
   final RewardType type;
   final int amount;
-  final String? itemId; // 用于装备或功法的ID
+  final String? itemId; // For equipment or technique ID
 
   TaskReward({
     required this.type,
@@ -45,23 +45,23 @@ class TaskReward {
   String get displayText {
     switch (type) {
       case RewardType.spiritStones:
-        return '$amount 灵石';
+        return '$amount Spirit Stones';
       case RewardType.experience:
-        return '$amount 经验值';
+        return '$amount Experience';
       case RewardType.equipment:
-        return '装备: ${itemId ?? "未知"}';
+        return 'Equipment: ${itemId ?? "Unknown"}';
       case RewardType.technique:
-        return '功法: ${itemId ?? "未知"}';
+        return 'Technique: ${itemId ?? "Unknown"}';
     }
   }
 }
 
-// 任务条件
+// Task condition
 @JsonSerializable()
 class TaskCondition {
-  final String type; // 条件类型：cultivation_count, battle_count, level_reach等
-  final int targetValue; // 目标值
-  final String? parameter; // 额外参数
+  final String type; // Condition type: cultivation_count, battle_count, level_reach, etc.
+  final int targetValue; // Target value
+  final String? parameter; // Additional parameter
 
   TaskCondition({
     required this.type,
@@ -73,20 +73,20 @@ class TaskCondition {
   Map<String, dynamic> toJson() => _$TaskConditionToJson(this);
 }
 
-// 任务模板
+// Task template
 @JsonSerializable()
 class Task {
   final String id;
   final String name;
   final String description;
   final TaskType type;
-  final int priority; // 优先级，用于排序
+  final int priority; // Priority for sorting
   final List<TaskCondition> conditions;
   final List<TaskReward> rewards;
-  final List<String> prerequisites; // 前置任务ID列表
-  final int? timeLimit; // 时间限制（秒），null表示无限制
-  final bool repeatable; // 是否可重复
-  final int playerLevelRequired; // 需要的玩家等级
+  final List<String> prerequisites; // Prerequisite task IDs
+  final int? timeLimit; // Time limit in seconds, null means unlimited
+  final bool repeatable; // Whether repeatable
+  final int playerLevelRequired; // Required player level
 
   Task({
     required this.id,
@@ -106,12 +106,12 @@ class Task {
   Map<String, dynamic> toJson() => _$TaskToJson(this);
 }
 
-// 玩家任务进度
+// Player task progress
 @JsonSerializable()
 class PlayerTask {
   final String taskId;
   TaskStatus status;
-  Map<String, int> progress; // 条件ID -> 当前进度
+  Map<String, int> progress; // Condition ID -> current progress
   DateTime? startTime;
   DateTime? completedTime;
   DateTime? claimedTime;
@@ -128,7 +128,7 @@ class PlayerTask {
   factory PlayerTask.fromJson(Map<String, dynamic> json) => _$PlayerTaskFromJson(json);
   Map<String, dynamic> toJson() => _$PlayerTaskToJson(this);
 
-  // 检查任务是否完成
+  // Check if task is completed
   bool isCompleted(Task task) {
     for (int i = 0; i < task.conditions.length; i++) {
       final condition = task.conditions[i];
@@ -140,42 +140,42 @@ class PlayerTask {
     return true;
   }
 
-  // 更新进度
+  // Update progress
   bool updateProgress(String conditionType, int value, Task task) {
     progress = Map.from(progress);
     progress[conditionType] = value;
-    
-    // 检查是否刚完成
+
+    // Check if just completed
     if (status == TaskStatus.active && isCompleted(task)) {
       status = TaskStatus.completed;
       completedTime = DateTime.now();
-      return true; // 返回true表示任务刚完成
+      return true; // Return true if task just completed
     }
-    
+
     return false;
   }
 
-  // 增加进度
+  // Add progress
   bool addProgress(String conditionType, int amount, Task task) {
     final currentProgress = progress[conditionType] ?? 0;
     return updateProgress(conditionType, currentProgress + amount, task);
   }
 
-  // 获取进度百分比
+  // Get progress percentage
   double getProgressPercentage(Task task) {
     if (task.conditions.isEmpty) return 1.0;
-    
+
     double totalProgress = 0.0;
     for (final condition in task.conditions) {
       final currentProgress = progress[condition.type] ?? 0;
       final conditionProgress = (currentProgress / condition.targetValue).clamp(0.0, 1.0);
       totalProgress += conditionProgress;
     }
-    
+
     return totalProgress / task.conditions.length;
   }
 
-  // 获取进度文本
+  // Get progress text
   String getProgressText(Task task) {
     if (task.conditions.length == 1) {
       final condition = task.conditions.first;
@@ -187,7 +187,7 @@ class PlayerTask {
     }
   }
 
-  // 检查是否过期
+  // Check if expired
   bool isExpired(Task task) {
     if (task.timeLimit == null || startTime == null) return false;
     final now = DateTime.now();
@@ -195,7 +195,7 @@ class PlayerTask {
     return now.isAfter(deadline);
   }
 
-  // 获取剩余时间
+  // Get remaining time
   Duration? getRemainingTime(Task task) {
     if (task.timeLimit == null || startTime == null) return null;
     final now = DateTime.now();

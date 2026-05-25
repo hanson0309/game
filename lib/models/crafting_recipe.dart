@@ -28,12 +28,12 @@ class CraftingRecipe {
   factory CraftingRecipe.fromJson(Map<String, dynamic> json) => _$CraftingRecipeFromJson(json);
   Map<String, dynamic> toJson() => _$CraftingRecipeToJson(this);
 
-  // 所有配方
+  // All recipes
   static const List<CraftingRecipe> allRecipes = [
-    // 练气期装备
+    // Qi Refining Realm equipment
     CraftingRecipe(
       id: 'beast_hide_bracers',
-      name: '兽皮护腕',
+      name: 'Beast Hide Bracers',
       resultEquipmentId: 'beast_hide_bracers',
       materials: {'beast_hide': 3},
       spiritStoneCost: 50,
@@ -43,7 +43,7 @@ class CraftingRecipe {
     ),
     CraftingRecipe(
       id: 'beast_bone_dagger',
-      name: '兽骨短刀',
+      name: 'Beast Bone Dagger',
       resultEquipmentId: 'beast_bone_dagger',
       materials: {'beast_bone': 2, 'beast_fang': 1},
       spiritStoneCost: 80,
@@ -53,7 +53,7 @@ class CraftingRecipe {
     ),
     CraftingRecipe(
       id: 'spirit_stone_amulet',
-      name: '灵石护符',
+      name: 'Spirit Stone Amulet',
       resultEquipmentId: 'spirit_stone_amulet',
       materials: {'spirit_stone_fragment': 5},
       spiritStoneCost: 60,
@@ -63,7 +63,7 @@ class CraftingRecipe {
     ),
     CraftingRecipe(
       id: 'beast_hide_light_armor',
-      name: '兽皮轻甲',
+      name: 'Beast Hide Light Armor',
       resultEquipmentId: 'beast_hide_light_armor',
       materials: {'beast_hide': 5, 'beast_bone': 2},
       spiritStoneCost: 120,
@@ -73,7 +73,7 @@ class CraftingRecipe {
     ),
     CraftingRecipe(
       id: 'spirit_herb_belt',
-      name: '灵草腰带',
+      name: 'Spirit Herb Belt',
       resultEquipmentId: 'spirit_herb_belt',
       materials: {'spirit_herbs': 3, 'beast_hide': 2},
       spiritStoneCost: 100,
@@ -82,10 +82,10 @@ class CraftingRecipe {
       resultQuality: EquipmentQuality.uncommon,
     ),
 
-    // 筑基期装备
+    // Foundation Establishment Realm equipment
     CraftingRecipe(
       id: 'beast_battle_armor',
-      name: '妖兽战甲',
+      name: 'Beast Battle Armor',
       resultEquipmentId: 'beast_battle_armor',
       materials: {'beast_blood': 3, 'beast_hide': 10},
       spiritStoneCost: 300,
@@ -95,7 +95,7 @@ class CraftingRecipe {
     ),
     CraftingRecipe(
       id: 'blood_refined_sword',
-      name: '血炼长剑',
+      name: 'Blood Refined Sword',
       resultEquipmentId: 'blood_refined_sword',
       materials: {'beast_blood': 2, 'beast_fang': 5, 'beast_bone': 5},
       spiritStoneCost: 350,
@@ -105,7 +105,7 @@ class CraftingRecipe {
     ),
     CraftingRecipe(
       id: 'magic_crystal_staff',
-      name: '魔晶法杖',
+      name: 'Magic Crystal Staff',
       resultEquipmentId: 'magic_crystal_staff',
       materials: {'magic_crystal': 2, 'spirit_stone_fragment': 10},
       spiritStoneCost: 400,
@@ -115,7 +115,7 @@ class CraftingRecipe {
     ),
     CraftingRecipe(
       id: 'elemental_amulet',
-      name: '元素护符',
+      name: 'Elemental Amulet',
       resultEquipmentId: 'elemental_amulet',
       materials: {'elemental_essence': 2, 'spirit_stone_fragment': 8},
       spiritStoneCost: 320,
@@ -125,7 +125,7 @@ class CraftingRecipe {
     ),
     CraftingRecipe(
       id: 'pill_heart_mirror',
-      name: '丹药护心镜',
+      name: 'Pill Heart Mirror',
       resultEquipmentId: 'pill_heart_mirror',
       materials: {'pill_fragment': 3, 'spirit_herbs': 8},
       spiritStoneCost: 380,
@@ -134,10 +134,10 @@ class CraftingRecipe {
       resultQuality: EquipmentQuality.epic,
     ),
 
-    // 金丹期装备
+    // Golden Core Realm equipment
     CraftingRecipe(
       id: 'beast_core_armor',
-      name: '妖丹战铠',
+      name: 'Beast Core Armor',
       resultEquipmentId: 'beast_core_armor',
       materials: {'beast_core': 2, 'beast_blood': 5},
       spiritStoneCost: 800,
@@ -147,7 +147,7 @@ class CraftingRecipe {
     ),
     CraftingRecipe(
       id: 'demon_core_robe',
-      name: '魔核法袍',
+      name: 'Demon Core Robe',
       resultEquipmentId: 'demon_core_robe',
       materials: {'demon_core': 2, 'magic_crystal': 5},
       spiritStoneCost: 900,
@@ -157,7 +157,7 @@ class CraftingRecipe {
     ),
     CraftingRecipe(
       id: 'shadow_blade',
-      name: '暗影之刃',
+      name: 'Shadow Blade',
       resultEquipmentId: 'shadow_blade',
       materials: {'shadow_essence': 1, 'demon_core': 3, 'beast_core': 2},
       spiritStoneCost: 1200,
@@ -167,7 +167,7 @@ class CraftingRecipe {
     ),
     CraftingRecipe(
       id: 'soul_halberd',
-      name: '灵魂战戟',
+      name: 'Soul Halberd',
       resultEquipmentId: 'soul_halberd',
       materials: {'soul_crystal': 1, 'elemental_essence': 5},
       spiritStoneCost: 1000,
@@ -177,7 +177,7 @@ class CraftingRecipe {
     ),
     CraftingRecipe(
       id: 'technique_jade_pendant',
-      name: '功法玉佩',
+      name: 'Technique Jade Pendant',
       resultEquipmentId: 'technique_jade_pendant',
       materials: {'technique_fragment': 2, 'soul_crystal': 1},
       spiritStoneCost: 1500,
@@ -187,7 +187,7 @@ class CraftingRecipe {
     ),
     CraftingRecipe(
       id: 'primordial_bracers',
-      name: '混元护腕',
+      name: 'Primordial Bracers',
       resultEquipmentId: 'primordial_bracers',
       materials: {'beast_core': 1, 'demon_core': 1, 'technique_fragment': 1},
       spiritStoneCost: 1800,

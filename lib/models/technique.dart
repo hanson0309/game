@@ -3,17 +3,17 @@ import 'package:json_annotation/json_annotation.dart';
 part 'technique.g.dart';
 
 enum TechniqueType {
-  cultivation, // 修炼功法
-  combat,      // 战斗技能
-  support,     // 辅助技能
+  cultivation, // Cultivation technique
+  combat,      // Combat skill
+  support,     // Support skill
 }
 
 enum TechniqueRarity {
-  common,    // 普通
-  rare,      // 稀有
-  epic,      // 史诗
-  legendary, // 传说
-  mythic,    // 神话
+  common,    // Common
+  rare,      // Rare
+  epic,      // Epic
+  legendary, // Legendary
+  mythic,    // Mythic
 }
 
 @JsonSerializable()
@@ -45,14 +45,14 @@ class Technique {
   factory Technique.fromJson(Map<String, dynamic> json) => _$TechniqueFromJson(json);
   Map<String, dynamic> toJson() => _$TechniqueToJson(this);
 
-  // 获取指定等级的效果值
+  // Get effect value at specified level
   double getEffectAtLevel(String effectKey, int level) {
     final baseEffect = baseEffects[effectKey] ?? 0.0;
     final multiplier = levelMultipliers[effectKey] ?? 1.0;
     return baseEffect * (1 + (level - 1) * multiplier);
   }
 
-  // 获取升级到指定等级的花费
+  // Get cost to level up to specified level
   int getCostToLevel(int targetLevel) {
     if (targetLevel <= 1) return 0;
     int totalCost = 0;
@@ -63,11 +63,11 @@ class Technique {
   }
 
   static const List<Technique> availableTechniques = [
-    // 修炼功法
+    // Cultivation techniques
     Technique(
       id: 'basic_cultivation',
-      name: '基础吐纳术',
-      description: '最基础的修炼功法，提升修炼效率',
+      name: 'Basic Breathing Technique',
+      description: 'The most basic cultivation technique, improves cultivation efficiency',
       type: TechniqueType.cultivation,
       rarity: TechniqueRarity.common,
       maxLevel: 10,
@@ -82,11 +82,11 @@ class Technique {
       baseCost: 50,
       levelCostMultiplier: 2,
     ),
-    
+
     Technique(
       id: 'qi_gathering',
-      name: '聚气诀',
-      description: '聚集天地灵气，大幅提升修炼速度',
+      name: 'Qi Gathering Art',
+      description: 'Gather heaven and earth spiritual energy, greatly improves cultivation speed',
       type: TechniqueType.cultivation,
       rarity: TechniqueRarity.rare,
       maxLevel: 15,
@@ -104,11 +104,11 @@ class Technique {
       levelCostMultiplier: 3,
     ),
 
-    // 战斗技能
+    // Combat skills
     Technique(
       id: 'spirit_strike',
-      name: '灵力冲击',
-      description: '凝聚灵力进行攻击',
+      name: 'Spirit Strike',
+      description: 'Condense spiritual energy to attack',
       type: TechniqueType.combat,
       rarity: TechniqueRarity.common,
       maxLevel: 20,
@@ -126,8 +126,8 @@ class Technique {
 
     Technique(
       id: 'flame_burst',
-      name: '烈焰爆发',
-      description: '释放强大的火焰攻击',
+      name: 'Flame Burst',
+      description: 'Release powerful flame attack',
       type: TechniqueType.combat,
       rarity: TechniqueRarity.epic,
       maxLevel: 25,
@@ -145,11 +145,11 @@ class Technique {
       levelCostMultiplier: 4,
     ),
 
-    // 辅助技能
+    // Support skills
     Technique(
       id: 'meditation',
-      name: '冥想术',
-      description: '通过冥想恢复法力值',
+      name: 'Meditation',
+      description: 'Recover mana through meditation',
       type: TechniqueType.support,
       rarity: TechniqueRarity.common,
       maxLevel: 15,
@@ -167,8 +167,8 @@ class Technique {
 
     Technique(
       id: 'iron_body',
-      name: '金刚不坏身',
-      description: '强化身体，提升防御力',
+      name: 'Indestructible Vajra Body',
+      description: 'Strengthen body, increase defense',
       type: TechniqueType.support,
       rarity: TechniqueRarity.legendary,
       maxLevel: 30,
@@ -213,38 +213,38 @@ class LearnedTechnique {
 
   Technique? get technique => Technique.getTechniqueById(techniqueId);
 
-  // 获取升级到下一级所需经验
+  // Get experience required to reach next level
   int get expToNextLevel {
     if (technique == null || level >= technique!.maxLevel) return 0;
     return technique!.baseCost * (technique!.levelCostMultiplier * level);
   }
 
-  // 获取升级进度
+  // Get level progress
   double get levelProgress {
     if (expToNextLevel == 0) return 1.0;
     return experience / expToNextLevel;
   }
 
-  // 添加经验值
+  // Add experience
   bool addExperience(int exp) {
     if (technique == null || level >= technique!.maxLevel) return false;
-    
+
     experience += exp;
     bool leveledUp = false;
-    
+
     while (experience >= expToNextLevel && level < technique!.maxLevel) {
       experience -= expToNextLevel;
       level++;
       leveledUp = true;
     }
-    
+
     return leveledUp;
   }
 
-  // 获取当前等级的效果
+  // Get current level effects
   Map<String, double> getCurrentEffects() {
     if (technique == null) return {};
-    
+
     Map<String, double> effects = {};
     for (String key in technique!.baseEffects.keys) {
       effects[key] = technique!.getEffectAtLevel(key, level);

@@ -3,10 +3,10 @@ import 'package:json_annotation/json_annotation.dart';
 part 'enemy.g.dart';
 
 enum EnemyType {
-  beast,     // 妖兽
-  demon,     // 魔族
-  cultivator, // 修炼者
-  spirit,    // 灵体
+  beast,     // Beast
+  demon,     // Demon
+  cultivator, // Cultivator
+  spirit,    // Spirit
 }
 
 @JsonSerializable()
@@ -21,7 +21,7 @@ class Enemy {
   final double baseHealth;
   final double baseMana;
   final List<String> skills;
-  final Map<String, double> dropRates; // 掉落物品概率
+  final Map<String, double> dropRates; // Item drop rates
   final int expReward;
   final int spiritStoneReward;
 
@@ -45,11 +45,11 @@ class Enemy {
   Map<String, dynamic> toJson() => _$EnemyToJson(this);
 
   static const List<Enemy> availableEnemies = [
-    // 练气期敌人
+    // Qi Refining Realm enemies
     Enemy(
       id: 'wild_rabbit',
-      name: '野兔',
-      description: '森林中常见的小动物，虽然弱小但动作敏捷',
+      name: 'Wild Rabbit',
+      description: 'Common small animal in the forest, weak but agile',
       type: EnemyType.beast,
       level: 0,
       baseAttack: 8.0,
@@ -65,8 +65,8 @@ class Enemy {
 
     Enemy(
       id: 'forest_wolf',
-      name: '森林狼',
-      description: '凶猛的狼群首领，拥有锋利的爪牙',
+      name: 'Forest Wolf',
+      description: 'Fierce wolf pack leader with sharp claws and fangs',
       type: EnemyType.beast,
       level: 1,
       baseAttack: 25.0,
@@ -84,8 +84,8 @@ class Enemy {
 
     Enemy(
       id: 'shadow_cat',
-      name: '影猫',
-      description: '神秘的暗影生物，擅长隐身和偷袭',
+      name: 'Shadow Cat',
+      description: 'Mysterious shadow creature skilled in stealth and ambush',
       type: EnemyType.spirit,
       level: 1,
       baseAttack: 30.0,
@@ -102,8 +102,8 @@ class Enemy {
 
     Enemy(
       id: 'swamp_crocodile',
-      name: '沼泽鳄鱼',
-      description: '凶猛的沼泽霸主，拥有强大的咬合力和厚实的鳞甲',
+      name: 'Swamp Crocodile',
+      description: 'Fierce swamp overlord with powerful bite force and thick scales',
       type: EnemyType.beast,
       level: 1,
       baseAttack: 35.0,
@@ -119,11 +119,11 @@ class Enemy {
       },
     ),
 
-    // 筑基期敌人
+    // Foundation Establishment Realm enemies
     Enemy(
       id: 'iron_golem',
-      name: '铁傀儡',
-      description: '用精铁打造的战斗傀儡，防御力惊人',
+      name: 'Iron Golem',
+      description: 'Battle golem forged from refined iron with amazing defense',
       type: EnemyType.spirit,
       level: 2,
       baseAttack: 45.0,
@@ -141,8 +141,8 @@ class Enemy {
 
     Enemy(
       id: 'fire_spirit',
-      name: '火灵',
-      description: '由纯粹火焰凝聚而成的灵体，攻击带有灼烧效果',
+      name: 'Fire Spirit',
+      description: 'Spirit formed from pure flames, attacks inflict burning',
       type: EnemyType.spirit,
       level: 2,
       baseAttack: 70.0,
@@ -159,8 +159,8 @@ class Enemy {
 
     Enemy(
       id: 'rogue_cultivator',
-      name: '邪修',
-      description: '误入歧途的修炼者，使用邪恶的功法',
+      name: 'Rogue Cultivator',
+      description: 'Cultivator who strayed from the path, uses evil techniques',
       type: EnemyType.cultivator,
       level: 2,
       baseAttack: 55.0,
@@ -175,11 +175,11 @@ class Enemy {
       },
     ),
 
-    // 金丹期敌人
+    // Golden Core Realm enemies
     Enemy(
       id: 'ancient_dragon',
-      name: '远古巨龙',
-      description: '传说中的强大生物，拥有毁天灭地的力量',
+      name: 'Ancient Dragon',
+      description: 'Legendary powerful creature with world-destroying power',
       type: EnemyType.beast,
       level: 3,
       baseAttack: 150.0,
@@ -197,8 +197,8 @@ class Enemy {
 
     Enemy(
       id: 'demon_lord',
-      name: '魔王',
-      description: '来自魔界的强大存在，掌控着黑暗力量',
+      name: 'Demon Lord',
+      description: 'Powerful being from the demon realm, controls dark forces',
       type: EnemyType.demon,
       level: 4,
       baseAttack: 200.0,
@@ -263,7 +263,7 @@ class BattleState {
   int turnCount;
   List<String> battleLog;
   bool isPlayerTurn;
-  Map<String, int> statusEffects; // 状态效果，如燃烧、中毒等
+  Map<String, int> statusEffects; // Status effects like burning, poison, etc.
 
   BattleState({
     required this.enemy,
@@ -288,7 +288,7 @@ class BattleState {
   void addLog(String message) {
     battleLog.add(message);
     if (battleLog.length > 20) {
-      battleLog.removeAt(0); // 保持日志长度不超过20条
+      battleLog.removeAt(0); // Keep log length under 20 entries
     }
   }
 
