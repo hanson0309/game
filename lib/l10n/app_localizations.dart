@@ -4447,6 +4447,258 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'通用'**
   String get achievement_type_general;
+
+  /// Basic cultivation technique name
+  ///
+  /// In zh, this message translates to:
+  /// **'基础吐纳术'**
+  String get technique_basic_cultivation;
+
+  /// Basic cultivation technique description
+  ///
+  /// In zh, this message translates to:
+  /// **'最基础的修炼功法，提升修炼效率'**
+  String get technique_basic_cultivation_desc;
+
+  /// Qi gathering technique name
+  ///
+  /// In zh, this message translates to:
+  /// **'聚气诀'**
+  String get technique_qi_gathering_name;
+
+  /// Qi gathering technique description
+  ///
+  /// In zh, this message translates to:
+  /// **'聚集天地灵气，大幅提升修炼速度'**
+  String get technique_qi_gathering_name_desc;
+
+  /// Spirit strike technique name
+  ///
+  /// In zh, this message translates to:
+  /// **'灵力冲击'**
+  String get technique_spirit_strike_name;
+
+  /// Spirit strike technique description
+  ///
+  /// In zh, this message translates to:
+  /// **'凝聚灵力进行攻击'**
+  String get technique_spirit_strike_name_desc;
+
+  /// Flame burst technique name
+  ///
+  /// In zh, this message translates to:
+  /// **'烈焰爆发'**
+  String get technique_flame_burst_name;
+
+  /// Flame burst technique description
+  ///
+  /// In zh, this message translates to:
+  /// **'释放强大的火焰攻击'**
+  String get technique_flame_burst_name_desc;
+
+  /// Meditation technique name
+  ///
+  /// In zh, this message translates to:
+  /// **'冥想术'**
+  String get technique_meditation_name;
+
+  /// Meditation technique description
+  ///
+  /// In zh, this message translates to:
+  /// **'通过冥想恢复法力值'**
+  String get technique_meditation_name_desc;
+
+  /// Iron body technique name
+  ///
+  /// In zh, this message translates to:
+  /// **'金刚不坏身'**
+  String get technique_iron_body_name;
+
+  /// Iron body technique description
+  ///
+  /// In zh, this message translates to:
+  /// **'强化身体，提升防御力'**
+  String get technique_iron_body_name_desc;
+
+  /// Thunder breath skill name
+  ///
+  /// In zh, this message translates to:
+  /// **'聚气诀'**
+  String get skill_thunder_breath;
+
+  /// Thunder breath skill description
+  ///
+  /// In zh, this message translates to:
+  /// **'聚集天地灵气，提升攻击力和攻击速度'**
+  String get skill_thunder_breath_desc;
+
+  /// Spirit strike skill name
+  ///
+  /// In zh, this message translates to:
+  /// **'灵力冲击'**
+  String get skill_spirit_strike;
+
+  /// Spirit strike skill description
+  ///
+  /// In zh, this message translates to:
+  /// **'凝聚灵力进行强力攻击，造成150%伤害'**
+  String get skill_spirit_strike_desc;
+
+  /// Flame burst skill name
+  ///
+  /// In zh, this message translates to:
+  /// **'烈焰爆发'**
+  String get skill_flame_burst;
+
+  /// Flame burst skill description
+  ///
+  /// In zh, this message translates to:
+  /// **'释放强大的火焰攻击，造成300%伤害并灼烧敌人'**
+  String get skill_flame_burst_desc;
+
+  /// Meditation skill name
+  ///
+  /// In zh, this message translates to:
+  /// **'冥想术'**
+  String get skill_meditation;
+
+  /// Meditation skill description
+  ///
+  /// In zh, this message translates to:
+  /// **'通过冥想快速恢复50%生命值'**
+  String get skill_meditation_desc;
+
+  /// Iron body skill name
+  ///
+  /// In zh, this message translates to:
+  /// **'金刚不坏身'**
+  String get skill_iron_body;
+
+  /// Iron body skill description
+  ///
+  /// In zh, this message translates to:
+  /// **'强化身体，提升200%防御力和50%最大生命值'**
+  String get skill_iron_body_desc;
+
+  /// Thunder element
+  ///
+  /// In zh, this message translates to:
+  /// **'雷'**
+  String get skill_element_thunder;
+
+  /// Spirit element
+  ///
+  /// In zh, this message translates to:
+  /// **'灵'**
+  String get skill_element_spirit;
+
+  /// Fire element
+  ///
+  /// In zh, this message translates to:
+  /// **'火'**
+  String get skill_element_fire;
+
+  /// Heal element
+  ///
+  /// In zh, this message translates to:
+  /// **'治疗'**
+  String get skill_element_heal;
+
+  /// Metal element
+  ///
+  /// In zh, this message translates to:
+  /// **'金'**
+  String get skill_element_metal;
+
+  /// Basic cultivation technique name
+  ///
+  /// In zh, this message translates to:
+  /// **'基础吐纳术'**
+  String get technique_basic_cultivation_name;
+
+  /// Basic cultivation technique description
+  ///
+  /// In zh, this message translates to:
+  /// **'最基础的修炼功法，提升修炼效率'**
+  String get technique_basic_cultivation_name_desc;
+
+  /// Qi gathering technique name
+  ///
+  /// In zh, this message translates to:
+  /// **'聚气诀'**
+  String get technique_qi_gathering_skill_name;
+
+  /// Qi gathering technique description
+  ///
+  /// In zh, this message translates to:
+  /// **'聚集天地灵气，大幅提升修炼速度'**
+  String get technique_qi_gathering_skill_desc;
+
+  /// Spirit strike technique name
+  ///
+  /// In zh, this message translates to:
+  /// **'灵力冲击'**
+  String get technique_spirit_strike_skill_name;
+
+  /// Spirit strike technique description
+  ///
+  /// In zh, this message translates to:
+  /// **'凝聚灵力进行攻击'**
+  String get technique_spirit_strike_skill_desc;
+
+  /// Flame burst technique name
+  ///
+  /// In zh, this message translates to:
+  /// **'烈焰爆发'**
+  String get technique_flame_burst_skill_name;
+
+  /// Flame burst technique description
+  ///
+  /// In zh, this message translates to:
+  /// **'释放强大的火焰攻击'**
+  String get technique_flame_burst_skill_desc;
+
+  /// Meditation technique name
+  ///
+  /// In zh, this message translates to:
+  /// **'冥想术'**
+  String get technique_meditation_skill_name;
+
+  /// Meditation technique description
+  ///
+  /// In zh, this message translates to:
+  /// **'通过冥想恢复法力值'**
+  String get technique_meditation_skill_desc;
+
+  /// Iron body technique name
+  ///
+  /// In zh, this message translates to:
+  /// **'金刚不坏身'**
+  String get technique_iron_body_skill_name;
+
+  /// Iron body technique description
+  ///
+  /// In zh, this message translates to:
+  /// **'强化身体，提升防御力'**
+  String get technique_iron_body_skill_desc;
+
+  /// Attack skill type
+  ///
+  /// In zh, this message translates to:
+  /// **'攻击'**
+  String get skill_type_attack;
+
+  /// Buff skill type
+  ///
+  /// In zh, this message translates to:
+  /// **'增益'**
+  String get skill_type_buff;
+
+  /// Heal skill type
+  ///
+  /// In zh, this message translates to:
+  /// **'治疗'**
+  String get skill_type_heal;
 }
 
 class _AppLocalizationsDelegate

@@ -2425,4 +2425,147 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get achievement_type_general => 'General';
+
+  @override
+  String get technique_basic_cultivation => 'Basic Breathing Technique';
+
+  @override
+  String get technique_basic_cultivation_desc =>
+      'The most basic cultivation method, improves cultivation efficiency';
+
+  @override
+  String get technique_qi_gathering_name => 'Qi Gathering Art';
+
+  @override
+  String get technique_qi_gathering_name_desc =>
+      'Gather spiritual energy from heaven and earth, greatly increases cultivation speed';
+
+  @override
+  String get technique_spirit_strike_name => 'Spirit Strike';
+
+  @override
+  String get technique_spirit_strike_name_desc =>
+      'Condense spiritual power to attack';
+
+  @override
+  String get technique_flame_burst_name => 'Flame Burst';
+
+  @override
+  String get technique_flame_burst_name_desc =>
+      'Release a powerful flame attack';
+
+  @override
+  String get technique_meditation_name => 'Meditation Art';
+
+  @override
+  String get technique_meditation_name_desc =>
+      'Restore mana through meditation';
+
+  @override
+  String get technique_iron_body_name => 'Iron Body';
+
+  @override
+  String get technique_iron_body_name_desc =>
+      'Strengthen the body, increase defense';
+
+  @override
+  String get skill_thunder_breath => 'Thunder Breath';
+
+  @override
+  String get skill_thunder_breath_desc =>
+      'Gather spiritual energy to boost attack and attack speed';
+
+  @override
+  String get skill_spirit_strike => 'Spirit Strike';
+
+  @override
+  String get skill_spirit_strike_desc =>
+      'Condense spiritual power for a powerful attack, dealing 150% damage';
+
+  @override
+  String get skill_flame_burst => 'Flame Burst';
+
+  @override
+  String get skill_flame_burst_desc =>
+      'Release a powerful flame attack, dealing 300% damage and burning enemies';
+
+  @override
+  String get skill_meditation => 'Meditation';
+
+  @override
+  String get skill_meditation_desc =>
+      'Quickly restore 50% health through meditation';
+
+  @override
+  String get skill_iron_body => 'Iron Body';
+
+  @override
+  String get skill_iron_body_desc =>
+      'Strengthen the body, increase 200% defense and 50% max health';
+
+  @override
+  String get skill_element_thunder => 'Thunder';
+
+  @override
+  String get skill_element_spirit => 'Spirit';
+
+  @override
+  String get skill_element_fire => 'Fire';
+
+  @override
+  String get skill_element_heal => 'Heal';
+
+  @override
+  String get skill_element_metal => 'Metal';
+
+  @override
+  String get technique_basic_cultivation_name => 'Basic Breathing Technique';
+
+  @override
+  String get technique_basic_cultivation_name_desc =>
+      'The most basic cultivation method, improves cultivation efficiency';
+
+  @override
+  String get technique_qi_gathering_skill_name => 'Qi Gathering Art';
+
+  @override
+  String get technique_qi_gathering_skill_desc =>
+      'Gather spiritual energy from heaven and earth, greatly increases cultivation speed';
+
+  @override
+  String get technique_spirit_strike_skill_name => 'Spirit Strike';
+
+  @override
+  String get technique_spirit_strike_skill_desc =>
+      'Condense spiritual power to attack';
+
+  @override
+  String get technique_flame_burst_skill_name => 'Flame Burst';
+
+  @override
+  String get technique_flame_burst_skill_desc =>
+      'Release a powerful flame attack';
+
+  @override
+  String get technique_meditation_skill_name => 'Meditation Art';
+
+  @override
+  String get technique_meditation_skill_desc =>
+      'Restore mana through meditation';
+
+  @override
+  String get technique_iron_body_skill_name => 'Iron Body';
+
+  @override
+  String get technique_iron_body_skill_desc =>
+      'Strengthen the body, increase defense';
+
+  @override
+  String get skill_type_attack => 'Attack';
+
+  @override
+  String get skill_type_buff => 'Buff';
+
+  @override
+  String get skill_type_heal => 'Heal';
 }
