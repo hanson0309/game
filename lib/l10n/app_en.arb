@@ -3151,5 +3151,233 @@
   "enemy_type_spirit": "Spirit",
   "@enemy_type_spirit": {
     "description": "Spirit enemy type"
+  },
+  "achievement_first_breakthrough": "First Steps",
+  "@achievement_first_breakthrough": {
+    "description": "First breakthrough achievement name"
+  },
+  "achievement_first_breakthrough_desc": "Break through to Qi Refining stage",
+  "@achievement_first_breakthrough_desc": {
+    "description": "First breakthrough achievement description"
+  },
+  "achievement_foundation_builder": "Foundation Builder",
+  "@achievement_foundation_builder": {
+    "description": "Foundation builder achievement name"
+  },
+  "achievement_foundation_builder_desc": "Break through to Foundation Establishment",
+  "@achievement_foundation_builder_desc": {
+    "description": "Foundation builder achievement description"
+  },
+  "achievement_golden_core": "Golden Core",
+  "@achievement_golden_core": {
+    "description": "Golden core achievement name"
+  },
+  "achievement_golden_core_desc": "Form Golden Core and enter Golden Core stage",
+  "@achievement_golden_core_desc": {
+    "description": "Golden core achievement description"
+  },
+  "achievement_nascent_soul": "Nascent Soul",
+  "@achievement_nascent_soul": {
+    "description": "Nascent soul achievement name"
+  },
+  "achievement_nascent_soul_desc": "Nascent Soul emerges, transcending mortality",
+  "@achievement_nascent_soul_desc": {
+    "description": "Nascent soul achievement description"
+  },
+  "achievement_spirit_transformation": "Spirit Transformation",
+  "@achievement_spirit_transformation": {
+    "description": "Spirit transformation achievement name"
+  },
+  "achievement_spirit_transformation_desc": "Break through to Spirit Transformation stage",
+  "@achievement_spirit_transformation_desc": {
+    "description": "Spirit transformation achievement description"
+  },
+  "achievement_void_refinement": "Void Refinement",
+  "@achievement_void_refinement": {
+    "description": "Void refinement achievement name"
+  },
+  "achievement_void_refinement_desc": "Break through to Void Refinement, transcend the mundane",
+  "@achievement_void_refinement_desc": {
+    "description": "Void refinement achievement description"
+  },
+  "achievement_immortal_ascension": "Immortal Ascension",
+  "@achievement_immortal_ascension": {
+    "description": "Immortal ascension achievement name"
+  },
+  "achievement_immortal_ascension_desc": "Ascend to Immortal stage, become a true immortal",
+  "@achievement_immortal_ascension_desc": {
+    "description": "Immortal ascension achievement description"
+  },
+  "achievement_layer_10": "Ten Layers Realm",
+  "@achievement_layer_10": {
+    "description": "Layer 10 achievement name"
+  },
+  "achievement_layer_10_desc": "Reach the 10th layer in any realm",
+  "@achievement_layer_10_desc": {
+    "description": "Layer 10 achievement description"
+  },
+  "achievement_total_layers_50": "Fifty Layers Cultivation",
+  "@achievement_total_layers_50": {
+    "description": "Total layers 50 achievement name"
+  },
+  "achievement_total_layers_50_desc": "Break through 50 minor realms in total",
+  "@achievement_total_layers_50_desc": {
+    "description": "Total layers 50 achievement description"
+  },
+  "achievement_total_layers_100": "Hundred Layers Cultivation",
+  "@achievement_total_layers_100": {
+    "description": "Total layers 100 achievement name"
+  },
+  "achievement_total_layers_100_desc": "Break through 100 minor realms in total",
+  "@achievement_total_layers_100_desc": {
+    "description": "Total layers 100 achievement description"
+  },
+  "achievement_cultivate_100": "Diligent Practice",
+  "@achievement_cultivate_100": {
+    "description": "Cultivate 100 times achievement name"
+  },
+  "achievement_cultivate_100_desc": "Cultivate 100 times in total",
+  "@achievement_cultivate_100_desc": {
+    "description": "Cultivate 100 times achievement description"
+  },
+  "achievement_cultivate_1000": "Cultivation Expert",
+  "@achievement_cultivate_1000": {
+    "description": "Cultivate 1000 times achievement name"
+  },
+  "achievement_cultivate_1000_desc": "Cultivate 1000 times in total",
+  "@achievement_cultivate_1000_desc": {
+    "description": "Cultivate 1000 times achievement description"
+  },
+  "achievement_cultivate_10000": "Cultivation Master",
+  "@achievement_cultivate_10000": {
+    "description": "Cultivate 10000 times achievement name"
+  },
+  "achievement_cultivate_10000_desc": "Cultivate 10000 times in total",
+  "@achievement_cultivate_10000_desc": {
+    "description": "Cultivate 10000 times achievement description"
+  },
+  "achievement_first_technique": "Technique Initiate",
+  "@achievement_first_technique": {
+    "description": "First technique achievement name"
+  },
+  "achievement_first_technique_desc": "Learn your first technique",
+  "@achievement_first_technique_desc": {
+    "description": "First technique achievement description"
+  },
+  "achievement_technique_collector": "Technique Collector",
+  "@achievement_technique_collector": {
+    "description": "Technique collector achievement name"
+  },
+  "achievement_technique_collector_desc": "Learn 3 different techniques",
+  "@achievement_technique_collector_desc": {
+    "description": "Technique collector achievement description"
+  },
+  "achievement_technique_master": "Technique Master",
+  "@achievement_technique_master": {
+    "description": "Technique master achievement name"
+  },
+  "achievement_technique_master_desc": "Learn 5 different techniques",
+  "@achievement_technique_master_desc": {
+    "description": "Technique master achievement description"
+  },
+  "achievement_first_equipment": "First Equipment",
+  "@achievement_first_equipment": {
+    "description": "First equipment achievement name"
+  },
+  "achievement_first_equipment_desc": "Obtain your first piece of equipment",
+  "@achievement_first_equipment_desc": {
+    "description": "First equipment achievement description"
+  },
+  "achievement_equipment_collector": "Equipment Collector",
+  "@achievement_equipment_collector": {
+    "description": "Equipment collector achievement name"
+  },
+  "achievement_equipment_collector_desc": "Own 10 pieces of equipment",
+  "@achievement_equipment_collector_desc": {
+    "description": "Equipment collector achievement description"
+  },
+  "achievement_equipment_hoarder": "Equipment Hoarder",
+  "@achievement_equipment_hoarder": {
+    "description": "Equipment hoarder achievement name"
+  },
+  "achievement_equipment_hoarder_desc": "Own 50 pieces of equipment",
+  "@achievement_equipment_hoarder_desc": {
+    "description": "Equipment hoarder achievement description"
+  },
+  "achievement_spirit_stones_1000": "Small Fortune",
+  "@achievement_spirit_stones_1000": {
+    "description": "Spirit stones 1000 achievement name"
+  },
+  "achievement_spirit_stones_1000_desc": "Accumulate 1000 spirit stones",
+  "@achievement_spirit_stones_1000_desc": {
+    "description": "Spirit stones 1000 achievement description"
+  },
+  "achievement_spirit_stones_10000": "Spirit Stone Tycoon",
+  "@achievement_spirit_stones_10000": {
+    "description": "Spirit stones 10000 achievement name"
+  },
+  "achievement_spirit_stones_10000_desc": "Accumulate 10000 spirit stones",
+  "@achievement_spirit_stones_10000_desc": {
+    "description": "Spirit stones 10000 achievement description"
+  },
+  "achievement_spirit_stones_100000": "Wealthy Magnate",
+  "@achievement_spirit_stones_100000": {
+    "description": "Spirit stones 100000 achievement name"
+  },
+  "achievement_spirit_stones_100000_desc": "Accumulate 100000 spirit stones",
+  "@achievement_spirit_stones_100000_desc": {
+    "description": "Spirit stones 100000 achievement description"
+  },
+  "achievement_shop_purchase_10": "Shopping Novice",
+  "@achievement_shop_purchase_10": {
+    "description": "Shop purchase 10 achievement name"
+  },
+  "achievement_shop_purchase_10_desc": "Purchase items from the shop 10 times",
+  "@achievement_shop_purchase_10_desc": {
+    "description": "Shop purchase 10 achievement description"
+  },
+  "achievement_shop_purchase_100": "Shopping Expert",
+  "@achievement_shop_purchase_100": {
+    "description": "Shop purchase 100 achievement name"
+  },
+  "achievement_shop_purchase_100_desc": "Purchase items from the shop 100 times",
+  "@achievement_shop_purchase_100_desc": {
+    "description": "Shop purchase 100 achievement description"
+  },
+  "achievement_item_user_50": "Item User",
+  "@achievement_item_user_50": {
+    "description": "Item user 50 achievement name"
+  },
+  "achievement_item_user_50_desc": "Use items 50 times",
+  "@achievement_item_user_50_desc": {
+    "description": "Item user 50 achievement description"
+  },
+  "achievement_item_user_500": "Item Master",
+  "@achievement_item_user_500": {
+    "description": "Item user 500 achievement name"
+  },
+  "achievement_item_user_500_desc": "Use items 500 times",
+  "@achievement_item_user_500_desc": {
+    "description": "Item user 500 achievement description"
+  },
+  "achievement_type_cultivation": "Cultivation",
+  "@achievement_type_cultivation": {
+    "description": "Cultivation achievement type"
+  },
+  "achievement_type_combat": "Combat",
+  "@achievement_type_combat": {
+    "description": "Combat achievement type"
+  },
+  "achievement_type_equipment": "Equipment",
+  "@achievement_type_equipment": {
+    "description": "Equipment achievement type"
+  },
+  "achievement_type_technique": "Technique",
+  "@achievement_type_technique": {
+    "description": "Technique achievement type"
+  },
+  "achievement_type_general": "General",
+  "@achievement_type_general": {
+    "description": "General achievement type"
   }
 }

@@ -3811,6 +3811,642 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'基础修炼手册'**
   String get item_basic_manual;
+
+  /// Wooden sword equipment
+  ///
+  /// In zh, this message translates to:
+  /// **'木剑'**
+  String get equipment_wooden_sword;
+
+  /// Wooden sword description
+  ///
+  /// In zh, this message translates to:
+  /// **'普通的木制长剑，适合初学者使用'**
+  String get equipment_wooden_sword_desc;
+
+  /// Iron sword description
+  ///
+  /// In zh, this message translates to:
+  /// **'锋利的铁制长剑，比木剑更加坚固'**
+  String get equipment_iron_sword_desc;
+
+  /// Cloth armor equipment
+  ///
+  /// In zh, this message translates to:
+  /// **'布甲'**
+  String get equipment_cloth_armor;
+
+  /// Cloth armor description
+  ///
+  /// In zh, this message translates to:
+  /// **'简单的布制护甲，提供基础防护'**
+  String get equipment_cloth_armor_desc;
+
+  /// Leather armor description
+  ///
+  /// In zh, this message translates to:
+  /// **'皮革护甲，轻便且坚韧'**
+  String get equipment_leather_armor_desc;
+
+  /// Steel armor description
+  ///
+  /// In zh, this message translates to:
+  /// **'坚固的钢制护甲，提供良好的防护'**
+  String get equipment_steel_armor_desc;
+
+  /// Steel sword description
+  ///
+  /// In zh, this message translates to:
+  /// **'高品质钢剑，锋利无比'**
+  String get equipment_steel_sword_desc;
+
+  /// Spirit sword description
+  ///
+  /// In zh, this message translates to:
+  /// **'蕴含灵力的宝剑'**
+  String get equipment_spirit_sword_desc;
+
+  /// Jade pendant description
+  ///
+  /// In zh, this message translates to:
+  /// **'增强灵力的玉佩'**
+  String get equipment_jade_pendant_desc;
+
+  /// Spirit ring description
+  ///
+  /// In zh, this message translates to:
+  /// **'蕴含灵气的戒指'**
+  String get equipment_spirit_ring_desc;
+
+  /// Equipped status label in shop
+  ///
+  /// In zh, this message translates to:
+  /// **'已装备'**
+  String get shop_item_equipped;
+
+  /// Buy button in shop
+  ///
+  /// In zh, this message translates to:
+  /// **'购买'**
+  String get shop_item_buy;
+
+  /// Purchase success notification
+  ///
+  /// In zh, this message translates to:
+  /// **'✅ 成功购买 {itemName}'**
+  String shop_purchase_success(String itemName);
+
+  /// Insufficient currency notification
+  ///
+  /// In zh, this message translates to:
+  /// **'❌ {currency}不足'**
+  String shop_insufficient_currency(String currency);
+
+  /// Attack bonus label
+  ///
+  /// In zh, this message translates to:
+  /// **'攻击力'**
+  String get equipment_attack_bonus;
+
+  /// Defense bonus label
+  ///
+  /// In zh, this message translates to:
+  /// **'防御力'**
+  String get equipment_defense_bonus;
+
+  /// Durability label
+  ///
+  /// In zh, this message translates to:
+  /// **'耐久度'**
+  String get equipment_durability;
+
+  /// Daily task tab
+  ///
+  /// In zh, this message translates to:
+  /// **'日常'**
+  String get task_type_daily;
+
+  /// Main quest tab
+  ///
+  /// In zh, this message translates to:
+  /// **'主线'**
+  String get task_type_main;
+
+  /// Weekly task tab
+  ///
+  /// In zh, this message translates to:
+  /// **'周常'**
+  String get task_type_weekly;
+
+  /// Completed tab
+  ///
+  /// In zh, this message translates to:
+  /// **'已完成'**
+  String get task_type_completed;
+
+  /// Empty task message
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有完成任何任务\n继续努力修炼吧！'**
+  String get task_empty_message;
+
+  /// Progress label
+  ///
+  /// In zh, this message translates to:
+  /// **'进度'**
+  String get task_progress_label;
+
+  /// Claim reward button
+  ///
+  /// In zh, this message translates to:
+  /// **'领取奖励'**
+  String get task_claim_reward;
+
+  /// Completed status
+  ///
+  /// In zh, this message translates to:
+  /// **'已完成'**
+  String get task_status_completed;
+
+  /// Generate task button
+  ///
+  /// In zh, this message translates to:
+  /// **'生成任务'**
+  String get task_generate_ai;
+
+  /// Wild Rabbit enemy name
+  ///
+  /// In zh, this message translates to:
+  /// **'野兔'**
+  String get enemy_wild_rabbit;
+
+  /// Wild Rabbit enemy description
+  ///
+  /// In zh, this message translates to:
+  /// **'森林中常见的小动物，虽然弱小但动作敏捷'**
+  String get enemy_wild_rabbit_desc;
+
+  /// Forest Wolf enemy name
+  ///
+  /// In zh, this message translates to:
+  /// **'森林狼'**
+  String get enemy_forest_wolf;
+
+  /// Forest Wolf enemy description
+  ///
+  /// In zh, this message translates to:
+  /// **'凶猛的狼群首领，拥有锋利的爪牙'**
+  String get enemy_forest_wolf_desc;
+
+  /// Shadow Cat enemy name
+  ///
+  /// In zh, this message translates to:
+  /// **'影猫'**
+  String get enemy_shadow_cat;
+
+  /// Shadow Cat enemy description
+  ///
+  /// In zh, this message translates to:
+  /// **'神秘的暗影生物，擅长隐身和偷袭'**
+  String get enemy_shadow_cat_desc;
+
+  /// Swamp Crocodile enemy name
+  ///
+  /// In zh, this message translates to:
+  /// **'沼泽鳄鱼'**
+  String get enemy_swamp_crocodile;
+
+  /// Swamp Crocodile enemy description
+  ///
+  /// In zh, this message translates to:
+  /// **'凶猛的沼泽霸主，拥有强大的咬合力和厚实的鳞甲'**
+  String get enemy_swamp_crocodile_desc;
+
+  /// Iron Golem enemy name
+  ///
+  /// In zh, this message translates to:
+  /// **'铁傀儡'**
+  String get enemy_iron_golem;
+
+  /// Iron Golem enemy description
+  ///
+  /// In zh, this message translates to:
+  /// **'用精铁打造的战斗傀儡，防御力惊人'**
+  String get enemy_iron_golem_desc;
+
+  /// Fire Spirit enemy name
+  ///
+  /// In zh, this message translates to:
+  /// **'火灵'**
+  String get enemy_fire_spirit;
+
+  /// Fire Spirit enemy description
+  ///
+  /// In zh, this message translates to:
+  /// **'由纯粹火焰凝聚而成的灵体，攻击带有灼烧效果'**
+  String get enemy_fire_spirit_desc;
+
+  /// Rogue Cultivator enemy name
+  ///
+  /// In zh, this message translates to:
+  /// **'邪修'**
+  String get enemy_rogue_cultivator;
+
+  /// Rogue Cultivator enemy description
+  ///
+  /// In zh, this message translates to:
+  /// **'误入歧途的修炼者，使用邪恶的功法'**
+  String get enemy_rogue_cultivator_desc;
+
+  /// Ancient Dragon enemy name
+  ///
+  /// In zh, this message translates to:
+  /// **'远古巨龙'**
+  String get enemy_ancient_dragon;
+
+  /// Ancient Dragon enemy description
+  ///
+  /// In zh, this message translates to:
+  /// **'传说中的强大生物，拥有毁天灭地的力量'**
+  String get enemy_ancient_dragon_desc;
+
+  /// Demon Lord enemy name
+  ///
+  /// In zh, this message translates to:
+  /// **'魔王'**
+  String get enemy_demon_lord;
+
+  /// Demon Lord enemy description
+  ///
+  /// In zh, this message translates to:
+  /// **'来自魔界的强大存在，掌控着黑暗力量'**
+  String get enemy_demon_lord_desc;
+
+  /// Beast enemy type
+  ///
+  /// In zh, this message translates to:
+  /// **'妖兽'**
+  String get enemy_type_beast;
+
+  /// Demon enemy type
+  ///
+  /// In zh, this message translates to:
+  /// **'魔族'**
+  String get enemy_type_demon;
+
+  /// Cultivator enemy type
+  ///
+  /// In zh, this message translates to:
+  /// **'修炼者'**
+  String get enemy_type_cultivator;
+
+  /// Spirit enemy type
+  ///
+  /// In zh, this message translates to:
+  /// **'灵体'**
+  String get enemy_type_spirit;
+
+  /// First breakthrough achievement name
+  ///
+  /// In zh, this message translates to:
+  /// **'初窥门径'**
+  String get achievement_first_breakthrough;
+
+  /// First breakthrough achievement description
+  ///
+  /// In zh, this message translates to:
+  /// **'突破到练气期'**
+  String get achievement_first_breakthrough_desc;
+
+  /// Foundation builder achievement name
+  ///
+  /// In zh, this message translates to:
+  /// **'筑基修士'**
+  String get achievement_foundation_builder;
+
+  /// Foundation builder achievement description
+  ///
+  /// In zh, this message translates to:
+  /// **'突破到筑基期'**
+  String get achievement_foundation_builder_desc;
+
+  /// Golden core achievement name
+  ///
+  /// In zh, this message translates to:
+  /// **'金丹大道'**
+  String get achievement_golden_core;
+
+  /// Golden core achievement description
+  ///
+  /// In zh, this message translates to:
+  /// **'凝结金丹，踏入金丹期'**
+  String get achievement_golden_core_desc;
+
+  /// Nascent soul achievement name
+  ///
+  /// In zh, this message translates to:
+  /// **'元婴之境'**
+  String get achievement_nascent_soul;
+
+  /// Nascent soul achievement description
+  ///
+  /// In zh, this message translates to:
+  /// **'元婴出窍，超凡脱俗'**
+  String get achievement_nascent_soul_desc;
+
+  /// Spirit transformation achievement name
+  ///
+  /// In zh, this message translates to:
+  /// **'化神通玄'**
+  String get achievement_spirit_transformation;
+
+  /// Spirit transformation achievement description
+  ///
+  /// In zh, this message translates to:
+  /// **'突破到化神期'**
+  String get achievement_spirit_transformation_desc;
+
+  /// Void refinement achievement name
+  ///
+  /// In zh, this message translates to:
+  /// **'炼虚合道'**
+  String get achievement_void_refinement;
+
+  /// Void refinement achievement description
+  ///
+  /// In zh, this message translates to:
+  /// **'突破到炼虚期，超脱凡俗'**
+  String get achievement_void_refinement_desc;
+
+  /// Immortal ascension achievement name
+  ///
+  /// In zh, this message translates to:
+  /// **'飞升仙界'**
+  String get achievement_immortal_ascension;
+
+  /// Immortal ascension achievement description
+  ///
+  /// In zh, this message translates to:
+  /// **'突破到飞升期，成为真正的仙人'**
+  String get achievement_immortal_ascension_desc;
+
+  /// Layer 10 achievement name
+  ///
+  /// In zh, this message translates to:
+  /// **'十层之境'**
+  String get achievement_layer_10;
+
+  /// Layer 10 achievement description
+  ///
+  /// In zh, this message translates to:
+  /// **'在任意境界达到第10层'**
+  String get achievement_layer_10_desc;
+
+  /// Total layers 50 achievement name
+  ///
+  /// In zh, this message translates to:
+  /// **'五十层修为'**
+  String get achievement_total_layers_50;
+
+  /// Total layers 50 achievement description
+  ///
+  /// In zh, this message translates to:
+  /// **'累计突破50个小境界'**
+  String get achievement_total_layers_50_desc;
+
+  /// Total layers 100 achievement name
+  ///
+  /// In zh, this message translates to:
+  /// **'百层修为'**
+  String get achievement_total_layers_100;
+
+  /// Total layers 100 achievement description
+  ///
+  /// In zh, this message translates to:
+  /// **'累计突破100个小境界'**
+  String get achievement_total_layers_100_desc;
+
+  /// Cultivate 100 times achievement name
+  ///
+  /// In zh, this message translates to:
+  /// **'勤修苦练'**
+  String get achievement_cultivate_100;
+
+  /// Cultivate 100 times achievement description
+  ///
+  /// In zh, this message translates to:
+  /// **'累计修炼100次'**
+  String get achievement_cultivate_100_desc;
+
+  /// Cultivate 1000 times achievement name
+  ///
+  /// In zh, this message translates to:
+  /// **'修炼达人'**
+  String get achievement_cultivate_1000;
+
+  /// Cultivate 1000 times achievement description
+  ///
+  /// In zh, this message translates to:
+  /// **'累计修炼1000次'**
+  String get achievement_cultivate_1000_desc;
+
+  /// Cultivate 10000 times achievement name
+  ///
+  /// In zh, this message translates to:
+  /// **'修炼大师'**
+  String get achievement_cultivate_10000;
+
+  /// Cultivate 10000 times achievement description
+  ///
+  /// In zh, this message translates to:
+  /// **'累计修炼10000次'**
+  String get achievement_cultivate_10000_desc;
+
+  /// First technique achievement name
+  ///
+  /// In zh, this message translates to:
+  /// **'功法入门'**
+  String get achievement_first_technique;
+
+  /// First technique achievement description
+  ///
+  /// In zh, this message translates to:
+  /// **'学会第一个功法'**
+  String get achievement_first_technique_desc;
+
+  /// Technique collector achievement name
+  ///
+  /// In zh, this message translates to:
+  /// **'功法收集者'**
+  String get achievement_technique_collector;
+
+  /// Technique collector achievement description
+  ///
+  /// In zh, this message translates to:
+  /// **'学会3个不同的功法'**
+  String get achievement_technique_collector_desc;
+
+  /// Technique master achievement name
+  ///
+  /// In zh, this message translates to:
+  /// **'功法大师'**
+  String get achievement_technique_master;
+
+  /// Technique master achievement description
+  ///
+  /// In zh, this message translates to:
+  /// **'学会5个不同的功法'**
+  String get achievement_technique_master_desc;
+
+  /// First equipment achievement name
+  ///
+  /// In zh, this message translates to:
+  /// **'初次装备'**
+  String get achievement_first_equipment;
+
+  /// First equipment achievement description
+  ///
+  /// In zh, this message translates to:
+  /// **'获得第一件装备'**
+  String get achievement_first_equipment_desc;
+
+  /// Equipment collector achievement name
+  ///
+  /// In zh, this message translates to:
+  /// **'装备收集者'**
+  String get achievement_equipment_collector;
+
+  /// Equipment collector achievement description
+  ///
+  /// In zh, this message translates to:
+  /// **'拥有10件装备'**
+  String get achievement_equipment_collector_desc;
+
+  /// Equipment hoarder achievement name
+  ///
+  /// In zh, this message translates to:
+  /// **'装备囤积者'**
+  String get achievement_equipment_hoarder;
+
+  /// Equipment hoarder achievement description
+  ///
+  /// In zh, this message translates to:
+  /// **'拥有50件装备'**
+  String get achievement_equipment_hoarder_desc;
+
+  /// Spirit stones 1000 achievement name
+  ///
+  /// In zh, this message translates to:
+  /// **'小有积蓄'**
+  String get achievement_spirit_stones_1000;
+
+  /// Spirit stones 1000 achievement description
+  ///
+  /// In zh, this message translates to:
+  /// **'累计拥有1000灵石'**
+  String get achievement_spirit_stones_1000_desc;
+
+  /// Spirit stones 10000 achievement name
+  ///
+  /// In zh, this message translates to:
+  /// **'灵石大户'**
+  String get achievement_spirit_stones_10000;
+
+  /// Spirit stones 10000 achievement description
+  ///
+  /// In zh, this message translates to:
+  /// **'累计拥有10000灵石'**
+  String get achievement_spirit_stones_10000_desc;
+
+  /// Spirit stones 100000 achievement name
+  ///
+  /// In zh, this message translates to:
+  /// **'富甲一方'**
+  String get achievement_spirit_stones_100000;
+
+  /// Spirit stones 100000 achievement description
+  ///
+  /// In zh, this message translates to:
+  /// **'累计拥有100000灵石'**
+  String get achievement_spirit_stones_100000_desc;
+
+  /// Shop purchase 10 achievement name
+  ///
+  /// In zh, this message translates to:
+  /// **'购物新手'**
+  String get achievement_shop_purchase_10;
+
+  /// Shop purchase 10 achievement description
+  ///
+  /// In zh, this message translates to:
+  /// **'在商店购买10次物品'**
+  String get achievement_shop_purchase_10_desc;
+
+  /// Shop purchase 100 achievement name
+  ///
+  /// In zh, this message translates to:
+  /// **'购物达人'**
+  String get achievement_shop_purchase_100;
+
+  /// Shop purchase 100 achievement description
+  ///
+  /// In zh, this message translates to:
+  /// **'在商店购买100次物品'**
+  String get achievement_shop_purchase_100_desc;
+
+  /// Item user 50 achievement name
+  ///
+  /// In zh, this message translates to:
+  /// **'道具使用者'**
+  String get achievement_item_user_50;
+
+  /// Item user 50 achievement description
+  ///
+  /// In zh, this message translates to:
+  /// **'使用道具50次'**
+  String get achievement_item_user_50_desc;
+
+  /// Item user 500 achievement name
+  ///
+  /// In zh, this message translates to:
+  /// **'道具大师'**
+  String get achievement_item_user_500;
+
+  /// Item user 500 achievement description
+  ///
+  /// In zh, this message translates to:
+  /// **'使用道具500次'**
+  String get achievement_item_user_500_desc;
+
+  /// Cultivation achievement type
+  ///
+  /// In zh, this message translates to:
+  /// **'修炼'**
+  String get achievement_type_cultivation;
+
+  /// Combat achievement type
+  ///
+  /// In zh, this message translates to:
+  /// **'战斗'**
+  String get achievement_type_combat;
+
+  /// Equipment achievement type
+  ///
+  /// In zh, this message translates to:
+  /// **'装备'**
+  String get achievement_type_equipment;
+
+  /// Technique achievement type
+  ///
+  /// In zh, this message translates to:
+  /// **'功法'**
+  String get achievement_type_technique;
+
+  /// General achievement type
+  ///
+  /// In zh, this message translates to:
+  /// **'通用'**
+  String get achievement_type_general;
 }
 
 class _AppLocalizationsDelegate

@@ -3155,5 +3155,233 @@
   "enemy_type_spirit": "灵体",
   "@enemy_type_spirit": {
     "description": "Spirit enemy type"
+  },
+  "achievement_first_breakthrough": "初窥门径",
+  "@achievement_first_breakthrough": {
+    "description": "First breakthrough achievement name"
+  },
+  "achievement_first_breakthrough_desc": "突破到练气期",
+  "@achievement_first_breakthrough_desc": {
+    "description": "First breakthrough achievement description"
+  },
+  "achievement_foundation_builder": "筑基修士",
+  "@achievement_foundation_builder": {
+    "description": "Foundation builder achievement name"
+  },
+  "achievement_foundation_builder_desc": "突破到筑基期",
+  "@achievement_foundation_builder_desc": {
+    "description": "Foundation builder achievement description"
+  },
+  "achievement_golden_core": "金丹大道",
+  "@achievement_golden_core": {
+    "description": "Golden core achievement name"
+  },
+  "achievement_golden_core_desc": "凝结金丹，踏入金丹期",
+  "@achievement_golden_core_desc": {
+    "description": "Golden core achievement description"
+  },
+  "achievement_nascent_soul": "元婴之境",
+  "@achievement_nascent_soul": {
+    "description": "Nascent soul achievement name"
+  },
+  "achievement_nascent_soul_desc": "元婴出窍，超凡脱俗",
+  "@achievement_nascent_soul_desc": {
+    "description": "Nascent soul achievement description"
+  },
+  "achievement_spirit_transformation": "化神通玄",
+  "@achievement_spirit_transformation": {
+    "description": "Spirit transformation achievement name"
+  },
+  "achievement_spirit_transformation_desc": "突破到化神期",
+  "@achievement_spirit_transformation_desc": {
+    "description": "Spirit transformation achievement description"
+  },
+  "achievement_void_refinement": "炼虚合道",
+  "@achievement_void_refinement": {
+    "description": "Void refinement achievement name"
+  },
+  "achievement_void_refinement_desc": "突破到炼虚期，超脱凡俗",
+  "@achievement_void_refinement_desc": {
+    "description": "Void refinement achievement description"
+  },
+  "achievement_immortal_ascension": "飞升仙界",
+  "@achievement_immortal_ascension": {
+    "description": "Immortal ascension achievement name"
+  },
+  "achievement_immortal_ascension_desc": "突破到飞升期，成为真正的仙人",
+  "@achievement_immortal_ascension_desc": {
+    "description": "Immortal ascension achievement description"
+  },
+  "achievement_layer_10": "十层之境",
+  "@achievement_layer_10": {
+    "description": "Layer 10 achievement name"
+  },
+  "achievement_layer_10_desc": "在任意境界达到第10层",
+  "@achievement_layer_10_desc": {
+    "description": "Layer 10 achievement description"
+  },
+  "achievement_total_layers_50": "五十层修为",
+  "@achievement_total_layers_50": {
+    "description": "Total layers 50 achievement name"
+  },
+  "achievement_total_layers_50_desc": "累计突破50个小境界",
+  "@achievement_total_layers_50_desc": {
+    "description": "Total layers 50 achievement description"
+  },
+  "achievement_total_layers_100": "百层修为",
+  "@achievement_total_layers_100": {
+    "description": "Total layers 100 achievement name"
+  },
+  "achievement_total_layers_100_desc": "累计突破100个小境界",
+  "@achievement_total_layers_100_desc": {
+    "description": "Total layers 100 achievement description"
+  },
+  "achievement_cultivate_100": "勤修苦练",
+  "@achievement_cultivate_100": {
+    "description": "Cultivate 100 times achievement name"
+  },
+  "achievement_cultivate_100_desc": "累计修炼100次",
+  "@achievement_cultivate_100_desc": {
+    "description": "Cultivate 100 times achievement description"
+  },
+  "achievement_cultivate_1000": "修炼达人",
+  "@achievement_cultivate_1000": {
+    "description": "Cultivate 1000 times achievement name"
+  },
+  "achievement_cultivate_1000_desc": "累计修炼1000次",
+  "@achievement_cultivate_1000_desc": {
+    "description": "Cultivate 1000 times achievement description"
+  },
+  "achievement_cultivate_10000": "修炼大师",
+  "@achievement_cultivate_10000": {
+    "description": "Cultivate 10000 times achievement name"
+  },
+  "achievement_cultivate_10000_desc": "累计修炼10000次",
+  "@achievement_cultivate_10000_desc": {
+    "description": "Cultivate 10000 times achievement description"
+  },
+  "achievement_first_technique": "功法入门",
+  "@achievement_first_technique": {
+    "description": "First technique achievement name"
+  },
+  "achievement_first_technique_desc": "学会第一个功法",
+  "@achievement_first_technique_desc": {
+    "description": "First technique achievement description"
+  },
+  "achievement_technique_collector": "功法收集者",
+  "@achievement_technique_collector": {
+    "description": "Technique collector achievement name"
+  },
+  "achievement_technique_collector_desc": "学会3个不同的功法",
+  "@achievement_technique_collector_desc": {
+    "description": "Technique collector achievement description"
+  },
+  "achievement_technique_master": "功法大师",
+  "@achievement_technique_master": {
+    "description": "Technique master achievement name"
+  },
+  "achievement_technique_master_desc": "学会5个不同的功法",
+  "@achievement_technique_master_desc": {
+    "description": "Technique master achievement description"
+  },
+  "achievement_first_equipment": "初次装备",
+  "@achievement_first_equipment": {
+    "description": "First equipment achievement name"
+  },
+  "achievement_first_equipment_desc": "获得第一件装备",
+  "@achievement_first_equipment_desc": {
+    "description": "First equipment achievement description"
+  },
+  "achievement_equipment_collector": "装备收集者",
+  "@achievement_equipment_collector": {
+    "description": "Equipment collector achievement name"
+  },
+  "achievement_equipment_collector_desc": "拥有10件装备",
+  "@achievement_equipment_collector_desc": {
+    "description": "Equipment collector achievement description"
+  },
+  "achievement_equipment_hoarder": "装备囤积者",
+  "@achievement_equipment_hoarder": {
+    "description": "Equipment hoarder achievement name"
+  },
+  "achievement_equipment_hoarder_desc": "拥有50件装备",
+  "@achievement_equipment_hoarder_desc": {
+    "description": "Equipment hoarder achievement description"
+  },
+  "achievement_spirit_stones_1000": "小有积蓄",
+  "@achievement_spirit_stones_1000": {
+    "description": "Spirit stones 1000 achievement name"
+  },
+  "achievement_spirit_stones_1000_desc": "累计拥有1000灵石",
+  "@achievement_spirit_stones_1000_desc": {
+    "description": "Spirit stones 1000 achievement description"
+  },
+  "achievement_spirit_stones_10000": "灵石大户",
+  "@achievement_spirit_stones_10000": {
+    "description": "Spirit stones 10000 achievement name"
+  },
+  "achievement_spirit_stones_10000_desc": "累计拥有10000灵石",
+  "@achievement_spirit_stones_10000_desc": {
+    "description": "Spirit stones 10000 achievement description"
+  },
+  "achievement_spirit_stones_100000": "富甲一方",
+  "@achievement_spirit_stones_100000": {
+    "description": "Spirit stones 100000 achievement name"
+  },
+  "achievement_spirit_stones_100000_desc": "累计拥有100000灵石",
+  "@achievement_spirit_stones_100000_desc": {
+    "description": "Spirit stones 100000 achievement description"
+  },
+  "achievement_shop_purchase_10": "购物新手",
+  "@achievement_shop_purchase_10": {
+    "description": "Shop purchase 10 achievement name"
+  },
+  "achievement_shop_purchase_10_desc": "在商店购买10次物品",
+  "@achievement_shop_purchase_10_desc": {
+    "description": "Shop purchase 10 achievement description"
+  },
+  "achievement_shop_purchase_100": "购物达人",
+  "@achievement_shop_purchase_100": {
+    "description": "Shop purchase 100 achievement name"
+  },
+  "achievement_shop_purchase_100_desc": "在商店购买100次物品",
+  "@achievement_shop_purchase_100_desc": {
+    "description": "Shop purchase 100 achievement description"
+  },
+  "achievement_item_user_50": "道具使用者",
+  "@achievement_item_user_50": {
+    "description": "Item user 50 achievement name"
+  },
+  "achievement_item_user_50_desc": "使用道具50次",
+  "@achievement_item_user_50_desc": {
+    "description": "Item user 50 achievement description"
+  },
+  "achievement_item_user_500": "道具大师",
+  "@achievement_item_user_500": {
+    "description": "Item user 500 achievement name"
+  },
+  "achievement_item_user_500_desc": "使用道具500次",
+  "@achievement_item_user_500_desc": {
+    "description": "Item user 500 achievement description"
+  },
+  "achievement_type_cultivation": "修炼",
+  "@achievement_type_cultivation": {
+    "description": "Cultivation achievement type"
+  },
+  "achievement_type_combat": "战斗",
+  "@achievement_type_combat": {
+    "description": "Combat achievement type"
+  },
+  "achievement_type_equipment": "装备",
+  "@achievement_type_equipment": {
+    "description": "Equipment achievement type"
+  },
+  "achievement_type_technique": "功法",
+  "@achievement_type_technique": {
+    "description": "Technique achievement type"
+  },
+  "achievement_type_general": "通用",
+  "@achievement_type_general": {
+    "description": "General achievement type"
   }
 }

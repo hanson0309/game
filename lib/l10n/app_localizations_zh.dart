@@ -2034,4 +2034,326 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get item_basic_manual => '基础修炼手册';
+
+  @override
+  String get equipment_wooden_sword => '木剑';
+
+  @override
+  String get equipment_wooden_sword_desc => '普通的木制长剑，适合初学者使用';
+
+  @override
+  String get equipment_iron_sword_desc => '锋利的铁制长剑，比木剑更加坚固';
+
+  @override
+  String get equipment_cloth_armor => '布甲';
+
+  @override
+  String get equipment_cloth_armor_desc => '简单的布制护甲，提供基础防护';
+
+  @override
+  String get equipment_leather_armor_desc => '皮革护甲，轻便且坚韧';
+
+  @override
+  String get equipment_steel_armor_desc => '坚固的钢制护甲，提供良好的防护';
+
+  @override
+  String get equipment_steel_sword_desc => '高品质钢剑，锋利无比';
+
+  @override
+  String get equipment_spirit_sword_desc => '蕴含灵力的宝剑';
+
+  @override
+  String get equipment_jade_pendant_desc => '增强灵力的玉佩';
+
+  @override
+  String get equipment_spirit_ring_desc => '蕴含灵气的戒指';
+
+  @override
+  String get shop_item_equipped => '已装备';
+
+  @override
+  String get shop_item_buy => '购买';
+
+  @override
+  String shop_purchase_success(String itemName) {
+    return '✅ 成功购买 $itemName';
+  }
+
+  @override
+  String shop_insufficient_currency(String currency) {
+    return '❌ $currency不足';
+  }
+
+  @override
+  String get equipment_attack_bonus => '攻击力';
+
+  @override
+  String get equipment_defense_bonus => '防御力';
+
+  @override
+  String get equipment_durability => '耐久度';
+
+  @override
+  String get task_type_daily => '日常';
+
+  @override
+  String get task_type_main => '主线';
+
+  @override
+  String get task_type_weekly => '周常';
+
+  @override
+  String get task_type_completed => '已完成';
+
+  @override
+  String get task_empty_message => '还没有完成任何任务\n继续努力修炼吧！';
+
+  @override
+  String get task_progress_label => '进度';
+
+  @override
+  String get task_claim_reward => '领取奖励';
+
+  @override
+  String get task_status_completed => '已完成';
+
+  @override
+  String get task_generate_ai => '生成任务';
+
+  @override
+  String get enemy_wild_rabbit => '野兔';
+
+  @override
+  String get enemy_wild_rabbit_desc => '森林中常见的小动物，虽然弱小但动作敏捷';
+
+  @override
+  String get enemy_forest_wolf => '森林狼';
+
+  @override
+  String get enemy_forest_wolf_desc => '凶猛的狼群首领，拥有锋利的爪牙';
+
+  @override
+  String get enemy_shadow_cat => '影猫';
+
+  @override
+  String get enemy_shadow_cat_desc => '神秘的暗影生物，擅长隐身和偷袭';
+
+  @override
+  String get enemy_swamp_crocodile => '沼泽鳄鱼';
+
+  @override
+  String get enemy_swamp_crocodile_desc => '凶猛的沼泽霸主，拥有强大的咬合力和厚实的鳞甲';
+
+  @override
+  String get enemy_iron_golem => '铁傀儡';
+
+  @override
+  String get enemy_iron_golem_desc => '用精铁打造的战斗傀儡，防御力惊人';
+
+  @override
+  String get enemy_fire_spirit => '火灵';
+
+  @override
+  String get enemy_fire_spirit_desc => '由纯粹火焰凝聚而成的灵体，攻击带有灼烧效果';
+
+  @override
+  String get enemy_rogue_cultivator => '邪修';
+
+  @override
+  String get enemy_rogue_cultivator_desc => '误入歧途的修炼者，使用邪恶的功法';
+
+  @override
+  String get enemy_ancient_dragon => '远古巨龙';
+
+  @override
+  String get enemy_ancient_dragon_desc => '传说中的强大生物，拥有毁天灭地的力量';
+
+  @override
+  String get enemy_demon_lord => '魔王';
+
+  @override
+  String get enemy_demon_lord_desc => '来自魔界的强大存在，掌控着黑暗力量';
+
+  @override
+  String get enemy_type_beast => '妖兽';
+
+  @override
+  String get enemy_type_demon => '魔族';
+
+  @override
+  String get enemy_type_cultivator => '修炼者';
+
+  @override
+  String get enemy_type_spirit => '灵体';
+
+  @override
+  String get achievement_first_breakthrough => '初窥门径';
+
+  @override
+  String get achievement_first_breakthrough_desc => '突破到练气期';
+
+  @override
+  String get achievement_foundation_builder => '筑基修士';
+
+  @override
+  String get achievement_foundation_builder_desc => '突破到筑基期';
+
+  @override
+  String get achievement_golden_core => '金丹大道';
+
+  @override
+  String get achievement_golden_core_desc => '凝结金丹，踏入金丹期';
+
+  @override
+  String get achievement_nascent_soul => '元婴之境';
+
+  @override
+  String get achievement_nascent_soul_desc => '元婴出窍，超凡脱俗';
+
+  @override
+  String get achievement_spirit_transformation => '化神通玄';
+
+  @override
+  String get achievement_spirit_transformation_desc => '突破到化神期';
+
+  @override
+  String get achievement_void_refinement => '炼虚合道';
+
+  @override
+  String get achievement_void_refinement_desc => '突破到炼虚期，超脱凡俗';
+
+  @override
+  String get achievement_immortal_ascension => '飞升仙界';
+
+  @override
+  String get achievement_immortal_ascension_desc => '突破到飞升期，成为真正的仙人';
+
+  @override
+  String get achievement_layer_10 => '十层之境';
+
+  @override
+  String get achievement_layer_10_desc => '在任意境界达到第10层';
+
+  @override
+  String get achievement_total_layers_50 => '五十层修为';
+
+  @override
+  String get achievement_total_layers_50_desc => '累计突破50个小境界';
+
+  @override
+  String get achievement_total_layers_100 => '百层修为';
+
+  @override
+  String get achievement_total_layers_100_desc => '累计突破100个小境界';
+
+  @override
+  String get achievement_cultivate_100 => '勤修苦练';
+
+  @override
+  String get achievement_cultivate_100_desc => '累计修炼100次';
+
+  @override
+  String get achievement_cultivate_1000 => '修炼达人';
+
+  @override
+  String get achievement_cultivate_1000_desc => '累计修炼1000次';
+
+  @override
+  String get achievement_cultivate_10000 => '修炼大师';
+
+  @override
+  String get achievement_cultivate_10000_desc => '累计修炼10000次';
+
+  @override
+  String get achievement_first_technique => '功法入门';
+
+  @override
+  String get achievement_first_technique_desc => '学会第一个功法';
+
+  @override
+  String get achievement_technique_collector => '功法收集者';
+
+  @override
+  String get achievement_technique_collector_desc => '学会3个不同的功法';
+
+  @override
+  String get achievement_technique_master => '功法大师';
+
+  @override
+  String get achievement_technique_master_desc => '学会5个不同的功法';
+
+  @override
+  String get achievement_first_equipment => '初次装备';
+
+  @override
+  String get achievement_first_equipment_desc => '获得第一件装备';
+
+  @override
+  String get achievement_equipment_collector => '装备收集者';
+
+  @override
+  String get achievement_equipment_collector_desc => '拥有10件装备';
+
+  @override
+  String get achievement_equipment_hoarder => '装备囤积者';
+
+  @override
+  String get achievement_equipment_hoarder_desc => '拥有50件装备';
+
+  @override
+  String get achievement_spirit_stones_1000 => '小有积蓄';
+
+  @override
+  String get achievement_spirit_stones_1000_desc => '累计拥有1000灵石';
+
+  @override
+  String get achievement_spirit_stones_10000 => '灵石大户';
+
+  @override
+  String get achievement_spirit_stones_10000_desc => '累计拥有10000灵石';
+
+  @override
+  String get achievement_spirit_stones_100000 => '富甲一方';
+
+  @override
+  String get achievement_spirit_stones_100000_desc => '累计拥有100000灵石';
+
+  @override
+  String get achievement_shop_purchase_10 => '购物新手';
+
+  @override
+  String get achievement_shop_purchase_10_desc => '在商店购买10次物品';
+
+  @override
+  String get achievement_shop_purchase_100 => '购物达人';
+
+  @override
+  String get achievement_shop_purchase_100_desc => '在商店购买100次物品';
+
+  @override
+  String get achievement_item_user_50 => '道具使用者';
+
+  @override
+  String get achievement_item_user_50_desc => '使用道具50次';
+
+  @override
+  String get achievement_item_user_500 => '道具大师';
+
+  @override
+  String get achievement_item_user_500_desc => '使用道具500次';
+
+  @override
+  String get achievement_type_cultivation => '修炼';
+
+  @override
+  String get achievement_type_combat => '战斗';
+
+  @override
+  String get achievement_type_equipment => '装备';
+
+  @override
+  String get achievement_type_technique => '功法';
+
+  @override
+  String get achievement_type_general => '通用';
 }

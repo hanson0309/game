@@ -2068,4 +2068,361 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get item_basic_manual => 'Basic Cultivation Manual';
+
+  @override
+  String get equipment_wooden_sword => 'Wooden Sword';
+
+  @override
+  String get equipment_wooden_sword_desc =>
+      'Ordinary wooden longsword, suitable for beginners';
+
+  @override
+  String get equipment_iron_sword_desc =>
+      'Sharp iron longsword, more durable than wooden sword';
+
+  @override
+  String get equipment_cloth_armor => 'Cloth Armor';
+
+  @override
+  String get equipment_cloth_armor_desc =>
+      'Simple cloth armor, provides basic protection';
+
+  @override
+  String get equipment_leather_armor_desc => 'Leather armor, light and durable';
+
+  @override
+  String get equipment_steel_armor_desc =>
+      'Sturdy steel armor, provides good protection';
+
+  @override
+  String get equipment_steel_sword_desc =>
+      'High-quality steel sword with excellent sharpness';
+
+  @override
+  String get equipment_spirit_sword_desc =>
+      'Sword imbued with spiritual energy';
+
+  @override
+  String get equipment_jade_pendant_desc =>
+      'Jade pendant that enhances spiritual power';
+
+  @override
+  String get equipment_spirit_ring_desc => 'Ring containing spiritual energy';
+
+  @override
+  String get shop_item_equipped => 'Equipped';
+
+  @override
+  String get shop_item_buy => 'Buy';
+
+  @override
+  String shop_purchase_success(String itemName) {
+    return '✅ Successfully purchased $itemName';
+  }
+
+  @override
+  String shop_insufficient_currency(String currency) {
+    return '❌ Insufficient $currency';
+  }
+
+  @override
+  String get equipment_attack_bonus => 'Attack';
+
+  @override
+  String get equipment_defense_bonus => 'Defense';
+
+  @override
+  String get equipment_durability => 'Durability';
+
+  @override
+  String get task_type_daily => 'Daily';
+
+  @override
+  String get task_type_main => 'Main Quest';
+
+  @override
+  String get task_type_weekly => 'Weekly';
+
+  @override
+  String get task_type_completed => 'Completed';
+
+  @override
+  String get task_empty_message => 'No tasks completed yet\nKeep cultivating!';
+
+  @override
+  String get task_progress_label => 'Progress';
+
+  @override
+  String get task_claim_reward => 'Claim Reward';
+
+  @override
+  String get task_status_completed => 'Completed';
+
+  @override
+  String get task_generate_ai => 'Generate Task';
+
+  @override
+  String get enemy_wild_rabbit => 'Wild Rabbit';
+
+  @override
+  String get enemy_wild_rabbit_desc =>
+      'A common small animal in the forest, weak but agile';
+
+  @override
+  String get enemy_forest_wolf => 'Forest Wolf';
+
+  @override
+  String get enemy_forest_wolf_desc =>
+      'Fierce pack leader with sharp claws and fangs';
+
+  @override
+  String get enemy_shadow_cat => 'Shadow Cat';
+
+  @override
+  String get enemy_shadow_cat_desc =>
+      'Mysterious shadow creature skilled in stealth and ambush';
+
+  @override
+  String get enemy_swamp_crocodile => 'Swamp Crocodile';
+
+  @override
+  String get enemy_swamp_crocodile_desc =>
+      'Fierce swamp predator with powerful bite and thick scales';
+
+  @override
+  String get enemy_iron_golem => 'Iron Golem';
+
+  @override
+  String get enemy_iron_golem_desc =>
+      'Battle construct forged from refined iron with incredible defense';
+
+  @override
+  String get enemy_fire_spirit => 'Fire Spirit';
+
+  @override
+  String get enemy_fire_spirit_desc =>
+      'Spirit formed from pure flames, attacks inflict burning';
+
+  @override
+  String get enemy_rogue_cultivator => 'Rogue Cultivator';
+
+  @override
+  String get enemy_rogue_cultivator_desc =>
+      'Cultivator who strayed from the path, uses evil techniques';
+
+  @override
+  String get enemy_ancient_dragon => 'Ancient Dragon';
+
+  @override
+  String get enemy_ancient_dragon_desc =>
+      'Legendary creature of immense power capable of destruction';
+
+  @override
+  String get enemy_demon_lord => 'Demon Lord';
+
+  @override
+  String get enemy_demon_lord_desc =>
+      'Powerful being from the demon realm wielding dark forces';
+
+  @override
+  String get enemy_type_beast => 'Beast';
+
+  @override
+  String get enemy_type_demon => 'Demon';
+
+  @override
+  String get enemy_type_cultivator => 'Cultivator';
+
+  @override
+  String get enemy_type_spirit => 'Spirit';
+
+  @override
+  String get achievement_first_breakthrough => 'First Steps';
+
+  @override
+  String get achievement_first_breakthrough_desc =>
+      'Break through to Qi Refining stage';
+
+  @override
+  String get achievement_foundation_builder => 'Foundation Builder';
+
+  @override
+  String get achievement_foundation_builder_desc =>
+      'Break through to Foundation Establishment';
+
+  @override
+  String get achievement_golden_core => 'Golden Core';
+
+  @override
+  String get achievement_golden_core_desc =>
+      'Form Golden Core and enter Golden Core stage';
+
+  @override
+  String get achievement_nascent_soul => 'Nascent Soul';
+
+  @override
+  String get achievement_nascent_soul_desc =>
+      'Nascent Soul emerges, transcending mortality';
+
+  @override
+  String get achievement_spirit_transformation => 'Spirit Transformation';
+
+  @override
+  String get achievement_spirit_transformation_desc =>
+      'Break through to Spirit Transformation stage';
+
+  @override
+  String get achievement_void_refinement => 'Void Refinement';
+
+  @override
+  String get achievement_void_refinement_desc =>
+      'Break through to Void Refinement, transcend the mundane';
+
+  @override
+  String get achievement_immortal_ascension => 'Immortal Ascension';
+
+  @override
+  String get achievement_immortal_ascension_desc =>
+      'Ascend to Immortal stage, become a true immortal';
+
+  @override
+  String get achievement_layer_10 => 'Ten Layers Realm';
+
+  @override
+  String get achievement_layer_10_desc => 'Reach the 10th layer in any realm';
+
+  @override
+  String get achievement_total_layers_50 => 'Fifty Layers Cultivation';
+
+  @override
+  String get achievement_total_layers_50_desc =>
+      'Break through 50 minor realms in total';
+
+  @override
+  String get achievement_total_layers_100 => 'Hundred Layers Cultivation';
+
+  @override
+  String get achievement_total_layers_100_desc =>
+      'Break through 100 minor realms in total';
+
+  @override
+  String get achievement_cultivate_100 => 'Diligent Practice';
+
+  @override
+  String get achievement_cultivate_100_desc => 'Cultivate 100 times in total';
+
+  @override
+  String get achievement_cultivate_1000 => 'Cultivation Expert';
+
+  @override
+  String get achievement_cultivate_1000_desc => 'Cultivate 1000 times in total';
+
+  @override
+  String get achievement_cultivate_10000 => 'Cultivation Master';
+
+  @override
+  String get achievement_cultivate_10000_desc =>
+      'Cultivate 10000 times in total';
+
+  @override
+  String get achievement_first_technique => 'Technique Initiate';
+
+  @override
+  String get achievement_first_technique_desc => 'Learn your first technique';
+
+  @override
+  String get achievement_technique_collector => 'Technique Collector';
+
+  @override
+  String get achievement_technique_collector_desc =>
+      'Learn 3 different techniques';
+
+  @override
+  String get achievement_technique_master => 'Technique Master';
+
+  @override
+  String get achievement_technique_master_desc =>
+      'Learn 5 different techniques';
+
+  @override
+  String get achievement_first_equipment => 'First Equipment';
+
+  @override
+  String get achievement_first_equipment_desc =>
+      'Obtain your first piece of equipment';
+
+  @override
+  String get achievement_equipment_collector => 'Equipment Collector';
+
+  @override
+  String get achievement_equipment_collector_desc =>
+      'Own 10 pieces of equipment';
+
+  @override
+  String get achievement_equipment_hoarder => 'Equipment Hoarder';
+
+  @override
+  String get achievement_equipment_hoarder_desc => 'Own 50 pieces of equipment';
+
+  @override
+  String get achievement_spirit_stones_1000 => 'Small Fortune';
+
+  @override
+  String get achievement_spirit_stones_1000_desc =>
+      'Accumulate 1000 spirit stones';
+
+  @override
+  String get achievement_spirit_stones_10000 => 'Spirit Stone Tycoon';
+
+  @override
+  String get achievement_spirit_stones_10000_desc =>
+      'Accumulate 10000 spirit stones';
+
+  @override
+  String get achievement_spirit_stones_100000 => 'Wealthy Magnate';
+
+  @override
+  String get achievement_spirit_stones_100000_desc =>
+      'Accumulate 100000 spirit stones';
+
+  @override
+  String get achievement_shop_purchase_10 => 'Shopping Novice';
+
+  @override
+  String get achievement_shop_purchase_10_desc =>
+      'Purchase items from the shop 10 times';
+
+  @override
+  String get achievement_shop_purchase_100 => 'Shopping Expert';
+
+  @override
+  String get achievement_shop_purchase_100_desc =>
+      'Purchase items from the shop 100 times';
+
+  @override
+  String get achievement_item_user_50 => 'Item User';
+
+  @override
+  String get achievement_item_user_50_desc => 'Use items 50 times';
+
+  @override
+  String get achievement_item_user_500 => 'Item Master';
+
+  @override
+  String get achievement_item_user_500_desc => 'Use items 500 times';
+
+  @override
+  String get achievement_type_cultivation => 'Cultivation';
+
+  @override
+  String get achievement_type_combat => 'Combat';
+
+  @override
+  String get achievement_type_equipment => 'Equipment';
+
+  @override
+  String get achievement_type_technique => 'Technique';
+
+  @override
+  String get achievement_type_general => 'General';
 }
