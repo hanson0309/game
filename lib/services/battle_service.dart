@@ -25,7 +25,7 @@ class BattleService extends ChangeNotifier {
 
   void startBattle(Enemy enemy, Player player, AppLocalizations l10n) {
     if (kDebugMode) {
-      print('[BattleService] 开始战斗: ${enemy.getName(l10n)}');
+      print('[BattleService] Starting battle: ${enemy.getName(l10n)}');
     }
     _player = player;
     _currentBattle = BattleState(
@@ -36,7 +36,7 @@ class BattleService extends ChangeNotifier {
       playerCurrentMana: player.currentMana,
       isPlayerTurn: true,
     );
-    _currentBattle!.addLog('遭遇 ${enemy.getName(l10n)}！战斗开始！');
+    _currentBattle!.addLog('Encountered ${enemy.getName(l10n)}! Battle begins!');
     notifyListeners();
   }
 
@@ -53,7 +53,7 @@ class BattleService extends ChangeNotifier {
     );
 
     _currentBattle!.enemyCurrentHealth -= damage;
-    _currentBattle!.addLog('你对 ${_currentBattle!.enemy.getName(l10n)} 造成了 ${damage.toStringAsFixed(1)} 点伤害');
+    _currentBattle!.addLog('You dealt ${damage.toStringAsFixed(1)} damage to ${_currentBattle!.enemy.getName(l10n)}');
 
     _triggerHitEffect('enemy');
 
@@ -83,7 +83,7 @@ class BattleService extends ChangeNotifier {
 
     final manaCost = skill.getEffectAtLevel('mana_cost', learnedTech.level);
     if (_currentBattle!.playerCurrentMana < manaCost) {
-      _currentBattle!.addLog('灵力不足！');
+      _currentBattle!.addLog('Insufficient mana!');
       notifyListeners();
       return;
     }
@@ -100,7 +100,7 @@ class BattleService extends ChangeNotifier {
     );
 
     _currentBattle!.enemyCurrentHealth -= damage;
-    _currentBattle!.addLog('你使用 ${skill.name} 对 ${_currentBattle!.enemy.getName(l10n)} 造成了 ${damage.toStringAsFixed(1)} 点伤害');
+    _currentBattle!.addLog('You used ${skill.name} and dealt ${damage.toStringAsFixed(1)} damage to ${_currentBattle!.enemy.getName(l10n)}');
 
     _triggerHitEffect('enemy');
 
@@ -117,7 +117,7 @@ class BattleService extends ChangeNotifier {
 
   void _scheduleEnemyTurn(AppLocalizations l10n) {
     _enemyTurnTimer?.cancel();
-    // 减少敌人回合延迟到800ms，让战斗更流畅
+    // Reduced enemy turn delay to 800ms for smoother combat
     _enemyTurnTimer = Timer(const Duration(milliseconds: 800), () {
       _executeEnemyTurn(l10n);
     });
@@ -143,7 +143,7 @@ class BattleService extends ChangeNotifier {
 
       _currentBattle!.enemyCurrentMana -= 20;
       _currentBattle!.playerCurrentHealth -= damage;
-      _currentBattle!.addLog('${_currentBattle!.enemy.getName(l10n)} 使用 $skillName 对你造成了 ${damage.toStringAsFixed(1)} 点伤害');
+      _currentBattle!.addLog('${_currentBattle!.enemy.getName(l10n)} used $skillName and dealt ${damage.toStringAsFixed(1)} damage to you');
 
       _triggerHitEffect('player');
     } else {
@@ -155,7 +155,7 @@ class BattleService extends ChangeNotifier {
       );
 
       _currentBattle!.playerCurrentHealth -= damage;
-      _currentBattle!.addLog('${_currentBattle!.enemy.getName(l10n)} 攻击了你，造成 ${damage.toStringAsFixed(1)} 点伤害');
+      _currentBattle!.addLog('${_currentBattle!.enemy.getName(l10n)} attacked you, dealing ${damage.toStringAsFixed(1)} damage');
 
       _triggerHitEffect('player');
     }
@@ -181,51 +181,51 @@ class BattleService extends ChangeNotifier {
     if (_currentBattle == null || _player == null) return;
 
     final enemy = _currentBattle!.enemy;
-    _currentBattle!.addLog('你击败了 ${enemy.getName(l10n)}！');
+    _currentBattle!.addLog('You defeated ${enemy.getName(l10n)}!');
 
     final droppedItems = <String>[];
     final rewards = <String>[];
 
-    // 灵石固定掉落
+    // Spirit stones fixed drop
     _player!.spiritStones += enemy.spiritStoneReward;
-    rewards.add('${enemy.spiritStoneReward} 灵石');
+    rewards.add('${enemy.spiritStoneReward} Spirit Stones');
 
-    // 材料掉落 (60-80%概率)
+    // Material drop (60-80% chance)
     final materialDropChance = 0.6 + _random.nextDouble() * 0.2;
     if (_random.nextDouble() < materialDropChance) {
       final materials = _getMaterialsByEnemyType(enemy.type, enemy.level);
       if (materials.isNotEmpty) {
         final material = materials[_random.nextInt(materials.length)];
         droppedItems.add(material);
-        _player!.addMaterial(material, 1); // 添加材料到玩家背包
+        _player!.addMaterial(material, 1); // Add material to player inventory
       }
     }
 
-    // 装备掉落 (使用原有的dropRates)
+    // Equipment drop (using original dropRates)
     enemy.dropRates.forEach((itemId, dropRate) {
       if (_random.nextDouble() < dropRate) {
         droppedItems.add(itemId);
       }
     });
 
-    // 经验丹掉落 (10-20%概率，根据敌人等级)
+    // Experience pill drop (10-20% chance, based on enemy level)
     final expPillChance = 0.1 + (enemy.level * 0.025);
     if (_random.nextDouble() < expPillChance) {
       final expPillType = _getExpPillByLevel(enemy.level);
       droppedItems.add(expPillType);
       final expAmount = _getExpPillValue(expPillType);
       _player!.addExp(expAmount);
-      rewards.add('$expAmount 经验值');
+      rewards.add('$expAmount Experience');
     }
 
     if (droppedItems.isNotEmpty) {
-      _currentBattle!.addLog('获得物品: ${droppedItems.join(", ")}');
+      _currentBattle!.addLog('Obtained items: ${droppedItems.join(", ")}');
     }
 
-    _currentBattle!.addLog('获得 ${rewards.join("、")}');
+    _currentBattle!.addLog('Obtained ${rewards.join(", ")}');
 
     if (kDebugMode) {
-      print('[BattleService] 战斗胜利 - 击败: ${enemy.getName(l10n)}');
+      print('[BattleService] Battle victory - Defeated: ${enemy.getName(l10n)}');
     }
 
     notifyListeners();
@@ -248,18 +248,18 @@ class BattleService extends ChangeNotifier {
   }
 
   String _getExpPillByLevel(int level) {
-    if (level <= 1) return '小还丹';
-    if (level <= 2) return '中还丹';
-    if (level <= 3) return '大还丹';
-    return '极品还丹';
+    if (level <= 1) return 'Minor Restoration Pill';
+    if (level <= 2) return 'Medium Restoration Pill';
+    if (level <= 3) return 'Major Restoration Pill';
+    return 'Supreme Restoration Pill';
   }
 
   int _getExpPillValue(String pillType) {
     switch (pillType) {
-      case '小还丹': return 10;
-      case '中还丹': return 30;
-      case '大还丹': return 100;
-      case '极品还丹': return 300;
+      case 'Minor Restoration Pill': return 10;
+      case 'Medium Restoration Pill': return 30;
+      case 'Major Restoration Pill': return 100;
+      case 'Supreme Restoration Pill': return 300;
       default: return 10;
     }
   }
@@ -267,7 +267,7 @@ class BattleService extends ChangeNotifier {
   void _handleDefeat() {
     if (_currentBattle == null) return;
 
-    _currentBattle!.addLog('你被击败了...');
+    _currentBattle!.addLog('You were defeated...');
     _currentBattle!.playerCurrentHealth = 0;
 
     notifyListeners();
@@ -282,7 +282,7 @@ class BattleService extends ChangeNotifier {
 
   void endBattle() {
     if (kDebugMode) {
-      print('[BattleService] 战斗结束');
+      print('[BattleService] Battle ended');
     }
     _enemyTurnTimer?.cancel();
     _currentBattle = null;
@@ -308,12 +308,12 @@ class BattleService extends ChangeNotifier {
 
     final fleeChance = 0.5 + (_player!.level - _currentBattle!.enemy.level) * 0.1;
     if (_random.nextDouble() < fleeChance.clamp(0.3, 0.9)) {
-      _currentBattle!.addLog('你成功逃跑了！');
+      _currentBattle!.addLog('You successfully fled!');
       notifyListeners();
       await Future.delayed(const Duration(seconds: 1));
       endBattle();
     } else {
-      _currentBattle!.addLog('逃跑失败！');
+      _currentBattle!.addLog('Failed to flee!');
       _currentBattle!.nextTurn();
       notifyListeners();
       _scheduleEnemyTurn(l10n);
