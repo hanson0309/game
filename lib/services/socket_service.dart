@@ -1,29 +1,29 @@
 import 'package:flutter/foundation.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 
-/// Socket.IO 实时通信服务
-/// 处理工会聊天、地图多人等实时功能
+/// Socket.IO real-time communication service
+/// Handles guild chat, multiplayer maps, and other real-time features
 class SocketService extends ChangeNotifier {
   IO.Socket? _socket;
   bool _isConnected = false;
   String? _currentPlayerId;
   String? _currentPlayerName;
   String? _currentGuildId;
-  
-  // 回调函数
+
+  // Callback functions
   Function(Map<String, dynamic>)? onNewGuildMessage;
   Function(Map<String, dynamic>)? onMemberOnline;
   Function(Map<String, dynamic>)? onMemberOffline;
   Function(List<Map<String, dynamic>>)? onOnlineMembers;
   Function(String)? onError;
-  
-  // 地图相关回调（预留）
+
+  // Map-related callbacks (reserved)
   Function(Map<String, dynamic>)? onPlayerJoinedMap;
   Function(Map<String, dynamic>)? onPlayerLeftMap;
   Function(Map<String, dynamic>)? onPlayerMoved;
-  Function(Map<String, dynamic>)? onMapPlayers; // 🆕 地图中已有玩家列表
-  
-  // 世界Boss相关回调
+  Function(Map<String, dynamic>)? onMapPlayers; // 🆕 List of players already in map
+
+  // World Boss related callbacks
   Function(Map<String, dynamic>)? onBossState;
   Function(Map<String, dynamic>)? onBossDefeated;
   Function(Map<String, dynamic>)? onBossRespawned;
@@ -33,15 +33,15 @@ class SocketService extends ChangeNotifier {
   bool get isConnected => _isConnected;
   String? get currentGuildId => _currentGuildId;
   
-  /// 预连接Socket.IO服务器（启动时调用，用于避免冷启动）
-  /// 不带玩家信息，只建立基础连接
+  /// Pre-connect to Socket.IO server (called at startup to avoid cold start)
+  /// No player info, only establishes basic connection
   void preconnect(String serverUrl) {
     if (_socket != null) {
-      debugPrint('⚠️ Socket已有实例，跳过预连接');
+      debugPrint('⚠️ Socket instance already exists, skipping pre-connection');
       return;
     }
 
-    debugPrint('🔌 [预连接] 正在连接Socket.IO服务器: $serverUrl');
+    debugPrint('🔌 [Pre-connect] Connecting to Socket.IO server: $serverUrl');
 
     try {
       _socket = IO.io(serverUrl, <String, dynamic>{
@@ -55,193 +55,193 @@ class SocketService extends ChangeNotifier {
 
       _setupEventHandlers();
       _socket!.connect();
-      debugPrint('✅ [预连接] Socket.connect() 已调用');
+      debugPrint('✅ [Pre-connect] Socket.connect() called');
     } catch (e) {
-      debugPrint('❌ [预连接] 创建Socket失败: $e');
+      debugPrint('❌ [Pre-connect] Failed to create socket: $e');
     }
   }
 
-  /// 连接到Socket.IO服务器（登录后调用，带玩家信息）
+  /// Connect to Socket.IO server (called after login with player info)
   void connect(String serverUrl, String playerId, String playerName) {
-    // 如果已经连接且是同一个玩家，跳过
+    // If already connected and same player, skip
     if (_socket != null && _isConnected && _currentPlayerId == playerId) {
-      debugPrint('⚠️ Socket已连接且玩家相同，跳过重复连接');
+      debugPrint('⚠️ Socket already connected with same player, skipping duplicate connection');
       return;
     }
 
-    // 如果已有预连接，先断开再重新连接（带上玩家信息）
+    // If pre-connected, disconnect and reconnect with player info
     if (_socket != null && _isConnected && _currentPlayerId == null) {
-      debugPrint('🔄 检测到预连接，正在重新连接带上玩家信息...');
+      debugPrint('🔄 Pre-connection detected, reconnecting with player info...');
       disconnect();
     }
-    
-    // 如果有旧连接，先断开
+
+    // If old connection exists, disconnect first
     if (_socket != null) {
-      debugPrint('🔄 检测到旧连接，先断开...');
+      debugPrint('🔄 Old connection detected, disconnecting first...');
       disconnect();
     }
-    
+
     _currentPlayerId = playerId;
     _currentPlayerName = playerName;
-    
-    debugPrint('🔌 正在连接Socket.IO服务器: $serverUrl');
-    
+
+    debugPrint('🔌 Connecting to Socket.IO server: $serverUrl');
+
     try {
       _socket = IO.io(serverUrl, <String, dynamic>{
         'transports': ['websocket'],
-        'autoConnect': false,  // 改为 false，手动连接
+        'autoConnect': false,  // Changed to false, manual connect
         'reconnection': true,
         'reconnectionDelay': 1000,
         'reconnectionDelayMax': 5000,
         'reconnectionAttempts': 5,
       });
-      
-      debugPrint('🔧 Socket实例已创建');
+
+      debugPrint('🔧 Socket instance created');
       _setupEventHandlers();
-      debugPrint('✅ Socket事件处理器设置完成');
-      
-      // 手动连接
-      debugPrint('🔌 开始手动连接Socket...');
+      debugPrint('✅ Socket event handlers setup complete');
+
+      // Manual connect
+      debugPrint('🔌 Starting manual socket connection...');
       _socket!.connect();
-      debugPrint('✅ Socket.connect() 已调用');
+      debugPrint('✅ Socket.connect() called');
     } catch (e) {
-      debugPrint('❌ 创建Socket失败: $e');
+      debugPrint('❌ Failed to create socket: $e');
       _isConnected = false;
     }
   }
   
-  /// 设置事件处理器
+  /// Setup event handlers
   void _setupEventHandlers() {
     if (_socket == null) {
-      debugPrint('⚠️ Socket为null，无法设置事件处理器');
+      debugPrint('⚠️ Socket is null, cannot setup event handlers');
       return;
     }
-    
-    debugPrint('🔧 开始设置Socket事件处理器...');
-    
-    // 连接中
+
+    debugPrint('🔧 Starting to setup socket event handlers...');
+
+    // Connecting
     _socket!.on('connecting', (_) {
-      debugPrint('🔄 Socket.IO正在连接...');
+      debugPrint('🔄 Socket.IO connecting...');
     });
-    
-    // 连接成功
+
+    // Connected
     _socket!.on('connect', (_) {
       _isConnected = true;
-      debugPrint('✅ Socket.IO连接成功: ${_socket!.id}');
+      debugPrint('✅ Socket.IO connected: ${_socket!.id}');
       notifyListeners();
     });
-    
-    // 连接失败
+
+    // Connection error
     _socket!.on('connect_error', (error) {
       _isConnected = false;
-      debugPrint('❌ Socket.IO连接失败: $error');
-      debugPrint('❌ 错误类型: ${error.runtimeType}');
-      onError?.call('连接失败，请检查网络');
+      debugPrint('❌ Socket.IO connection failed: $error');
+      debugPrint('❌ Error type: ${error.runtimeType}');
+      onError?.call('Connection failed, please check network');
       notifyListeners();
     });
-    
-    // 连接超时
+
+    // Connection timeout
     _socket!.on('connect_timeout', (_) {
       _isConnected = false;
-      debugPrint('⏱️ Socket.IO连接超时');
+      debugPrint('⏱️ Socket.IO connection timeout');
       notifyListeners();
     });
-    
-    // 重新连接尝试
+
+    // Reconnection attempt
     _socket!.on('reconnect_attempt', (attempt) {
-      debugPrint('🔄 Socket.IO重连尝试: $attempt');
+      debugPrint('🔄 Socket.IO reconnection attempt: $attempt');
     });
-    
-    // 重新连接失败
+
+    // Reconnection failed
     _socket!.on('reconnect_failed', (_) {
-      debugPrint('❌ Socket.IO重连失败');
+      debugPrint('❌ Socket.IO reconnection failed');
     });
-    
-    // 断开连接
+
+    // Disconnected
     _socket!.on('disconnect', (reason) {
       _isConnected = false;
-      debugPrint('❌ Socket.IO断开连接，原因: $reason');
+      debugPrint('❌ Socket.IO disconnected, reason: $reason');
       notifyListeners();
     });
-    
-    // 重连中
+
+    // Reconnecting
     _socket!.on('reconnect_attempt', (attempt) {
-      debugPrint('🔄 Socket.IO重连尝试: $attempt');
+      debugPrint('🔄 Socket.IO reconnection attempt: $attempt');
     });
-    
-    // 重连成功
+
+    // Reconnected
     _socket!.on('reconnect', (attempt) {
       _isConnected = true;
-      debugPrint('✅ Socket.IO重连成功');
-      
-      // 重连后重新加入工会聊天室
+      debugPrint('✅ Socket.IO reconnected');
+
+      // Rejoin guild chat room after reconnection
       if (_currentGuildId != null && _currentPlayerId != null && _currentPlayerName != null) {
         joinGuildChat(_currentGuildId!, _currentPlayerId!, _currentPlayerName!);
       }
-      
+
       notifyListeners();
     });
-    
-    // 心跳响应
+
+    // Heartbeat response
     _socket!.on('pong', (_) {
-      // debugPrint('💓 心跳响应');
+      // debugPrint('💓 Heartbeat response');
     });
-    
-    // ==================== 工会聊天事件 ====================
-    
-    // 新消息
+
+    // ==================== Guild Chat Events ====================
+
+    // New message
     _socket!.on('new_guild_message', (data) {
-      debugPrint('💬 收到新消息: ${data['playerName']}: ${data['message']}');
+      debugPrint('💬 Received new message: ${data['playerName']}: ${data['message']}');
       onNewGuildMessage?.call(Map<String, dynamic>.from(data));
     });
-    
-    // 成员上线
+
+    // Member online
     _socket!.on('member_online', (data) {
-      debugPrint('👥 成员上线: ${data['playerName']}');
+      debugPrint('👥 Member online: ${data['playerName']}');
       onMemberOnline?.call(Map<String, dynamic>.from(data));
     });
-    
-    // 成员下线
+
+    // Member offline
     _socket!.on('member_offline', (data) {
-      debugPrint('👋 成员下线: ${data['playerName']}');
+      debugPrint('👋 Member offline: ${data['playerName']}');
       onMemberOffline?.call(Map<String, dynamic>.from(data));
     });
-    
-    // 在线成员列表
+
+    // Online members list
     _socket!.on('online_members', (data) {
       final members = (data['members'] as List)
           .map((m) => Map<String, dynamic>.from(m))
           .toList();
-      debugPrint('📋 在线成员: ${members.length}人');
+      debugPrint('📋 Online members: ${members.length} people');
       onOnlineMembers?.call(members);
     });
-    
-    // ==================== 地图多人事件（预留）====================
-    
-    // 玩家加入地图
+
+    // ==================== Multiplayer Map Events (Reserved) ====================
+
+    // Player joined map
     _socket!.on('player_joined_map', (data) {
-      debugPrint('🗺️ 玩家加入地图: ${data['playerName']}');
+      debugPrint('🗺️ Player joined map: ${data['playerName']}');
       onPlayerJoinedMap?.call(Map<String, dynamic>.from(data));
     });
-    
-    // 玩家离开地图
+
+    // Player left map
     _socket!.on('player_left_map', (data) {
-      debugPrint('🚪 玩家离开地图: ${data['playerName']}');
+      debugPrint('🚪 Player left map: ${data['playerName']}');
       onPlayerLeftMap?.call(Map<String, dynamic>.from(data));
     });
-    
-    // 玩家移动
+
+    // Player moved
     _socket!.on('player_moved', (data) {
       onPlayerMoved?.call(Map<String, dynamic>.from(data));
     });
-    
-    // 🆕 地图中已有玩家列表
+
+    // 🆕 Map players list
     _socket!.on('map_players', (data) {
-      debugPrint('📋 收到地图玩家列表事件');
+      debugPrint('📋 Received map players list event');
       onMapPlayers?.call(Map<String, dynamic>.from(data));
     });
-    
-    // ==================== 世界Boss事件 ====================
+
+    // ==================== World Boss Events ====================
 
     _socket!.on('boss_state', (data) {
       onBossState?.call(Map<String, dynamic>.from(data));
@@ -262,81 +262,81 @@ class SocketService extends ChangeNotifier {
     _socket!.on('boss_reward', (data) {
       onBossReward?.call(Map<String, dynamic>.from(data));
     });
-    
-    // 错误消息
+
+    // Error message
     _socket!.on('error', (data) {
-      debugPrint('❌ Socket错误: ${data['message']}');
-      onError?.call(data['message'] ?? '未知错误');
+      debugPrint('❌ Socket error: ${data['message']}');
+      onError?.call(data['message'] ?? 'Unknown error');
     });
   }
   
-  /// 加入工会聊天室
+  /// Join guild chat room
   void joinGuildChat(String guildId, String playerId, String playerName) {
     if (_socket == null || !_isConnected) {
-      debugPrint('⚠️ Socket未连接，无法加入工会聊天');
+      debugPrint('⚠️ Socket not connected, cannot join guild chat');
       return;
     }
-    
+
     _currentGuildId = guildId;
     _currentPlayerId = playerId;
     _currentPlayerName = playerName;
-    
+
     _socket!.emit('join_guild_chat', {
       'guildId': guildId,
       'playerId': playerId,
       'playerName': playerName,
     });
-    
-    debugPrint('📨 发送加入工会聊天请求: $guildId');
+
+    debugPrint('📨 Sent join guild chat request: $guildId');
   }
-  
-  /// 发送工会消息
+
+  /// Send guild message
   void sendGuildMessage(String guildId, String message) {
     if (_socket == null || !_isConnected) {
-      debugPrint('⚠️ Socket未连接，无法发送消息');
-      onError?.call('未连接到服务器');
+      debugPrint('⚠️ Socket not connected, cannot send message');
+      onError?.call('Not connected to server');
       return;
     }
-    
+
     if (message.trim().isEmpty) {
       return;
     }
-    
+
     _socket!.emit('send_guild_message', {
       'guildId': guildId,
       'message': message.trim(),
     });
-    
-    debugPrint('📨 发送消息: $message');
+
+    debugPrint('📨 Sent message: $message');
   }
-  
-  /// 离开工会聊天室
+
+  /// Leave guild chat room
   void leaveGuildChat(String guildId) {
     if (_socket == null || !_isConnected) {
       return;
     }
-    
+
     _socket!.emit('leave_guild_chat', {
       'guildId': guildId,
     });
-    
+
     _currentGuildId = null;
-    debugPrint('👋 离开工会聊天: $guildId');
+    debugPrint('👋 Left guild chat: $guildId');
   }
-  
-  /// 发送心跳
+
+  /// Send heartbeat
   void sendPing() {
     if (_socket != null && _isConnected) {
       _socket!.emit('ping');
     }
   }
-  
-  // ==================== 世界Boss功能 ====================
 
-  /// 加入世界Boss房间
+  // ==================== World Boss Features ====================
+
+  /// Join world boss room
   void joinBossRoom(String playerId, String playerName, int level) {
     if (_socket == null || !_isConnected) {
-      debugPrint('⚠️ Socket未连接，无法进入世界Boss房间');
+      debugPrint('⚠️ Socket not connected, cannot enter world boss room');
       return;
     }
 
@@ -346,23 +346,23 @@ class SocketService extends ChangeNotifier {
       'level': level,
     });
 
-    debugPrint('📨 发送加入世界Boss房间请求: $playerName (等级: $level)');
+    debugPrint('📨 Sent join world boss room request: $playerName (level: $level)');
   }
 
-  /// 离开世界Boss房间
+  /// Leave world boss room
   void leaveBossRoom() {
     if (_socket == null || !_isConnected) {
       return;
     }
 
     _socket!.emit('leave_boss_room', {});
-    debugPrint('👋 离开世界Boss房间');
+    debugPrint('👋 Left world boss room');
   }
 
-  /// 攻击世界Boss
+  /// Attack world boss
   void attackBoss({String skillId = 'basic_attack'}) {
     if (_socket == null || !_isConnected) {
-      debugPrint('⚠️ Socket未连接，无法攻击Boss');
+      debugPrint('⚠️ Socket not connected, cannot attack boss');
       return;
     }
 
@@ -370,73 +370,73 @@ class SocketService extends ChangeNotifier {
       'skillId': skillId,
     });
   }
-  
-  // ==================== 地图多人功能（预留）====================
-  
-  /// 加入地图
+
+  // ==================== Multiplayer Map Features (Reserved) ====================
+
+  /// Join map
   void joinMap(String mapId, String playerId, String playerName, Map<String, double> position, int level) {
     if (_socket == null || !_isConnected) {
-      debugPrint('⚠️ Socket未连接，无法加入地图');
+      debugPrint('⚠️ Socket not connected, cannot join map');
       return;
     }
-    
+
     _socket!.emit('join_map', {
       'mapId': mapId,
       'playerId': playerId,
       'playerName': playerName,
       'position': position,
-      'level': level, // 🆕 包含等级
+      'level': level, // 🆕 Include level
     });
-    
-    debugPrint('📨 发送加入地图请求: $mapId, 等级: $level');
+
+    debugPrint('📨 Sent join map request: $mapId, level: $level');
   }
-  
-  /// 发送玩家移动
+
+  /// Send player movement
   void sendPlayerMove(String mapId, String playerId, Map<String, double> position) {
     if (_socket == null || !_isConnected) {
       return;
     }
-    
+
     _socket!.emit('player_move', {
       'mapId': mapId,
       'playerId': playerId,
       'position': position,
     });
   }
-  
-  /// 离开地图
+
+  /// Leave map
   void leaveMap(String mapId) {
     if (_socket == null || !_isConnected) {
       return;
     }
-    
+
     _socket!.emit('leave_map', {
       'mapId': mapId,
     });
-    
-    debugPrint('👋 离开地图: $mapId');
+
+    debugPrint('👋 Left map: $mapId');
   }
-  
-  /// 断开连接
+
+  /// Disconnect
   void disconnect() {
     if (_socket != null) {
-      debugPrint('🔌 开始断开Socket连接...');
-      
-      // 先断开连接
+      debugPrint('🔌 Starting to disconnect socket...');
+
+      // Disconnect first
       _socket!.disconnect();
-      
-      // 清除所有事件监听器
+
+      // Clear all event listeners
       _socket!.clearListeners();
-      
-      // 不要调用 dispose()，因为 SocketService 是全局的，会被重用
-      // _socket!.dispose(); // ❌ 这会导致再次连接失败
-      
-      // 清空引用
+
+      // Don't call dispose() because SocketService is global and will be reused
+      // _socket!.dispose(); // ❌ This will cause reconnection to fail
+
+      // Clear references
       _socket = null;
       _isConnected = false;
       _currentGuildId = null;
-      
-      debugPrint('✅ Socket.IO已断开并清理');
+
+      debugPrint('✅ Socket.IO disconnected and cleaned up');
       notifyListeners();
     }
   }
