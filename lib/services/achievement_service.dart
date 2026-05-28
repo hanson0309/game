@@ -16,23 +16,23 @@ class AchievementService extends ChangeNotifier {
   List<PlayerAchievement> get playerAchievements => _playerAchievements;
   List<String> get newlyCompletedAchievements => _newlyCompletedAchievements;
 
-  // 获取已完成的成就
+  // Get completed achievements
   List<PlayerAchievement> get completedAchievements =>
       _playerAchievements.where((pa) => pa.isCompleted).toList();
 
-  // 获取未完成的成就
+  // Get incomplete achievements
   List<PlayerAchievement> get incompleteAchievements =>
       _playerAchievements.where((pa) => !pa.isCompleted).toList();
 
-  // 获取可领取奖励的成就
+  // Get claimable achievements
   List<PlayerAchievement> get claimableAchievements =>
       _playerAchievements.where((pa) => pa.isCompleted && !pa.isRewardClaimed).toList();
 
-  // 初始化成就系统
+  // Initialize achievement system
   Future<void> initializeAchievements() async {
-    // 先尝试从云端加载
+    // Try loading from cloud first
     await _loadAchievementsFromCloud();
-    // 如果云端没有数据，再从本地加载
+    // If no cloud data, load from local
     if (_playerAchievements.isEmpty) {
       await _loadAchievements();
     }
@@ -40,12 +40,12 @@ class AchievementService extends ChangeNotifier {
     notifyListeners();
   }
 
-  // 从云端加载成就数据
+  // Load achievement data from cloud
   Future<void> _loadAchievementsFromCloud() async {
     try {
       final playerId = await _apiService.getCloudPlayerId();
       if (playerId == null) {
-        debugPrint('⚠️ 未获取到玩家ID，将使用本地数据初始化成就');
+        debugPrint('⚠️ Player ID not obtained, will use local data to initialize achievements');
         return;
       }
 
@@ -55,18 +55,18 @@ class AchievementService extends ChangeNotifier {
         _playerAchievements = achievementsList
             .map((json) => PlayerAchievement.fromJson(json))
             .toList();
-        // 同步到本地
+        // Sync to local
         await _saveAchievements();
-        debugPrint('☁️ 从云端加载成就成功: ${_playerAchievements.length} 个成就');
+        debugPrint('☁️ Successfully loaded achievements from cloud: ${_playerAchievements.length} achievements');
       } else {
-        debugPrint('☁️ 云端暂无成就数据');
+        debugPrint('☁️ No achievement data in cloud');
       }
     } catch (e) {
-      debugPrint('❌ 从云端加载成就失败: $e');
+      debugPrint('❌ Failed to load achievements from cloud: $e');
     }
   }
 
-  // 初始化新成就（为所有预定义成就创建PlayerAchievement）
+  // Initialize new achievements (create PlayerAchievement for all predefined achievements)
   void _initializeNewAchievements() {
     for (final achievement in Achievement.allAchievements) {
       if (!_playerAchievements.any((pa) => pa.achievementId == achievement.id)) {
@@ -75,18 +75,18 @@ class AchievementService extends ChangeNotifier {
     }
   }
 
-  // 更新成就进度
+  // Update achievement progress
   void updateAchievementProgress(String achievementId, int newValue) async {
     final playerAchievement = _getPlayerAchievement(achievementId);
     if (playerAchievement != null) {
       final wasJustCompleted = playerAchievement.updateProgress(newValue);
       if (wasJustCompleted) {
         _newlyCompletedAchievements.add(achievementId);
-        // 播放成就完成音效
+        // Play achievement completion sound
         AudioService().playAchievementSound();
-        debugPrint('🏆 成就完成: ${playerAchievement.achievement?.name}');
-        
-        // 自动同步到云端
+        debugPrint('🏆 Achievement completed: ${playerAchievement.achievement?.name}');
+
+        // Auto sync to cloud
         final playerId = await _apiService.getCloudPlayerId();
         if (playerId != null) {
           syncAchievementsToCloud(playerId);
@@ -97,23 +97,23 @@ class AchievementService extends ChangeNotifier {
     }
   }
 
-  // 增加成就进度
+  // Add achievement progress
   void addAchievementProgress(String achievementId, int value) {
     final playerAchievement = _getPlayerAchievement(achievementId);
     if (playerAchievement != null) {
       final wasJustCompleted = playerAchievement.addProgress(value);
       if (wasJustCompleted) {
         _newlyCompletedAchievements.add(achievementId);
-        // 播放成就完成音效
+        // Play achievement completion sound
         AudioService().playAchievementSound();
-        debugPrint('🏆 成就完成: ${playerAchievement.achievement?.name}');
+        debugPrint('🏆 Achievement completed: ${playerAchievement.achievement?.name}');
       }
       _saveAchievements();
       notifyListeners();
     }
   }
 
-  // 领取成就奖励
+  // Claim achievement reward
   Map<String, dynamic>? claimAchievementReward(String achievementId, Player player) {
     final playerAchievement = _getPlayerAchievement(achievementId);
     if (playerAchievement == null || !playerAchievement.claimReward()) {
@@ -123,7 +123,7 @@ class AchievementService extends ChangeNotifier {
     final achievement = playerAchievement.achievement;
     if (achievement == null) return null;
 
-    // 应用奖励到玩家
+    // Apply rewards to player
     final rewards = achievement.rewards;
     final appliedRewards = <String, dynamic>{};
 
@@ -139,59 +139,59 @@ class AchievementService extends ChangeNotifier {
       appliedRewards['cultivationPoints'] = amount;
     }
 
-    // 这里可以添加更多奖励类型的处理
-    // 如永久属性加成、特殊装备等
+    // More reward types can be added here
+    // Such as permanent attribute bonuses, special equipment, etc.
 
     _saveAchievements();
     notifyListeners();
-    
-    debugPrint('🎁 领取成就奖励: ${achievement.name} - $appliedRewards');
+
+    debugPrint('🎁 Claimed achievement reward: ${achievement.name} - $appliedRewards');
     return appliedRewards;
   }
 
-  // 检查玩家状态并更新相关成就
+  // Check player status and update related achievements
   void checkAndUpdateAchievements(Player player) {
-    // 境界相关成就
+    // Realm-related achievements
     updateAchievementProgress('first_breakthrough', player.level >= 1 ? 1 : 0);
     updateAchievementProgress('foundation_builder', player.level >= 2 ? 1 : 0);
     updateAchievementProgress('golden_core', player.level >= 3 ? 1 : 0);
     updateAchievementProgress('nascent_soul', player.level >= 4 ? 1 : 0);
     updateAchievementProgress('immortal_ascension', player.level >= 10 ? 1 : 0);
 
-    // 修炼次数成就（基于cultivationPoints）
+    // Cultivation count achievements (based on cultivationPoints)
     updateAchievementProgress('diligent_cultivator', player.cultivationPoints);
     updateAchievementProgress('cultivation_master', player.cultivationPoints);
 
-    // 功法成就
+    // Technique achievements
     updateAchievementProgress('technique_learner', player.learnedTechniques.isNotEmpty ? 1 : 0);
     updateAchievementProgress('technique_master', player.learnedTechniques.length);
 
-    // 装备成就（暂时禁用）
+    // Equipment achievements (temporarily disabled)
     updateAchievementProgress('first_equipment', 0);
 
-    // 灵石成就（基于总获得的灵石，这里用当前灵石作为简化）
+    // Spirit stone achievements (based on total spirit stones earned, simplified to current spirit stones)
     updateAchievementProgress('spirit_collector', player.spiritStones);
   }
 
-  // 战斗胜利时调用
+  // Called when battle is won
   void onBattleWon() {
     addAchievementProgress('first_victory', 1);
     addAchievementProgress('warrior', 1);
     addAchievementProgress('battle_legend', 1);
   }
 
-  // 装备强化时调用
+  // Called when equipment is enhanced
   void onEquipmentEnhanced() {
     addAchievementProgress('equipment_enhancer', 1);
   }
 
-  // 清除新完成的成就通知
+  // Clear newly completed achievement notifications
   void clearNewlyCompletedAchievements() {
     _newlyCompletedAchievements.clear();
     notifyListeners();
   }
 
-  // 获取玩家成就
+  // Get player achievement
   PlayerAchievement? _getPlayerAchievement(String achievementId) {
     try {
       return _playerAchievements.firstWhere((pa) => pa.achievementId == achievementId);
@@ -200,18 +200,18 @@ class AchievementService extends ChangeNotifier {
     }
   }
 
-  // 保存成就数据
+  // Save achievement data
   Future<void> _saveAchievements() async {
     final prefs = await SharedPreferences.getInstance();
     final achievementsJson = _playerAchievements.map((pa) => pa.toJson()).toList();
     await prefs.setString('player_achievements', jsonEncode(achievementsJson));
   }
 
-  // 加载成就数据
+  // Load achievement data
   Future<void> _loadAchievements() async {
     final prefs = await SharedPreferences.getInstance();
     final achievementsJson = prefs.getString('player_achievements');
-    
+
     if (achievementsJson != null) {
       try {
         final List<dynamic> achievementsList = jsonDecode(achievementsJson);
@@ -219,7 +219,7 @@ class AchievementService extends ChangeNotifier {
             .map((json) => PlayerAchievement.fromJson(json))
             .toList();
       } catch (e) {
-        debugPrint('加载成就数据失败: $e');
+        debugPrint('Failed to load achievement data: $e');
         _playerAchievements = [];
       }
     } else {
@@ -227,19 +227,19 @@ class AchievementService extends ChangeNotifier {
     }
   }
 
-  // 重置所有成就（用于测试或重新开始游戏）
+  // Reset all achievements (for testing or restarting game)
   Future<void> resetAllAchievements() async {
     _playerAchievements.clear();
     _newlyCompletedAchievements.clear();
-    
+
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove('player_achievements');
-    
+
     _initializeNewAchievements();
     notifyListeners();
   }
 
-  // 获取成就完成度统计
+  // Get achievement completion statistics
   Map<String, int> getAchievementStats() {
     final total = Achievement.allAchievements.length;
     final completed = completedAchievements.length;
@@ -253,32 +253,32 @@ class AchievementService extends ChangeNotifier {
     };
   }
 
-  // 根据类型获取成就完成度
+  // Get achievement completion statistics by type
   Map<AchievementType, Map<String, int>> getAchievementStatsByType() {
     final stats = <AchievementType, Map<String, int>>{};
-    
+
     for (final type in AchievementType.values) {
       final typeAchievements = Achievement.getAchievementsByType(type);
       final completedCount = _playerAchievements
-          .where((pa) => pa.isCompleted && 
+          .where((pa) => pa.isCompleted &&
                  Achievement.getAchievementById(pa.achievementId)?.type == type)
           .length;
-      
+
       stats[type] = {
         'total': typeAchievements.length,
         'completed': completedCount,
       };
     }
-    
+
     return stats;
   }
 
-  // ==================== 云端同步功能 ====================
+  // ==================== Cloud Sync Features ====================
 
-  /// 从云端加载成就数据
+  /// Load achievement data from cloud
   Future<void> loadAchievementsFromCloud(String playerId) async {
     try {
-      debugPrint('☁️ 从云端加载成就数据: $playerId');
+      debugPrint('☁️ Loading achievement data from cloud: $playerId');
       final data = await _apiService.getPlayerAchievements(playerId);
 
       if (data != null && data['achievements'] != null) {
@@ -295,24 +295,24 @@ class AchievementService extends ChangeNotifier {
           );
         }).toList();
 
-        debugPrint('✅ 从云端加载了 ${_playerAchievements.length} 个成就');
+        debugPrint('✅ Loaded ${_playerAchievements.length} achievements from cloud');
         _initializeNewAchievements();
         notifyListeners();
       } else {
-        debugPrint('⚠️ 云端没有成就数据，使用本地数据');
+        debugPrint('⚠️ No achievement data in cloud, using local data');
       }
     } catch (e) {
-      debugPrint('❌ 从云端加载成就失败: $e');
+      debugPrint('❌ Failed to load achievements from cloud: $e');
     }
   }
 
-  /// 同步成就数据到云端
+  /// Sync achievement data to cloud
   Future<void> syncAchievementsToCloud(String playerId) async {
-    // 如果定时器已停止，不执行同步
+    // If timer is stopped, don't sync
     if (_syncTimer == null) {
       return;
     }
-    
+
     try {
       final achievementsData = _playerAchievements.map((achievement) => {
         'id': achievement.achievementId,
@@ -321,48 +321,48 @@ class AchievementService extends ChangeNotifier {
         'claimed': achievement.isRewardClaimed,
         'unlockedAt': achievement.completedAt?.toIso8601String(),
       }).toList();
-      
+
       final success = await _apiService.updateAchievementProgress(playerId, achievementsData);
       if (success) {
-        debugPrint('✅ 成就数据已同步到云端');
+        debugPrint('✅ Achievement data synced to cloud');
       } else {
-        debugPrint('⚠️ 成就数据同步失败');
+        debugPrint('⚠️ Achievement data sync failed');
       }
     } catch (e) {
-      debugPrint('❌ 同步成就到云端失败: $e');
+      debugPrint('❌ Failed to sync achievements to cloud: $e');
     }
   }
 
-  /// 领取奖励并同步到云端
+  /// Claim reward and sync to cloud
   Future<void> claimRewardAndSync(String playerId, String achievementId, Player player) async {
     try {
-      // 本地领取奖励
+      // Claim reward locally
       claimAchievementReward(achievementId, player);
-      
-      // 同步到云端
+
+      // Sync to cloud
       final success = await _apiService.claimAchievementReward(playerId, achievementId);
       if (success) {
-        debugPrint('✅ 成就奖励已同步到云端');
+        debugPrint('✅ Achievement reward synced to cloud');
       }
     } catch (e) {
-      debugPrint('❌ 同步成就奖励失败: $e');
+      debugPrint('❌ Failed to sync achievement reward: $e');
     }
   }
 
-  /// 启动自动同步（每30秒同步一次）
+  /// Start auto sync (sync every 30 seconds)
   void startAutoSync(String playerId) {
     _syncTimer?.cancel();
     _syncTimer = Timer.periodic(const Duration(seconds: 30), (timer) {
       syncAchievementsToCloud(playerId);
     });
-    debugPrint('🔄 成就自动同步已启动');
+    debugPrint('🔄 Achievement auto sync started');
   }
 
-  /// 停止自动同步
+  /// Stop auto sync
   void stopAutoSync() {
     _syncTimer?.cancel();
     _syncTimer = null;
-    debugPrint('⏹️ 成就自动同步已停止');
+    debugPrint('⏹️ Achievement auto sync stopped');
   }
 
   @override
