@@ -24,80 +24,80 @@ class AudioService extends ChangeNotifier {
   double get musicVolume => _musicVolume;
   double get sfxVolume => _sfxVolume;
 
-  // 初始化音效系统
+  // Initialize audio system
   Future<void> initialize() async {
     try {
-      debugPrint('🔊 开始初始化音效系统...');
+      debugPrint('🔊 Initializing audio system...');
       _musicPlayer = AudioPlayer();
       _sfxPlayer = AudioPlayer();
-      
-      // 设置音乐播放器为循环播放
+
+      // Set music player to loop
       _musicPlayer?.setVolume(_musicVolume);
       _sfxPlayer?.setVolume(_sfxVolume);
       _musicPlayer?.setReleaseMode(ReleaseMode.loop);
       _sfxPlayer?.setReleaseMode(ReleaseMode.stop);
-      
+
       await _loadSettings();
       await _updateVolumes();
-      
-      debugPrint('🔊 音效系统初始化完成');
-      debugPrint('🔊 音乐开关: $_isMusicEnabled, 音效开关: $_isSfxEnabled');
-      debugPrint('🔊 音乐音量: $_musicVolume, 音效音量: $_sfxVolume');
-      debugPrint('🔊 等待用户交互后播放音乐...');
-      
-      // 不在初始化时自动播放，等待用户交互
+
+      debugPrint('🔊 Audio system initialized');
+      debugPrint('🔊 Music enabled: $_isMusicEnabled, SFX enabled: $_isSfxEnabled');
+      debugPrint('🔊 Music volume: $_musicVolume, SFX volume: $_sfxVolume');
+      debugPrint('🔊 Waiting for user interaction to play music...');
+
+      // Don't auto-play on initialization, wait for user interaction
     } catch (e) {
-      debugPrint('🔊 音效系统初始化失败: $e');
+      debugPrint('🔊 Audio system initialization failed: $e');
     }
   }
 
-  // 播放背景音乐
+  // Play background music
   Future<void> playBackgroundMusic(String musicPath) async {
     if (!_isMusicEnabled || _musicPlayer == null) {
-      debugPrint('🎵 音乐已关闭或播放器未初始化，跳过播放: $musicPath');
+      debugPrint('🎵 Music disabled or player not initialized, skipping: $musicPath');
       return;
     }
-    
+
     try {
       if (_currentBackgroundMusic != musicPath) {
         await _musicPlayer?.stop();
         await _musicPlayer?.play(AssetSource(musicPath));
         _currentBackgroundMusic = musicPath;
-        _hasUserInteracted = true; // 标记用户已交互
-        debugPrint('🎵 播放背景音乐: $musicPath');
+        _hasUserInteracted = true; // Mark user has interacted
+        debugPrint('🎵 Playing background music: $musicPath');
       }
     } catch (e) {
-      // Web平台音乐播放失败时的静默处理，不影响游戏体验
-      // 不打印错误信息，避免控制台刷屏
+      // Silent handling for web platform music playback failures, doesn't affect gameplay
+      // Don't print errors to avoid console spam
     }
   }
 
-  // 停止背景音乐
+  // Stop background music
   Future<void> stopBackgroundMusic() async {
     if (_musicPlayer == null) return;
-    
+
     try {
       await _musicPlayer?.stop();
       _currentBackgroundMusic = null;
     } catch (e) {
-      // 静默处理错误
+      // Silent error handling
     }
   }
 
-  // 播放音效
+  // Play sound effect
   Future<void> playSfx(String sfxPath) async {
     if (!_isSfxEnabled || _sfxPlayer == null) return;
-    
+
     try {
       await _sfxPlayer!.play(AssetSource(sfxPath));
-      _hasUserInteracted = true; // 标记用户已交互
+      _hasUserInteracted = true; // Mark user has interacted
     } catch (e) {
-      // Web平台音效播放失败时的静默处理，不影响游戏体验
-      // 不打印错误信息，避免控制台刷屏
+      // Silent handling for web platform SFX playback failures, doesn't affect gameplay
+      // Don't print errors to avoid console spam
     }
   }
 
-  // 预定义的音效方法
+  // Predefined sound effect methods
   Future<void> playClickSound() async {
     await playSfx('audio/sfx/click.mp3');
   }
@@ -138,7 +138,7 @@ class AudioService extends ChangeNotifier {
     await playSfx('audio/sfx/coins.mp3');
   }
 
-  // 预定义的背景音乐方法
+  // Predefined background music methods
   Future<void> playMainMenuMusic() async {
     await playBackgroundMusic('audio/music/main_menu.mp3');
   }
@@ -151,26 +151,26 @@ class AudioService extends ChangeNotifier {
     await playBackgroundMusic('audio/music/battle.mp3');
   }
 
-  // 设置音乐开关
+  // Set music enabled
   Future<void> setMusicEnabled(bool enabled) async {
     _isMusicEnabled = enabled;
-    
+
     if (!enabled) {
       await stopBackgroundMusic();
     }
-    
+
     await _saveSettings();
     notifyListeners();
   }
 
-  // 设置音效开关
+  // Set SFX enabled
   Future<void> setSfxEnabled(bool enabled) async {
     _isSfxEnabled = enabled;
     await _saveSettings();
     notifyListeners();
   }
 
-  // 设置音乐音量
+  // Set music volume
   Future<void> setMusicVolume(double volume) async {
     _musicVolume = volume.clamp(0.0, 1.0);
     await _updateVolumes();
@@ -178,7 +178,7 @@ class AudioService extends ChangeNotifier {
     notifyListeners();
   }
 
-  // 设置音效音量
+  // Set SFX volume
   Future<void> setSfxVolume(double volume) async {
     _sfxVolume = volume.clamp(0.0, 1.0);
     await _updateVolumes();
@@ -186,19 +186,19 @@ class AudioService extends ChangeNotifier {
     notifyListeners();
   }
 
-  // 更新音量设置
+  // Update volume settings
   Future<void> _updateVolumes() async {
     if (_musicPlayer == null || _sfxPlayer == null) return;
-    
+
     try {
       await _musicPlayer?.setVolume(_isMusicEnabled ? _musicVolume : 0.0);
       await _sfxPlayer?.setVolume(_isSfxEnabled ? _sfxVolume : 0.0);
     } catch (e) {
-      // 静默处理错误
+      // Silent error handling
     }
   }
 
-  // 保存设置
+  // Save settings
   Future<void> _saveSettings() async {
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -207,11 +207,11 @@ class AudioService extends ChangeNotifier {
       await prefs.setDouble('music_volume', _musicVolume);
       await prefs.setDouble('sfx_volume', _sfxVolume);
     } catch (e) {
-      debugPrint('保存音效设置失败: $e');
+      debugPrint('Failed to save audio settings: $e');
     }
   }
 
-  // 加载设置
+  // Load settings
   Future<void> _loadSettings() async {
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -220,11 +220,11 @@ class AudioService extends ChangeNotifier {
       _musicVolume = prefs.getDouble('music_volume') ?? 0.5;
       _sfxVolume = prefs.getDouble('sfx_volume') ?? 0.7;
     } catch (e) {
-      debugPrint('加载音效设置失败: $e');
+      debugPrint('Failed to load audio settings: $e');
     }
   }
 
-  // 释放资源
+  // Release resources
   void disposeAudio() {
     try {
       _musicPlayer?.dispose();
@@ -232,43 +232,43 @@ class AudioService extends ChangeNotifier {
       _musicPlayer = null;
       _sfxPlayer = null;
     } catch (e) {
-      debugPrint('释放音效资源失败: $e');
+      debugPrint('Failed to release audio resources: $e');
     }
   }
 
-  // 暂停音乐（用于应用进入后台时）
+  // Pause music (for when app goes to background)
   Future<void> pauseMusic() async {
     if (_musicPlayer == null) return;
-    
+
     try {
       await _musicPlayer?.pause();
     } catch (e) {
-      // 静默处理错误
+      // Silent error handling
     }
   }
 
-  // 恢复音乐（用于应用回到前台时）
+  // Resume music (for when app returns to foreground)
   Future<void> resumeMusic() async {
     if (!_isMusicEnabled || _musicPlayer == null) return;
-    
+
     try {
       await _musicPlayer?.resume();
     } catch (e) {
-      // 静默处理错误
+      // Silent error handling
     }
   }
 
-  // 获取当前播放状态
+  // Get current playback state
   bool get isMusicPlaying {
     return _musicPlayer != null && _musicPlayer!.state == PlayerState.playing;
   }
 
-  // 切换音乐开关
+  // Toggle music
   Future<void> toggleMusic() async {
     await setMusicEnabled(!_isMusicEnabled);
   }
 
-  // 切换音效开关
+  // Toggle SFX
   Future<void> toggleSfx() async {
     await setSfxEnabled(!_isSfxEnabled);
   }
