@@ -14,10 +14,10 @@ class LootDrop {
   final String id;
   final Position position;
   final String type; // 'spirit_stone', 'exp_pill', 'equipment'
-  final int? amount; // 灵石或经验丹数量
-  final EquipmentItem? equipment; // 装备
+  final int? amount; // Spirit stones or experience pill quantity
+  final EquipmentItem? equipment; // Equipment
   final DateTime createdAt;
-  bool isBeingCollected; // 是否正在被收集（播放飞向玩家动画）
+  bool isBeingCollected; // Whether being collected (playing fly-to-player animation)
 
   LootDrop({
     required this.id,
@@ -34,7 +34,7 @@ class AttackEffect {
   final Position start;
   final Position target;
   final DateTime createdAt;
-  final bool isPlayerAttack; // true = 玩家攻击, false = 敌人攻击
+  final bool isPlayerAttack; // true = player attack, false = enemy attack
 
   AttackEffect({
     required this.id,
@@ -81,9 +81,9 @@ class MapEnemy {
   final double maxHealth;
   final double attack;
   final double defense;
-  bool isAttacking; // 是否正在攻击
-  bool isHurt; // 是否受伤
-  DateTime? lastAnimationChange; // 上次动画状态改变时间
+  bool isAttacking; // Whether attacking
+  bool isHurt; // Whether hurt
+  DateTime? lastAnimationChange; // Last animation state change time
 
   MapEnemy({
     required this.id,
@@ -109,7 +109,7 @@ class ActiveBuff {
   final String skillId;
   final Map<String, double> effects;
   final DateTime startTime;
-  final int duration; // 秒
+  final int duration; // seconds
 
   ActiveBuff({
     required this.skillId,
@@ -129,38 +129,38 @@ class ActiveBuff {
 }
 
 class MapService extends ChangeNotifier {
-  // 距离常量定义（像素单位）
-  static const double playerRadius = 35.0; // 玩家碰撞半径
-  static const double enemyRadius = 30.0; // 敌人碰撞半径
+  // Distance constants (pixel units)
+  static const double playerRadius = 35.0; // Player collision radius
+  static const double enemyRadius = 30.0; // Enemy collision radius
   static const double healthBarOffset = 63.0;
 
-  // 战斗距离设计
-  static const double playerAttackRange = 90.0; // 玩家攻击距离（更近）
+  // Combat distance design
+  static const double playerAttackRange = 90.0; // Player attack range (closer)
   static const double playerAttackRangeSq = playerAttackRange * playerAttackRange; // 8100
 
-  static const double enemyDetectionRange = 250.0; // 敌人发现玩家距离
+  static const double enemyDetectionRange = 250.0; // Enemy detection range
   static const double enemyDetectionRangeSq = enemyDetectionRange * enemyDetectionRange; // 62500
 
-  static const double enemyAttackRange = 90.0; // 敌人攻击距离（更近，与玩家相同）
+  static const double enemyAttackRange = 90.0; // Enemy attack range (closer, same as player)
   static const double enemyAttackRangeSq = enemyAttackRange * enemyAttackRange; // 8100
 
-  static const double enemyIdealDistance = 80.0; // 敌人理想保持距离
+  static const double enemyIdealDistance = 80.0; // Enemy ideal distance
   static const double enemyIdealDistanceSq = enemyIdealDistance * enemyIdealDistance; // 6400
 
-  static const double enemyMinDistance = 60.0; // 敌人最小距离（太近会后退）
+  static const double enemyMinDistance = 60.0; // Enemy minimum distance (retreat if too close)
   static const double enemyMinDistanceSq = enemyMinDistance * enemyMinDistance; // 10000
 
-  static const double enemyMaxDistance = 170.0; // 敌人最大距离（太远会靠近）
+  static const double enemyMaxDistance = 170.0; // Enemy maximum distance (approach if too far)
   static const double enemyMaxDistanceSq = enemyMaxDistance * enemyMaxDistance; // 28900
 
   static const double lootPickupRange = 200.0;
   static const double lootPickupRangeSq = lootPickupRange * lootPickupRange; // 40000
 
-  // AI行为参数
-  static const double enemyMoveSpeed = 100.0; // 敌人移动速度（像素/秒）
-  static const double enemyPatrolSpeed = 60.0; // 敌人巡逻速度
-  static const double enemyChaseSpeed = 120.0; // 敌人追击速度
-  static const double enemyRetreatSpeed = 110.0; // 敌人后退速度
+  // AI behavior parameters
+  static const double enemyMoveSpeed = 100.0; // Enemy movement speed (pixels/second)
+  static const double enemyPatrolSpeed = 60.0; // Enemy patrol speed
+  static const double enemyChaseSpeed = 120.0; // Enemy chase speed
+  static const double enemyRetreatSpeed = 110.0; // Enemy retreat speed
 
   MapArea? _currentArea;
   Position _playerPosition = Position(x: 400, y: 300);
@@ -181,22 +181,22 @@ class MapService extends ChangeNotifier {
   Player? _player;
   DateTime _lastUpdate = DateTime.now();
   DateTime _lastPlayerAttack = DateTime.fromMillisecondsSinceEpoch(0);
-  final Map<String, DateTime> _lastEnemyAttack = {}; // 每个敌人的上次攻击时间
+  final Map<String, DateTime> _lastEnemyAttack = {}; // Last attack time for each enemy
   bool _manualMove = false;
   DateTime _lastManualMoveTime = DateTime.now();
   bool _playerDead = false;
   int _respawnCountdown = 0;
   Timer? _respawnTimer;
-  bool _stateChanged = false; // 标记状态是否改变
+  bool _stateChanged = false; // Flag whether state has changed
 
-  // 玩家动画状态
+  // Player animation state
   bool _isPlayerMoving = false;
   bool _isPlayerAttacking = false;
   DateTime? _playerAttackAnimStart;
   bool _isPlayerHurt = false;
   DateTime? _playerHurtAnimStart;
 
-  // 战利品拾取回调
+  // Loot pickup callbacks
   Function(String itemName, int amount)? onItemPickup;
   Function(EquipmentItem equipment)? onEquipmentPickup;
   Function(String materialId, int amount)? onMaterialPickup;
@@ -228,7 +228,7 @@ class MapService extends ChangeNotifier {
     if (area == null) return;
 
     if (kDebugMode) {
-      print('[MapService] ========== 进入区域: ${area.name} ==========');
+      print('[MapService] ========== Entering area: ${area.name} ==========');
     }
 
     _currentArea = area;
@@ -238,14 +238,14 @@ class MapService extends ChangeNotifier {
     _startTimers();
 
     if (kDebugMode) {
-      print('[MapService] 区域初始化完成 - 敌人数: ${_enemies.length}');
+      print('[MapService] Area initialization complete - Enemy count: ${_enemies.length}');
     }
     notifyListeners();
   }
 
   void exitArea() {
     if (kDebugMode) {
-      print('[MapService] 退出区域');
+      print('[MapService] Exiting area');
     }
     _stopTimers();
     _currentArea = null;
@@ -262,15 +262,15 @@ class MapService extends ChangeNotifier {
       _lastManualMoveTime = DateTime.now();
     }
 
-    // 检测是否在移动（但攻击或受伤时不算移动）
+    // Check if moving (but not counted as moving when attacking or hurt)
     if (!_isPlayerAttacking && !_isPlayerHurt) {
       _isPlayerMoving = (dx.abs() > 0.1 || dy.abs() > 0.1);
     } else {
-      // 攻击或受伤时强制停止移动动画
+      // Force stop movement animation when attacking or hurt
       _isPlayerMoving = false;
     }
 
-    // 使用常量
+    // Use constants
     final minX = playerRadius;
     final minY = playerRadius;
     final maxX = _currentArea!.width - playerRadius;
@@ -285,7 +285,7 @@ class MapService extends ChangeNotifier {
   }
 
   void togglePatrolMode() {
-    // 已删除手动巡逻切换，现在自动巡逻
+    // Manual patrol toggle removed, now auto-patrols
   }
 
   void _startTimers() {
@@ -293,7 +293,7 @@ class MapService extends ChangeNotifier {
     _spawnTimer?.cancel();
 
     if (kDebugMode) {
-      print('[MapService] 启动定时器 - 刷新间隔: ${_currentArea!.spawnInterval}秒, 最大敌人数: ${_currentArea!.maxEnemies}');
+      print('[MapService] Starting timers - Spawn interval: ${_currentArea!.spawnInterval}s, Max enemies: ${_currentArea!.maxEnemies}');
     }
 
     _updateTimer = Timer.periodic(const Duration(milliseconds: 16), (_) {
@@ -301,7 +301,7 @@ class MapService extends ChangeNotifier {
       final dt = now.difference(_lastUpdate).inMilliseconds / 1000.0;
       _lastUpdate = now;
 
-      _stateChanged = false; // 重置状态标记
+      _stateChanged = false; // Reset state flag
 
       _updateEnemies(dt);
       _updatePatrol();
@@ -309,7 +309,7 @@ class MapService extends ChangeNotifier {
       _updateEnemyAttacks(dt);
       _checkLootPickup();
 
-      // 只在状态真正改变时才通知UI
+      // Only notify UI when state actually changes
       if (_stateChanged) {
         notifyListeners();
       }
@@ -325,7 +325,7 @@ class MapService extends ChangeNotifier {
 
   void _stopTimers() {
     if (kDebugMode) {
-      print('[MapService] 停止定时器');
+      print('[MapService] Stopping timers');
     }
     _updateTimer?.cancel();
     _spawnTimer?.cancel();
@@ -361,7 +361,7 @@ class MapService extends ChangeNotifier {
       return;
     }
 
-    // 按玩家境界倍率缩放敌人，防止高境界秒杀低级敌人
+    // Scale enemy by player realm multiplier to prevent high realm one-shots
     final playerAtkMult = _player?.currentRealm.attributeMultipliers['attack'] ?? 1.0;
     final healthScale = (playerAtkMult * 0.5 + 1.0).clamp(1.0, 500.0);
     final statScale = (playerAtkMult * 0.1 + 1.0).clamp(1.0, 100.0);
@@ -405,7 +405,7 @@ class MapService extends ChangeNotifier {
       return Position(x: 400, y: 300);
     }
 
-    final minDistance = 400.0; // 增加最小生成距离，避免刚进入就遇敌
+    final minDistance = 400.0; // Increase minimum spawn distance to avoid immediate encounters
     Position position;
     int attempts = 0;
 
@@ -430,21 +430,21 @@ class MapService extends ChangeNotifier {
       final distanceSqToPlayer = enemy.position.distanceTo(_playerPosition);
       final actualDistance = sqrt(distanceSqToPlayer);
 
-      // 敌人AI状态机
+      // Enemy AI state machine
       if (actualDistance <= enemyDetectionRange) {
-        // 在检测范围内 - 战斗模式
+        // Within detection range - combat mode
         if (actualDistance < enemyMinDistance) {
-          // 太近了，后退保持距离
+          // Too close, retreat to maintain distance
           _moveEnemyAway(enemy, _playerPosition, dt);
           enemyMoved = true;
         } else if (actualDistance > enemyMaxDistance) {
-          // 太远了，追击靠近
+          // Too far, chase closer
           _moveEnemyTowards(enemy, _playerPosition, dt, enemyChaseSpeed);
           enemyMoved = true;
         }
-        // 在理想距离范围内（100-170），保持位置不动，准备攻击
+        // Within ideal distance range (100-170), stay in position, prepare to attack
       } else {
-        // 超出检测范围 - 巡逻模式
+        // Beyond detection range - patrol mode
         _patrolEnemy(enemy, dt);
         enemyMoved = true;
       }
@@ -466,7 +466,7 @@ class MapService extends ChangeNotifier {
       enemy.position.y += (dy / distance) * step;
     }
 
-    // 限制敌人在地图边界内
+    // Limit enemy within map boundaries
     if (_currentArea != null) {
       enemy.position.x = enemy.position.x.clamp(enemyRadius, _currentArea!.width - enemyRadius);
       enemy.position.y = enemy.position.y.clamp(enemyRadius, _currentArea!.height - enemyRadius);
@@ -479,13 +479,13 @@ class MapService extends ChangeNotifier {
     final distance = sqrt(dx * dx + dy * dy);
 
     if (distance > 0) {
-      // 后退方向与目标相反
+      // Retreat direction opposite to target
       final step = enemyRetreatSpeed * dt;
       enemy.position.x -= (dx / distance) * step;
       enemy.position.y -= (dy / distance) * step;
     }
 
-    // 限制敌人在地图边界内
+    // Limit enemy within map boundaries
     if (_currentArea != null) {
       enemy.position.x = enemy.position.x.clamp(enemyRadius, _currentArea!.width - enemyRadius);
       enemy.position.y = enemy.position.y.clamp(enemyRadius, _currentArea!.height - enemyRadius);
@@ -495,7 +495,7 @@ class MapService extends ChangeNotifier {
   void _patrolEnemy(MapEnemy enemy, double dt) {
     enemy.patrolTimer += dt;
 
-    // 每3-5秒随机选择新的巡逻点
+    // Choose new patrol point every 3-5 seconds
     if (enemy.patrolTimer >= 3.0 || enemy.targetPosition == null) {
       enemy.targetPosition = Position(
         x: enemy.position.x + (_random.nextDouble() - 0.5) * 150,
@@ -512,14 +512,14 @@ class MapService extends ChangeNotifier {
   void _updatePatrol() {
     if (_currentArea == null) return;
 
-    // 检查是否在手动控制后3秒内
+    // Check if within 3 seconds of manual control
     final timeSinceManualMove = DateTime.now().difference(_lastManualMoveTime).inSeconds;
     if (timeSinceManualMove < 3) {
       _patrolTarget = null;
       return;
     }
 
-    // 自动巡逻：检测范围内有敌人，移动到攻击范围
+    // Auto-patrol: if enemy in detection range, move to attack range
     MapEnemy? nearestEnemy;
     double nearestDistance = double.infinity;
 
@@ -534,15 +534,15 @@ class MapService extends ChangeNotifier {
       }
     }
 
-    // 如果发现敌人，移动到攻击范围
+    // If enemy found, move to attack range
     if (nearestEnemy != null) {
-      // 如果已经在攻击范围内，停止移动
+      // If already in attack range, stop moving
       if (nearestDistance <= playerAttackRange) {
         _patrolTarget = null;
         return;
       }
 
-      // 否则继续靠近敌人
+      // Otherwise continue approaching enemy
       final dx = nearestEnemy.position.x - _playerPosition.x;
       final dy = nearestEnemy.position.y - _playerPosition.y;
       final distance = sqrt(dx * dx + dy * dy);
@@ -554,7 +554,7 @@ class MapService extends ChangeNotifier {
       return;
     }
 
-    // 没有敌人，继续巡逻
+    // No enemies, continue patrolling
     if (_patrolTarget == null || _playerPosition.distanceTo(_patrolTarget!) < 100) {
       _patrolTarget = Position(
         x: _random.nextDouble() * _currentArea!.width,
@@ -582,7 +582,7 @@ class MapService extends ChangeNotifier {
 
       final distance = enemy.position.distanceTo(_playerPosition);
       if (distance < 2500) {
-        // 只有手动移动才触发碰撞震动效果
+        // Only trigger collision shake effect on manual movement
         if (_manualMove && !_encounterEffectActive) {
           _triggerEncounterEffect();
         }
@@ -594,7 +594,7 @@ class MapService extends ChangeNotifier {
   void _updateCombat(double dt) {
     if (_currentArea == null || _player == null || _playerDead) return;
 
-    // 检查攻击动画是否结束（攻击动画持续1000ms）
+    // Check if attack animation ended (attack animation lasts 1000ms)
     if (_isPlayerAttacking && _playerAttackAnimStart != null) {
       final animDuration = DateTime.now().difference(_playerAttackAnimStart!).inMilliseconds;
       if (animDuration >= 1000) {
@@ -604,7 +604,7 @@ class MapService extends ChangeNotifier {
       }
     }
 
-    // 检查受伤动画是否结束（受伤动画持续800ms）
+    // Check if hurt animation ended (hurt animation lasts 800ms)
     if (_isPlayerHurt && _playerHurtAnimStart != null) {
       final animDuration = DateTime.now().difference(_playerHurtAnimStart!).inMilliseconds;
       if (animDuration >= 800) {
@@ -614,11 +614,11 @@ class MapService extends ChangeNotifier {
       }
     }
 
-    // 使用带buff加成的攻击速度
+    // Use attack speed with buff bonuses
     final attackInterval = (1.0 / _currentAttackSpeed.clamp(0.2, 10.0));
 
-    // 确保攻击间隔至少为1秒，让动画有时间播放完
-    final minAttackInterval = 1.0; // 1000ms，与动画时长一致
+    // Ensure attack interval is at least 1 second to allow animation to complete
+    final minAttackInterval = 1.0; // 1000ms, matches animation duration
     final effectiveAttackInterval = attackInterval < minAttackInterval ? minAttackInterval : attackInterval;
 
     final canAttack = DateTime.now().difference(_lastPlayerAttack).inMilliseconds / 1000.0 >= effectiveAttackInterval;
@@ -639,18 +639,18 @@ class MapService extends ChangeNotifier {
 
     if (closest == null) return;
 
-    // 触发攻击动画
+    // Trigger attack animation
     _isPlayerAttacking = true;
     _playerAttackAnimStart = DateTime.now();
     _stateChanged = true;
 
     final targetEnemy = closest;
 
-    // 延迟伤害，等攻击动画播放到第二帧（500ms后，挥剑时）
+    // Delay damage until attack animation reaches second frame (500ms later, when swinging sword)
     Future.delayed(const Duration(milliseconds: 500), () {
       if (targetEnemy.isDead) return;
 
-      // 百分比伤害公式
+      // Percentage damage formula
       final atk = _currentAttack;
       final def = targetEnemy.defense;
       final atkDefRatio = atk / (atk + def);
@@ -658,7 +658,7 @@ class MapService extends ChangeNotifier {
       final dmg = targetEnemy.maxHealth * dmgPercent;
       targetEnemy.currentHealth = (targetEnemy.currentHealth - dmg).clamp(0.0, targetEnemy.maxHealth);
 
-      // 触发敌人受伤动画
+      // Trigger enemy hurt animation
       targetEnemy.isHurt = true;
       targetEnemy.lastAnimationChange = DateTime.now();
 
@@ -710,7 +710,7 @@ class MapService extends ChangeNotifier {
   void _updateEnemyAttacks(double dt) {
     if (_currentArea == null || _player == null || _playerDead) return;
 
-    // 敌人攻击间隔至少1.5秒，比玩家慢一些
+    // Enemy attack interval at least 1.5 seconds, slower than player
     const minEnemyAttackInterval = 1.5;
 
     for (final enemy in _enemies) {
@@ -719,16 +719,16 @@ class MapService extends ChangeNotifier {
       final distance = enemy.position.distanceTo(_playerPosition);
       if (distance > enemyAttackRangeSq) continue;
 
-      // 检查是否可以攻击
+      // Check if can attack
       final lastAttack = _lastEnemyAttack[enemy.id] ?? DateTime.fromMillisecondsSinceEpoch(0);
       final timeSinceLastAttack = DateTime.now().difference(lastAttack).inMilliseconds / 1000.0;
       if (timeSinceLastAttack < minEnemyAttackInterval) continue;
 
-      // 触发敌人攻击动画
+      // Trigger enemy attack animation
       enemy.isAttacking = true;
       enemy.lastAnimationChange = DateTime.now();
 
-      // 创建敌人攻击特效
+      // Create enemy attack effect
       final effect = AttackEffect(
         id: 'enemy_attack_${DateTime.now().millisecondsSinceEpoch}',
         start: enemy.position,
@@ -740,22 +740,22 @@ class MapService extends ChangeNotifier {
       _stateChanged = true;
       notifyListeners();
 
-      // 300ms后取消攻击状态
+      // Cancel attack state after 300ms
       Future.delayed(const Duration(milliseconds: 300), () {
         enemy.isAttacking = false;
         _stateChanged = true;
         notifyListeners();
       });
 
-      // 延迟伤害
+      // Delay damage
       Future.delayed(const Duration(milliseconds: 400), () {
         if (_player == null || _playerDead) return;
 
-        // 触发玩家受伤动画
+        // Trigger player hurt animation
         _isPlayerHurt = true;
         _playerHurtAnimStart = DateTime.now();
 
-        // 敌人伤害计算
+        // Enemy damage calculation
         final enemyAtk = enemy.attack;
         final playerDef = _currentDefense;
         final atkDefRatio = enemyAtk / (enemyAtk + playerDef);
@@ -778,7 +778,7 @@ class MapService extends ChangeNotifier {
     _respawnCountdown = 10;
     _player!.currentHealth = 0;
 
-    // 创建玩家死亡特效
+    // Create player death effect
     final deathEffect = DeathEffectData(
       id: 'player_death_${DateTime.now().millisecondsSinceEpoch}',
       position: _playerPosition,
@@ -790,7 +790,7 @@ class MapService extends ChangeNotifier {
       notifyListeners();
     });
 
-    // 开始复活倒计时
+    // Start respawn countdown
     _respawnTimer?.cancel();
     _respawnTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
       _respawnCountdown--;
@@ -812,7 +812,7 @@ class MapService extends ChangeNotifier {
     _respawnCountdown = 0;
     _player!.currentHealth = _player!.actualMaxHealth;
 
-    // 传送到地图中心
+    // Teleport to map center
     if (_currentArea != null) {
       _playerPosition = Position(x: _currentArea!.width / 2, y: _currentArea!.height / 2);
     }
@@ -842,19 +842,19 @@ class MapService extends ChangeNotifier {
     final skill = Skill.getSkillById(skillId);
     if (skill == null) return false;
 
-    // 检查CD
+    // Check CD
     final cooldown = _skillCooldowns[skillId];
     if (cooldown != null && !cooldown.isReady(skill.cooldown)) {
       return false;
     }
 
-    // 记录使用时间
+    // Record usage time
     _skillCooldowns[skillId] = SkillCooldown(
       skillId: skillId,
       lastUsed: DateTime.now(),
     );
 
-    // 根据技能类型执行效果
+    // Execute effect based on skill type
     if (skill.type == 'attack') {
       _useAttackSkill(skill);
     } else if (skill.type == 'heal') {
@@ -868,7 +868,7 @@ class MapService extends ChangeNotifier {
   }
 
   void _useAttackSkill(Skill skill) {
-    // 找到最近的敌人
+    // Find nearest enemy
     MapEnemy? closest;
     double closestDist = double.infinity;
 
@@ -883,7 +883,7 @@ class MapService extends ChangeNotifier {
 
     if (closest == null) return;
 
-    // 创建技能特效
+    // Create skill effect
     final effect = SkillEffectData(
       id: 'skill_${DateTime.now().millisecondsSinceEpoch}',
       skillId: skill.id,
@@ -894,11 +894,11 @@ class MapService extends ChangeNotifier {
 
     final targetEnemy = closest;
 
-    // 延迟伤害
+    // Delay damage
     Future.delayed(Duration(milliseconds: skill.element == 'fire' ? 600 : 400), () {
       if (targetEnemy.isDead) return;
 
-      // 计算伤害
+      // Calculate damage
       final baseDamage = _currentAttack * skill.damageMultiplier;
       final def = targetEnemy.defense;
       final atkDefRatio = baseDamage / (baseDamage + def);
@@ -934,7 +934,7 @@ class MapService extends ChangeNotifier {
   void _useHealSkill(Skill skill) {
     if (_player == null || skill.healAmount == null) return;
 
-    // 创建治疗特效
+    // Create heal effect
     final effect = SkillEffectData(
       id: 'skill_${DateTime.now().millisecondsSinceEpoch}',
       skillId: skill.id,
@@ -942,7 +942,7 @@ class MapService extends ChangeNotifier {
     );
     _skillEffects.add(effect);
 
-    // 恢复生命值
+    // Restore health
     final healAmount = _currentMaxHealth * skill.healAmount!;
     _player!.currentHealth = (_player!.currentHealth + healAmount).clamp(0.0, _currentMaxHealth);
 
@@ -955,7 +955,7 @@ class MapService extends ChangeNotifier {
   void _useBuffSkill(Skill skill) {
     if (_player == null || skill.buffEffects == null) return;
 
-    // 创建buff特效
+    // Create buff effect
     final effect = SkillEffectData(
       id: 'skill_${DateTime.now().millisecondsSinceEpoch}',
       skillId: skill.id,
@@ -963,7 +963,7 @@ class MapService extends ChangeNotifier {
     );
     _skillEffects.add(effect);
 
-    // 添加buff效果
+    // Add buff effect
     final buff = ActiveBuff(
       skillId: skill.id,
       effects: skill.buffEffects!,
@@ -971,11 +971,11 @@ class MapService extends ChangeNotifier {
       duration: skill.duration,
     );
 
-    // 移除同类型的旧buff
+    // Remove old buff of same type
     _activeBuffs.removeWhere((b) => b.skillId == skill.id);
     _activeBuffs.add(buff);
 
-    // 应用buff效果
+    // Apply buff effects
     _applyBuffEffects();
 
     Future.delayed(const Duration(milliseconds: 800), () {
@@ -984,14 +984,14 @@ class MapService extends ChangeNotifier {
     });
   }
 
-  // 应用所有buff效果
+  // Apply all buff effects
   void _applyBuffEffects() {
-    // 移除过期的buff
+    // Remove expired buffs
     _activeBuffs.removeWhere((buff) => buff.isExpired);
     notifyListeners();
   }
 
-  // 获取当前攻击力（包含buff加成）
+  // Get current attack (including buff bonuses)
   double get _currentAttack {
     if (_player == null) return 0;
     double attack = _player!.actualAttack;
@@ -1005,7 +1005,7 @@ class MapService extends ChangeNotifier {
     return attack;
   }
 
-  // 获取当前防御力（包含buff加成）
+  // Get current defense (including buff bonuses)
   double get _currentDefense {
     if (_player == null) return 0;
     double defense = _player!.actualDefense;
@@ -1019,7 +1019,7 @@ class MapService extends ChangeNotifier {
     return defense;
   }
 
-  // 获取当前攻击速度（包含buff加成）
+  // Get current attack speed (including buff bonuses)
   double get _currentAttackSpeed {
     if (_player == null) return 1.0;
     double speed = _player!.actualAttackSpeed;
@@ -1033,7 +1033,7 @@ class MapService extends ChangeNotifier {
     return speed;
   }
 
-  // 获取当前最大生命值（包含buff加成）
+  // Get current max health (including buff bonuses)
   double get _currentMaxHealth {
     if (_player == null) return 0;
     double maxHealth = _player!.actualMaxHealth;
@@ -1047,7 +1047,7 @@ class MapService extends ChangeNotifier {
     return maxHealth;
   }
 
-  // 获取技能剩余CD
+  // Get skill remaining cooldown
   int getSkillRemainingCooldown(String skillId) {
     final skill = Skill.getSkillById(skillId);
     if (skill == null) return 0;
@@ -1064,46 +1064,46 @@ class MapService extends ChangeNotifier {
     super.dispose();
   }
 
-  // 生成战利品
+  // Generate loot
   void _generateLoot(MapEnemy enemy) {
     final lootId = 'loot_${DateTime.now().millisecondsSinceEpoch}';
 
-    // 必掉灵石
-    final spiritStones = 50 + _random.nextInt(100); // 50-150灵石
+    // Guaranteed spirit stone drop
+    final spiritStones = 50 + _random.nextInt(100); // 50-150 spirit stones
     _lootDrops.add(LootDrop(
       id: '${lootId}_spirit',
       position: enemy.position,
       type: 'spirit_stone',
       amount: spiritStones,
-      isBeingCollected: true, // 立即开始收集动画
+      isBeingCollected: true, // Start collection animation immediately
     ));
 
-    // 70%几率掉材料（比经验丹更容易获得）
+    // 70% chance to drop materials (easier to obtain than exp pills)
     if (_random.nextDouble() < 0.7) {
       final materials = _getMaterialsByEnemyType(enemy.template.type);
       if (materials.isNotEmpty) {
         final material = materials[_random.nextInt(materials.length)];
-        final materialCount = 1 + _random.nextInt(3); // 1-3个材料
+        final materialCount = 1 + _random.nextInt(3); // 1-3 materials
 
-        // 通过回调添加材料，让 GameProvider 处理保存
+        // Add material via callback, let GameProvider handle saving
         onMaterialPickup?.call(material, materialCount);
-        debugPrint('💎 获得材料: $material x$materialCount');
+        debugPrint('💎 Obtained material: $material x$materialCount');
       }
     }
 
-    // 50%几率掉经验丹
+    // 50% chance to drop exp pill
     if (_random.nextDouble() < 0.5) {
-      final expPills = 1 + _random.nextInt(3); // 1-3个经验丹
+      final expPills = 1 + _random.nextInt(3); // 1-3 exp pills
       _lootDrops.add(LootDrop(
         id: '${lootId}_exp',
         position: Position(x: enemy.position.x + 30, y: enemy.position.y),
         type: 'exp_pill',
         amount: expPills,
-        isBeingCollected: true, // 立即开始收集动画
+        isBeingCollected: true, // Start collection animation immediately
       ));
     }
 
-    // 10%几率掉装备
+    // 10% chance to drop equipment
     if (_random.nextDouble() < 0.1) {
       final equipment = _generateRandomEquipment();
       _lootDrops.add(LootDrop(
@@ -1111,14 +1111,14 @@ class MapService extends ChangeNotifier {
         position: Position(x: enemy.position.x - 30, y: enemy.position.y),
         type: 'equipment',
         equipment: equipment,
-        isBeingCollected: true, // 立即开始收集动画
+        isBeingCollected: true, // Start collection animation immediately
       ));
     }
 
     notifyListeners();
   }
 
-  // 根据敌人类型获取材料列表
+  // Get material list by enemy type
   List<String> _getMaterialsByEnemyType(EnemyType type) {
     switch (type) {
       case EnemyType.beast:
@@ -1132,14 +1132,14 @@ class MapService extends ChangeNotifier {
     }
   }
 
-  // 生成随机装备
+  // Generate random equipment
   EquipmentItem _generateRandomEquipment() {
     final equipmentTypes = [
-      {'name': '铁剑', 'desc': '攻击力 +', 'icon': Icons.flash_on, 'color': Colors.grey, 'slot': 1, 'stat': 'attack'},
-      {'name': '钢甲', 'desc': '防御力 +', 'icon': Icons.shield, 'color': Colors.blue, 'slot': 2, 'stat': 'defense'},
-      {'name': '法师帽', 'desc': '法力值 +', 'icon': Icons.auto_awesome, 'color': Colors.purple, 'slot': 3, 'stat': 'mana'},
-      {'name': '护腕', 'desc': '攻击力 +', 'icon': Icons.fitness_center, 'color': Colors.orange, 'slot': 4, 'stat': 'attack'},
-      {'name': '战靴', 'desc': '防御力 +', 'icon': Icons.directions_run, 'color': Colors.green, 'slot': 5, 'stat': 'defense'},
+      {'name': 'Iron Sword', 'desc': 'Attack +', 'icon': Icons.flash_on, 'color': Colors.grey, 'slot': 1, 'stat': 'attack'},
+      {'name': 'Steel Armor', 'desc': 'Defense +', 'icon': Icons.shield, 'color': Colors.blue, 'slot': 2, 'stat': 'defense'},
+      {'name': 'Mage Hat', 'desc': 'Mana +', 'icon': Icons.auto_awesome, 'color': Colors.purple, 'slot': 3, 'stat': 'mana'},
+      {'name': 'Bracers', 'desc': 'Attack +', 'icon': Icons.fitness_center, 'color': Colors.orange, 'slot': 4, 'stat': 'attack'},
+      {'name': 'War Boots', 'desc': 'Defense +', 'icon': Icons.directions_run, 'color': Colors.green, 'slot': 5, 'stat': 'defense'},
     ];
 
     final type = equipmentTypes[_random.nextInt(equipmentTypes.length)];
@@ -1189,41 +1189,41 @@ class MapService extends ChangeNotifier {
     }
   }
 
-  // 检查并自动拾取战利品（已废弃，现在击杀后立即收集）
+  // Check and auto-pickup loot (deprecated, now collected immediately after kill)
   void _checkLootPickup() {
-    // 不再需要检查距离，战利品在生成时就已经标记为isBeingCollected
+    // No longer need to check distance, loot is marked as isBeingCollected when generated
   }
 
-  // 完成战利品收集（动画结束后调用）
+  // Complete loot collection (called after animation ends)
   void completeLootCollection(String lootId) {
     final lootIndex = _lootDrops.indexWhere((l) => l.id == lootId);
     if (lootIndex == -1) return;
 
     final loot = _lootDrops[lootIndex];
 
-    // 添加到玩家背包
+    // Add to player inventory
     switch (loot.type) {
       case 'spirit_stone':
         _player!.spiritStones += loot.amount!;
-        debugPrint('💰 拾取 ${loot.amount} 灵石');
+        debugPrint('💰 Picked up ${loot.amount} spirit stones');
         break;
       case 'exp_pill':
-        onItemPickup?.call('经验丹', loot.amount!);
-        debugPrint('💊 拾取 ${loot.amount} 个经验丹');
+        onItemPickup?.call('Experience Pill', loot.amount!);
+        debugPrint('💊 Picked up ${loot.amount} experience pills');
         break;
       case 'equipment':
         onEquipmentPickup?.call(loot.equipment!);
-        debugPrint('⚔️ 拾取装备: ${loot.equipment!.displayName}');
+        debugPrint('⚔️ Picked up equipment: ${loot.equipment!.displayName}');
         break;
     }
 
-    // 移除战利品
+    // Remove loot
     _lootDrops.removeAt(lootIndex);
     _stateChanged = true;
     notifyListeners();
   }
 
-  // 拾取战利品（供外部调用）
+  // Pickup loot (for external calls)
   LootDrop? pickupLoot(String lootId) {
     final lootIndex = _lootDrops.indexWhere((l) => l.id == lootId);
     if (lootIndex == -1) return null;
