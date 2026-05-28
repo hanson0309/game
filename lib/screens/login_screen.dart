@@ -154,74 +154,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
               ),
             ),
-            // 语言切换按钮 - 右上角
-            Positioned(
-              top: 16,
-              right: 16,
-              child: SafeArea(
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: Color(0xFF1A1F3A).withValues(alpha: 0.8),
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: AppColors.goldPrimary.withValues(alpha: 0.3),
-                      width: 1,
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.goldPrimary.withValues(alpha: 0.2),
-                        blurRadius: 10,
-                        offset: Offset(0, 4),
-                      ),
-                    ],
-                  ),
-                  child: Material(
-                    color: Colors.transparent,
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(12),
-                      onTap: () {
-                        final localeProvider = Provider.of<LocaleProvider>(context, listen: false);
-                        final currentLocale = localeProvider.locale;
-                        // 切换语言：中文 <-> 英文
-                        if (currentLocale.languageCode == 'zh') {
-                          localeProvider.setLocale(Locale('en'));
-                        } else {
-                          localeProvider.setLocale(Locale('zh'));
-                        }
-                      },
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.language,
-                              color: AppColors.goldPrimary,
-                              size: 20,
-                            ),
-                            SizedBox(width: 8),
-                            Consumer<LocaleProvider>(
-                              builder: (context, localeProvider, child) {
-                                final l10n = AppLocalizations.of(context)!;
-                                final isZh = localeProvider.locale.languageCode == 'zh';
-                                return Text(
-                                  isZh ? l10n.language_toggle_zh : l10n.language_toggle_en,
-                                  style: AppTextStyles.body.copyWith(
-                                    color: AppColors.goldLight,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                );
-                              },
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
             // 主内容
             SafeArea(
               child: Center(
@@ -593,6 +525,55 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
               ),
             ),
+            ),
+            // 语言切换按钮 - 放在最上层确保可点击
+            Positioned(
+              top: 50,
+              right: 20,
+              child: Consumer<LocaleProvider>(
+                builder: (context, localeProvider, child) {
+                  final isZh = localeProvider.locale.languageCode == 'zh';
+                  return ElevatedButton.icon(
+                    onPressed: () {
+                      debugPrint('🌐 Language button pressed!');
+                      if (isZh) {
+                        debugPrint('🌐 Switching to English');
+                        localeProvider.setLocale(const Locale('en', 'US'));
+                      } else {
+                        debugPrint('🌐 Switching to Chinese');
+                        localeProvider.setLocale(const Locale('zh', 'CN'));
+                      }
+                    },
+                    icon: Icon(
+                      Icons.language,
+                      color: AppColors.goldPrimary,
+                      size: 20,
+                    ),
+                    label: Text(
+                      isZh ? '中文' : 'EN',
+                      style: TextStyle(
+                        color: AppColors.goldPrimary,
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Color(0xFF1A1F3A).withValues(alpha: 0.9),
+                      foregroundColor: AppColors.goldPrimary,
+                      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        side: BorderSide(
+                          color: AppColors.goldPrimary.withValues(alpha: 0.5),
+                          width: 2,
+                        ),
+                      ),
+                      elevation: 8,
+                      shadowColor: AppColors.goldPrimary.withValues(alpha: 0.3),
+                    ),
+                  );
+                },
+              ),
             ),
           ],
         ),

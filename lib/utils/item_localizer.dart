@@ -94,6 +94,14 @@ class ItemLocalizer {
       case 'steel_armor':
       case '钢甲':
         return l10n.equipment_steel_armor;
+      case 'bronze_armor':
+      case '青铜甲':
+        return l10n.equipment_bronze_armor;
+
+      // 鞋子
+      case 'combat_boots':
+      case '战靴':
+        return l10n.equipment_combat_boots;
 
       // 饰品
       case 'jade_pendant':
@@ -102,6 +110,10 @@ class ItemLocalizer {
       case 'spirit_ring':
       case '灵戒':
         return l10n.equipment_spirit_ring;
+      case 'elemental_talisman':
+      case 'elemental_amulet':
+      case '元素护符':
+        return l10n.equipment_elemental_talisman;
 
       default:
         return equipmentId;

@@ -430,6 +430,7 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
 
 
   Widget _buildItemStats(Map<String, dynamic> itemData) {
+    final l10n = AppLocalizations.of(context)!;
     final stats = <Widget>[];
 
     itemData.forEach((key, value) {
@@ -440,43 +441,43 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
 
       switch (key) {
         case 'attack':
-          displayKey = '攻击力';
+          displayKey = l10n.equipment_stat_attack;
           icon = Icons.flash_on;
           iconColor = AppColors.flameRed;
           break;
         case 'defense':
-          displayKey = '防御力';
+          displayKey = l10n.equipment_stat_defense;
           icon = Icons.shield;
           iconColor = AppColors.spiritBlue;
           break;
         case 'durability':
-          displayKey = '耐久度';
+          displayKey = l10n.equipment_stat_durability;
           icon = Icons.favorite;
           iconColor = AppColors.jadeGreen;
           break;
         case 'healAmount':
-          displayKey = '恢复生命';
+          displayKey = l10n.equipment_stat_heal_amount;
           icon = Icons.healing;
           iconColor = AppColors.jadeGreen;
           break;
         case 'manaAmount':
-          displayKey = '恢复法力';
+          displayKey = l10n.equipment_stat_mana_amount;
           icon = Icons.water_drop;
           iconColor = AppColors.spiritBlue;
           break;
         case 'expAmount':
-          displayKey = '经验值';
+          displayKey = l10n.equipment_stat_exp_amount;
           icon = Icons.star;
           iconColor = AppColors.goldPrimary;
           break;
         case 'expBonus':
-          displayKey = '经验加成';
+          displayKey = l10n.equipment_stat_exp_bonus;
           displayValue = '${(double.parse(value.toString()) * 100).round()}%';
           icon = Icons.trending_up;
           iconColor = AppColors.goldPrimary;
           break;
         case 'attackBonus':
-          displayKey = '攻击加成';
+          displayKey = l10n.equipment_stat_attack_bonus;
           displayValue = '${(double.parse(value.toString()) * 100).round()}%';
           icon = Icons.add_circle;
           iconColor = AppColors.flameRed;
@@ -753,16 +754,17 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
   void _showBatchPurchaseDialog(ShopItem item, ShopService shopService, GameProvider gameProvider) {
     final price = item.cheapestPrice;
     if (price == null) return;
+    final l10n = AppLocalizations.of(context)!;
 
     int selectedCount = 1;
     final maxAffordable = (gameProvider.player!.spiritStones / price.actualPrice).floor();
     final maxCount = maxAffordable > 10 ? 10 : maxAffordable; // 限制最多一次购买10个
-    
+
     if (maxCount <= 0) {
       _showPurchaseFailDialog('灵石不足');
       return;
     }
-    
+
     showDialog(
       context: context,
       builder: (BuildContext context) {

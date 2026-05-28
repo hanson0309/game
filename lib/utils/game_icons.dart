@@ -2,7 +2,7 @@
 class GameIcons {
   // 装备图标映射
   static const Map<String, String> equipment = {
-    // 武器
+    // 武器 - 中文
     '木剑': 'assets/equipment/weapons/wooden_sword.png',
     '铁剑': 'assets/equipment/weapons/Iron_sword.png',
     '钢刀': 'assets/equipment/weapons/knife.png',
@@ -13,14 +13,32 @@ class GameIcons {
     '暗影之刃': 'assets/equipment/weapons/shadow_blade.png',
     '灵魂战戟': 'assets/equipment/weapons/soul_halberd.png',
 
-    // 手套/护手
+    // 武器 - 英文
+    'Wooden Sword': 'assets/equipment/weapons/wooden_sword.png',
+    'Iron Sword': 'assets/equipment/weapons/Iron_sword.png',
+    'Steel Blade': 'assets/equipment/weapons/knife.png',
+    'Staff': 'assets/equipment/weapons/staff.png',
+    'Beast Bone Dagger': 'assets/equipment/weapons/beast_bone_dagger.png',
+    'Blood Refined Sword': 'assets/equipment/weapons/blood_refined_sword.png',
+    'Magic Crystal Staff': 'assets/equipment/weapons/magic_crystal_staff.png',
+    'Shadow Blade': 'assets/equipment/weapons/shadow_blade.png',
+    'Soul Halberd': 'assets/equipment/weapons/soul_halberd.png',
+
+    // 手套/护手 - 中文
     '布手套': 'assets/equipment/armor/cloth_gloves.png',
     '铁制护手': 'assets/equipment/armor/Iron_gloves.png',
     '护腕': 'assets/equipment/armor/shoes_hand_protector.png',
     '兽皮护腕': 'assets/equipment/armor/beast_hide_bracers.png',
     '混元护腕': 'assets/equipment/armor/primordial_bracers.png',
 
-    // 防具/铠甲
+    // 手套/护手 - 英文
+    'Cloth Gloves': 'assets/equipment/armor/cloth_gloves.png',
+    'Iron Gauntlets': 'assets/equipment/armor/Iron_gloves.png',
+    'Wrist Guards': 'assets/equipment/armor/shoes_hand_protector.png',
+    'Beast Hide Bracers': 'assets/equipment/armor/beast_hide_bracers.png',
+    'Primordial Bracers': 'assets/equipment/armor/primordial_bracers.png',
+
+    // 防具/铠甲 - 中文
     '布甲': 'assets/equipment/armor/cloth_armor.png',
     '皮甲': 'assets/equipment/armor/leather_armor.png',
     '钢甲': 'assets/equipment/armor/iron_armor.png',
@@ -30,18 +48,39 @@ class GameIcons {
     '妖丹战铠': 'assets/equipment/armor/beast_core_armor.png',
     '魔核法袍': 'assets/equipment/armor/demon_core_robe.png',
 
-    // 头盔/帽子
+    // 防具/铠甲 - 英文
+    'Cloth Armor': 'assets/equipment/armor/cloth_armor.png',
+    'Leather Armor': 'assets/equipment/armor/leather_armor.png',
+    'Steel Armor': 'assets/equipment/armor/iron_armor.png',
+    'Beast Hide Light Armor': 'assets/equipment/armor/beast_hide_light_armor.png',
+    'Beast Battle Armor': 'assets/equipment/armor/beast_battle_armor.png',
+    'Pill Heart Mirror': 'assets/equipment/accessories/pill_heart_mirror.png',
+    'Beast Core Armor': 'assets/equipment/armor/beast_core_armor.png',
+    'Demon Core Robe': 'assets/equipment/armor/demon_core_robe.png',
+
+    // 头盔/帽子 - 中文
     '布帽': 'assets/equipment/weapons/shield_magic_hat.png',
     '铁盔': 'assets/equipment/weapons/shield_magic_hat.png',
     '法师帽': 'assets/equipment/weapons/shield_magic_hat.png',
     '魔法帽': 'assets/equipment/weapons/shield_magic_hat.png',
 
-    // 鞋子/靴子
+    // 头盔/帽子 - 英文
+    'Cloth Hat': 'assets/equipment/weapons/shield_magic_hat.png',
+    'Iron Helmet': 'assets/equipment/weapons/shield_magic_hat.png',
+    'Mage Hat': 'assets/equipment/weapons/shield_magic_hat.png',
+    'Magic Hat': 'assets/equipment/weapons/shield_magic_hat.png',
+
+    // 鞋子/靴子 - 中文
     '布靴': 'assets/equipment/armor/cloth_shoes.png',
     '疾风靴': 'assets/equipment/armor/switf_boots.png',
     '战靴': 'assets/equipment/armor/shoes.png',
 
-    // 饰品
+    // 鞋子/靴子 - 英文
+    'Cloth Boots': 'assets/equipment/armor/cloth_shoes.png',
+    'Wind Boots': 'assets/equipment/armor/switf_boots.png',
+    'Battle Boots': 'assets/equipment/armor/shoes.png',
+
+    // 饰品 - 中文
     '青铜戒指': 'assets/equipment/accessories/bronze_ring.png',
     '灵力戒指': 'assets/equipment/accessories/spirit_ring.png',
     '玉石项链': 'assets/equipment/accessories/jade_necklace.png',
@@ -51,14 +90,30 @@ class GameIcons {
     '元素护符': 'assets/equipment/accessories/elemental_amulet.png',
     '功法玉佩': 'assets/equipment/accessories/technique_jade_pendant.png',
 
-    // 特殊物品
+    // 饰品 - 英文
+    'Bronze Ring': 'assets/equipment/accessories/bronze_ring.png',
+    'Spirit Ring': 'assets/equipment/accessories/spirit_ring.png',
+    'Jade Necklace': 'assets/equipment/accessories/jade_necklace.png',
+    'Leather Belt': 'assets/equipment/accessories/leather_belt.png',
+    'Spirit Stone Amulet': 'assets/equipment/accessories/spirit_stone_amulet.png',
+    'Spirit Herb Belt': 'assets/equipment/accessories/spirit_herb_belt.png',
+    'Elemental Amulet': 'assets/equipment/accessories/elemental_amulet.png',
+    'Technique Jade Pendant': 'assets/equipment/accessories/technique_jade_pendant.png',
+
+    // 特殊物品 - 中文
     '力量符文': 'assets/equipment/weapons/power_gem.png',
     '红宝石': 'assets/equipment/weapons/ruby.png',
     '蓝宝石': 'assets/equipment/weapons/sapphire.png',
+
+    // 特殊物品 - 英文
+    'Power Rune': 'assets/equipment/weapons/power_gem.png',
+    'Ruby': 'assets/equipment/weapons/ruby.png',
+    'Sapphire': 'assets/equipment/weapons/sapphire.png',
   };
 
   // 消耗品图标映射
   static const Map<String, String> consumables = {
+    // 中文
     '疗伤丹': 'assets/items/consumables/life_potion.png',
     '回灵丹': 'assets/items/consumables/mana_potion.png',
     '经验丹': 'assets/items/consumables/advanced_potion.png',
@@ -67,10 +122,21 @@ class GameIcons {
     '中还丹': 'assets/items/consumables/medium_exp_pill.png',
     '大还丹': 'assets/items/consumables/large_exp_pill.png',
     '极品还丹': 'assets/items/consumables/supreme_exp_pill.png',
+
+    // 英文
+    'Healing Pill': 'assets/items/consumables/life_potion.png',
+    'Spirit Restoration Pill': 'assets/items/consumables/mana_potion.png',
+    'Experience Pill': 'assets/items/consumables/advanced_potion.png',
+    'Qi Generating Pill': 'assets/items/consumables/qi_generating_pill.png',
+    'Small Return Pill': 'assets/items/consumables/small_exp_pill.png',
+    'Medium Return Pill': 'assets/items/consumables/medium_exp_pill.png',
+    'Large Return Pill': 'assets/items/consumables/large_exp_pill.png',
+    'Supreme Return Pill': 'assets/items/consumables/supreme_exp_pill.png',
   };
 
   // 材料图标映射
   static const Map<String, String> materials = {
+    // 中文
     '灵草': 'assets/items/materials/spirit_herbs.png',
     '钢材': 'assets/items/materials/steel.png',
     '铁矿': 'assets/items/materials/iron_ore.png',
@@ -95,16 +161,52 @@ class GameIcons {
     '灵石碎片': 'assets/items/materials/spirit_stone_fragment.png',
     '元素精华': 'assets/items/materials/elemental_essence.png',
     '灵魂结晶': 'assets/items/materials/soul_crystal.png',
+
+    // 英文
+    'Spirit Herbs': 'assets/items/materials/spirit_herbs.png',
+    'Steel': 'assets/items/materials/steel.png',
+    'Iron Ore': 'assets/items/materials/iron_ore.png',
+    'Aquamarine': 'assets/items/materials/aquamarine.png',
+    'Magic Crystal': 'assets/items/materials/magic_crystal.png',
+    'Blood Lotus': 'assets/items/materials/blood_lotus.png',
+    'Ganoderma': 'assets/items/materials/ganoderma_lucidum.png',
+    'Spirit Stone': 'assets/items/materials/spirit_stone.png',
+    // Beast materials
+    'Beast Hide': 'assets/items/materials/beast_hide.png',
+    'Beast Bone': 'assets/items/materials/beast_bone.png',
+    'Beast Fang': 'assets/items/materials/beast_fang.png',
+    'Beast Blood Essence': 'assets/items/materials/beast_blood.png',
+    'Beast Core': 'assets/items/materials/beast_core.png',
+    // Demon materials
+    'Demon Core': 'assets/items/materials/demon_core.png',
+    'Shadow Essence': 'assets/items/materials/shadow_essence.png',
+    // Cultivator materials
+    'Pill Fragment': 'assets/items/materials/pill_fragment.png',
+    'Technique Fragment': 'assets/items/materials/technique_fragment.png',
+    // Spirit materials
+    'Spirit Stone Fragment': 'assets/items/materials/spirit_stone_fragment.png',
+    'Elemental Essence': 'assets/items/materials/elemental_essence.png',
+    'Soul Crystal': 'assets/items/materials/soul_crystal.png',
   };
 
   // 功法/技能图标映射
   static const Map<String, String> techniques = {
+    // 中文
     '基础吐纳术': 'assets/skills/basic_cultivation.png',
     '聚气诀': 'assets/skills/qi_gathering.png',
     '灵力冲击': 'assets/skills/spirit_strike.png',
     '烈焰爆发': 'assets/skills/flame_burst.png',
     '冥想术': 'assets/skills/meditation.png',
     '金刚不坏身': 'assets/skills/iron_body.png',
+
+    // 英文
+    'Basic Breathing Technique': 'assets/skills/basic_cultivation.png',
+    'Basic Cultivation Method': 'assets/skills/basic_cultivation.png',
+    'Qi Gathering Art': 'assets/skills/qi_gathering.png',
+    'Spirit Strike': 'assets/skills/spirit_strike.png',
+    'Flame Burst': 'assets/skills/flame_burst.png',
+    'Meditation Art': 'assets/skills/meditation.png',
+    'Indestructible Vajra Body': 'assets/skills/iron_body.png',
   };
 
   // 属性图标映射

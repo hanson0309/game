@@ -2472,6 +2472,30 @@ class AppLocalizationsZh extends AppLocalizations {
   String get equipment_rarity_mythic => '神话';
 
   @override
+  String get equipment_stat_attack => '攻击力';
+
+  @override
+  String get equipment_stat_defense => '防御力';
+
+  @override
+  String get equipment_stat_durability => '耐久度';
+
+  @override
+  String get equipment_stat_heal_amount => '恢复生命';
+
+  @override
+  String get equipment_stat_mana_amount => '恢复法力';
+
+  @override
+  String get equipment_stat_exp_amount => '经验值';
+
+  @override
+  String get equipment_stat_exp_bonus => '经验加成';
+
+  @override
+  String get equipment_stat_attack_bonus => '攻击加成';
+
+  @override
   String shop_purchase_dialog_title(String itemName) {
     return '购买 $itemName';
   }

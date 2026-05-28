@@ -4676,6 +4676,54 @@ abstract class AppLocalizations {
   /// **'神话'**
   String get equipment_rarity_mythic;
 
+  /// Attack stat label
+  ///
+  /// In zh, this message translates to:
+  /// **'攻击力'**
+  String get equipment_stat_attack;
+
+  /// Defense stat label
+  ///
+  /// In zh, this message translates to:
+  /// **'防御力'**
+  String get equipment_stat_defense;
+
+  /// Durability stat label
+  ///
+  /// In zh, this message translates to:
+  /// **'耐久度'**
+  String get equipment_stat_durability;
+
+  /// Heal amount stat label
+  ///
+  /// In zh, this message translates to:
+  /// **'恢复生命'**
+  String get equipment_stat_heal_amount;
+
+  /// Mana amount stat label
+  ///
+  /// In zh, this message translates to:
+  /// **'恢复法力'**
+  String get equipment_stat_mana_amount;
+
+  /// Experience amount stat label
+  ///
+  /// In zh, this message translates to:
+  /// **'经验值'**
+  String get equipment_stat_exp_amount;
+
+  /// Experience bonus stat label
+  ///
+  /// In zh, this message translates to:
+  /// **'经验加成'**
+  String get equipment_stat_exp_bonus;
+
+  /// Attack bonus stat label
+  ///
+  /// In zh, this message translates to:
+  /// **'攻击加成'**
+  String get equipment_stat_attack_bonus;
+
   /// Purchase dialog title
   ///
   /// In zh, this message translates to:

@@ -3532,6 +3532,38 @@
   "@equipment_rarity_mythic": {
     "description": "Mythic rarity"
   },
+  "equipment_stat_attack": "Attack",
+  "@equipment_stat_attack": {
+    "description": "Attack stat label"
+  },
+  "equipment_stat_defense": "Defense",
+  "@equipment_stat_defense": {
+    "description": "Defense stat label"
+  },
+  "equipment_stat_durability": "Durability",
+  "@equipment_stat_durability": {
+    "description": "Durability stat label"
+  },
+  "equipment_stat_heal_amount": "Heal Amount",
+  "@equipment_stat_heal_amount": {
+    "description": "Heal amount stat label"
+  },
+  "equipment_stat_mana_amount": "Mana Amount",
+  "@equipment_stat_mana_amount": {
+    "description": "Mana amount stat label"
+  },
+  "equipment_stat_exp_amount": "Experience",
+  "@equipment_stat_exp_amount": {
+    "description": "Experience amount stat label"
+  },
+  "equipment_stat_exp_bonus": "Exp Bonus",
+  "@equipment_stat_exp_bonus": {
+    "description": "Experience bonus stat label"
+  },
+  "equipment_stat_attack_bonus": "Attack Bonus",
+  "@equipment_stat_attack_bonus": {
+    "description": "Attack bonus stat label"
+  },
   "shop_purchase_dialog_title": "Purchase {itemName}",
   "@shop_purchase_dialog_title": {
     "description": "Purchase dialog title",

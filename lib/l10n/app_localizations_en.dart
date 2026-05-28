@@ -2554,6 +2554,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get equipment_rarity_mythic => 'Mythic';
 
   @override
+  String get equipment_stat_attack => 'Attack';
+
+  @override
+  String get equipment_stat_defense => 'Defense';
+
+  @override
+  String get equipment_stat_durability => 'Durability';
+
+  @override
+  String get equipment_stat_heal_amount => 'Heal Amount';
+
+  @override
+  String get equipment_stat_mana_amount => 'Mana Amount';
+
+  @override
+  String get equipment_stat_exp_amount => 'Experience';
+
+  @override
+  String get equipment_stat_exp_bonus => 'Exp Bonus';
+
+  @override
+  String get equipment_stat_attack_bonus => 'Attack Bonus';
+
+  @override
   String shop_purchase_dialog_title(String itemName) {
     return 'Purchase $itemName';
   }

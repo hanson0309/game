@@ -1,5 +1,6 @@
 import '../l10n/app_localizations.dart';
 import '../models/equipment_item.dart';
+import 'item_localizer.dart';
 
 /// Helper class for localizing equipment-related text
 class EquipmentLocalizer {
@@ -40,6 +41,9 @@ class EquipmentLocalizer {
   /// Get localized display name with quality prefix
   static String getDisplayName(AppLocalizations l10n, EquipmentItem item) {
     final qualityName = getQualityName(l10n, item.quality);
-    return '[$qualityName] ${item.name}';
+    // Use ItemLocalizer to get the localized equipment name
+    // Pass the item's name (which could be Chinese or English) to get the localized version
+    final localizedName = ItemLocalizer.getEquipmentName(l10n, item.name);
+    return '[$qualityName] $localizedName';
   }
 }

@@ -489,6 +489,7 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
     final taskService = Provider.of<TaskService>(context, listen: false);
     final gameProvider = Provider.of<GameProvider>(context, listen: false);
     final player = gameProvider.player;
+    final l10n = AppLocalizations.of(context)!;
 
     if (player == null) return;
 

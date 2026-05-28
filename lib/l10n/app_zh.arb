@@ -3532,6 +3532,38 @@
   "@equipment_rarity_mythic": {
     "description": "Mythic rarity"
   },
+  "equipment_stat_attack": "攻击力",
+  "@equipment_stat_attack": {
+    "description": "Attack stat label"
+  },
+  "equipment_stat_defense": "防御力",
+  "@equipment_stat_defense": {
+    "description": "Defense stat label"
+  },
+  "equipment_stat_durability": "耐久度",
+  "@equipment_stat_durability": {
+    "description": "Durability stat label"
+  },
+  "equipment_stat_heal_amount": "恢复生命",
+  "@equipment_stat_heal_amount": {
+    "description": "Heal amount stat label"
+  },
+  "equipment_stat_mana_amount": "恢复法力",
+  "@equipment_stat_mana_amount": {
+    "description": "Mana amount stat label"
+  },
+  "equipment_stat_exp_amount": "经验值",
+  "@equipment_stat_exp_amount": {
+    "description": "Experience amount stat label"
+  },
+  "equipment_stat_exp_bonus": "经验加成",
+  "@equipment_stat_exp_bonus": {
+    "description": "Experience bonus stat label"
+  },
+  "equipment_stat_attack_bonus": "攻击加成",
+  "@equipment_stat_attack_bonus": {
+    "description": "Attack bonus stat label"
+  },
   "shop_purchase_dialog_title": "购买 {itemName}",
   "@shop_purchase_dialog_title": {
     "description": "Purchase dialog title",

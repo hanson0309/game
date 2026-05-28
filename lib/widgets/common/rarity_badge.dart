@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
+import '../../l10n/app_localizations.dart';
 
 /// 稀有度徽章组件 - 显示物品稀有度
 class RarityBadge extends StatelessWidget {
@@ -43,26 +44,27 @@ class RarityBadge extends StatelessWidget {
         boxShadow: rarityGlow,
       ),
       child: Text(
-        _getRarityLabel(),
+        _getRarityLabel(context),
         style: badgeSize.textStyle.copyWith(color: rarityColor),
       ),
     );
   }
 
-  String _getRarityLabel() {
+  String _getRarityLabel(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     switch (rarity.toLowerCase()) {
       case 'common':
-        return '普通';
+        return l10n.equipment_rarity_common;
       case 'uncommon':
-        return '优秀';
+        return l10n.equipment_rarity_uncommon;
       case 'rare':
-        return '稀有';
+        return l10n.equipment_rarity_rare;
       case 'epic':
-        return '史诗';
+        return l10n.equipment_rarity_epic;
       case 'legendary':
-        return '传说';
+        return l10n.equipment_rarity_legendary;
       case 'mythic':
-        return '神话';
+        return l10n.equipment_rarity_mythic;
       default:
         return rarity;
     }
