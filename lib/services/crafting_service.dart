@@ -7,14 +7,14 @@ import '../models/equipment_item.dart';
 enum CraftingResultType {
   success,
   failure,
-  critical, // 暴击成功
+  critical, // Critical success
 }
 
 class CraftingResult {
   final CraftingResultType type;
   final EquipmentItem? equipment;
   final String message;
-  final Map<String, int>? returnedMaterials; // 失败时返还的材料
+  final Map<String, int>? returnedMaterials; // Materials returned on failure
 
   CraftingResult({
     required this.type,
@@ -36,17 +36,17 @@ class CraftingService extends ChangeNotifier {
   }
 
   bool canCraft(CraftingRecipe recipe, Player player) {
-    // 检查等级
+    // Check level
     if (player.level < recipe.playerLevelRequired) {
       return false;
     }
 
-    // 检查灵石
+    // Check spirit stones
     if (player.spiritStones < recipe.spiritStoneCost) {
       return false;
     }
 
-    // 检查材料
+    // Check materials
     return player.hasMaterials(recipe.materials);
   }
 
@@ -54,21 +54,21 @@ class CraftingService extends ChangeNotifier {
     if (!canCraft(recipe, player)) {
       return CraftingResult(
         type: CraftingResultType.failure,
-        message: '材料或灵石不足',
+        message: 'Insufficient materials or spirit stones',
       );
     }
 
-    // 判定成功率
+    // Determine success rate
     final roll = _random.nextDouble();
-    final isCritical = roll < 0.05; // 5%暴击
+    final isCritical = roll < 0.05; // 5% critical
     final isSuccess = roll < recipe.successRate || isCritical;
 
     if (isSuccess) {
-      // 成功：消耗全部材料和灵石
+      // Success: consume all materials and spirit stones
       player.consumeMaterials(recipe.materials);
       player.spiritStones -= recipe.spiritStoneCost;
 
-      // 创建装备
+      // Create equipment
       var quality = recipe.resultQuality;
       if (isCritical && quality.index < EquipmentQuality.values.length - 1) {
         quality = EquipmentQuality.values[quality.index + 1];
@@ -77,16 +77,16 @@ class CraftingService extends ChangeNotifier {
       final equipment = _createEquipment(recipe, quality);
 
       if (kDebugMode) {
-        print('[CraftingService] 锻造成功: ${recipe.name}, 品质: ${quality.name}');
+        print('[CraftingService] Crafting successful: ${recipe.name}, quality: ${quality.name}');
       }
 
       return CraftingResult(
         type: isCritical ? CraftingResultType.critical : CraftingResultType.success,
         equipment: equipment,
-        message: isCritical ? '暴击成功！品质提升！' : '锻造成功！',
+        message: isCritical ? 'Critical success! Quality upgraded!' : 'Crafting successful!',
       );
     } else {
-      // 失败：返还50%材料，消耗50%灵石
+      // Failure: return 50% materials, consume 50% spirit stones
       final returnedMaterials = <String, int>{};
       for (final entry in recipe.materials.entries) {
         final returned = (entry.value * 0.5).ceil();
@@ -100,19 +100,19 @@ class CraftingService extends ChangeNotifier {
       player.spiritStones -= (recipe.spiritStoneCost * 0.5).ceil();
 
       if (kDebugMode) {
-        print('[CraftingService] 锻造失败: ${recipe.name}');
+        print('[CraftingService] Crafting failed: ${recipe.name}');
       }
 
       return CraftingResult(
         type: CraftingResultType.failure,
-        message: '锻造失败...',
+        message: 'Crafting failed...',
         returnedMaterials: returnedMaterials,
       );
     }
   }
 
   EquipmentItem _createEquipment(CraftingRecipe recipe, EquipmentQuality quality) {
-    // 根据配方创建装备
+    // Create equipment based on recipe
     final equipmentData = _getEquipmentData(recipe.resultEquipmentId);
 
     return EquipmentItem.fromShopData(
@@ -124,23 +124,23 @@ class CraftingService extends ChangeNotifier {
   }
 
   Map<String, dynamic> _getEquipmentData(String equipmentId) {
-    // 装备属性数据
+    // Equipment attribute data
     final equipmentStats = {
-      // 练气期
+      // Qi Refining stage
       'beast_hide_bracers': {'defense': 5, 'health': 20},
       'beast_bone_dagger': {'attack': 15},
       'spirit_stone_amulet': {'mana': 30},
       'beast_hide_light_armor': {'defense': 12, 'health': 40},
       'spirit_herb_belt': {'health': 50, 'mana': 20},
 
-      // 筑基期
+      // Foundation Establishment stage
       'beast_battle_armor': {'defense': 30, 'health': 100},
       'blood_refined_sword': {'attack': 45, 'health': 30},
       'magic_crystal_staff': {'attack': 40, 'mana': 80},
       'elemental_amulet': {'attack': 20, 'mana': 100},
       'pill_heart_mirror': {'defense': 25, 'health': 120, 'mana': 50},
 
-      // 金丹期
+      // Golden Core stage
       'beast_core_armor': {'defense': 60, 'health': 250},
       'demon_core_robe': {'defense': 50, 'mana': 300},
       'shadow_blade': {'attack': 100, 'mana': 100},
