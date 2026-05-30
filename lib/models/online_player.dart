@@ -4,10 +4,17 @@ class OnlinePlayer {
   final String playerId;
   final String playerName;
   final int level;
-  final double x;
-  final double y;
+  double x;
+  double y;
+  double targetX;
+  double targetY;
   final String? avatarUrl;
   final DateTime lastUpdate;
+
+  // Animation states
+  bool isMoving;
+  bool isAttacking;
+  DateTime? attackAnimStart;
 
   OnlinePlayer({
     required this.playerId,
@@ -15,9 +22,16 @@ class OnlinePlayer {
     required this.level,
     required this.x,
     required this.y,
+    double? targetX,
+    double? targetY,
     this.avatarUrl,
     DateTime? lastUpdate,
-  }) : lastUpdate = lastUpdate ?? DateTime.now();
+    this.isMoving = false,
+    this.isAttacking = false,
+    this.attackAnimStart,
+  }) : lastUpdate = lastUpdate ?? DateTime.now(),
+       targetX = targetX ?? x,
+       targetY = targetY ?? y;
 
   /// 从JSON创建
   factory OnlinePlayer.fromJson(Map<String, dynamic> json) {
@@ -47,6 +61,36 @@ class OnlinePlayer {
       'avatarUrl': avatarUrl,
       'lastUpdate': lastUpdate.toIso8601String(),
     };
+  }
+
+  /// 更新目标位置（用于插值）
+  void updateTargetPosition(double newX, double newY) {
+    targetX = newX;
+    targetY = newY;
+    isMoving = true;
+  }
+
+  /// 插值移动到目标位置
+  void interpolatePosition(double deltaTime) {
+    if (!isMoving) return;
+
+    const speed = 5.0; // 插值速度
+    final dx = targetX - x;
+    final dy = targetY - y;
+    final distance = (dx * dx + dy * dy);
+
+    if (distance < 0.1) {
+      // 到达目标
+      x = targetX;
+      y = targetY;
+      isMoving = false;
+    } else {
+      // 插值移动
+      final moveAmount = speed * deltaTime;
+      final distanceSqrt = distance;
+      x += dx * moveAmount / distanceSqrt;
+      y += dy * moveAmount / distanceSqrt;
+    }
   }
 
   /// 复制并更新位置

@@ -215,6 +215,7 @@ class MapService extends ChangeNotifier {
   MapArea? get currentArea => _currentArea;
   Position get playerPosition => _playerPosition;
   List<MapEnemy> get enemies => _enemies.where((e) => !e.isDead).toList();
+  List<OnlinePlayer> get onlinePlayers => _onlinePlayers.values.toList();
   List<AttackEffect> get attackEffects => _attackEffects;
   List<DeathEffectData> get deathEffects => _deathEffects;
   List<SkillEffectData> get skillEffects => _skillEffects;
@@ -281,7 +282,9 @@ class MapService extends ChangeNotifier {
         final position = data['position'] as Map<String, dynamic>;
         final newX = (position['x'] as num).toDouble();
         final newY = (position['y'] as num).toDouble();
-        _onlinePlayers[playerId] = existingPlayer.copyWithPosition(newX, newY);
+
+        // Use interpolation for smooth movement
+        existingPlayer.updateTargetPosition(newX, newY);
         notifyListeners();
       }
     };
@@ -355,6 +358,19 @@ class MapService extends ChangeNotifier {
     _socketService!.leaveMap(_currentArea!.id);
     _positionSyncTimer?.cancel();
     _onlinePlayers.clear();
+  }
+
+  void _updateOnlinePlayers(double dt) {
+    bool anyMoving = false;
+    for (var player in _onlinePlayers.values) {
+      if (player.isMoving) {
+        player.interpolatePosition(dt);
+        anyMoving = true;
+      }
+    }
+    if (anyMoving) {
+      _stateChanged = true;
+    }
   }
 
   void enterArea(String areaId) {
@@ -450,6 +466,7 @@ class MapService extends ChangeNotifier {
       _updateCombat(dt);
       _updateEnemyAttacks(dt);
       _checkLootPickup();
+      _updateOnlinePlayers(dt); // Update online player positions with interpolation
 
       // Only notify UI when state actually changes
       if (_stateChanged) {
