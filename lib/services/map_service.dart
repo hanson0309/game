@@ -296,8 +296,19 @@ class MapService extends ChangeNotifier {
   }
 
   void _joinMapOnline() {
-    if (_socketService == null || _playerId == null || _playerName == null || _currentArea == null) return;
-    if (!_socketService!.isConnected) return;
+    debugPrint('🔍 _joinMapOnline called: socketService=$_socketService, playerId=$_playerId, playerName=$_playerName, currentArea=$_currentArea');
+
+    if (_socketService == null || _playerId == null || _playerName == null || _currentArea == null) {
+      debugPrint('⚠️ Cannot join map online - missing required data');
+      return;
+    }
+
+    if (!_socketService!.isConnected) {
+      debugPrint('⚠️ Cannot join map online - socket not connected');
+      return;
+    }
+
+    debugPrint('📨 Sending join map request: ${_currentArea!.id}, playerId: $_playerId, playerName: $_playerName, level: ${_player?.level ?? 1}');
 
     _socketService!.joinMap(
       _currentArea!.id,
