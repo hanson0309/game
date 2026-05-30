@@ -151,7 +151,7 @@ function initializeSocketHandlers(io) {
             $push: {
               chatMessages: {
                 $each: [chatMessage],
-                $slice: -100, // 只保留最近100条消息
+                $slice: -50, // 只保留最近50条消息
               },
             },
           }
