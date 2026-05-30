@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../l10n/app_localizations.dart';
 import '../services/map_service.dart';
+import '../services/socket_service.dart';
+import '../services/api_service.dart';
 import '../providers/game_provider.dart';
 import '../widgets/joystick.dart';
 import '../widgets/death_effect.dart';
@@ -32,11 +34,27 @@ class _MapScreenState extends State<MapScreen> {
   void initState() {
     super.initState();
 
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
       final gameProvider = context.read<GameProvider>();
       final mapService = context.read<MapService>();
+      final socketService = context.read<SocketService>();
+      final apiService = ApiService();
 
+      // Set player first
       mapService.setPlayer(gameProvider.player!);
+
+      // Get player ID and name from API service
+      final playerId = await apiService.getCloudPlayerId();
+      final playerName = await apiService.getPlayerName();
+
+      debugPrint('🎮 MapScreen: playerId=$playerId, playerName=$playerName');
+
+      if (playerId != null && playerName != null) {
+        mapService.setPlayerInfo(playerId, playerName);
+      }
+
+      // Connect socket service for multiplayer
+      mapService.setSocketService(socketService);
 
       // 设置战利品拾取回调
       mapService.onItemPickup = (itemName, amount) {
@@ -313,6 +331,44 @@ class _MapScreenState extends State<MapScreen> {
                         ];
                       },
                     ),
+                    // Online players
+                    ...mapService.onlinePlayers.map(
+                      (onlinePlayer) {
+                        return [
+                          // Player name label
+                          Positioned(
+                            left: onlinePlayer.x - 40,
+                            top: onlinePlayer.y - 70,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                              decoration: BoxDecoration(
+                                color: Colors.blue.withOpacity(0.8),
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(color: Colors.white, width: 1),
+                              ),
+                              child: Text(
+                                '${onlinePlayer.playerName} Lv.${onlinePlayer.level}',
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ),
+                          // Player character
+                          Positioned(
+                            left: onlinePlayer.x - 50,
+                            top: onlinePlayer.y - 50,
+                            child: StableCharacterAnimator(
+                              state: CharacterAnimState.idle,
+                              width: 100,
+                              height: 100,
+                            ),
+                          ),
+                        ];
+                      },
+                    ).expand((list) => list),
                     // 战利品
                     ...mapService.lootDrops.map(
                       (loot) {
@@ -720,6 +776,24 @@ class _MapScreenState extends State<MapScreen> {
                     Text(
                       l10n.map_nearest_enemy(sqrt(mapService.enemies.map((e) => e.position.distanceTo(mapService.playerPosition)).reduce((a, b) => a < b ? a : b)).toInt()),
                       style: AppTextStyles.small,
+                    ),
+                  // Online players count
+                  if (mapService.onlinePlayers.isNotEmpty)
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.people,
+                          size: 16,
+                          color: AppColors.spiritBlue,
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          '${mapService.onlinePlayers.length} online',
+                          style: AppTextStyles.small.copyWith(
+                            color: AppColors.spiritBlue,
+                          ),
+                        ),
+                      ],
                     ),
                 ],
               ),

@@ -8,7 +8,9 @@ import '../models/position.dart';
 import '../models/player.dart';
 import '../models/skill.dart';
 import '../models/equipment_item.dart';
+import '../models/online_player.dart';
 import '../utils/game_icons.dart';
+import 'socket_service.dart';
 
 class LootDrop {
   final String id;
@@ -189,6 +191,13 @@ class MapService extends ChangeNotifier {
   Timer? _respawnTimer;
   bool _stateChanged = false; // Flag whether state has changed
 
+  // Online multiplayer
+  final Map<String, OnlinePlayer> _onlinePlayers = {};
+  SocketService? _socketService;
+  Timer? _positionSyncTimer;
+  String? _playerId;
+  String? _playerName;
+
   // Player animation state
   bool _isPlayerMoving = false;
   bool _isPlayerAttacking = false;
@@ -218,9 +227,117 @@ class MapService extends ChangeNotifier {
   bool get isPlayerMoving => _isPlayerMoving;
   bool get isPlayerAttacking => _isPlayerAttacking;
   bool get isPlayerHurt => _isPlayerHurt;
+  List<OnlinePlayer> get onlinePlayers => _onlinePlayers.values.toList();
 
   void setPlayer(Player player) {
     _player = player;
+  }
+
+  void setPlayerInfo(String playerId, String playerName) {
+    _playerId = playerId;
+    _playerName = playerName;
+  }
+
+  void setSocketService(SocketService socketService) {
+    _socketService = socketService;
+    _setupSocketListeners();
+  }
+
+  void _setupSocketListeners() {
+    if (_socketService == null) return;
+
+    // Listen for other players joining the map
+    _socketService!.onPlayerJoinedMap = (data) {
+      final playerId = data['playerId'] as String;
+      if (playerId == _playerId) return; // Ignore self
+
+      final player = OnlinePlayer.fromJson(data);
+      _onlinePlayers[playerId] = player;
+      debugPrint('🗺️ Player joined map: ${player.playerName}');
+      notifyListeners();
+    };
+
+    // Listen for other players leaving the map
+    _socketService!.onPlayerLeftMap = (data) {
+      final playerId = data['playerId'] as String;
+      _onlinePlayers.remove(playerId);
+      debugPrint('🚪 Player left map: $playerId');
+      notifyListeners();
+    };
+
+    // Listen for other players moving
+    _socketService!.onPlayerMoved = (data) {
+      final playerId = data['playerId'] as String;
+      if (playerId == _playerId) return; // Ignore self
+
+      final existingPlayer = _onlinePlayers[playerId];
+      if (existingPlayer != null) {
+        final position = data['position'] as Map<String, dynamic>;
+        final newX = (position['x'] as num).toDouble();
+        final newY = (position['y'] as num).toDouble();
+        _onlinePlayers[playerId] = existingPlayer.copyWithPosition(newX, newY);
+        notifyListeners();
+      }
+    };
+
+    // Listen for existing players in the map
+    _socketService!.onMapPlayers = (data) {
+      final players = data['players'] as List;
+      for (var playerData in players) {
+        final playerId = playerData['playerId'] as String;
+        if (playerId == _playerId) continue; // Ignore self
+
+        final player = OnlinePlayer.fromJson(playerData as Map<String, dynamic>);
+        _onlinePlayers[playerId] = player;
+      }
+      debugPrint('📋 Loaded ${_onlinePlayers.length} online players in map');
+      notifyListeners();
+    };
+  }
+
+  void _joinMapOnline() {
+    if (_socketService == null || _playerId == null || _playerName == null || _currentArea == null) return;
+    if (!_socketService!.isConnected) return;
+
+    _socketService!.joinMap(
+      _currentArea!.id,
+      _playerId!,
+      _playerName!,
+      {
+        'x': _playerPosition.x,
+        'y': _playerPosition.y,
+      },
+      _player?.level ?? 1,
+    );
+
+    // Start syncing position every 500ms
+    _positionSyncTimer?.cancel();
+    _positionSyncTimer = Timer.periodic(const Duration(milliseconds: 500), (_) {
+      _syncPlayerPosition();
+    });
+  }
+
+  void _syncPlayerPosition() {
+    if (_socketService == null || _playerId == null || _currentArea == null) return;
+    if (!_socketService!.isConnected) return;
+
+    _socketService!.sendPlayerMove(
+      _currentArea!.id,
+      _playerId!,
+      {
+        'x': _playerPosition.x,
+        'y': _playerPosition.y,
+      },
+    );
+  }
+
+  void _leaveMapOnline() {
+    if (_socketService == null || _currentArea == null) return;
+    if (!_socketService!.isConnected) return;
+
+    _socketService!.leaveMap(_currentArea!.id);
+    _positionSyncTimer?.cancel();
+    _onlinePlayers.clear();
   }
 
   void enterArea(String areaId) {
@@ -231,11 +348,19 @@ class MapService extends ChangeNotifier {
       print('[MapService] ========== Entering area: ${area.name} ==========');
     }
 
+    // Leave previous map online
+    if (_currentArea != null) {
+      _leaveMapOnline();
+    }
+
     _currentArea = area;
     _playerPosition = Position(x: area.width / 2, y: area.height / 2);
     _enemies.clear();
     _spawnInitialEnemies();
     _startTimers();
+
+    // Join new map online
+    _joinMapOnline();
 
     if (kDebugMode) {
       print('[MapService] Area initialization complete - Enemy count: ${_enemies.length}');
@@ -1060,7 +1185,9 @@ class MapService extends ChangeNotifier {
 
   @override
   void dispose() {
+    _leaveMapOnline();
     _stopTimers();
+    _positionSyncTimer?.cancel();
     super.dispose();
   }
 
