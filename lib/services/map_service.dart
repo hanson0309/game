@@ -241,6 +241,12 @@ class MapService extends ChangeNotifier {
   void setSocketService(SocketService socketService) {
     _socketService = socketService;
     _setupSocketListeners();
+
+    // If already in a map, join it online
+    if (_currentArea != null && _playerId != null && _playerName != null) {
+      debugPrint('🔄 Socket service connected, joining current map online');
+      _joinMapOnline();
+    }
   }
 
   void _setupSocketListeners() {
