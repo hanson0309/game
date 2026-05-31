@@ -7,6 +7,7 @@ import '../providers/game_provider.dart';
 import '../utils/image_assets.dart';
 import '../utils/game_icons.dart';
 import '../utils/model_localizations.dart';
+import '../utils/item_localizer.dart';
 import '../screens/technique_screen.dart';
 import '../screens/task_screen.dart';
 import '../screens/achievement_screen.dart';
@@ -1018,6 +1019,29 @@ class _YinianGameScreenState extends State<YinianGameScreen>
     );
   }
 
+  // 获取本地化的材料名称
+  String _getLocalizedMaterialName(String materialId) {
+    final l10n = AppLocalizations.of(context)!;
+    switch (materialId) {
+      case '灵石':
+        return l10n.character_resources_spirit_stones;
+      case '灵草':
+        return l10n.forge_material_spirit_herbs;
+      case '血莲':
+        return 'Blood Lotus';
+      case '蓝晶':
+        return 'Aquamarine';
+      case '铁矿':
+        return l10n.forge_material_iron_ore;
+      case '钢材':
+        return l10n.forge_material_steel;
+      case '魔晶':
+        return l10n.forge_material_magic_crystal;
+      default:
+        return materialId;
+    }
+  }
+
   // 构建左下角丹药按钮
   Widget _buildPillButton() {
     return Consumer<GameProvider>(
@@ -1511,29 +1535,32 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                       children: [
                         _buildPillCraftItem(
                           l10n.main_pharmacy_exp_pill,
+                          'Experience Pill',
                           Icons.trending_up,
                           Colors.amber,
                           l10n.main_pharmacy_exp_pill_desc,
                           {'灵草': 2, '灵石': 10},
-                          () => _craftPill('经验丹', {'灵草': 2, '灵石': 10}),
+                          () => _craftPill('经验丹', l10n.main_pharmacy_exp_pill, {'灵草': 2, '灵石': 10}),
                         ),
                         const SizedBox(height: 12),
                         _buildPillCraftItem(
                           l10n.main_pharmacy_healing_pill,
+                          'Healing Pill',
                           Icons.favorite,
                           Colors.red,
                           l10n.main_pharmacy_healing_pill_desc,
                           {'血莲': 1, '灵石': 15},
-                          () => _craftPill('疗伤丹', {'血莲': 1, '灵石': 15}),
+                          () => _craftPill('疗伤丹', l10n.main_pharmacy_healing_pill, {'血莲': 1, '灵石': 15}),
                         ),
                         const SizedBox(height: 12),
                         _buildPillCraftItem(
                           l10n.main_pharmacy_mana_pill,
+                          'Mana Pill',
                           Icons.auto_awesome,
                           Colors.blue,
                           l10n.main_pharmacy_mana_pill_desc,
                           {'蓝晶': 1, '灵石': 12},
-                          () => _craftPill('回灵丹', {'蓝晶': 1, '灵石': 12}),
+                          () => _craftPill('回灵丹', l10n.main_pharmacy_mana_pill, {'蓝晶': 1, '灵石': 12}),
                         ),
                       ],
                     ),
@@ -1585,6 +1612,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
   // 构建丹药制作项目
   Widget _buildPillCraftItem(
     String pillName,
+    String pillId,
     IconData icon,
     Color color,
     String description,
@@ -1592,7 +1620,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
     VoidCallback onCraft,
   ) {
     final l10n = AppLocalizations.of(context)!;
-    final iconPath = GameIcons.getIconPath(pillName);
+    final iconPath = GameIcons.getIconPath(pillId);
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -1701,7 +1729,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                   ),
                 ),
                 child: Text(
-                  '${entry.key} x${entry.value}',
+                  '${_getLocalizedMaterialName(entry.key)} x${entry.value}',
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 12,
@@ -1754,7 +1782,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
   }
 
   // 制作丹药
-  void _craftPill(String pillName, Map<String, int> materials) {
+  void _craftPill(String pillName, String displayName, Map<String, int> materials) {
     final l10n = AppLocalizations.of(context)!;
     final gameProvider = context.read<GameProvider>();
 
@@ -1778,7 +1806,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
         if (currentAmount < neededAmount) {
           FloatingNotification.showError(
             context,
-            l10n.main_craft_insufficient_material(materialName, neededAmount, currentAmount),
+            l10n.main_craft_insufficient_material(_getLocalizedMaterialName(materialName), neededAmount, currentAmount),
           );
           return;
         }
@@ -1807,7 +1835,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
     // 显示成功消息
     FloatingNotification.showSuccess(
       context,
-      l10n.main_craft_success(pillName),
+      l10n.main_craft_success(displayName),
     );
 
     // 关闭对话框
@@ -1921,29 +1949,32 @@ class _YinianGameScreenState extends State<YinianGameScreen>
         children: [
           _buildWeaponCraftItem(
             l10n.main_blacksmith_iron_sword,
+            'Iron Sword',
             Icons.flash_on,
             Colors.grey,
             l10n.main_blacksmith_iron_sword_desc,
             {'铁矿': 3, '灵石': 20},
-            () => _craftWeapon('铁剑', {'铁矿': 3, '灵石': 20}),
+            () => _craftWeapon('铁剑', l10n.main_blacksmith_iron_sword, {'铁矿': 3, '灵石': 20}),
           ),
           const SizedBox(height: 12),
           _buildWeaponCraftItem(
             l10n.main_blacksmith_steel_blade,
+            'Steel Blade',
             Icons.sports_martial_arts,
             Colors.blueGrey,
             l10n.main_blacksmith_steel_blade_desc,
             {'钢材': 2, '灵石': 35},
-            () => _craftWeapon('钢刀', {'钢材': 2, '灵石': 35}),
+            () => _craftWeapon('钢刀', l10n.main_blacksmith_steel_blade, {'钢材': 2, '灵石': 35}),
           ),
           const SizedBox(height: 12),
           _buildWeaponCraftItem(
             l10n.main_blacksmith_magic_staff,
+            'Magic Staff',
             Icons.auto_awesome,
             Colors.purple,
             l10n.main_blacksmith_magic_staff_desc,
             {'魔晶': 1, '灵石': 40},
-            () => _craftWeapon('法杖', {'魔晶': 1, '灵石': 40}),
+            () => _craftWeapon('法杖', l10n.main_blacksmith_magic_staff, {'魔晶': 1, '灵石': 40}),
           ),
         ],
       ),
@@ -2301,6 +2332,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
   // 构建武器制作项目
   Widget _buildWeaponCraftItem(
     String weaponName,
+    String weaponId,
     IconData icon,
     Color color,
     String description,
@@ -2308,7 +2340,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
     VoidCallback onCraft,
   ) {
     final l10n = AppLocalizations.of(context)!;
-    final iconPath = GameIcons.getIconPath(weaponName);
+    final iconPath = GameIcons.getIconPath(weaponId);
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -2417,7 +2449,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                   ),
                 ),
                 child: Text(
-                  '${entry.key} x${entry.value}',
+                  '${_getLocalizedMaterialName(entry.key)} x${entry.value}',
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 12,
@@ -2470,7 +2502,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
   }
 
   // 制作武器
-  void _craftWeapon(String weaponName, Map<String, int> materials) {
+  void _craftWeapon(String weaponName, String displayName, Map<String, int> materials) {
     final l10n = AppLocalizations.of(context)!;
     final gameProvider = context.read<GameProvider>();
 
@@ -2494,7 +2526,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
         if (currentAmount < neededAmount) {
           FloatingNotification.showError(
             context,
-            l10n.main_forge_insufficient_material(materialName, neededAmount, currentAmount),
+            l10n.main_forge_insufficient_material(_getLocalizedMaterialName(materialName), neededAmount, currentAmount),
           );
           return;
         }
@@ -2518,12 +2550,12 @@ class _YinianGameScreenState extends State<YinianGameScreen>
     }
 
     // 添加制作的武器到装备背包
-    _addWeaponToEquipmentInventory(gameProvider, weaponName);
+    _addWeaponToEquipmentInventory(gameProvider, weaponName, displayName);
 
     // 显示成功消息
     FloatingNotification.showSuccess(
       context,
-      l10n.main_forge_success(weaponName),
+      l10n.main_forge_success(displayName),
     );
 
     // 关闭对话框
@@ -2531,15 +2563,15 @@ class _YinianGameScreenState extends State<YinianGameScreen>
   }
 
   // 将制作的武器添加到装备背包
-  void _addWeaponToEquipmentInventory(GameProvider gameProvider, String weaponName) {
+  void _addWeaponToEquipmentInventory(GameProvider gameProvider, String weaponName, String displayName) {
     // 根据武器名称创建对应的装备项
     EquipmentItem weapon;
-    
+
     switch (weaponName) {
       case '铁剑':
         weapon = EquipmentItem(
-          '铁剑',
-          '攻击力 +15',
+          displayName,
+          'Attack +15',
           Icons.flash_on,
           Colors.grey,
           1,
@@ -2548,8 +2580,8 @@ class _YinianGameScreenState extends State<YinianGameScreen>
         break;
       case '钢刀':
         weapon = EquipmentItem(
-          '钢刀',
-          '攻击力 +25',
+          displayName,
+          'Attack +25',
           Icons.sports_martial_arts,
           Colors.blueGrey,
           2,
@@ -2558,8 +2590,8 @@ class _YinianGameScreenState extends State<YinianGameScreen>
         break;
       case '法杖':
         weapon = EquipmentItem(
-          '法杖',
-          '法力值 +30',
+          displayName,
+          'Mana +30',
           Icons.auto_awesome,
           Colors.purple,
           3,
@@ -2568,8 +2600,8 @@ class _YinianGameScreenState extends State<YinianGameScreen>
         break;
       case '护甲':
         weapon = EquipmentItem(
-          '护甲',
-          '防御力 +20',
+          displayName,
+          'Defense +20',
           Icons.shield,
           Colors.brown,
           4,
@@ -2579,15 +2611,15 @@ class _YinianGameScreenState extends State<YinianGameScreen>
       default:
         // 默认创建一个基础武器
         weapon = EquipmentItem(
-          weaponName,
-          '神秘道具',
+          displayName,
+          'Unknown item',
           Icons.help,
           Colors.grey,
           1,
         );
         break;
     }
-    
+
     // 添加到装备背包
     gameProvider.addEquipmentToInventory(weapon);
   }

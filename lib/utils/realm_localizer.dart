@@ -1,80 +1,80 @@
 import '../l10n/app_localizations.dart';
 
-/// 境界名称本地化工具类
+/// Realm name localization utility
 class RealmLocalizer {
-  /// 获取境界名称的本地化版本
+  /// Get localized version of a realm name
   static String getRealmName(AppLocalizations l10n, String realmName) {
     switch (realmName) {
-      case '凡人':
+      case 'Mortal':
         return l10n.realm_mortal;
-      case '练气期':
+      case 'Qi Refining':
         return l10n.realm_qi_refining;
-      case '筑基期':
+      case 'Foundation Establishment':
         return l10n.realm_foundation;
-      case '金丹期':
+      case 'Golden Core':
         return l10n.realm_golden_core;
-      case '元婴期':
+      case 'Nascent Soul':
         return l10n.realm_nascent_soul;
-      case '化神期':
-        return l10n.realm_spirit_transformation;
-      case '炼虚期':
+      case 'Soul Formation':
+        return l10n.realm_soul_formation;
+      case 'Void Refinement':
         return l10n.realm_void_refinement;
-      case '合体期':
-        return l10n.realm_unity;
-      case '大乘期':
+      case 'Body Integration':
+        return l10n.realm_body_integration;
+      case 'Mahayana':
         return l10n.realm_mahayana;
-      case '渡劫期':
+      case 'Tribulation Transcendence':
         return l10n.realm_tribulation;
-      case '地仙':
-        return l10n.realm_earth_immortal;
-      case '天仙':
-        return l10n.realm_heaven_immortal;
-      case '玄仙':
+      case 'Ascension':
+        return l10n.realm_ascension;
+      case 'True Immortal':
+        return l10n.realm_true_immortal;
+      case 'Mystic Immortal':
         return l10n.realm_mystic_immortal;
-      case '金仙':
+      case 'Golden Immortal':
         return l10n.realm_golden_immortal;
-      case '太乙金仙':
-        return l10n.realm_taiyi_golden_immortal;
-      case '大罗金仙':
+      case 'Taiyi True Immortal':
+        return l10n.realm_taiyi_true_immortal;
+      case 'Daluo Golden Immortal':
         return l10n.realm_daluo_golden_immortal;
-      case '准圣':
-        return l10n.realm_quasi_sage;
-      case '混元大罗金仙':
-        return l10n.realm_hunyuan_daluo;
-      case '圣人':
-        return l10n.realm_sage;
-      case '天道圣人':
-        return l10n.realm_heavenly_dao_sage;
-      case '大道圣人':
-        return l10n.realm_great_dao_sage;
-      case '混沌主宰':
-        return l10n.realm_chaos_sovereign;
-      case '永恒至尊':
-        return l10n.realm_eternal_supreme;
-      case '无上天尊':
-        return l10n.realm_supreme_celestial;
+      case 'Divine Monarch':
+        return l10n.realm_divine_monarch;
+      case 'True God':
+        return l10n.realm_true_god;
+      case 'Sovereign God':
+        return l10n.realm_sovereign_god;
+      case 'Supreme God':
+        return l10n.realm_supreme_god;
+      case 'Primordial Dao Ancestor':
+        return l10n.realm_primordial_dao_ancestor;
+      case 'Primeval Saint Sovereign':
+        return l10n.realm_primeval_saint_sovereign;
+      case 'Infinite Celestial Sovereign':
+        return l10n.realm_infinite_celestial_sovereign;
+      case 'Eternal Sovereign':
+        return l10n.realm_eternal_sovereign;
       default:
-        return realmName; // 如果没有翻译，返回原名
+        return realmName; // Return original name if no translation found
     }
   }
 
-  /// 获取境界阶段的本地化版本
+  /// Get localized version of a realm stage
   static String getRealmStage(AppLocalizations l10n, String stage) {
     switch (stage) {
-      case '凡人':
+      case 'Mortal':
         return l10n.realm_stage_mortal;
-      case '修士':
+      case 'Cultivator':
         return l10n.realm_stage_cultivator;
-      case '仙人':
+      case 'Immortal':
         return l10n.realm_stage_immortal;
-      case '神灵':
+      case 'Deity':
         return l10n.realm_stage_deity;
       default:
         return stage;
     }
   }
 
-  /// 获取层数后缀的本地化版本
+  /// Get localized version of a layer suffix
   static String getLayerSuffix(AppLocalizations l10n, String suffix) {
     switch (suffix) {
       case '初期':
@@ -92,7 +92,7 @@ class RealmLocalizer {
     }
   }
 
-  /// 数字转中文或英文
+  /// Convert number to Chinese or English ordinal text
   static String numberToText(AppLocalizations l10n, int num, bool isChinese) {
     if (isChinese) {
       const chinese = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
@@ -101,7 +101,7 @@ class RealmLocalizer {
       if (num == 20) return '二十';
       return '${chinese[num ~/ 10]}十${num % 10 == 0 ? '' : chinese[num % 10]}';
     } else {
-      // 英文序数词
+      // English ordinals
       if (num == 1) return '1st';
       if (num == 2) return '2nd';
       if (num == 3) return '3rd';

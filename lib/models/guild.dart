@@ -29,11 +29,11 @@ class GuildMember {
   String get roleDisplay {
     switch (role) {
       case 'leader':
-        return '会长';
+        return 'Leader';
       case 'elder':
-        return '长老';
+        return 'Elder';
       default:
-        return '成员';
+        return 'Member';
     }
   }
 }

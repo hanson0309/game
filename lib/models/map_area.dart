@@ -1,4 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
+import '../l10n/app_localizations.dart';
 
 part 'map_area.g.dart';
 
@@ -36,8 +37,8 @@ class MapArea {
   static const List<MapArea> availableAreas = [
     MapArea(
       id: 'newbie_forest',
-      name: '新手森林',
-      description: '适合初学者的森林区域，有野兔和森林狼出没',
+      name: 'Beginner Forest',
+      description: 'A forest area suitable for beginners',
       width: 1536,
       height: 1024,
       minLevel: 0,
@@ -53,8 +54,8 @@ class MapArea {
     ),
     MapArea(
       id: 'dark_valley',
-      name: '幽暗山谷',
-      description: '危险的山谷地带，有强大的傀儡和灵体',
+      name: 'Dark Valley',
+      description: 'A dangerous valley with powerful golems and spirits',
       width: 1536,
       height: 1024,
       minLevel: 2,
@@ -70,8 +71,8 @@ class MapArea {
     ),
     MapArea(
       id: 'ancient_ruins',
-      name: '远古遗迹',
-      description: '传说中的遗迹，有远古巨龙和魔王守护',
+      name: 'Ancient Ruins',
+      description: 'Legendary ruins guarded by ancient dragons and demon lords',
       width: 1536,
       height: 1024,
       minLevel: 3,
@@ -98,5 +99,25 @@ class MapArea {
     return availableAreas.where((area) {
       return playerLevel >= area.minLevel;
     }).toList();
+  }
+}
+
+extension MapAreaLocalization on MapArea {
+  String getLocalizedName(AppLocalizations l10n) {
+    switch (id) {
+      case 'newbie_forest': return l10n.map_area_newbie_forest_name;
+      case 'dark_valley': return l10n.map_area_dark_valley_name;
+      case 'ancient_ruins': return l10n.map_area_ancient_ruins_name;
+      default: return name;
+    }
+  }
+
+  String getLocalizedDescription(AppLocalizations l10n) {
+    switch (id) {
+      case 'newbie_forest': return l10n.map_area_newbie_forest_desc;
+      case 'dark_valley': return l10n.map_area_dark_valley_desc;
+      case 'ancient_ruins': return l10n.map_area_ancient_ruins_desc;
+      default: return description;
+    }
   }
 }

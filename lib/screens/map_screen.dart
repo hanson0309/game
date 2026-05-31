@@ -2,6 +2,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../l10n/app_localizations.dart';
+import '../models/map_area.dart';
 import '../services/map_service.dart';
 import '../services/socket_service.dart';
 import '../services/api_service.dart';
@@ -380,12 +381,12 @@ class _MapScreenState extends State<MapScreen> {
                           case 'spirit_stone':
                             icon = Icons.monetization_on;
                             color = Colors.amber;
-                            iconPath = GameIcons.getIconPath('灵石');
+                            iconPath = GameIcons.getIconPath('Spirit Stone');
                             break;
                           case 'exp_pill':
                             icon = Icons.medication;
                             color = Colors.purple;
-                            iconPath = GameIcons.getIconPath('经验丹');
+                            iconPath = GameIcons.getIconPath('Experience Pill');
                             break;
                           case 'equipment':
                             icon = loot.equipment!.icon ?? Icons.shield;
@@ -764,7 +765,7 @@ class _MapScreenState extends State<MapScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    mapService.currentArea!.name,
+                    mapService.currentArea!.getLocalizedName(l10n),
                     style: AppTextStyles.h3,
                   ),
                   AppSpacing.gapXs,

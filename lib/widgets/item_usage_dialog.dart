@@ -209,6 +209,7 @@ class _ItemUsageDialogState extends State<ItemUsageDialog> {
   }
 
   Widget _buildEffectPreview() {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(

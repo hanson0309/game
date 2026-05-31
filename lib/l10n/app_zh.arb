@@ -2010,6 +2010,69 @@
   "@inventory_equipped_label": {
     "description": "Equipped status label"
   },
+  "inventory_no_equipment": "暂无装备",
+  "@inventory_no_equipment": {
+    "description": "No equipment message in inventory"
+  },
+  "inventory_go_buy_equipment": "去商店购买一些装备吧！",
+  "@inventory_go_buy_equipment": {
+    "description": "Go buy equipment hint"
+  },
+  "inventory_backpack_empty": "背包空空如也",
+  "@inventory_backpack_empty": {
+    "description": "Backpack empty message"
+  },
+  "inventory_go_buy_items": "去商店购买一些道具吧！",
+  "@inventory_go_buy_items": {
+    "description": "Go buy items hint"
+  },
+  "inventory_quantity": "数量: {count}",
+  "@inventory_quantity": {
+    "description": "Item quantity display with parameter",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inventory_recycle": "回收",
+  "@inventory_recycle": {
+    "description": "Recycle button label"
+  },
+  "inventory_owned_quantity": "拥有数量",
+  "@inventory_owned_quantity": {
+    "description": "Owned quantity label"
+  },
+  "inventory_recycle_all": "全部回收",
+  "@inventory_recycle_all": {
+    "description": "Recycle all button label"
+  },
+  "inventory_recycle_success": "回收成功！获得 {price} 灵石",
+  "@inventory_recycle_success": {
+    "description": "Recycle success notification with price",
+    "placeholders": {
+      "price": {
+        "type": "int"
+      }
+    }
+  },
+  "inventory_spirit_stone_currency_hint": "灵石是货币，不能直接使用",
+  "@inventory_spirit_stone_currency_hint": {
+    "description": "Spirit stone currency hint"
+  },
+  "inventory_technique_scroll_hint": "功法卷轴需要在功法页面使用",
+  "@inventory_technique_scroll_hint": {
+    "description": "Technique scroll hint"
+  },
+  "inventory_crafting_material_hint": "{name} 是制作材料，请在丹堂或铁匠铺使用",
+  "@inventory_crafting_material_hint": {
+    "description": "Crafting material hint with name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "forge_material_iron_ore": "铁矿",
   "@forge_material_iron_ore": {
     "description": "Iron ore material"
@@ -2021,6 +2084,30 @@
   "map_area_beginner_forest": "新手森林",
   "@map_area_beginner_forest": {
     "description": "Beginner forest map area"
+  },
+  "map_area_newbie_forest_name": "新手森林",
+  "@map_area_newbie_forest_name": {
+    "description": "Beginner forest map area name"
+  },
+  "map_area_newbie_forest_desc": "适合初学者的森林区域，有野兔和森林狼出没",
+  "@map_area_newbie_forest_desc": {
+    "description": "Beginner forest map area description"
+  },
+  "map_area_dark_valley_name": "幽暗山谷",
+  "@map_area_dark_valley_name": {
+    "description": "Dark valley map area name"
+  },
+  "map_area_dark_valley_desc": "危险的山谷地带，有强大的傀儡和灵体",
+  "@map_area_dark_valley_desc": {
+    "description": "Dark valley map area description"
+  },
+  "map_area_ancient_ruins_name": "远古遗迹",
+  "@map_area_ancient_ruins_name": {
+    "description": "Ancient ruins map area name"
+  },
+  "map_area_ancient_ruins_desc": "传说中的遗迹，有远古巨龙和魔王守护",
+  "@map_area_ancient_ruins_desc": {
+    "description": "Ancient ruins map area description"
   },
   "cultivation_realm_refinement_void": "炼虚期",
   "@cultivation_realm_refinement_void": {
@@ -2349,6 +2436,26 @@
   "@technique_effect_label": {
     "description": "Technique effect label"
   },
+  "technique_effect_damage_multiplier": "伤害倍率",
+  "@technique_effect_damage_multiplier": {
+    "description": "Damage multiplier technique effect label"
+  },
+  "technique_effect_defense_multiplier": "防御倍率",
+  "@technique_effect_defense_multiplier": {
+    "description": "Defense multiplier technique effect label"
+  },
+  "technique_effect_health_multiplier": "生命倍率",
+  "@technique_effect_health_multiplier": {
+    "description": "Health multiplier technique effect label"
+  },
+  "technique_effect_mana_cost": "法力消耗",
+  "@technique_effect_mana_cost": {
+    "description": "Mana cost technique effect label"
+  },
+  "technique_effect_burn_damage": "燃烧伤害",
+  "@technique_effect_burn_damage": {
+    "description": "Burn damage technique effect label"
+  },
   "technique_upgrade_progress": "升级进度",
   "@technique_upgrade_progress": {
     "description": "Technique upgrade progress"
@@ -2392,6 +2499,50 @@
   "shop_empty": "商店暂时没有商品\n请稍后再来看看",
   "@shop_empty": {
     "description": "Shop empty message"
+  },
+  "shop_locked": "{name}已锁定",
+  "@shop_locked": {
+    "description": "Shop locked message with name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shop_unlock_requirement": "需要达到{realm}才能解锁",
+  "@shop_unlock_requirement": {
+    "description": "Shop unlock requirement with realm",
+    "placeholders": {
+      "realm": {
+        "type": "String"
+      }
+    }
+  },
+  "shop_learn_success": "📚 成功学习: {name}",
+  "@shop_learn_success": {
+    "description": "Shop learn success message with name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shop_current_spirit_stones": "当前灵石: {count}",
+  "@shop_current_spirit_stones": {
+    "description": "Current spirit stones display with count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shop_item_price_error": "商品价格错误",
+  "@shop_item_price_error": {
+    "description": "Item price error message"
+  },
+  "shop_purchase_success_toast": "购买成功！",
+  "@shop_purchase_success_toast": {
+    "description": "Purchase success toast"
   },
   "character_creation_main_title": "修仙之路",
   "@character_creation_main_title": {
@@ -2789,6 +2940,58 @@
   "realm_supreme_celestial": "无上天尊",
   "@realm_supreme_celestial": {
     "description": "Supreme Celestial realm"
+  },
+  "realm_soul_formation": "化神期",
+  "@realm_soul_formation": {
+    "description": "Soul Formation realm"
+  },
+  "realm_body_integration": "合体期",
+  "@realm_body_integration": {
+    "description": "Body Integration realm"
+  },
+  "realm_ascension": "飞升期",
+  "@realm_ascension": {
+    "description": "Ascension realm"
+  },
+  "realm_true_immortal": "真仙",
+  "@realm_true_immortal": {
+    "description": "True Immortal realm"
+  },
+  "realm_taiyi_true_immortal": "太乙真仙",
+  "@realm_taiyi_true_immortal": {
+    "description": "Taiyi True Immortal realm"
+  },
+  "realm_divine_monarch": "神君",
+  "@realm_divine_monarch": {
+    "description": "Divine Monarch realm"
+  },
+  "realm_true_god": "真神",
+  "@realm_true_god": {
+    "description": "True God realm"
+  },
+  "realm_sovereign_god": "神尊",
+  "@realm_sovereign_god": {
+    "description": "Sovereign God realm"
+  },
+  "realm_supreme_god": "至尊神",
+  "@realm_supreme_god": {
+    "description": "Supreme God realm"
+  },
+  "realm_primordial_dao_ancestor": "混沌道祖",
+  "@realm_primordial_dao_ancestor": {
+    "description": "Primordial Dao Ancestor realm"
+  },
+  "realm_primeval_saint_sovereign": "太初圣尊",
+  "@realm_primeval_saint_sovereign": {
+    "description": "Primeval Saint Sovereign realm"
+  },
+  "realm_infinite_celestial_sovereign": "无量天尊",
+  "@realm_infinite_celestial_sovereign": {
+    "description": "Infinite Celestial Sovereign realm"
+  },
+  "realm_eternal_sovereign": "永恒主宰",
+  "@realm_eternal_sovereign": {
+    "description": "Eternal Sovereign realm"
   },
   "realm_stage_mortal": "凡人",
   "@realm_stage_mortal": {

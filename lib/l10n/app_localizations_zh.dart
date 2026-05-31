@@ -1369,6 +1369,48 @@ class AppLocalizationsZh extends AppLocalizations {
   String get inventory_equipped_label => '已装备';
 
   @override
+  String get inventory_no_equipment => '暂无装备';
+
+  @override
+  String get inventory_go_buy_equipment => '去商店购买一些装备吧！';
+
+  @override
+  String get inventory_backpack_empty => '背包空空如也';
+
+  @override
+  String get inventory_go_buy_items => '去商店购买一些道具吧！';
+
+  @override
+  String inventory_quantity(int count) {
+    return '数量: $count';
+  }
+
+  @override
+  String get inventory_recycle => '回收';
+
+  @override
+  String get inventory_owned_quantity => '拥有数量';
+
+  @override
+  String get inventory_recycle_all => '全部回收';
+
+  @override
+  String inventory_recycle_success(int price) {
+    return '回收成功！获得 $price 灵石';
+  }
+
+  @override
+  String get inventory_spirit_stone_currency_hint => '灵石是货币，不能直接使用';
+
+  @override
+  String get inventory_technique_scroll_hint => '功法卷轴需要在功法页面使用';
+
+  @override
+  String inventory_crafting_material_hint(String name) {
+    return '$name 是制作材料，请在丹堂或铁匠铺使用';
+  }
+
+  @override
   String get forge_material_iron_ore => '铁矿';
 
   @override
@@ -1376,6 +1418,24 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get map_area_beginner_forest => '新手森林';
+
+  @override
+  String get map_area_newbie_forest_name => '新手森林';
+
+  @override
+  String get map_area_newbie_forest_desc => '适合初学者的森林区域，有野兔和森林狼出没';
+
+  @override
+  String get map_area_dark_valley_name => '幽暗山谷';
+
+  @override
+  String get map_area_dark_valley_desc => '危险的山谷地带，有强大的傀儡和灵体';
+
+  @override
+  String get map_area_ancient_ruins_name => '远古遗迹';
+
+  @override
+  String get map_area_ancient_ruins_desc => '传说中的遗迹，有远古巨龙和魔王守护';
 
   @override
   String get cultivation_realm_refinement_void => '炼虚期';
@@ -1600,6 +1660,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get technique_effect_label => '功法效果';
 
   @override
+  String get technique_effect_damage_multiplier => '伤害倍率';
+
+  @override
+  String get technique_effect_defense_multiplier => '防御倍率';
+
+  @override
+  String get technique_effect_health_multiplier => '生命倍率';
+
+  @override
+  String get technique_effect_mana_cost => '法力消耗';
+
+  @override
+  String get technique_effect_burn_damage => '燃烧伤害';
+
+  @override
   String get technique_upgrade_progress => '升级进度';
 
   @override
@@ -1631,6 +1706,32 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get shop_empty => '商店暂时没有商品\n请稍后再来看看';
+
+  @override
+  String shop_locked(String name) {
+    return '$name已锁定';
+  }
+
+  @override
+  String shop_unlock_requirement(String realm) {
+    return '需要达到$realm才能解锁';
+  }
+
+  @override
+  String shop_learn_success(String name) {
+    return '📚 成功学习: $name';
+  }
+
+  @override
+  String shop_current_spirit_stones(int count) {
+    return '当前灵石: $count';
+  }
+
+  @override
+  String get shop_item_price_error => '商品价格错误';
+
+  @override
+  String get shop_purchase_success_toast => '购买成功！';
 
   @override
   String get character_creation_main_title => '修仙之路';
@@ -1923,6 +2024,45 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get realm_supreme_celestial => '无上天尊';
+
+  @override
+  String get realm_soul_formation => '化神期';
+
+  @override
+  String get realm_body_integration => '合体期';
+
+  @override
+  String get realm_ascension => '飞升期';
+
+  @override
+  String get realm_true_immortal => '真仙';
+
+  @override
+  String get realm_taiyi_true_immortal => '太乙真仙';
+
+  @override
+  String get realm_divine_monarch => '神君';
+
+  @override
+  String get realm_true_god => '真神';
+
+  @override
+  String get realm_sovereign_god => '神尊';
+
+  @override
+  String get realm_supreme_god => '至尊神';
+
+  @override
+  String get realm_primordial_dao_ancestor => '混沌道祖';
+
+  @override
+  String get realm_primeval_saint_sovereign => '太初圣尊';
+
+  @override
+  String get realm_infinite_celestial_sovereign => '无量天尊';
+
+  @override
+  String get realm_eternal_sovereign => '永恒主宰';
 
   @override
   String get realm_stage_mortal => '凡人';

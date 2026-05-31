@@ -228,7 +228,6 @@ class MapService extends ChangeNotifier {
   bool get isPlayerMoving => _isPlayerMoving;
   bool get isPlayerAttacking => _isPlayerAttacking;
   bool get isPlayerHurt => _isPlayerHurt;
-  List<OnlinePlayer> get onlinePlayers => _onlinePlayers.values.toList();
 
   void setPlayer(Player player) {
     _player = player;

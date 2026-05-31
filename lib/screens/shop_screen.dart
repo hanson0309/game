@@ -503,6 +503,7 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
   }
 
   Widget _buildLockedShop(Shop shop) {
+    final l10n = AppLocalizations.of(context)!;
     final realmColor = AppColors.getRealmColor(shop.playerLevelRequired);
 
     return Center(
@@ -528,7 +529,7 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
           ),
           AppSpacing.gapMd,
           Text(
-            '${shop.name}已锁定',
+            l10n.shop_locked(shop.name),
             style: AppTextStyles.h3,
           ),
           AppSpacing.gapSm,
@@ -545,7 +546,7 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
               border: Border.all(color: realmColor.withValues(alpha: 0.3)),
             ),
             child: Text(
-              '需要达到${_getLevelName(shop.playerLevelRequired)}才能解锁',
+              l10n.shop_unlock_requirement(_getLevelName(shop.playerLevelRequired)),
               style: AppTextStyles.body.copyWith(color: realmColor),
             ),
           ),
@@ -730,9 +731,10 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
   }
 
   void _showPurchaseSuccessDialog(ShopItem item, PurchaseResult result) {
+    final l10n = AppLocalizations.of(context)!;
     FloatingNotification.showSuccess(
       context,
-      '成功购买: ${item.name}',
+      l10n.shop_purchase_success(item.name),
     );
   }
 
@@ -744,9 +746,10 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
   }
 
   void _showTechniqueLearnedDialog(ShopItem item) {
+    final l10n = AppLocalizations.of(context)!;
     FloatingNotification.showSuccess(
       context,
-      '📚 成功学习: ${item.name}',
+      l10n.shop_learn_success(item.name),
     );
   }
 
@@ -761,7 +764,7 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
     final maxCount = maxAffordable > 10 ? 10 : maxAffordable; // 限制最多一次购买10个
 
     if (maxCount <= 0) {
-      _showPurchaseFailDialog('灵石不足');
+      _showPurchaseFailDialog(l10n.shop_insufficient_spirit_stones);
       return;
     }
 
@@ -817,7 +820,7 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
                             _buildItemTypeIcon(item.type),
                             AppSpacing.hGapSm,
                             Text(
-                              '购买 ${item.name}',
+                              l10n.shop_purchase_dialog_title(item.name),
                               style: AppTextStyles.h3,
                             ),
                           ],
@@ -839,7 +842,7 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
                             Icon(Icons.diamond, color: AppColors.goldPrimary, size: 20),
                             AppSpacing.hGapSm,
                             Text(
-                              '当前灵石: ${gameProvider.player!.spiritStones}',
+                              l10n.shop_current_spirit_stones(gameProvider.player!.spiritStones),
                               style: AppTextStyles.body,
                             ),
                           ],
@@ -863,7 +866,7 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
                         child: Column(
                           children: [
                             Text(
-                              '购买数量: $selectedCount',
+                              l10n.shop_purchase_quantity(selectedCount),
                               style: AppTextStyles.h3,
                             ),
                             AppSpacing.gapSm,
@@ -917,7 +920,7 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
                             ),
                             AppSpacing.hGapSm,
                             Text(
-                              '总费用: $totalCost 灵石',
+                              l10n.shop_total_cost(totalCost),
                               style: AppTextStyles.numberMedium.copyWith(
                                 color: canAfford ? AppColors.goldPrimary : AppColors.danger,
                               ),
@@ -967,13 +970,14 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
 
   // 批量购买道具
   void _purchaseItemWithQuantity(ShopItem item, ShopService shopService, GameProvider gameProvider, int quantity) {
+    final l10n = AppLocalizations.of(context)!;
     AudioService().playClickSound();
     
     debugPrint('🛒 开始批量购买: ${item.name} x$quantity');
     
     final price = item.cheapestPrice;
     if (price == null) {
-      _showPurchaseFailDialog('商品价格错误');
+      _showPurchaseFailDialog(l10n.shop_item_price_error);
       return;
     }
     
@@ -981,7 +985,7 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
     
     // 预先检查是否有足够的灵石
     if (gameProvider.player!.spiritStones < totalCost) {
-      _showPurchaseFailDialog('灵石不足，需要 $totalCost 灵石');
+      _showPurchaseFailDialog(l10n.shop_insufficient_spirit_stones);
       return;
     }
     
@@ -1000,7 +1004,7 @@ class _ShopScreenState extends State<ShopScreen> with TickerProviderStateMixin {
     
     _showPurchaseSuccessDialog(item, PurchaseResult(
       success: true,
-      message: '购买成功！',
+      message: l10n.shop_purchase_success_toast,
       itemData: {'quantity': quantity},
     ));
     

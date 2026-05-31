@@ -2534,6 +2534,78 @@ abstract class AppLocalizations {
   /// **'已装备'**
   String get inventory_equipped_label;
 
+  /// No equipment message in inventory
+  ///
+  /// In zh, this message translates to:
+  /// **'暂无装备'**
+  String get inventory_no_equipment;
+
+  /// Go buy equipment hint
+  ///
+  /// In zh, this message translates to:
+  /// **'去商店购买一些装备吧！'**
+  String get inventory_go_buy_equipment;
+
+  /// Backpack empty message
+  ///
+  /// In zh, this message translates to:
+  /// **'背包空空如也'**
+  String get inventory_backpack_empty;
+
+  /// Go buy items hint
+  ///
+  /// In zh, this message translates to:
+  /// **'去商店购买一些道具吧！'**
+  String get inventory_go_buy_items;
+
+  /// Item quantity display with parameter
+  ///
+  /// In zh, this message translates to:
+  /// **'数量: {count}'**
+  String inventory_quantity(int count);
+
+  /// Recycle button label
+  ///
+  /// In zh, this message translates to:
+  /// **'回收'**
+  String get inventory_recycle;
+
+  /// Owned quantity label
+  ///
+  /// In zh, this message translates to:
+  /// **'拥有数量'**
+  String get inventory_owned_quantity;
+
+  /// Recycle all button label
+  ///
+  /// In zh, this message translates to:
+  /// **'全部回收'**
+  String get inventory_recycle_all;
+
+  /// Recycle success notification with price
+  ///
+  /// In zh, this message translates to:
+  /// **'回收成功！获得 {price} 灵石'**
+  String inventory_recycle_success(int price);
+
+  /// Spirit stone currency hint
+  ///
+  /// In zh, this message translates to:
+  /// **'灵石是货币，不能直接使用'**
+  String get inventory_spirit_stone_currency_hint;
+
+  /// Technique scroll hint
+  ///
+  /// In zh, this message translates to:
+  /// **'功法卷轴需要在功法页面使用'**
+  String get inventory_technique_scroll_hint;
+
+  /// Crafting material hint with name
+  ///
+  /// In zh, this message translates to:
+  /// **'{name} 是制作材料，请在丹堂或铁匠铺使用'**
+  String inventory_crafting_material_hint(String name);
+
   /// Iron ore material
   ///
   /// In zh, this message translates to:
@@ -2551,6 +2623,42 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'新手森林'**
   String get map_area_beginner_forest;
+
+  /// Beginner forest map area name
+  ///
+  /// In zh, this message translates to:
+  /// **'新手森林'**
+  String get map_area_newbie_forest_name;
+
+  /// Beginner forest map area description
+  ///
+  /// In zh, this message translates to:
+  /// **'适合初学者的森林区域，有野兔和森林狼出没'**
+  String get map_area_newbie_forest_desc;
+
+  /// Dark valley map area name
+  ///
+  /// In zh, this message translates to:
+  /// **'幽暗山谷'**
+  String get map_area_dark_valley_name;
+
+  /// Dark valley map area description
+  ///
+  /// In zh, this message translates to:
+  /// **'危险的山谷地带，有强大的傀儡和灵体'**
+  String get map_area_dark_valley_desc;
+
+  /// Ancient ruins map area name
+  ///
+  /// In zh, this message translates to:
+  /// **'远古遗迹'**
+  String get map_area_ancient_ruins_name;
+
+  /// Ancient ruins map area description
+  ///
+  /// In zh, this message translates to:
+  /// **'传说中的遗迹，有远古巨龙和魔王守护'**
+  String get map_area_ancient_ruins_desc;
 
   /// Refinement Void cultivation realm
   ///
@@ -2948,6 +3056,36 @@ abstract class AppLocalizations {
   /// **'功法效果'**
   String get technique_effect_label;
 
+  /// Damage multiplier technique effect label
+  ///
+  /// In zh, this message translates to:
+  /// **'伤害倍率'**
+  String get technique_effect_damage_multiplier;
+
+  /// Defense multiplier technique effect label
+  ///
+  /// In zh, this message translates to:
+  /// **'防御倍率'**
+  String get technique_effect_defense_multiplier;
+
+  /// Health multiplier technique effect label
+  ///
+  /// In zh, this message translates to:
+  /// **'生命倍率'**
+  String get technique_effect_health_multiplier;
+
+  /// Mana cost technique effect label
+  ///
+  /// In zh, this message translates to:
+  /// **'法力消耗'**
+  String get technique_effect_mana_cost;
+
+  /// Burn damage technique effect label
+  ///
+  /// In zh, this message translates to:
+  /// **'燃烧伤害'**
+  String get technique_effect_burn_damage;
+
   /// Technique upgrade progress
   ///
   /// In zh, this message translates to:
@@ -3013,6 +3151,42 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'商店暂时没有商品\n请稍后再来看看'**
   String get shop_empty;
+
+  /// Shop locked message with name
+  ///
+  /// In zh, this message translates to:
+  /// **'{name}已锁定'**
+  String shop_locked(String name);
+
+  /// Shop unlock requirement with realm
+  ///
+  /// In zh, this message translates to:
+  /// **'需要达到{realm}才能解锁'**
+  String shop_unlock_requirement(String realm);
+
+  /// Shop learn success message with name
+  ///
+  /// In zh, this message translates to:
+  /// **'📚 成功学习: {name}'**
+  String shop_learn_success(String name);
+
+  /// Current spirit stones display with count
+  ///
+  /// In zh, this message translates to:
+  /// **'当前灵石: {count}'**
+  String shop_current_spirit_stones(int count);
+
+  /// Item price error message
+  ///
+  /// In zh, this message translates to:
+  /// **'商品价格错误'**
+  String get shop_item_price_error;
+
+  /// Purchase success toast
+  ///
+  /// In zh, this message translates to:
+  /// **'购买成功！'**
+  String get shop_purchase_success_toast;
 
   /// Character creation main title
   ///
@@ -3589,6 +3763,84 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'无上天尊'**
   String get realm_supreme_celestial;
+
+  /// Soul Formation realm
+  ///
+  /// In zh, this message translates to:
+  /// **'化神期'**
+  String get realm_soul_formation;
+
+  /// Body Integration realm
+  ///
+  /// In zh, this message translates to:
+  /// **'合体期'**
+  String get realm_body_integration;
+
+  /// Ascension realm
+  ///
+  /// In zh, this message translates to:
+  /// **'飞升期'**
+  String get realm_ascension;
+
+  /// True Immortal realm
+  ///
+  /// In zh, this message translates to:
+  /// **'真仙'**
+  String get realm_true_immortal;
+
+  /// Taiyi True Immortal realm
+  ///
+  /// In zh, this message translates to:
+  /// **'太乙真仙'**
+  String get realm_taiyi_true_immortal;
+
+  /// Divine Monarch realm
+  ///
+  /// In zh, this message translates to:
+  /// **'神君'**
+  String get realm_divine_monarch;
+
+  /// True God realm
+  ///
+  /// In zh, this message translates to:
+  /// **'真神'**
+  String get realm_true_god;
+
+  /// Sovereign God realm
+  ///
+  /// In zh, this message translates to:
+  /// **'神尊'**
+  String get realm_sovereign_god;
+
+  /// Supreme God realm
+  ///
+  /// In zh, this message translates to:
+  /// **'至尊神'**
+  String get realm_supreme_god;
+
+  /// Primordial Dao Ancestor realm
+  ///
+  /// In zh, this message translates to:
+  /// **'混沌道祖'**
+  String get realm_primordial_dao_ancestor;
+
+  /// Primeval Saint Sovereign realm
+  ///
+  /// In zh, this message translates to:
+  /// **'太初圣尊'**
+  String get realm_primeval_saint_sovereign;
+
+  /// Infinite Celestial Sovereign realm
+  ///
+  /// In zh, this message translates to:
+  /// **'无量天尊'**
+  String get realm_infinite_celestial_sovereign;
+
+  /// Eternal Sovereign realm
+  ///
+  /// In zh, this message translates to:
+  /// **'永恒主宰'**
+  String get realm_eternal_sovereign;
 
   /// Mortal stage
   ///

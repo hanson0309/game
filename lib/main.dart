@@ -70,7 +70,7 @@ class XiuXianAppContent extends StatelessWidget {
     final localeProvider = Provider.of<LocaleProvider>(context);
 
     return MaterialApp(
-      title: '修仙之路',
+      title: 'Immortal Cultivation',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
           seedColor: const Color(0xFFe94560),

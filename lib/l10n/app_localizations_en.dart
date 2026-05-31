@@ -1396,6 +1396,50 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inventory_equipped_label => 'Equipped';
 
   @override
+  String get inventory_no_equipment => 'No Equipment';
+
+  @override
+  String get inventory_go_buy_equipment => 'Go buy equipment at the shop!';
+
+  @override
+  String get inventory_backpack_empty => 'Backpack is empty';
+
+  @override
+  String get inventory_go_buy_items => 'Go buy items at the shop!';
+
+  @override
+  String inventory_quantity(int count) {
+    return 'Quantity: $count';
+  }
+
+  @override
+  String get inventory_recycle => 'Recycle';
+
+  @override
+  String get inventory_owned_quantity => 'Owned';
+
+  @override
+  String get inventory_recycle_all => 'Recycle All';
+
+  @override
+  String inventory_recycle_success(int price) {
+    return 'Recycled! Got $price Spirit Stones';
+  }
+
+  @override
+  String get inventory_spirit_stone_currency_hint =>
+      'Spirit Stones are currency and cannot be used directly';
+
+  @override
+  String get inventory_technique_scroll_hint =>
+      'Technique scrolls must be used on the technique page';
+
+  @override
+  String inventory_crafting_material_hint(String name) {
+    return '$name is a crafting material. Use it at the Pharmacy or Blacksmith';
+  }
+
+  @override
   String get forge_material_iron_ore => 'Iron Ore';
 
   @override
@@ -1403,6 +1447,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get map_area_beginner_forest => 'Beginner Forest';
+
+  @override
+  String get map_area_newbie_forest_name => 'Beginner Forest';
+
+  @override
+  String get map_area_newbie_forest_desc =>
+      'A forest area suitable for beginners, with wild rabbits and forest wolves';
+
+  @override
+  String get map_area_dark_valley_name => 'Dark Valley';
+
+  @override
+  String get map_area_dark_valley_desc =>
+      'A dangerous valley with powerful golems and spirits';
+
+  @override
+  String get map_area_ancient_ruins_name => 'Ancient Ruins';
+
+  @override
+  String get map_area_ancient_ruins_desc =>
+      'Legendary ruins guarded by ancient dragons and demon lords';
 
   @override
   String get cultivation_realm_refinement_void => 'Refinement Void';
@@ -1637,6 +1702,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get technique_effect_label => 'Technique Effect';
 
   @override
+  String get technique_effect_damage_multiplier => 'Damage Multiplier';
+
+  @override
+  String get technique_effect_defense_multiplier => 'Defense Multiplier';
+
+  @override
+  String get technique_effect_health_multiplier => 'Health Multiplier';
+
+  @override
+  String get technique_effect_mana_cost => 'Mana Cost';
+
+  @override
+  String get technique_effect_burn_damage => 'Burn Damage';
+
+  @override
   String get technique_upgrade_progress => 'Upgrade Progress';
 
   @override
@@ -1668,6 +1748,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shop_empty => 'No items available\nPlease check back later';
+
+  @override
+  String shop_locked(String name) {
+    return '$name Locked';
+  }
+
+  @override
+  String shop_unlock_requirement(String realm) {
+    return 'Requires $realm to unlock';
+  }
+
+  @override
+  String shop_learn_success(String name) {
+    return '📚 Successfully learned: $name';
+  }
+
+  @override
+  String shop_current_spirit_stones(int count) {
+    return 'Current Spirit Stones: $count';
+  }
+
+  @override
+  String get shop_item_price_error => 'Item price error';
+
+  @override
+  String get shop_purchase_success_toast => 'Purchase successful!';
 
   @override
   String get character_creation_main_title => 'Immortal Cultivation';
@@ -1960,6 +2066,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get realm_supreme_celestial => 'Supreme Celestial';
+
+  @override
+  String get realm_soul_formation => 'Soul Formation';
+
+  @override
+  String get realm_body_integration => 'Body Integration';
+
+  @override
+  String get realm_ascension => 'Ascension';
+
+  @override
+  String get realm_true_immortal => 'True Immortal';
+
+  @override
+  String get realm_taiyi_true_immortal => 'Taiyi True Immortal';
+
+  @override
+  String get realm_divine_monarch => 'Divine Monarch';
+
+  @override
+  String get realm_true_god => 'True God';
+
+  @override
+  String get realm_sovereign_god => 'Sovereign God';
+
+  @override
+  String get realm_supreme_god => 'Supreme God';
+
+  @override
+  String get realm_primordial_dao_ancestor => 'Primordial Dao Ancestor';
+
+  @override
+  String get realm_primeval_saint_sovereign => 'Primeval Saint Sovereign';
+
+  @override
+  String get realm_infinite_celestial_sovereign =>
+      'Infinite Celestial Sovereign';
+
+  @override
+  String get realm_eternal_sovereign => 'Eternal Sovereign';
 
   @override
   String get realm_stage_mortal => 'Mortal';

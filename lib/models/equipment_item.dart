@@ -65,36 +65,45 @@ class EquipmentItem {
 
   // Detect equipment type based on name and attributes
   static EquipmentType _detectType(String name, double attack, double defense, double mana) {
+    final lowerName = name.toLowerCase();
+
     // Accessory type (check first to avoid misclassification)
-    if (name.contains('项链') || name.contains('戒指') || name.contains('护符') ||
-        name.contains('符文') || name.contains('宝石') || name.contains('玉佩') ||
-        name.contains('腰带')) {
+    if (lowerName.contains('necklace') || lowerName.contains('ring') || lowerName.contains('amulet') ||
+        lowerName.contains('rune') || lowerName.contains('gem') || lowerName.contains('jade') ||
+        lowerName.contains('belt') || lowerName.contains('talisman') || lowerName.contains('pendant') ||
+        lowerName.contains('项链') || lowerName.contains('戒指') || lowerName.contains('护符') ||
+        lowerName.contains('符文') || lowerName.contains('宝石') || lowerName.contains('玉佩') ||
+        lowerName.contains('腰带')) {
       return EquipmentType.accessory;
     }
 
     // Weapon type
-    if (name.contains('剑') || name.contains('刀') || name.contains('枪') ||
-        name.contains('斧') || name.contains('锤') || name.contains('弓')) {
+    if (lowerName.contains('sword') || lowerName.contains('blade') || lowerName.contains('dagger') ||
+        lowerName.contains('axe') || lowerName.contains('hammer') || lowerName.contains('bow') ||
+        lowerName.contains('staff') || lowerName.contains('halberd') || lowerName.contains('spear') ||
+        lowerName.contains('剑') || lowerName.contains('刀') || lowerName.contains('枪') ||
+        lowerName.contains('斧') || lowerName.contains('锤') || lowerName.contains('弓')) {
       return EquipmentType.weapon;
     }
 
     // Shoes type
-    if (name.contains('鞋') || name.contains('靴')) {
+    if (lowerName.contains('boots') || lowerName.contains('shoes') || lowerName.contains('鞋') || lowerName.contains('靴')) {
       return EquipmentType.shoes;
     }
 
     // Hat type
-    if (name.contains('帽') || name.contains('冠') || name.contains('盔')) {
+    if (lowerName.contains('hat') || lowerName.contains('helmet') || lowerName.contains('crown') || lowerName.contains('帽') || lowerName.contains('冠') || lowerName.contains('盔')) {
       return EquipmentType.hat;
     }
 
     // Bracers/gloves type
-    if (name.contains('腕') || name.contains('手套') || name.contains('护手')) {
+    if (lowerName.contains('gloves') || lowerName.contains('gauntlets') || lowerName.contains('bracers') || lowerName.contains('腕') || lowerName.contains('手套') || lowerName.contains('护手')) {
       return EquipmentType.gloves;
     }
 
     // Armor/clothing type
-    if (name.contains('甲') || name.contains('衣') || name.contains('袍') || name.contains('盾')) {
+    if (lowerName.contains('armor') || lowerName.contains('robe') || lowerName.contains('shield') || lowerName.contains('cloth') ||
+        lowerName.contains('甲') || lowerName.contains('衣') || lowerName.contains('袍') || lowerName.contains('盾')) {
       return EquipmentType.armor;
     }
 
@@ -194,19 +203,20 @@ class EquipmentItem {
     }
 
     // Set icon and color based on equipment name
-    if (name.contains('剑') || name.contains('刀') || name.contains('枪')) {
+    final lowerName = name.toLowerCase();
+    if (lowerName.contains('sword') || lowerName.contains('blade') || lowerName.contains('dagger') || lowerName.contains('剑') || lowerName.contains('刀') || lowerName.contains('枪')) {
       icon = Icons.flash_on;
       color = Colors.red;
-    } else if (name.contains('甲') || name.contains('盾') || name.contains('护')) {
+    } else if (lowerName.contains('armor') || lowerName.contains('shield') || lowerName.contains('robe') || lowerName.contains('甲') || lowerName.contains('盾') || lowerName.contains('护')) {
       icon = Icons.shield;
       color = Colors.blue;
-    } else if (name.contains('帽') || name.contains('冠') || name.contains('法')) {
+    } else if (lowerName.contains('hat') || lowerName.contains('helmet') || lowerName.contains('staff') || lowerName.contains('帽') || lowerName.contains('冠') || lowerName.contains('法')) {
       icon = Icons.auto_awesome;
       color = Colors.purple;
-    } else if (name.contains('靴') || name.contains('鞋')) {
+    } else if (lowerName.contains('boots') || lowerName.contains('shoes') || lowerName.contains('靴') || lowerName.contains('鞋')) {
       icon = Icons.directions_run;
       color = Colors.brown;
-    } else if (name.contains('项链') || name.contains('戒指') || name.contains('护符') || name.contains('符文') || name.contains('宝石')) {
+    } else if (lowerName.contains('necklace') || lowerName.contains('ring') || lowerName.contains('amulet') || lowerName.contains('rune') || lowerName.contains('gem') || lowerName.contains('项链') || lowerName.contains('戒指') || lowerName.contains('护符') || lowerName.contains('符文') || lowerName.contains('宝石')) {
       icon = Icons.circle;
       color = Colors.amber;
     }

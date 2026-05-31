@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../../models/cultivation_realm.dart';
+import '../../utils/realm_localizer.dart';
 
 /// 稀有度徽章组件 - 显示物品稀有度
 class RarityBadge extends StatelessWidget {
@@ -162,7 +164,7 @@ class RealmBadge extends StatelessWidget {
             SizedBox(width: badgeSize.spacing),
           ],
           Text(
-            realmName ?? _getRealmName(),
+            realmName ?? _getRealmName(context),
             style: badgeSize.textStyle.copyWith(color: realmColor),
           ),
         ],
@@ -170,14 +172,10 @@ class RealmBadge extends StatelessWidget {
     );
   }
 
-  String _getRealmName() {
-    if (realmLevel <= 0) return '凡人';
-    if (realmLevel <= 1) return '练气';
-    if (realmLevel <= 3) return '金丹';
-    if (realmLevel <= 4) return '元婴';
-    if (realmLevel <= 5) return '化神';
-    if (realmLevel <= 15) return '真仙';
-    return '神君';
+  String _getRealmName(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final realm = CultivationRealm.getRealmByLevel(realmLevel);
+    return RealmLocalizer.getRealmName(l10n, realm.name);
   }
 
   IconData _getRealmIcon() {

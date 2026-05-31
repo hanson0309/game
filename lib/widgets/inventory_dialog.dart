@@ -84,6 +84,7 @@ class InventoryDialog extends StatelessWidget {
 class _EquipmentTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Consumer<GameProvider>(
       builder: (context, gameProvider, child) {
         if (gameProvider.globalInventory.isEmpty) {
@@ -117,14 +118,14 @@ class _EquipmentTab extends StatelessWidget {
                   ),
                   SizedBox(height: AppSpacing.md),
                   Text(
-                    '暂无装备',
+                    l10n.inventory_no_equipment,
                     style: AppTextStyles.h3.copyWith(
                       color: AppColors.textPrimary,
                     ),
                   ),
                   SizedBox(height: AppSpacing.sm),
                   Text(
-                    '去商店购买一些装备吧！',
+                    l10n.inventory_go_buy_equipment,
                     style: AppTextStyles.bodySmall.copyWith(
                       color: AppColors.textSecondary,
                     ),
@@ -345,14 +346,16 @@ class _GroupedEquipmentItem extends StatelessWidget {
   void _showEquipmentGroupDialog(BuildContext context, List<EquipmentItem> items) {
     if (items.isEmpty) return;
 
+    final l10n = AppLocalizations.of(context)!;
     final item = items.first;
+    final localizedName = EquipmentLocalizer.getDisplayName(l10n, item);
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: AppColors.primaryMid,
         shape: RoundedRectangleBorder(borderRadius: AppRadius.dialog),
         title: Text(
-          '${item.name} (x${items.length})',
+          '$localizedName (x${items.length})',
           style: AppTextStyles.h3.copyWith(
             color: _getEquipmentColor(item),
           ),
@@ -362,28 +365,28 @@ class _GroupedEquipmentItem extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              '数量: ${items.length}',
+              l10n.inventory_quantity(items.length),
               style: AppTextStyles.bodySmall.copyWith(color: AppColors.textPrimary),
             ),
             SizedBox(height: AppSpacing.sm),
             if (item.attackBonus > 0)
               Text(
-                '攻击力: +${item.attackBonus}',
+                '${l10n.character_stats_attack}: +${item.attackBonus}',
                 style: AppTextStyles.bodySmall.copyWith(color: AppColors.flameRed),
               ),
             if (item.defenseBonus > 0)
               Text(
-                '防御力: +${item.defenseBonus}',
+                '${l10n.character_stats_defense}: +${item.defenseBonus}',
                 style: AppTextStyles.bodySmall.copyWith(color: AppColors.spiritBlue),
               ),
             if (item.healthBonus > 0)
               Text(
-                '生命值: +${item.healthBonus}',
+                '${l10n.character_stats_health}: +${item.healthBonus}',
                 style: AppTextStyles.bodySmall.copyWith(color: AppColors.jadeGreen),
               ),
             if (item.manaBonus > 0)
               Text(
-                '法力值: +${item.manaBonus}',
+                '${l10n.character_stats_mana}: +${item.manaBonus}',
                 style: AppTextStyles.bodySmall.copyWith(color: AppColors.rarityEpic),
               ),
           ],
@@ -392,7 +395,7 @@ class _GroupedEquipmentItem extends StatelessWidget {
           AppButton(
             onPressed: () => Navigator.of(context).pop(),
             type: AppButtonType.secondary,
-            text: '关闭',
+            text: l10n.common_close,
             size: AppButtonSize.small,
           ),
         ],
@@ -414,15 +417,15 @@ class _GroupedEquipmentItem extends StatelessWidget {
 
   IconData _getEquipmentIcon(EquipmentItem item) {
     final name = item.name.toLowerCase();
-    if (name.contains('剑') || name.contains('刀') || name.contains('weapon')) {
+    if (name.contains('sword') || name.contains('blade') || name.contains('weapon')) {
       return Icons.local_fire_department;
-    } else if (name.contains('甲') || name.contains('盾') || name.contains('armor')) {
+    } else if (name.contains('armor') || name.contains('shield')) {
       return Icons.shield;
-    } else if (name.contains('法杖') || name.contains('staff')) {
+    } else if (name.contains('staff')) {
       return Icons.auto_awesome;
-    } else if (name.contains('戒指') || name.contains('ring')) {
+    } else if (name.contains('ring')) {
       return Icons.circle;
-    } else if (name.contains('项链') || name.contains('necklace')) {
+    } else if (name.contains('necklace')) {
       return Icons.favorite;
     } else {
       return Icons.inventory;
@@ -433,6 +436,7 @@ class _GroupedEquipmentItem extends StatelessWidget {
 class _ItemsTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Consumer<GameProvider>(
       builder: (context, gameProvider, child) {
         final itemInventory = gameProvider.itemInventory;
@@ -468,14 +472,14 @@ class _ItemsTab extends StatelessWidget {
                   ),
                   SizedBox(height: AppSpacing.md),
                   Text(
-                    '背包空空如也',
+                    l10n.inventory_backpack_empty,
                     style: AppTextStyles.h3.copyWith(
                       color: AppColors.textPrimary,
                     ),
                   ),
                   SizedBox(height: AppSpacing.sm),
                   Text(
-                    '去商店购买一些道具吧！',
+                    l10n.inventory_go_buy_items,
                     style: AppTextStyles.bodySmall.copyWith(
                       color: AppColors.textSecondary,
                     ),
@@ -523,42 +527,42 @@ class _InventoryItem extends StatelessWidget {
 
     switch (itemName) {
       case '疗伤丹':
-        description = '恢复100点生命值';
+        description = l10n.item_effect_healing_pill(100);
         icon = Icons.healing;
         color = AppColors.flameRed;
         break;
       case '回灵丹':
-        description = '恢复80点法力值';
+        description = l10n.item_effect_mana_pill(80);
         icon = Icons.water_drop;
         color = AppColors.spiritBlue;
         break;
       case '经验丹':
-        description = '获得50点经验';
+        description = l10n.item_effect_exp_pill(50);
         icon = Icons.star;
         color = AppColors.goldPrimary;
         break;
       case '造气丹':
-        description = '恢复灵力';
+        description = l10n.item_effect_unknown;
         icon = Icons.auto_awesome;
         color = AppColors.rarityEpic;
         break;
       case '灵石':
-        description = '修炼货币';
+        description = l10n.inventory_spirit_stone_currency_hint;
         icon = Icons.diamond;
         color = AppColors.goldLight;
         break;
       case '功法卷轴':
-        description = '学习新功法';
+        description = l10n.inventory_technique_scroll_hint;
         icon = Icons.article;
         color = AppColors.rarityEpic;
         break;
       case '基础修炼手册':
-        description = '记录基础修炼方法的手册';
+        description = l10n.item_effect_unknown;
         icon = Icons.menu_book;
         color = AppColors.rarityEpic;
         break;
       default:
-        description = '神秘道具';
+        description = l10n.item_effect_unknown;
         icon = Icons.help;
         color = AppColors.textSecondary;
     }
@@ -674,12 +678,14 @@ class _InventoryItem extends StatelessWidget {
   }
 
   void _useItem(BuildContext context, String itemName) {
+    final l10n = AppLocalizations.of(context)!;
     final gameProvider = Provider.of<GameProvider>(context, listen: false);
+    final localizedItemName = ItemLocalizer.getConsumableName(l10n, itemName);
 
     if (itemName == '灵石') {
       FloatingNotification.showWarning(
         context,
-        '💎 灵石是货币，不能直接使用',
+        l10n.inventory_spirit_stone_currency_hint,
       );
       return;
     }
@@ -687,7 +693,7 @@ class _InventoryItem extends StatelessWidget {
     if (itemName == '功法卷轴' || itemName == '基础修炼手册') {
       FloatingNotification.showInfo(
         context,
-        '📜 功法卷轴需要在功法页面使用',
+        l10n.inventory_technique_scroll_hint,
       );
       return;
     }
@@ -696,45 +702,29 @@ class _InventoryItem extends StatelessWidget {
     if (craftingMaterials.contains(itemName)) {
       FloatingNotification.showWarning(
         context,
-        '🧪 $itemName 是制作材料，请在丹堂或铁匠铺使用',
+        l10n.inventory_crafting_material_hint(localizedItemName),
       );
       return;
     }
 
-    // 直接使用道具（使用1个）
     final count = gameProvider.getItemCount(itemName);
     if (count <= 0) {
-      FloatingNotification.showError(context, '❌ $itemName 数量不足');
+      FloatingNotification.showError(context, l10n.item_usage_insufficient(localizedItemName));
       return;
     }
 
     gameProvider.useItem(itemName);
-
-    // 显示使用效果
-    String message = '';
-    switch (itemName) {
-      case '经验丹':
-        message = '✨ 使用经验丹，获得50点经验！';
-        break;
-      case '疗伤丹':
-        message = '💚 使用疗伤丹，恢复100点生命值！';
-        break;
-      case '回灵丹':
-        message = '💙 使用回灵丹，恢复80点法力值！';
-        break;
-      default:
-        message = '✅ 使用了 $itemName';
-    }
-
-    FloatingNotification.showSuccess(context, message);
+    FloatingNotification.showSuccess(context, l10n.item_usage_success(1, localizedItemName));
   }
 
   void _showUseItemDialog(BuildContext context, String itemName, GameProvider gameProvider) {
     // This will be handled by the parent screen
     // For now, just show a simple notification
+    final l10n = AppLocalizations.of(context)!;
+    final localizedItemName = ItemLocalizer.getConsumableName(l10n, itemName);
     FloatingNotification.showInfo(
       context,
-      '使用 $itemName',
+      l10n.item_usage_title(localizedItemName),
     );
   }
 }
@@ -859,7 +849,7 @@ class _MaterialItem extends StatelessWidget {
           ),
         ),
         subtitle: Text(
-          '回收价: ${_getMaterialSellPrice(materialId)} 灵石',
+          '${l10n.inventory_recycle}: ${l10n.forge_spirit_stones(_getMaterialSellPrice(materialId))}',
           style: AppTextStyles.bodySmall.copyWith(color: AppColors.textSecondary),
         ),
         trailing: Row(
@@ -887,7 +877,7 @@ class _MaterialItem extends StatelessWidget {
             IconButton(
               icon: Icon(Icons.sell, color: AppColors.goldPrimary, size: 20),
               onPressed: () => _showSellDialog(context, materialId, count),
-              tooltip: '回收',
+              tooltip: l10n.inventory_recycle,
             ),
           ],
         ),
@@ -1024,11 +1014,11 @@ class _MaterialItem extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        '拥有数量',
+                        l10n.inventory_owned_quantity,
                         style: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
                       ),
                       Text(
-                        '$count 个',
+                        '$count',
                         style: AppTextStyles.body.copyWith(
                           color: AppColors.textPrimary,
                           fontWeight: FontWeight.bold,
@@ -1040,24 +1030,15 @@ class _MaterialItem extends StatelessWidget {
                   Divider(color: AppColors.border, height: 1),
                   SizedBox(height: AppSpacing.sm),
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
+                      Icon(Icons.diamond, color: AppColors.goldPrimary, size: 16),
+                      SizedBox(width: 4),
                       Text(
-                        '单价',
-                        style: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
-                      ),
-                      Row(
-                        children: [
-                          Icon(Icons.diamond, color: AppColors.goldPrimary, size: 16),
-                          SizedBox(width: 4),
-                          Text(
-                            '$sellPrice',
-                            style: AppTextStyles.body.copyWith(
-                              color: AppColors.goldPrimary,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ],
+                        l10n.forge_spirit_stones(sellPrice),
+                        style: AppTextStyles.body.copyWith(
+                          color: AppColors.goldPrimary,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ],
                   ),
@@ -1069,7 +1050,7 @@ class _MaterialItem extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          '全部回收',
+                          l10n.inventory_recycle_all,
                           style: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
                         ),
                         Row(
@@ -1099,7 +1080,7 @@ class _MaterialItem extends StatelessWidget {
               Expanded(
                 child: AppButton(
                   onPressed: () => Navigator.pop(context),
-                  text: '取消',
+                  text: l10n.common_cancel,
                   type: AppButtonType.secondary,
                   size: AppButtonSize.medium,
                 ),
@@ -1112,9 +1093,9 @@ class _MaterialItem extends StatelessWidget {
                     player.spiritStones += sellPrice;
                     gameProvider.notifyListeners();
                     Navigator.pop(context);
-                    FloatingNotification.showSuccess(context, '回收成功！获得 $sellPrice 灵石');
+                    FloatingNotification.showSuccess(context, l10n.inventory_recycle_success(sellPrice));
                   },
-                  text: '回收1个',
+                  text: l10n.inventory_recycle,
                   type: AppButtonType.primary,
                   size: AppButtonSize.medium,
                 ),
@@ -1128,9 +1109,9 @@ class _MaterialItem extends StatelessWidget {
                       player.spiritStones += sellPrice * count;
                       gameProvider.notifyListeners();
                       Navigator.pop(context);
-                      FloatingNotification.showSuccess(context, '回收成功！获得 ${sellPrice * count} 灵石');
+                      FloatingNotification.showSuccess(context, l10n.inventory_recycle_success(sellPrice * count));
                     },
-                    text: '全部回收',
+                    text: l10n.inventory_recycle_all,
                     type: AppButtonType.primary,
                     size: AppButtonSize.medium,
                   ),

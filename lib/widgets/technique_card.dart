@@ -58,7 +58,7 @@ class TechniqueCard extends StatelessWidget {
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Text(
-                              _getTypeText(tech.type),
+                              _getTypeText(tech.type, l10n),
                               style: const TextStyle(
                                 fontSize: 12,
                                 color: Colors.white,
@@ -78,7 +78,7 @@ class TechniqueCard extends StatelessWidget {
                               ),
                             ),
                             child: Text(
-                              _getRarityText(tech.rarity),
+                              _getRarityText(tech.rarity, l10n),
                               style: TextStyle(
                                 fontSize: 12,
                                 color: _getRarityColor(tech.rarity),
@@ -158,7 +158,7 @@ class TechniqueCard extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              _getEffectName(entry.key),
+                              _getEffectName(entry.key, l10n),
                               style: const TextStyle(
                                 fontSize: 12,
                                 color: Colors.white70,
@@ -184,7 +184,7 @@ class TechniqueCard extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              _getEffectName(entry.key),
+                              _getEffectName(entry.key, l10n),
                               style: const TextStyle(
                                 fontSize: 12,
                                 color: Colors.white70,
@@ -331,18 +331,18 @@ class TechniqueCard extends StatelessWidget {
     }
   }
 
-  String _getRarityText(TechniqueRarity rarity) {
+  String _getRarityText(TechniqueRarity rarity, AppLocalizations l10n) {
     switch (rarity) {
       case TechniqueRarity.common:
-        return '普通';
+        return l10n.technique_rarity_common;
       case TechniqueRarity.rare:
-        return '稀有';
+        return l10n.technique_rarity_rare;
       case TechniqueRarity.epic:
-        return '史诗';
+        return l10n.technique_rarity_epic;
       case TechniqueRarity.legendary:
-        return '传说';
+        return l10n.technique_rarity_legendary;
       case TechniqueRarity.mythic:
-        return '神话';
+        return l10n.technique_rarity_mythic;
     }
   }
 
@@ -357,39 +357,39 @@ class TechniqueCard extends StatelessWidget {
     }
   }
 
-  String _getTypeText(TechniqueType type) {
+  String _getTypeText(TechniqueType type, AppLocalizations l10n) {
     switch (type) {
       case TechniqueType.cultivation:
-        return '修炼';
+        return l10n.technique_type_cultivation;
       case TechniqueType.combat:
-        return '战斗';
+        return l10n.technique_type_combat;
       case TechniqueType.support:
-        return '辅助';
+        return l10n.technique_type_support;
     }
   }
 
-  String _getEffectName(String key) {
+  String _getEffectName(String key, AppLocalizations l10n) {
     switch (key) {
       case 'cultivation_speed':
-        return '修炼速度';
+        return l10n.statistics_cultivation_speed;
       case 'exp_bonus':
-        return '经验加成';
+        return l10n.statistics_exp_bonus;
       case 'mana_regen':
-        return '法力恢复';
+        return l10n.statistics_mana_regen;
       case 'health_regen':
-        return '生命恢复';
+        return l10n.statistics_health_regen;
       case 'damage_multiplier':
-        return '伤害倍率';
+        return l10n.technique_effect_damage_multiplier;
       case 'defense_multiplier':
-        return '防御倍率';
+        return l10n.technique_effect_defense_multiplier;
       case 'health_multiplier':
-        return '生命倍率';
+        return l10n.technique_effect_health_multiplier;
       case 'mana_cost':
-        return '法力消耗';
+        return l10n.technique_effect_mana_cost;
       case 'burn_damage':
-        return '燃烧伤害';
+        return l10n.technique_effect_burn_damage;
       case 'damage_reduction':
-        return '伤害减免';
+        return l10n.statistics_damage_reduction;
       default:
         return key;
     }

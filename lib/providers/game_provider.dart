@@ -193,7 +193,7 @@ class GameProvider extends ChangeNotifier {
     } catch (e) {
       debugPrint('🎮 游戏初始化失败: $e');
       // 如果初始化失败，创建默认玩家
-      await createNewPlayer('修仙者');
+      await createNewPlayer('Cultivator');
     }
   }
 
@@ -308,7 +308,7 @@ class GameProvider extends ChangeNotifier {
       // 保存云端玩家ID
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString('cloud_player_id', playerId);
-      await prefs.setString('player_name', playerData['name'] ?? '修仙者');
+      await prefs.setString('player_name', playerData['name'] ?? 'Cultivator');
 
       // 检查是否需要获取完整数据（兼容旧版API）
       Map<String, dynamic> player;
@@ -343,17 +343,17 @@ class GameProvider extends ChangeNotifier {
         } catch (e) {
           debugPrint('⚠️ 加载装备背包失败: $e，使用默认装备');
           _globalInventory = [
-            EquipmentItem('木剑', '攻击力 +10', Icons.flash_on, Colors.green, 1, attackBonus: 10, iconPath: 'assets/equipment/weapons/wooden_sword.png'),
-            EquipmentItem('布甲', '防御力 +8', Icons.shield, Colors.blue, 2, defenseBonus: 8, iconPath: 'assets/equipment/armor/cloth_armor.png'),
-            EquipmentItem('布帽', '法力值 +15', Icons.auto_awesome, Colors.purple, 3, manaBonus: 15, iconPath: 'assets/equipment/weapons/shield_magic_hat.png'),
+            EquipmentItem('Wooden Sword', 'Attack +10', Icons.flash_on, Colors.green, 1, attackBonus: 10, iconPath: 'assets/equipment/weapons/wooden_sword.png'),
+            EquipmentItem('Cloth Armor', 'Defense +8', Icons.shield, Colors.blue, 2, defenseBonus: 8, iconPath: 'assets/equipment/armor/cloth_armor.png'),
+            EquipmentItem('Cloth Hat', 'Mana +15', Icons.auto_awesome, Colors.purple, 3, manaBonus: 15, iconPath: 'assets/equipment/weapons/shield_magic_hat.png'),
           ];
         }
       } else {
         debugPrint('⚠️ 云端没有装备数据，使用默认装备');
         _globalInventory = [
-          EquipmentItem('木剑', '攻击力 +10', Icons.flash_on, Colors.green, 1, attackBonus: 10, iconPath: 'assets/equipment/weapons/wooden_sword.png'),
-          EquipmentItem('布甲', '防御力 +8', Icons.shield, Colors.blue, 2, defenseBonus: 8, iconPath: 'assets/equipment/armor/cloth_armor.png'),
-          EquipmentItem('布帽', '法力值 +15', Icons.auto_awesome, Colors.purple, 3, manaBonus: 15, iconPath: 'assets/equipment/weapons/shield_magic_hat.png'),
+          EquipmentItem('Wooden Sword', 'Attack +10', Icons.flash_on, Colors.green, 1, attackBonus: 10, iconPath: 'assets/equipment/weapons/wooden_sword.png'),
+          EquipmentItem('Cloth Armor', 'Defense +8', Icons.shield, Colors.blue, 2, defenseBonus: 8, iconPath: 'assets/equipment/armor/cloth_armor.png'),
+          EquipmentItem('Cloth Hat', 'Mana +15', Icons.auto_awesome, Colors.purple, 3, manaBonus: 15, iconPath: 'assets/equipment/weapons/shield_magic_hat.png'),
         ];
       }
 
@@ -472,9 +472,9 @@ class GameProvider extends ChangeNotifier {
     
     // 添加一些初始装备到背包
     _globalInventory = [
-      EquipmentItem('木剑', '攻击力 +10', Icons.flash_on, Colors.green, 1, attackBonus: 10, iconPath: 'assets/equipment/weapons/wooden_sword.png'),
-      EquipmentItem('布甲', '防御力 +8', Icons.shield, Colors.blue, 2, defenseBonus: 8, iconPath: 'assets/equipment/armor/cloth_armor.png'),
-      EquipmentItem('布帽', '法力值 +15', Icons.auto_awesome, Colors.purple, 3, manaBonus: 15, iconPath: 'assets/equipment/weapons/shield_magic_hat.png'),
+      EquipmentItem('Wooden Sword', 'Attack +10', Icons.flash_on, Colors.green, 1, attackBonus: 10, iconPath: 'assets/equipment/weapons/wooden_sword.png'),
+      EquipmentItem('Cloth Armor', 'Defense +8', Icons.shield, Colors.blue, 2, defenseBonus: 8, iconPath: 'assets/equipment/armor/cloth_armor.png'),
+      EquipmentItem('Cloth Hat', 'Mana +15', Icons.auto_awesome, Colors.purple, 3, manaBonus: 15, iconPath: 'assets/equipment/weapons/shield_magic_hat.png'),
     ];
     
     // 添加测试用的经验丹和灵石
@@ -838,7 +838,7 @@ class GameProvider extends ChangeNotifier {
           debugPrint('⚠️ 使用保存的名字创建玩家: $savedName');
           await createNewPlayer(savedName);
         } else {
-          await createNewPlayer('修仙者');
+          await createNewPlayer('Cultivator');
         }
       }
     } else {
@@ -848,7 +848,7 @@ class GameProvider extends ChangeNotifier {
         debugPrint('⚠️ 没有游戏数据，使用保存的名字: $savedName');
         await createNewPlayer(savedName);
       } else {
-        await createNewPlayer('修仙者');
+        await createNewPlayer('Cultivator');
       }
     }
   }
