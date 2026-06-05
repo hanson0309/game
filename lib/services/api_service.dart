@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:device_info_plus/device_info_plus.dart';
@@ -17,6 +18,7 @@ class ApiService {
 
   // Socket.IO 仍使用 Render（免费服务可能会休眠）
   static const String socketUrl = 'https://immortal-cultivation-game-zjwa.onrender.com';
+  static const String chatBaseUrl = socketUrl;
   
   // 超时时间（秒）- Vercel 通常不需要等待唤醒
   static const int timeoutSeconds = 20;
@@ -523,14 +525,14 @@ class ApiService {
       if (playerId == null || playerName == null) return null;
 
       final response = await http.post(
-        Uri.parse('$baseUrl/api/guild/$guildId/chat/send'),
+        Uri.parse('$chatBaseUrl/api/guild/$guildId/chat/send'),
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode({
           'playerId': playerId,
           'playerName': playerName,
           'message': message,
         }),
-      );
+      ).timeout(const Duration(seconds: 6));
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
@@ -541,6 +543,7 @@ class ApiService {
           return {'_refreshAfterSend': true};
         }
       }
+      debugPrint('发送聊天HTTP失败: ${response.statusCode} ${response.body}');
       return null;
     } catch (e) {
       print('发送消息失败: $e');
@@ -551,11 +554,11 @@ class ApiService {
   /// 获取聊天记录
   Future<List<Map<String, dynamic>>> getChatMessages(String guildId, {int limit = 50}) async {
     try {
-      final uri = Uri.parse('$baseUrl/api/guild/$guildId/chat/messages').replace(
+      final uri = Uri.parse('$chatBaseUrl/api/guild/$guildId/chat/messages').replace(
         queryParameters: {'limit': limit.toString()},
       );
 
-      final response = await http.get(uri);
+      final response = await http.get(uri).timeout(Duration(seconds: timeoutSeconds));
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);

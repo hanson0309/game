@@ -174,6 +174,8 @@ class _GuildChatScreenState extends State<GuildChatScreen> {
             _socketService!.broadcastGuildMessage(widget.guild.guildId, savedMessage);
           }
         }
+      } else if (_sendWithSocketFallback(message)) {
+        _messageController.clear();
       } else {
         if (mounted) {
           final l10n = AppLocalizations.of(context)!;
@@ -190,6 +192,16 @@ class _GuildChatScreenState extends State<GuildChatScreen> {
         setState(() => _isSending = false);
       }
     }
+  }
+
+  bool _sendWithSocketFallback(String message) {
+    if (_useRealtime && _socketService != null && _socketService!.isConnected) {
+      debugPrint('HTTP guild chat send failed, falling back to Socket.IO');
+      _socketService!.sendGuildMessage(widget.guild.guildId, message);
+      return true;
+    }
+
+    return false;
   }
 
   void _addMessageIfNew(Map<String, dynamic> message) {
