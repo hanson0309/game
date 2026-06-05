@@ -725,7 +725,7 @@ async function sendChatMessage(req, res) {
       timestamp: new Date(),
     };
 
-    await guildsCollection.updateOne(
+    const updateResult = await guildsCollection.updateOne(
       { guildId },
       {
         $push: {
@@ -737,11 +737,19 @@ async function sendChatMessage(req, res) {
       }
     );
 
+    if (updateResult.matchedCount === 0) {
+      return res.status(404).json({
+        success: false,
+        error: '工会不存在',
+      });
+    }
+
     console.log(`💬 ${playerName}: ${message}`);
 
     res.json({
       success: true,
       message: '发送成功',
+      messageData: chatMessage,
     });
   } catch (error) {
     console.error('❌ 发送消息失败:', error);

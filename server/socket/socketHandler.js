@@ -145,7 +145,7 @@ function initializeSocketHandlers(io) {
 
         // 保存到数据库
         const guildsCollection = getCollection('guilds');
-        await guildsCollection.updateOne(
+        const updateResult = await guildsCollection.updateOne(
           { guildId },
           {
             $push: {
@@ -156,6 +156,11 @@ function initializeSocketHandlers(io) {
             },
           }
         );
+
+        if (updateResult.matchedCount === 0) {
+          socket.emit('error', { message: 'Guild not found' });
+          return;
+        }
 
         console.log(`💬 [${guildId}] ${playerName}: ${message}`);
 
@@ -169,7 +174,26 @@ function initializeSocketHandlers(io) {
     });
 
     /**
-     * 离开工会聊天室
+     * Broadcast a guild chat message that was already persisted through HTTP.
+     */
+    socket.on('broadcast_guild_message', (data) => {
+      try {
+        const { guildId, messageData } = data || {};
+
+        if (!guildId || !messageData || !messageData.messageId) {
+          socket.emit('error', { message: 'Missing required parameters' });
+          return;
+        }
+
+        io.to(`guild_${guildId}`).emit('new_guild_message', messageData);
+      } catch (error) {
+        console.error('Failed to broadcast guild message:', error);
+        socket.emit('error', { message: 'Failed to broadcast message' });
+      }
+    });
+
+    /**
+     * Leave guild chat room.
      */
     socket.on('leave_guild_chat', (data) => {
       try {

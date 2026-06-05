@@ -310,6 +310,20 @@ class SocketService extends ChangeNotifier {
     debugPrint('📨 Sent message: $message');
   }
 
+  /// Broadcast a message that has already been persisted through HTTP.
+  void broadcastGuildMessage(String guildId, Map<String, dynamic> messageData) {
+    if (_socket == null || !_isConnected) {
+      return;
+    }
+
+    _socket!.emit('broadcast_guild_message', {
+      'guildId': guildId,
+      'messageData': messageData,
+    });
+
+    debugPrint('📨 Broadcast saved guild message: ${messageData['messageId']}');
+  }
+
   /// Leave guild chat room
   void leaveGuildChat(String guildId) {
     if (_socket == null || !_isConnected) {

@@ -2670,4 +2670,93 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get task_ai_generated_message => '已为你生成3个个性化任务，快去完成吧！';
+
+  @override
+  String get common_unknown => '未知';
+
+  @override
+  String get boss_room_world_boss_1 => '上古魔龙';
+
+  @override
+  String get task_center_title => '任务中心';
+
+  @override
+  String get task_generate_ai_tooltip => '生成AI任务';
+
+  @override
+  String task_time_remaining(int hours, int minutes) {
+    return '剩余时间: $hours小时$minutes分钟';
+  }
+
+  @override
+  String get task_reward_spirit_stones => '灵石';
+
+  @override
+  String get task_reward_experience => '经验值';
+
+  @override
+  String get task_reward_cultivation_points => '修炼点';
+
+  @override
+  String get task_reward_equipment => '装备';
+
+  @override
+  String get task_reward_technique => '功法';
+
+  @override
+  String get task_reward_separator => '，';
+
+  @override
+  String task_reward_amount(int amount, String reward) {
+    return '$amount $reward';
+  }
+
+  @override
+  String task_reward_item(String type, String item) {
+    return '$type: $item';
+  }
+
+  @override
+  String task_reward_notification(String task, String rewards) {
+    return '$task: $rewards';
+  }
+
+  @override
+  String get task_ai_generator_title => 'AI任务生成器';
+
+  @override
+  String get task_ai_generator_description => '使用AI为你生成个性化的修炼任务';
+
+  @override
+  String get task_ai_generator_bullet_difficulty => '- 根据你的修炼境界定制难度';
+
+  @override
+  String get task_ai_generator_bullet_type => '- 智能推荐适合的任务类型';
+
+  @override
+  String get task_ai_generator_bullet_rewards => '- 动态调整奖励和时间限制';
+
+  @override
+  String get task_name_daily_cultivation_10 => '每日修炼';
+
+  @override
+  String get task_desc_daily_cultivation_10 => '今日修炼10次';
+
+  @override
+  String get task_name_daily_cultivation_30 => '勤勉修行';
+
+  @override
+  String get task_desc_daily_cultivation_30 => '今日修炼30次';
+
+  @override
+  String get task_name_daily_cultivation_50 => '刻苦修炼';
+
+  @override
+  String get task_desc_daily_cultivation_50 => '今日修炼50次';
+
+  @override
+  String get task_name_daily_shop_1 => '每日采买';
+
+  @override
+  String get task_desc_daily_shop_1 => '今日在商店购买1次';
 }

@@ -29,6 +29,7 @@ class BossParticipant {
 class BossService extends ChangeNotifier {
   bool _isInBossRoom = false;
   bool _isBossAlive = false;
+  String _bossId = '';
   String _bossName = '';
   int _bossLevel = 1;
   double _bossHp = 0;
@@ -40,6 +41,7 @@ class BossService extends ChangeNotifier {
 
   bool get isInBossRoom => _isInBossRoom;
   bool get isBossAlive => _isBossAlive;
+  String get bossId => _bossId;
   String get bossName => _bossName;
   int get bossLevel => _bossLevel;
   double get bossHp => _bossHp;
@@ -67,6 +69,7 @@ class BossService extends ChangeNotifier {
   }
 
   void handleBossState(Map<String, dynamic> data) {
+    _bossId = data['bossId']?.toString() ?? '';
     _bossName = data['name']?.toString() ?? '';
     _bossLevel = (data['level'] as num?)?.toInt() ?? 1;
     final currentHp = (data['currentHp'] as num?)?.toDouble() ?? 0;
@@ -103,6 +106,7 @@ class BossService extends ChangeNotifier {
   }
 
   void handleBossRespawned(Map<String, dynamic> data) {
+    _bossId = data['bossId']?.toString() ?? _bossId;
     _bossName = data['name']?.toString() ?? _bossName;
     _bossLevel = (data['level'] as num?)?.toInt() ?? _bossLevel;
     final currentHp = (data['currentHp'] as num?)?.toDouble() ?? _bossMaxHp;
@@ -216,6 +220,7 @@ class BossService extends ChangeNotifier {
 
   void reset() {
     _isInBossRoom = false;
+    _bossId = '';
     _bossName = '';
     _bossLevel = 1;
     _bossHp = 0;

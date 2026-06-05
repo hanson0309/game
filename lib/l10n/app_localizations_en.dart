@@ -2759,4 +2759,97 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get task_ai_generated_message =>
       '3 personalized tasks have been generated for you. Go complete them!';
+
+  @override
+  String get common_unknown => 'Unknown';
+
+  @override
+  String get boss_room_world_boss_1 => 'Ancient Demon Dragon';
+
+  @override
+  String get task_center_title => 'Task Center';
+
+  @override
+  String get task_generate_ai_tooltip => 'Generate AI Tasks';
+
+  @override
+  String task_time_remaining(int hours, int minutes) {
+    return 'Time left: ${hours}h ${minutes}m';
+  }
+
+  @override
+  String get task_reward_spirit_stones => 'Spirit Stones';
+
+  @override
+  String get task_reward_experience => 'Experience';
+
+  @override
+  String get task_reward_cultivation_points => 'Cultivation Points';
+
+  @override
+  String get task_reward_equipment => 'Equipment';
+
+  @override
+  String get task_reward_technique => 'Technique';
+
+  @override
+  String get task_reward_separator => ', ';
+
+  @override
+  String task_reward_amount(int amount, String reward) {
+    return '$amount $reward';
+  }
+
+  @override
+  String task_reward_item(String type, String item) {
+    return '$type: $item';
+  }
+
+  @override
+  String task_reward_notification(String task, String rewards) {
+    return '$task: $rewards';
+  }
+
+  @override
+  String get task_ai_generator_title => 'AI Task Generator';
+
+  @override
+  String get task_ai_generator_description =>
+      'Use AI to generate personalized cultivation tasks for you';
+
+  @override
+  String get task_ai_generator_bullet_difficulty =>
+      '- Tailors difficulty to your cultivation realm';
+
+  @override
+  String get task_ai_generator_bullet_type =>
+      '- Recommends suitable task types intelligently';
+
+  @override
+  String get task_ai_generator_bullet_rewards =>
+      '- Dynamically adjusts rewards and time limits';
+
+  @override
+  String get task_name_daily_cultivation_10 => 'Daily Cultivation';
+
+  @override
+  String get task_desc_daily_cultivation_10 => 'Cultivate 10 times today';
+
+  @override
+  String get task_name_daily_cultivation_30 => 'Diligent Practice';
+
+  @override
+  String get task_desc_daily_cultivation_30 => 'Cultivate 30 times today';
+
+  @override
+  String get task_name_daily_cultivation_50 => 'Hard Training';
+
+  @override
+  String get task_desc_daily_cultivation_50 => 'Cultivate 50 times today';
+
+  @override
+  String get task_name_daily_shop_1 => 'Daily Shopping';
+
+  @override
+  String get task_desc_daily_shop_1 => 'Buy from shop 1 time today';
 }

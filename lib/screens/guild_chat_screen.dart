@@ -71,9 +71,7 @@ class _GuildChatScreenState extends State<GuildChatScreen> {
     // 设置消息接收回调
     _socketService!.onNewGuildMessage = (message) {
       if (mounted) {
-        setState(() {
-          _messages.add(message);
-        });
+        _addMessageIfNew(message);
         _scrollToBottom();
       }
     };
@@ -160,18 +158,22 @@ class _GuildChatScreenState extends State<GuildChatScreen> {
 
     setState(() => _isSending = true);
 
-    if (_useRealtime && _socketService != null && _socketService!.isConnected) {
-      // 使用Socket.IO实时发送
-      _socketService!.sendGuildMessage(widget.guild.guildId, message);
-      _messageController.clear();
-      setState(() => _isSending = false);
-    } else {
-      // 降级到HTTP发送
-      final success = await _apiService.sendChatMessage(widget.guild.guildId, message);
+    try {
+      final savedMessage = await _apiService.sendChatMessage(widget.guild.guildId, message);
+      if (!mounted) return;
 
-      if (success) {
+      if (savedMessage != null) {
         _messageController.clear();
-        await _loadMessages(silent: true);
+        if (savedMessage['_refreshAfterSend'] == true) {
+          await _loadMessages(silent: true);
+        } else {
+          _addMessageIfNew(savedMessage);
+          _scrollToBottom();
+
+          if (_useRealtime && _socketService != null && _socketService!.isConnected) {
+            _socketService!.broadcastGuildMessage(widget.guild.guildId, savedMessage);
+          }
+        }
       } else {
         if (mounted) {
           final l10n = AppLocalizations.of(context)!;
@@ -183,9 +185,23 @@ class _GuildChatScreenState extends State<GuildChatScreen> {
           );
         }
       }
-
-      setState(() => _isSending = false);
+    } finally {
+      if (mounted) {
+        setState(() => _isSending = false);
+      }
     }
+  }
+
+  void _addMessageIfNew(Map<String, dynamic> message) {
+    final messageId = message['messageId']?.toString();
+    final alreadyExists = messageId != null &&
+        _messages.any((existing) => existing['messageId']?.toString() == messageId);
+
+    if (alreadyExists) return;
+
+    setState(() {
+      _messages.add(message);
+    });
   }
 
   String _formatTime(dynamic timestamp) {

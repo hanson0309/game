@@ -40,7 +40,7 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
       backgroundColor: AppColors.primaryDark,
       appBar: AppBar(
         title: Text(
-          '任务中心',
+          l10n.task_center_title,
           style: AppTextStyles.h2,
         ),
         backgroundColor: AppColors.primaryMid,
@@ -50,7 +50,7 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
           IconButton(
             onPressed: () => _generateAITasks(context),
             icon: Icon(Icons.auto_awesome, color: AppColors.goldPrimary),
-            tooltip: '生成AI任务',
+            tooltip: l10n.task_generate_ai_tooltip,
           ),
         ],
         bottom: TabBar(
@@ -131,6 +131,7 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
   }
 
   Widget _buildTaskCard(Task task, PlayerTask? playerTask, TaskService taskService, GameProvider gameProvider) {
+    final l10n = AppLocalizations.of(context)!;
     final isCompleted = playerTask?.status == TaskStatus.completed;
     final isClaimed = playerTask?.status == TaskStatus.claimed;
     final isActive = playerTask?.status == TaskStatus.active;
@@ -176,7 +177,7 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
                         SizedBox(width: AppSpacing.sm),
                         Expanded(
                           child: Text(
-                            task.name,
+                            _getLocalizedTaskName(task, l10n),
                             style: AppTextStyles.body.copyWith(
                               fontWeight: FontWeight.bold,
                               decoration: isClaimed ? TextDecoration.lineThrough : null,
@@ -187,7 +188,7 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
                     ),
                     SizedBox(height: AppSpacing.xs),
                     Text(
-                      task.description,
+                      _getLocalizedTaskDescription(task, l10n),
                       style: AppTextStyles.bodySmall.copyWith(
                         color: AppColors.textSecondary,
                       ),
@@ -298,6 +299,7 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
   }
 
   Widget _buildTimeLimit(Task task, PlayerTask playerTask) {
+    final l10n = AppLocalizations.of(context)!;
     final remainingTime = playerTask.getRemainingTime(task);
     if (remainingTime == null) return const SizedBox.shrink();
 
@@ -311,7 +313,7 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
           Icon(Icons.timer, color: AppColors.flameRed, size: 16),
           SizedBox(width: AppSpacing.xs),
           Text(
-            '剩余时间: $hours小时$minutes分钟',
+            l10n.task_time_remaining(hours, minutes),
             style: AppTextStyles.caption.copyWith(color: AppColors.flameRed),
           ),
         ],
@@ -366,7 +368,7 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
           Icon(icon, color: color, size: 14),
           SizedBox(width: AppSpacing.xs),
           Text(
-            reward.displayText,
+            _getRewardDisplayText(reward),
             style: AppTextStyles.caption.copyWith(color: color),
           ),
         ],
@@ -457,31 +459,33 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
   }
 
   void _showRewardNotification(Task task, Map<String, dynamic> rewards) {
-    // 构建奖励消息
+    final l10n = AppLocalizations.of(context)!;
     final List<String> rewardMessages = [];
     
     rewards.forEach((key, value) {
       String rewardName;
       switch (key) {
         case 'spiritStones':
-          rewardName = '灵石';
+          rewardName = l10n.task_reward_spirit_stones;
           break;
+        case 'experience':
         case 'exp':
-          rewardName = '经验值';
+          rewardName = l10n.task_reward_experience;
           break;
         case 'cultivationPoints':
-          rewardName = '修炼点';
+          rewardName = l10n.task_reward_cultivation_points;
           break;
         default:
           rewardName = key;
       }
       rewardMessages.add('$rewardName +$value');
     });
-    
-    // 显示浮动通知
     FloatingNotification.showReward(
       context,
-      '✅ ${task.name}：${rewardMessages.join('，')}',
+      l10n.task_reward_notification(
+        _getLocalizedTaskName(task, l10n),
+        rewardMessages.join(l10n.task_reward_separator),
+      ),
     );
   }
 
@@ -503,7 +507,7 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
             Icon(Icons.auto_awesome, color: AppColors.goldPrimary),
             SizedBox(width: AppSpacing.sm),
             Text(
-              'AI任务生成器',
+              l10n.task_ai_generator_title,
               style: AppTextStyles.h3,
             ),
           ],
@@ -513,20 +517,20 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              '使用AI为你生成个性化的修炼任务',
+              l10n.task_ai_generator_description,
               style: AppTextStyles.body,
             ),
             SizedBox(height: AppSpacing.md),
             Text(
-              '• 根据你的修炼境界定制难度',
+              l10n.task_ai_generator_bullet_difficulty,
               style: AppTextStyles.bodySmall.copyWith(color: AppColors.textSecondary),
             ),
             Text(
-              '• 智能推荐适合的任务类型',
+              l10n.task_ai_generator_bullet_type,
               style: AppTextStyles.bodySmall.copyWith(color: AppColors.textSecondary),
             ),
             Text(
-              '• 动态调整奖励和时间限制',
+              l10n.task_ai_generator_bullet_rewards,
               style: AppTextStyles.bodySmall.copyWith(color: AppColors.textSecondary),
             ),
           ],
@@ -535,7 +539,7 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
             child: Text(
-              '取消',
+              l10n.common_cancel,
               style: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
             ),
           ),
@@ -551,6 +555,50 @@ class _TaskScreenState extends State<TaskScreen> with TickerProviderStateMixin {
         ],
       ),
     );
+  }
+
+  String _getRewardDisplayText(TaskReward reward) {
+    final l10n = AppLocalizations.of(context)!;
+    switch (reward.type) {
+      case RewardType.spiritStones:
+        return l10n.task_reward_amount(reward.amount, l10n.task_reward_spirit_stones);
+      case RewardType.experience:
+        return l10n.task_reward_amount(reward.amount, l10n.task_reward_experience);
+      case RewardType.equipment:
+        return l10n.task_reward_item(l10n.task_reward_equipment, reward.itemId ?? l10n.common_unknown);
+      case RewardType.technique:
+        return l10n.task_reward_item(l10n.task_reward_technique, reward.itemId ?? l10n.common_unknown);
+    }
+  }
+
+  String _getLocalizedTaskName(Task task, AppLocalizations l10n) {
+    switch (task.id) {
+      case 'daily_cultivation_10':
+        return l10n.task_name_daily_cultivation_10;
+      case 'daily_cultivation_30':
+        return l10n.task_name_daily_cultivation_30;
+      case 'daily_cultivation_50':
+        return l10n.task_name_daily_cultivation_50;
+      case 'daily_shop_1':
+        return l10n.task_name_daily_shop_1;
+      default:
+        return task.name;
+    }
+  }
+
+  String _getLocalizedTaskDescription(Task task, AppLocalizations l10n) {
+    switch (task.id) {
+      case 'daily_cultivation_10':
+        return l10n.task_desc_daily_cultivation_10;
+      case 'daily_cultivation_30':
+        return l10n.task_desc_daily_cultivation_30;
+      case 'daily_cultivation_50':
+        return l10n.task_desc_daily_cultivation_50;
+      case 'daily_shop_1':
+        return l10n.task_desc_daily_shop_1;
+      default:
+        return task.description;
+    }
   }
 
   void _showAITasksGeneratedDialog(BuildContext context) {

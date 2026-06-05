@@ -4,6 +4,7 @@ import '../l10n/app_localizations.dart';
 import '../services/boss_service.dart';
 import '../services/socket_service.dart';
 import '../providers/game_provider.dart';
+import '../models/player.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common/app_button.dart';
 import '../widgets/common/app_progress_bar.dart';
@@ -121,7 +122,7 @@ class _BossRoomScreenState extends State<BossRoomScreen> {
   Widget _buildBossInfo(BossService bossService) {
     final l10n = AppLocalizations.of(context)!;
     final hpPercent = bossService.bossHpPercent.clamp(0.0, 1.0);
-    final name = bossService.bossName.isNotEmpty ? bossService.bossName : l10n.boss_room_unknown_boss;
+    final name = _getLocalizedBossName(bossService, l10n);
 
     String statusText;
     Color statusColor;
@@ -207,7 +208,15 @@ class _BossRoomScreenState extends State<BossRoomScreen> {
     );
   }
 
-  Widget _buildPlayerInfo(player, GameProvider gameProvider) {
+  String _getLocalizedBossName(BossService bossService, AppLocalizations l10n) {
+    final rawName = bossService.bossName.trim();
+    if (bossService.bossId == 'world_boss_1' || rawName == '上古魔龙') {
+      return l10n.boss_room_world_boss_1;
+    }
+    return rawName.isNotEmpty ? rawName : l10n.boss_room_unknown_boss;
+  }
+
+  Widget _buildPlayerInfo(Player player, GameProvider gameProvider) {
     final l10n = AppLocalizations.of(context)!;
     final maxHealth = player.actualMaxHealth + gameProvider.equipmentHealthBonus;
     return Container(

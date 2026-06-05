@@ -3821,5 +3821,145 @@
   "task_ai_generated_message": "3 personalized tasks have been generated for you. Go complete them!",
   "@task_ai_generated_message": {
     "description": "AI tasks generated success message"
+  },
+  "common_unknown": "Unknown",
+  "@common_unknown": {
+    "description": "Generic unknown fallback"
+  },
+  "boss_room_world_boss_1": "Ancient Demon Dragon",
+  "@boss_room_world_boss_1": {
+    "description": "World boss name for world_boss_1"
+  },
+  "task_center_title": "Task Center",
+  "@task_center_title": {
+    "description": "Task center screen title"
+  },
+  "task_generate_ai_tooltip": "Generate AI Tasks",
+  "@task_generate_ai_tooltip": {
+    "description": "Generate AI tasks icon tooltip"
+  },
+  "task_time_remaining": "Time left: {hours}h {minutes}m",
+  "@task_time_remaining": {
+    "description": "Task remaining time label",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "task_reward_spirit_stones": "Spirit Stones",
+  "@task_reward_spirit_stones": {
+    "description": "Task reward name for spirit stones"
+  },
+  "task_reward_experience": "Experience",
+  "@task_reward_experience": {
+    "description": "Task reward name for experience"
+  },
+  "task_reward_cultivation_points": "Cultivation Points",
+  "@task_reward_cultivation_points": {
+    "description": "Task reward name for cultivation points"
+  },
+  "task_reward_equipment": "Equipment",
+  "@task_reward_equipment": {
+    "description": "Task reward name for equipment"
+  },
+  "task_reward_technique": "Technique",
+  "@task_reward_technique": {
+    "description": "Task reward name for technique"
+  },
+  "task_reward_separator": ", ",
+  "@task_reward_separator": {
+    "description": "Separator between task reward items"
+  },
+  "task_reward_amount": "{amount} {reward}",
+  "@task_reward_amount": {
+    "description": "Task reward amount text",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      },
+      "reward": {
+        "type": "String"
+      }
+    }
+  },
+  "task_reward_item": "{type}: {item}",
+  "@task_reward_item": {
+    "description": "Task reward item text",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "task_reward_notification": "{task}: {rewards}",
+  "@task_reward_notification": {
+    "description": "Task reward notification text",
+    "placeholders": {
+      "task": {
+        "type": "String"
+      },
+      "rewards": {
+        "type": "String"
+      }
+    }
+  },
+  "task_ai_generator_title": "AI Task Generator",
+  "@task_ai_generator_title": {
+    "description": "AI task generator dialog title"
+  },
+  "task_ai_generator_description": "Use AI to generate personalized cultivation tasks for you",
+  "@task_ai_generator_description": {
+    "description": "AI task generator dialog description"
+  },
+  "task_ai_generator_bullet_difficulty": "- Tailors difficulty to your cultivation realm",
+  "@task_ai_generator_bullet_difficulty": {
+    "description": "AI task generator difficulty bullet"
+  },
+  "task_ai_generator_bullet_type": "- Recommends suitable task types intelligently",
+  "@task_ai_generator_bullet_type": {
+    "description": "AI task generator type bullet"
+  },
+  "task_ai_generator_bullet_rewards": "- Dynamically adjusts rewards and time limits",
+  "@task_ai_generator_bullet_rewards": {
+    "description": "AI task generator rewards bullet"
+  },
+  "task_name_daily_cultivation_10": "Daily Cultivation",
+  "@task_name_daily_cultivation_10": {
+    "description": "Daily cultivation 10 task name"
+  },
+  "task_desc_daily_cultivation_10": "Cultivate 10 times today",
+  "@task_desc_daily_cultivation_10": {
+    "description": "Daily cultivation 10 task description"
+  },
+  "task_name_daily_cultivation_30": "Diligent Practice",
+  "@task_name_daily_cultivation_30": {
+    "description": "Daily cultivation 30 task name"
+  },
+  "task_desc_daily_cultivation_30": "Cultivate 30 times today",
+  "@task_desc_daily_cultivation_30": {
+    "description": "Daily cultivation 30 task description"
+  },
+  "task_name_daily_cultivation_50": "Hard Training",
+  "@task_name_daily_cultivation_50": {
+    "description": "Daily cultivation 50 task name"
+  },
+  "task_desc_daily_cultivation_50": "Cultivate 50 times today",
+  "@task_desc_daily_cultivation_50": {
+    "description": "Daily cultivation 50 task description"
+  },
+  "task_name_daily_shop_1": "Daily Shopping",
+  "@task_name_daily_shop_1": {
+    "description": "Daily shop 1 task name"
+  },
+  "task_desc_daily_shop_1": "Buy from shop 1 time today",
+  "@task_desc_daily_shop_1": {
+    "description": "Daily shop 1 task description"
   }
 }

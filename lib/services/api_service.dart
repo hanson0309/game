@@ -515,12 +515,12 @@ class ApiService {
   // ==================== 工会聊天 API ====================
 
   /// 发送聊天消息
-  Future<bool> sendChatMessage(String guildId, String message) async {
+  Future<Map<String, dynamic>?> sendChatMessage(String guildId, String message) async {
     try {
       final playerId = await getCloudPlayerId();
       final playerName = await getPlayerName();
       
-      if (playerId == null || playerName == null) return false;
+      if (playerId == null || playerName == null) return null;
 
       final response = await http.post(
         Uri.parse('$baseUrl/api/guild/$guildId/chat/send'),
@@ -534,12 +534,17 @@ class ApiService {
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
-        return data['success'] ?? false;
+        if (data['success'] == true) {
+          if (data['messageData'] != null) {
+            return Map<String, dynamic>.from(data['messageData']);
+          }
+          return {'_refreshAfterSend': true};
+        }
       }
-      return false;
+      return null;
     } catch (e) {
       print('发送消息失败: $e');
-      return false;
+      return null;
     }
   }
 

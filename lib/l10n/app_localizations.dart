@@ -5035,6 +5035,168 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'已为你生成3个个性化任务，快去完成吧！'**
   String get task_ai_generated_message;
+
+  /// Generic unknown fallback
+  ///
+  /// In zh, this message translates to:
+  /// **'未知'**
+  String get common_unknown;
+
+  /// World boss name for world_boss_1
+  ///
+  /// In zh, this message translates to:
+  /// **'上古魔龙'**
+  String get boss_room_world_boss_1;
+
+  /// Task center screen title
+  ///
+  /// In zh, this message translates to:
+  /// **'任务中心'**
+  String get task_center_title;
+
+  /// Generate AI tasks icon tooltip
+  ///
+  /// In zh, this message translates to:
+  /// **'生成AI任务'**
+  String get task_generate_ai_tooltip;
+
+  /// Task remaining time label
+  ///
+  /// In zh, this message translates to:
+  /// **'剩余时间: {hours}小时{minutes}分钟'**
+  String task_time_remaining(int hours, int minutes);
+
+  /// Task reward name for spirit stones
+  ///
+  /// In zh, this message translates to:
+  /// **'灵石'**
+  String get task_reward_spirit_stones;
+
+  /// Task reward name for experience
+  ///
+  /// In zh, this message translates to:
+  /// **'经验值'**
+  String get task_reward_experience;
+
+  /// Task reward name for cultivation points
+  ///
+  /// In zh, this message translates to:
+  /// **'修炼点'**
+  String get task_reward_cultivation_points;
+
+  /// Task reward name for equipment
+  ///
+  /// In zh, this message translates to:
+  /// **'装备'**
+  String get task_reward_equipment;
+
+  /// Task reward name for technique
+  ///
+  /// In zh, this message translates to:
+  /// **'功法'**
+  String get task_reward_technique;
+
+  /// Separator between task reward items
+  ///
+  /// In zh, this message translates to:
+  /// **'，'**
+  String get task_reward_separator;
+
+  /// Task reward amount text
+  ///
+  /// In zh, this message translates to:
+  /// **'{amount} {reward}'**
+  String task_reward_amount(int amount, String reward);
+
+  /// Task reward item text
+  ///
+  /// In zh, this message translates to:
+  /// **'{type}: {item}'**
+  String task_reward_item(String type, String item);
+
+  /// Task reward notification text
+  ///
+  /// In zh, this message translates to:
+  /// **'{task}: {rewards}'**
+  String task_reward_notification(String task, String rewards);
+
+  /// AI task generator dialog title
+  ///
+  /// In zh, this message translates to:
+  /// **'AI任务生成器'**
+  String get task_ai_generator_title;
+
+  /// AI task generator dialog description
+  ///
+  /// In zh, this message translates to:
+  /// **'使用AI为你生成个性化的修炼任务'**
+  String get task_ai_generator_description;
+
+  /// AI task generator difficulty bullet
+  ///
+  /// In zh, this message translates to:
+  /// **'- 根据你的修炼境界定制难度'**
+  String get task_ai_generator_bullet_difficulty;
+
+  /// AI task generator type bullet
+  ///
+  /// In zh, this message translates to:
+  /// **'- 智能推荐适合的任务类型'**
+  String get task_ai_generator_bullet_type;
+
+  /// AI task generator rewards bullet
+  ///
+  /// In zh, this message translates to:
+  /// **'- 动态调整奖励和时间限制'**
+  String get task_ai_generator_bullet_rewards;
+
+  /// Daily cultivation 10 task name
+  ///
+  /// In zh, this message translates to:
+  /// **'每日修炼'**
+  String get task_name_daily_cultivation_10;
+
+  /// Daily cultivation 10 task description
+  ///
+  /// In zh, this message translates to:
+  /// **'今日修炼10次'**
+  String get task_desc_daily_cultivation_10;
+
+  /// Daily cultivation 30 task name
+  ///
+  /// In zh, this message translates to:
+  /// **'勤勉修行'**
+  String get task_name_daily_cultivation_30;
+
+  /// Daily cultivation 30 task description
+  ///
+  /// In zh, this message translates to:
+  /// **'今日修炼30次'**
+  String get task_desc_daily_cultivation_30;
+
+  /// Daily cultivation 50 task name
+  ///
+  /// In zh, this message translates to:
+  /// **'刻苦修炼'**
+  String get task_name_daily_cultivation_50;
+
+  /// Daily cultivation 50 task description
+  ///
+  /// In zh, this message translates to:
+  /// **'今日修炼50次'**
+  String get task_desc_daily_cultivation_50;
+
+  /// Daily shop 1 task name
+  ///
+  /// In zh, this message translates to:
+  /// **'每日采买'**
+  String get task_name_daily_shop_1;
+
+  /// Daily shop 1 task description
+  ///
+  /// In zh, this message translates to:
+  /// **'今日在商店购买1次'**
+  String get task_desc_daily_shop_1;
 }
 
 class _AppLocalizationsDelegate
