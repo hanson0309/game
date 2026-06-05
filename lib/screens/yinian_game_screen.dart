@@ -187,6 +187,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
 
           // UI内容（受SafeArea保护）
           SafeArea(
+            bottom: false,
             child: Stack(
               children: [
                 Column(
@@ -515,28 +516,35 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                         },
                       ),
                     if (realmIconPath != null) const SizedBox(width: 12),
-                    Stack(
-                      children: [
-                        Text(
-                          player.getLocalizedFullRealmName(l10n),
-                          style: GoogleFonts.stick(
-                            fontSize: 40,
-                            fontWeight: FontWeight.bold,
-                            foreground: Paint()
-                              ..style = PaintingStyle.stroke
-                              ..strokeWidth = 4
-                              ..color = Colors.white,
-                          ),
+                    Flexible(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Stack(
+                          children: [
+                            Text(
+                              player.getLocalizedFullRealmName(l10n),
+                              maxLines: 1,
+                              style: GoogleFonts.stick(
+                                fontSize: 40,
+                                fontWeight: FontWeight.bold,
+                                foreground: Paint()
+                                  ..style = PaintingStyle.stroke
+                                  ..strokeWidth = 4
+                                  ..color = Colors.white,
+                              ),
+                            ),
+                            Text(
+                              player.getLocalizedFullRealmName(l10n),
+                              maxLines: 1,
+                              style: GoogleFonts.stick(
+                                color: const Color.fromARGB(255, 7, 114, 255),
+                                fontWeight: FontWeight.bold,
+                                fontSize: 40,
+                              ),
+                            ),
+                          ],
                         ),
-                        Text(
-                          player.getLocalizedFullRealmName(l10n),
-                          style: GoogleFonts.stick(
-                            color: const Color.fromARGB(255, 7, 114, 255),
-                            fontWeight: FontWeight.bold,
-                            fontSize: 40,
-                          ),
-                        ),
-                      ],
+                      ),
                     ),
                   ],
                 ),
@@ -696,8 +704,10 @@ class _YinianGameScreenState extends State<YinianGameScreen>
 
   Widget _buildBottomNavigation() {
     final l10n = AppLocalizations.of(context)!;
+    final bottomInset = MediaQuery.of(context).padding.bottom;
     return Container(
-      height: 65,
+      height: 65 + bottomInset,
+      padding: EdgeInsets.only(bottom: bottomInset),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
