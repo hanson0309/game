@@ -334,6 +334,7 @@ function initializeSocketHandlers(io) {
         socket.to(`map_${mapId}`).emit('player_moved', {
           playerId,
           playerName,
+          level: socket.level || 1,
           position,
         });
 

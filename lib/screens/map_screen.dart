@@ -362,7 +362,9 @@ class _MapScreenState extends State<MapScreen> {
                             left: onlinePlayer.x - 50,
                             top: onlinePlayer.y - 50,
                             child: StableCharacterAnimator(
-                              state: CharacterAnimState.idle,
+                              state: onlinePlayer.isMoving
+                                  ? CharacterAnimState.walk
+                                  : CharacterAnimState.idle,
                               width: 100,
                               height: 100,
                             ),

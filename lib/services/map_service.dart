@@ -195,6 +195,7 @@ class MapService extends ChangeNotifier {
   final Map<String, OnlinePlayer> _onlinePlayers = {};
   SocketService? _socketService;
   Timer? _positionSyncTimer;
+  String? _onlineMapId;
   String? _playerId;
   String? _playerName;
 
@@ -236,10 +237,24 @@ class MapService extends ChangeNotifier {
   void setPlayerInfo(String playerId, String playerName) {
     _playerId = playerId;
     _playerName = playerName;
+
+    if (_currentArea != null) {
+      _joinMapOnline();
+    }
   }
 
   void setSocketService(SocketService socketService) {
+    if (_socketService == socketService) {
+      _setupSocketListeners();
+      if (_currentArea != null && _playerId != null && _playerName != null) {
+        _joinMapOnline();
+      }
+      return;
+    }
+
+    _socketService?.removeListener(_handleSocketStatusChanged);
     _socketService = socketService;
+    _socketService!.addListener(_handleSocketStatusChanged);
     _setupSocketListeners();
 
     // If already in a map, join it online
@@ -247,6 +262,17 @@ class MapService extends ChangeNotifier {
       debugPrint('🔄 Socket service connected, joining current map online');
       _joinMapOnline();
     }
+  }
+
+  void _handleSocketStatusChanged() {
+    if (_socketService?.isConnected ?? false) {
+      _joinMapOnline();
+      return;
+    }
+
+    _positionSyncTimer?.cancel();
+    _positionSyncTimer = null;
+    _onlineMapId = null;
   }
 
   void _setupSocketListeners() {
@@ -285,12 +311,17 @@ class MapService extends ChangeNotifier {
         // Use interpolation for smooth movement
         existingPlayer.updateTargetPosition(newX, newY);
         notifyListeners();
+      } else {
+        final player = OnlinePlayer.fromJson(data);
+        _onlinePlayers[playerId] = player;
+        notifyListeners();
       }
     };
 
     // Listen for existing players in the map
     _socketService!.onMapPlayers = (data) {
       final players = data['players'] as List;
+      _onlinePlayers.clear();
       for (var playerData in players) {
         final playerId = playerData['playerId'] as String;
         if (playerId == _playerId) continue; // Ignore self
@@ -316,6 +347,11 @@ class MapService extends ChangeNotifier {
       return;
     }
 
+    if (_onlineMapId == _currentArea!.id && (_positionSyncTimer?.isActive ?? false)) {
+      _syncPlayerPosition();
+      return;
+    }
+
     debugPrint('📨 Sending join map request: ${_currentArea!.id}, playerId: $_playerId, playerName: $_playerName, level: ${_player?.level ?? 1}');
 
     _socketService!.joinMap(
@@ -329,11 +365,14 @@ class MapService extends ChangeNotifier {
       _player?.level ?? 1,
     );
 
+    _onlineMapId = _currentArea!.id;
+
     // Start syncing position every 500ms
     _positionSyncTimer?.cancel();
     _positionSyncTimer = Timer.periodic(const Duration(milliseconds: 500), (_) {
       _syncPlayerPosition();
     });
+    _syncPlayerPosition();
   }
 
   void _syncPlayerPosition() {
@@ -351,11 +390,15 @@ class MapService extends ChangeNotifier {
   }
 
   void _leaveMapOnline() {
-    if (_socketService == null || _currentArea == null) return;
-    if (!_socketService!.isConnected) return;
+    final mapId = _onlineMapId ?? _currentArea?.id;
 
-    _socketService!.leaveMap(_currentArea!.id);
+    if (_socketService != null && _socketService!.isConnected && mapId != null) {
+      _socketService!.leaveMap(mapId);
+    }
+
     _positionSyncTimer?.cancel();
+    _positionSyncTimer = null;
+    _onlineMapId = null;
     _onlinePlayers.clear();
   }
 
@@ -404,6 +447,7 @@ class MapService extends ChangeNotifier {
     if (kDebugMode) {
       print('[MapService] Exiting area');
     }
+    _leaveMapOnline();
     _stopTimers();
     _currentArea = null;
     _enemies.clear();
@@ -1221,6 +1265,7 @@ class MapService extends ChangeNotifier {
     _leaveMapOnline();
     _stopTimers();
     _positionSyncTimer?.cancel();
+    _socketService?.removeListener(_handleSocketStatusChanged);
     super.dispose();
   }
 

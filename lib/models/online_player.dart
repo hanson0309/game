@@ -1,6 +1,11 @@
+import 'dart:math' as math;
+
 /// 在线玩家模型
 /// 用于地图多人系统，表示其他在线玩家
 class OnlinePlayer {
+  static const double _arrivalThreshold = 1.0;
+  static const double _interpolationSpeed = 300.0;
+
   final String playerId;
   final String playerName;
   final int level;
@@ -9,7 +14,7 @@ class OnlinePlayer {
   double targetX;
   double targetY;
   final String? avatarUrl;
-  final DateTime lastUpdate;
+  DateTime lastUpdate;
 
   // Animation states
   bool isMoving;
@@ -54,10 +59,7 @@ class OnlinePlayer {
       'playerId': playerId,
       'playerName': playerName,
       'level': level,
-      'position': {
-        'x': x,
-        'y': y,
-      },
+      'position': {'x': x, 'y': y},
       'avatarUrl': avatarUrl,
       'lastUpdate': lastUpdate.toIso8601String(),
     };
@@ -67,29 +69,37 @@ class OnlinePlayer {
   void updateTargetPosition(double newX, double newY) {
     targetX = newX;
     targetY = newY;
-    isMoving = true;
+    lastUpdate = DateTime.now();
+    isMoving =
+        (targetX - x).abs() > _arrivalThreshold ||
+        (targetY - y).abs() > _arrivalThreshold;
   }
 
   /// 插值移动到目标位置
   void interpolatePosition(double deltaTime) {
     if (!isMoving) return;
 
-    const speed = 5.0; // 插值速度
     final dx = targetX - x;
     final dy = targetY - y;
-    final distance = (dx * dx + dy * dy);
+    final distance = math.sqrt(dx * dx + dy * dy);
 
-    if (distance < 0.1) {
+    if (distance <= _arrivalThreshold) {
       // 到达目标
       x = targetX;
       y = targetY;
       isMoving = false;
     } else {
       // 插值移动
-      final moveAmount = speed * deltaTime;
-      final distanceSqrt = distance;
-      x += dx * moveAmount / distanceSqrt;
-      y += dy * moveAmount / distanceSqrt;
+      final moveAmount = math.min(_interpolationSpeed * deltaTime, distance);
+      if (moveAmount >= distance) {
+        x = targetX;
+        y = targetY;
+        isMoving = false;
+        return;
+      }
+
+      x += dx / distance * moveAmount;
+      y += dy / distance * moveAmount;
     }
   }
 
