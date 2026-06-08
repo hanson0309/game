@@ -355,7 +355,14 @@ function initializeSocketHandlers(io) {
 
         if (mapId && playerId) {
           socket.leave(`map_${mapId}`);
-          
+
+          // 🔧 清理 onlineUsers 中的地图信息，防止僵尸玩家残留
+          const user = onlineUsers.get(playerId);
+          if (user) {
+            user.mapId = null;
+            user.position = null;
+          }
+
           // 通知其他玩家
           socket.to(`map_${mapId}`).emit('player_left_map', {
             playerId,
@@ -368,6 +375,26 @@ function initializeSocketHandlers(io) {
         console.error('❌ 离开地图失败:', error);
       }
     });
+
+    /**
+     * 🆕 定期清理僵尸玩家（socket 已断开但 onlineUsers 中仍有 mapId 的玩家）
+     */
+    setInterval(() => {
+      for (const [playerId, user] of onlineUsers.entries()) {
+        if (!user.mapId) continue;
+
+        // 检查该玩家的 socket 是否仍然连接
+        const userSocket = io.sockets.sockets.get(user.socketId);
+        if (!userSocket || !userSocket.connected) {
+          console.log(`🧹 清理僵尸玩家: ${user.playerName} (${playerId})`);
+          io.to(`map_${user.mapId}`).emit('player_left_map', {
+            playerId,
+            playerName: user.playerName,
+          });
+          onlineUsers.delete(playerId);
+        }
+      }
+    }, 60000); // 每分钟检查一次
 
     // ==================== 世界Boss系统 ====================
 
