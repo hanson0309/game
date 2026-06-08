@@ -11,9 +11,9 @@ class Joystick extends StatefulWidget {
   const Joystick({
     super.key,
     required this.onMove,
-    this.size = 120,
+    this.size = 160,
     this.maxSpeed = 3,
-    this.deadZone = 0.12,
+    this.deadZone = 0.08,
   });
 
   @override
@@ -27,6 +27,8 @@ class _JoystickState extends State<Joystick> {
   double _lastDx = 0;
   double _lastDy = 0;
 
+  double get _knobSize => (widget.size * 0.34).clamp(48.0, 60.0).toDouble();
+
   void _emitMove() {
     if (_isDragging) {
       widget.onMove(_lastDx, _lastDy);
@@ -37,7 +39,7 @@ class _JoystickState extends State<Joystick> {
     final center = Offset(widget.size / 2, widget.size / 2);
     final delta = localPosition - center;
     final distance = delta.distance;
-    final maxDistance = widget.size / 2 - 20;
+    final maxDistance = widget.size / 2 - _knobSize / 2;
 
     if (distance > maxDistance) {
       final angle = atan2(delta.dy, delta.dx);
@@ -52,7 +54,9 @@ class _JoystickState extends State<Joystick> {
     final normalizedX = _knobPosition.dx / maxDistance;
     final normalizedY = _knobPosition.dy / maxDistance;
 
-    final magnitude = sqrt(normalizedX * normalizedX + normalizedY * normalizedY);
+    final magnitude = sqrt(
+      normalizedX * normalizedX + normalizedY * normalizedY,
+    );
     if (magnitude < widget.deadZone) {
       _lastDx = 0;
       _lastDy = 0;
@@ -90,7 +94,10 @@ class _JoystickState extends State<Joystick> {
         setState(() => _isDragging = true);
         _updatePosition(details.localPosition);
         _holdTimer?.cancel();
-        _holdTimer = Timer.periodic(const Duration(milliseconds: 16), (_) => _emitMove());
+        _holdTimer = Timer.periodic(
+          const Duration(milliseconds: 16),
+          (_) => _emitMove(),
+        );
       },
       onPanUpdate: (details) {
         _updatePosition(details.localPosition);
@@ -101,9 +108,12 @@ class _JoystickState extends State<Joystick> {
         width: widget.size,
         height: widget.size,
         decoration: BoxDecoration(
-          color: Colors.black.withOpacity(0.3),
+          color: Colors.black.withValues(alpha: 0.3),
           shape: BoxShape.circle,
-          border: Border.all(color: Colors.white.withOpacity(0.5), width: 2),
+          border: Border.all(
+            color: Colors.white.withValues(alpha: 0.5),
+            width: 2,
+          ),
         ),
         child: Stack(
           alignment: Alignment.center,
@@ -113,19 +123,21 @@ class _JoystickState extends State<Joystick> {
                 _knobPosition.dx / widget.size,
                 _knobPosition.dy / widget.size,
               ),
-              duration: _isDragging ? Duration.zero : const Duration(milliseconds: 120),
+              duration: _isDragging
+                  ? Duration.zero
+                  : const Duration(milliseconds: 120),
               curve: Curves.easeOut,
               child: Container(
-                width: 40,
-                height: 40,
+                width: _knobSize,
+                height: _knobSize,
                 decoration: BoxDecoration(
                   color: _isDragging
                       ? Theme.of(context).colorScheme.primary
-                      : Colors.white.withOpacity(0.7),
+                      : Colors.white.withValues(alpha: 0.7),
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.3),
+                      color: Colors.black.withValues(alpha: 0.3),
                       blurRadius: 8,
                       spreadRadius: 2,
                     ),

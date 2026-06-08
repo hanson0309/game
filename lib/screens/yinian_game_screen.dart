@@ -38,7 +38,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
   late AnimationController _expFloatController;
   late Animation<double> _floatingAnimation;
   late Animation<double> _expFloatAnimation;
-  
+
   String _floatingExpText = '';
   bool _showFloatingExp = false;
   Timer? _expDisplayTimer;
@@ -46,7 +46,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
   bool _showExpPercentage = false;
   bool _showBreakthroughDialog = false;
   double _breakthroughSecondsNeeded = 0;
-  
+
   // 页面导航相关
   int _currentPageIndex = 0;
   bool _isMoreMenuExpanded = false; // 更多菜单是否展开
@@ -60,36 +60,36 @@ class _YinianGameScreenState extends State<YinianGameScreen>
       duration: const Duration(seconds: 2),
       vsync: this,
     )..repeat(reverse: true);
-    
+
     _expFloatController = AnimationController(
       duration: const Duration(milliseconds: 1500),
       vsync: this,
     );
-    
+
     _floatingAnimation = Tween<double>(begin: -3, end: 3).animate(
       CurvedAnimation(parent: _floatingController, curve: Curves.easeInOut),
     );
-    
+
     _expFloatAnimation = Tween<double>(begin: 0, end: -50).animate(
       CurvedAnimation(parent: _expFloatController, curve: Curves.easeOut),
     );
-    
+
     // 启动自动显示经验值定时器
     _startExpDisplayTimer();
-    
+
     // 启动经验百分比切换定时器
     _startExpPercentageTimer();
-    
+
     // 尝试自动启动音乐，如果失败则显示提示
     _tryAutoStartMusic();
   }
-  
+
   void _startExpDisplayTimer() {
     _expDisplayTimer = Timer.periodic(const Duration(seconds: 2), (timer) {
       _showAutoExpGain();
     });
   }
-  
+
   void _startExpPercentageTimer() {
     _expPercentageTimer = Timer.periodic(const Duration(seconds: 5), (timer) {
       if (mounted) {
@@ -110,7 +110,6 @@ class _YinianGameScreenState extends State<YinianGameScreen>
       // 尝试自动播放音乐
       await audioService.playGameplayMusic();
       debugPrint('🎵 背景音乐自动启动成功');
-
     } catch (e) {
       debugPrint('⚠️ 自动启动音乐失败: $e');
 
@@ -131,26 +130,27 @@ class _YinianGameScreenState extends State<YinianGameScreen>
       }
     }
   }
-  
+
   void _showAutoExpGain() async {
     if (!mounted) return;
-    
+
     // 获取当前玩家的经验值增长
     final gameProvider = context.read<GameProvider>();
     final player = gameProvider.player;
     if (player != null) {
       // 使用与trainOnce()相同的计算逻辑
       final baseExpGain = 10 + (player.level * 5);
-      final actualExp = (baseExpGain * (1 + (player.spiritStones > 0 ? 0.1 : 0))).round();
-      
+      final actualExp =
+          (baseExpGain * (1 + (player.spiritStones > 0 ? 0.1 : 0))).round();
+
       setState(() {
         _floatingExpText = '+$actualExp EXP';
         _showFloatingExp = true;
       });
-      
+
       _expFloatController.reset();
       await _expFloatController.forward();
-      
+
       if (mounted) {
         setState(() {
           _showFloatingExp = false;
@@ -181,7 +181,8 @@ class _YinianGameScreenState extends State<YinianGameScreen>
               child: Image.asset(
                 ImageAssets.cultivationChamber,
                 fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) => const SizedBox.shrink(),
+                errorBuilder: (context, error, stackTrace) =>
+                    const SizedBox.shrink(),
               ),
             ),
 
@@ -199,18 +200,19 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                     Expanded(
                       child: PageView(
                         controller: _pageController,
+                        physics: const NeverScrollableScrollPhysics(),
                         onPageChanged: (index) {
                           setState(() {
                             _currentPageIndex = index;
                           });
                         },
                         children: [
-                          _buildMainGameArea(),              // 0 - 修炼（主页）
-                          const CharacterInfoScreen(),      // 1 - 人物
-                          const TechniqueScreen(),          // 2 - 功法
-                          const GuildScreen(),              // 3 - 工会
-                          const ShopScreen(),               // 4 - 商店
-                          const MapScreen(),                // 5 - 战斗
+                          _buildMainGameArea(), // 0 - 修炼（主页）
+                          const CharacterInfoScreen(), // 1 - 人物
+                          const TechniqueScreen(), // 2 - 功法
+                          const GuildScreen(), // 3 - 工会
+                          const ShopScreen(), // 4 - 商店
+                          const MapScreen(), // 5 - 战斗
                         ],
                       ),
                     ),
@@ -221,8 +223,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                 ),
 
                 // 展开的更多菜单（任务和成就）
-                if (_isMoreMenuExpanded)
-                  _buildExpandedMoreMenu(),
+                if (_isMoreMenuExpanded) _buildExpandedMoreMenu(),
               ],
             ),
           ),
@@ -279,19 +280,19 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                         },
                         icon: Icon(
                           !audioService.hasUserInteracted
-                            ? Icons.volume_off
-                            : audioService.isMusicEnabled
+                              ? Icons.volume_off
+                              : audioService.isMusicEnabled
                               ? Icons.volume_up
                               : Icons.volume_mute,
                           color: !audioService.hasUserInteracted
-                            ? Colors.white
-                            : audioService.isMusicEnabled
+                              ? Colors.white
+                              : audioService.isMusicEnabled
                               ? Colors.green
                               : Colors.red,
                         ),
                         tooltip: !audioService.hasUserInteracted
-                          ? l10n.main_tooltip_music_start
-                          : audioService.isMusicEnabled
+                            ? l10n.main_tooltip_music_start
+                            : audioService.isMusicEnabled
                             ? l10n.main_tooltip_music_off
                             : l10n.main_tooltip_music_on,
                       );
@@ -307,7 +308,9 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                           });
                         },
                         icon: Icon(
-                          _isMoreMenuExpanded ? Icons.expand_less : Icons.expand_more,
+                          _isMoreMenuExpanded
+                              ? Icons.expand_less
+                              : Icons.expand_more,
                           color: Colors.white,
                         ),
                         tooltip: l10n.main_tooltip_more,
@@ -315,7 +318,9 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                       // 红点提示（当有可领取的任务或成就时显示）
                       Consumer<GameProvider>(
                         builder: (context, gameProvider, child) {
-                          final hasClaimable = _hasClaimableTasksOrAchievements(gameProvider);
+                          final hasClaimable = _hasClaimableTasksOrAchievements(
+                            gameProvider,
+                          );
                           if (!hasClaimable) return const SizedBox.shrink();
 
                           return Positioned(
@@ -343,13 +348,13 @@ class _YinianGameScreenState extends State<YinianGameScreen>
     );
   }
 
-
   Widget _buildMainGameArea() {
     return Consumer<GameProvider>(
       builder: (context, gameProvider, child) {
         final player = gameProvider.player;
-        if (player == null) return const Center(child: CircularProgressIndicator());
-        
+        if (player == null)
+          return const Center(child: CircularProgressIndicator());
+
         return GestureDetector(
           onTap: () {
             // 点击其他地方时隐藏突破对话框
@@ -363,26 +368,25 @@ class _YinianGameScreenState extends State<YinianGameScreen>
             children: [
               // 中央战斗区域
               _buildCenterBattleArea(),
-              
+
               // 浮动伤害数字
               _buildFloatingDamageNumbers(),
-              
+
               // 境界信息面板
               _buildRealmInfoPanel(),
-              
+
               // 浮动的突破倒计时窗口
-              if (_showBreakthroughDialog)
-                _buildFloatingBreakthroughDialog(),
-              
+              if (_showBreakthroughDialog) _buildFloatingBreakthroughDialog(),
+
               // 左下角丹药按钮
               _buildPillButton(),
-              
+
               // 临时测试按钮（右下角）
               _buildTestButton(),
-              
+
               // 药堂按钮（人物左上角）
               _buildPharmacyButton(),
-              
+
               // 铁匠铺按钮（人物右上角）
               _buildBlacksmithButton(),
             ],
@@ -391,7 +395,6 @@ class _YinianGameScreenState extends State<YinianGameScreen>
       },
     );
   }
-
 
   Widget _buildCenterBattleArea() {
     return Center(
@@ -412,7 +415,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
               },
             ),
           ),
-          
+
           // 浮动经验值
           if (_showFloatingExp)
             Center(
@@ -473,7 +476,6 @@ class _YinianGameScreenState extends State<YinianGameScreen>
       ),
     );
   }
-
 
   Widget _buildFloatingDamageNumbers() {
     return AnimatedBuilder(
@@ -549,7 +551,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                   ],
                 ),
                 const SizedBox(height: 20),
-                
+
                 // 经验进度
                 Container(
                   width: 420,
@@ -557,7 +559,15 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                   decoration: BoxDecoration(
                     color: Colors.grey.withOpacity(0.4),
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: const Color.fromARGB(255, 7, 114, 255).withOpacity(0.6), width: 3),
+                    border: Border.all(
+                      color: const Color.fromARGB(
+                        255,
+                        7,
+                        114,
+                        255,
+                      ).withOpacity(0.6),
+                      width: 3,
+                    ),
                   ),
                   child: Stack(
                     children: [
@@ -579,7 +589,12 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                               ),
                               boxShadow: [
                                 BoxShadow(
-                                  color: const Color.fromARGB(255, 7, 114, 255).withOpacity(0.5),
+                                  color: const Color.fromARGB(
+                                    255,
+                                    7,
+                                    114,
+                                    255,
+                                  ).withOpacity(0.5),
                                   blurRadius: 4,
                                 ),
                               ],
@@ -592,9 +607,9 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                         child: AnimatedSwitcher(
                           duration: const Duration(milliseconds: 800),
                           child: Text(
-                            _showExpPercentage 
-                              ? '${(player.levelProgress * 100).toStringAsFixed(1)}%'
-                              : '${player.currentExp}/${player.expForCurrentLayer}',
+                            _showExpPercentage
+                                ? '${(player.levelProgress * 100).toStringAsFixed(1)}%'
+                                : '${player.currentExp}/${player.expForCurrentLayer}',
                             key: ValueKey(_showExpPercentage),
                             style: const TextStyle(
                               color: Colors.white,
@@ -615,7 +630,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                   ),
                 ),
                 const SizedBox(height: 8),
-                
+
                 // 突破倒计时
                 Align(
                   alignment: Alignment.centerRight,
@@ -626,7 +641,8 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                       final l10n = AppLocalizations.of(context)!;
 
                       // 计算还需要多少经验才能升级
-                      final remainingExp = player.currentRealm.maxExp - player.currentExp;
+                      final remainingExp =
+                          player.currentRealm.maxExp - player.currentExp;
 
                       // 假设每2秒获得33经验（根据你的自动修炼设置）
                       final expPerSecond = 33.0 / 2.0; // 16.5经验/秒
@@ -658,7 +674,8 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                           GestureDetector(
                             onTap: () {
                               setState(() {
-                                _showBreakthroughDialog = !_showBreakthroughDialog;
+                                _showBreakthroughDialog =
+                                    !_showBreakthroughDialog;
                                 _breakthroughSecondsNeeded = secondsNeeded;
                               });
                             },
@@ -698,7 +715,9 @@ class _YinianGameScreenState extends State<YinianGameScreen>
     return Positioned(
       bottom: 120, // 在问号上方
       right: 20,
-      child: _BreakthroughTimeDialog(initialSecondsNeeded: _breakthroughSecondsNeeded),
+      child: _BreakthroughTimeDialog(
+        initialSecondsNeeded: _breakthroughSecondsNeeded,
+      ),
     );
   }
 
@@ -732,12 +751,28 @@ class _YinianGameScreenState extends State<YinianGameScreen>
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          _buildNavItem('assets/navigation/cultivation.png', l10n.main_nav_cultivation, 0),
-          _buildNavItem('assets/navigation/character.png', l10n.main_nav_character, 1),
-          _buildNavItem('assets/navigation/technique.png', l10n.main_nav_technique, 2),
+          _buildNavItem(
+            'assets/navigation/cultivation.png',
+            l10n.main_nav_cultivation,
+            0,
+          ),
+          _buildNavItem(
+            'assets/navigation/character.png',
+            l10n.main_nav_character,
+            1,
+          ),
+          _buildNavItem(
+            'assets/navigation/technique.png',
+            l10n.main_nav_technique,
+            2,
+          ),
           _buildNavItem('assets/navigation/guild.png', l10n.main_nav_guild, 3),
           _buildNavItem('assets/navigation/shop.png', l10n.main_nav_shop, 4),
-          _buildNavItem('assets/navigation/cultivator.png', l10n.main_nav_battle, 5),
+          _buildNavItem(
+            'assets/navigation/cultivator.png',
+            l10n.main_nav_battle,
+            5,
+          ),
         ],
       ),
     );
@@ -769,13 +804,17 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                 iconPath,
                 width: 24,
                 height: 24,
-                color: isSelected ? AppColors.goldPrimary : AppColors.textPrimary,
+                color: isSelected
+                    ? AppColors.goldPrimary
+                    : AppColors.textPrimary,
               ),
               AppSpacing.gapXs,
               Text(
                 label,
                 style: AppTextStyles.small.copyWith(
-                  color: isSelected ? AppColors.goldPrimary : AppColors.textSecondary,
+                  color: isSelected
+                      ? AppColors.goldPrimary
+                      : AppColors.textSecondary,
                   fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                 ),
               ),
@@ -796,26 +835,27 @@ class _YinianGameScreenState extends State<YinianGameScreen>
     );
   }
 
-
   void _navigateToScreen(Widget screen) {
-    Navigator.of(context).push(
-      MaterialPageRoute(builder: (context) => screen),
-    );
+    Navigator.of(context).push(MaterialPageRoute(builder: (context) => screen));
   }
-  
+
   // 检查是否有可领取的任务或成就
   bool _hasClaimableTasksOrAchievements(GameProvider gameProvider) {
     // 检查任务服务
     final taskService = Provider.of<TaskService>(context, listen: false);
     final hasClaimableTasks = taskService.claimableTasks.isNotEmpty;
-    
+
     // 检查成就服务
-    final achievementService = Provider.of<AchievementService>(context, listen: false);
-    final hasClaimableAchievements = achievementService.claimableAchievements.isNotEmpty;
-    
+    final achievementService = Provider.of<AchievementService>(
+      context,
+      listen: false,
+    );
+    final hasClaimableAchievements =
+        achievementService.claimableAchievements.isNotEmpty;
+
     return hasClaimableTasks || hasClaimableAchievements;
   }
-  
+
   // 构建展开的更多菜单
   Widget _buildExpandedMoreMenu() {
     final l10n = AppLocalizations.of(context)!;
@@ -848,16 +888,24 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                   });
                   _navigateToScreen(const TaskScreen());
                 },
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(12),
+                ),
                 child: Container(
                   width: 140,
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 12,
+                  ),
                   child: Row(
                     children: [
                       SizedBox(
                         width: 20,
                         height: 20,
-                        child: Image.asset('assets/menu/task.png', fit: BoxFit.contain),
+                        child: Image.asset(
+                          'assets/menu/task.png',
+                          fit: BoxFit.contain,
+                        ),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
@@ -869,7 +917,8 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                       // 红点提示
                       Consumer<TaskService>(
                         builder: (context, taskService, child) {
-                          final hasClaimable = taskService.claimableTasks.isNotEmpty;
+                          final hasClaimable =
+                              taskService.claimableTasks.isNotEmpty;
                           if (!hasClaimable) return const SizedBox(width: 8);
 
                           return Container(
@@ -897,13 +946,19 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                 },
                 child: Container(
                   width: 140,
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 12,
+                  ),
                   child: Row(
                     children: [
                       SizedBox(
                         width: 20,
                         height: 20,
-                        child: Image.asset('assets/menu/achievement.png', fit: BoxFit.contain),
+                        child: Image.asset(
+                          'assets/menu/achievement.png',
+                          fit: BoxFit.contain,
+                        ),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
@@ -915,7 +970,9 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                       // 红点提示
                       Consumer<AchievementService>(
                         builder: (context, achievementService, child) {
-                          final hasClaimable = achievementService.claimableAchievements.isNotEmpty;
+                          final hasClaimable = achievementService
+                              .claimableAchievements
+                              .isNotEmpty;
                           if (!hasClaimable) return const SizedBox(width: 8);
 
                           return Container(
@@ -943,13 +1000,19 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                 },
                 child: Container(
                   width: 140,
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 12,
+                  ),
                   child: Row(
                     children: [
                       SizedBox(
                         width: 20,
                         height: 20,
-                        child: Image.asset('assets/menu/world_boss.png', fit: BoxFit.contain),
+                        child: Image.asset(
+                          'assets/menu/world_boss.png',
+                          fit: BoxFit.contain,
+                        ),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
@@ -973,13 +1036,19 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                 },
                 child: Container(
                   width: 140,
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 12,
+                  ),
                   child: Row(
                     children: [
                       SizedBox(
                         width: 20,
                         height: 20,
-                        child: Image.asset('assets/menu/settings.png', fit: BoxFit.contain),
+                        child: Image.asset(
+                          'assets/menu/settings.png',
+                          fit: BoxFit.contain,
+                        ),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
@@ -1001,15 +1070,24 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                   });
                   _navigateToScreen(const CloudSyncTestPage());
                 },
-                borderRadius: const BorderRadius.vertical(bottom: Radius.circular(12)),
+                borderRadius: const BorderRadius.vertical(
+                  bottom: Radius.circular(12),
+                ),
                 child: Container(
                   width: 140,
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 12,
+                  ),
                   child: Row(
                     children: [
                       SizedBox(
                         width: 20,
-                        child: Icon(Icons.cloud_sync, color: Colors.blue, size: 20),
+                        child: Icon(
+                          Icons.cloud_sync,
+                          color: Colors.blue,
+                          size: 20,
+                        ),
                       ),
                       SizedBox(width: 12),
                       Expanded(
@@ -1082,7 +1160,11 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                         ),
                         borderRadius: BorderRadius.circular(35),
                       ),
-                      child: Icon(Icons.medication, color: Colors.white, size: 32),
+                      child: Icon(
+                        Icons.medication,
+                        color: Colors.white,
+                        size: 32,
+                      ),
                     );
                   },
                 ),
@@ -1123,10 +1205,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
   void _showExpPillDialog(GameProvider gameProvider, int expPillCount) {
     final l10n = AppLocalizations.of(context)!;
     if (expPillCount <= 0) {
-      FloatingNotification.showWarning(
-        context,
-        l10n.main_pill_no_pills,
-      );
+      FloatingNotification.showWarning(context, l10n.main_pill_no_pills);
       return;
     }
 
@@ -1172,11 +1251,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                     // 标题
                     Row(
                       children: [
-                        Icon(
-                          Icons.medication,
-                          color: Colors.amber,
-                          size: 24,
-                        ),
+                        Icon(Icons.medication, color: Colors.amber, size: 24),
                         const SizedBox(width: 8),
                         Text(
                           l10n.main_pill_dialog_title,
@@ -1242,7 +1317,9 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                         inactiveTrackColor: Colors.amber.withOpacity(0.3),
                         thumbColor: Colors.amber,
                         overlayColor: Colors.amber.withOpacity(0.2),
-                        thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 12),
+                        thumbShape: const RoundSliderThumbShape(
+                          enabledThumbRadius: 12,
+                        ),
                         trackHeight: 6,
                       ),
                       child: Slider(
@@ -1301,7 +1378,9 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                               padding: const EdgeInsets.symmetric(vertical: 12),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(10),
-                                side: BorderSide(color: Colors.grey.withOpacity(0.5)),
+                                side: BorderSide(
+                                  color: Colors.grey.withOpacity(0.5),
+                                ),
                               ),
                             ),
                             child: Text(
@@ -1335,7 +1414,9 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                                 _useExpPills(gameProvider, selectedCount);
                               },
                               style: TextButton.styleFrom(
-                                padding: const EdgeInsets.symmetric(vertical: 12),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 12,
+                                ),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(10),
                                 ),
@@ -1383,10 +1464,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
         l10n.main_pill_use_success(successCount, 50 * successCount),
       );
     } else {
-      FloatingNotification.showError(
-        context,
-        l10n.main_pill_use_failed,
-      );
+      FloatingNotification.showError(context, l10n.main_pill_use_failed);
     }
   }
 
@@ -1407,10 +1485,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
           );
         },
         backgroundColor: Colors.orange,
-        child: const Icon(
-          Icons.build,
-          color: Colors.white,
-        ),
+        child: const Icon(Icons.build, color: Colors.white),
         tooltip: l10n.main_tooltip_test_materials,
       ),
     );
@@ -1520,11 +1595,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                 // 标题
                 Row(
                   children: [
-                    Icon(
-                      Icons.local_pharmacy,
-                      color: Colors.green,
-                      size: 28,
-                    ),
+                    Icon(Icons.local_pharmacy, color: Colors.green, size: 28),
                     const SizedBox(width: 12),
                     Text(
                       l10n.main_pharmacy_title,
@@ -1550,7 +1621,10 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                           Colors.amber,
                           l10n.main_pharmacy_exp_pill_desc,
                           {'灵草': 2, '灵石': 10},
-                          () => _craftPill('经验丹', l10n.main_pharmacy_exp_pill, {'灵草': 2, '灵石': 10}),
+                          () => _craftPill('经验丹', l10n.main_pharmacy_exp_pill, {
+                            '灵草': 2,
+                            '灵石': 10,
+                          }),
                         ),
                         const SizedBox(height: 12),
                         _buildPillCraftItem(
@@ -1560,7 +1634,11 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                           Colors.red,
                           l10n.main_pharmacy_healing_pill_desc,
                           {'血莲': 1, '灵石': 15},
-                          () => _craftPill('疗伤丹', l10n.main_pharmacy_healing_pill, {'血莲': 1, '灵石': 15}),
+                          () => _craftPill(
+                            '疗伤丹',
+                            l10n.main_pharmacy_healing_pill,
+                            {'血莲': 1, '灵石': 15},
+                          ),
                         ),
                         const SizedBox(height: 12),
                         _buildPillCraftItem(
@@ -1570,7 +1648,11 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                           Colors.blue,
                           l10n.main_pharmacy_mana_pill_desc,
                           {'蓝晶': 1, '灵石': 12},
-                          () => _craftPill('回灵丹', l10n.main_pharmacy_mana_pill, {'蓝晶': 1, '灵石': 12}),
+                          () => _craftPill(
+                            '回灵丹',
+                            l10n.main_pharmacy_mana_pill,
+                            {'蓝晶': 1, '灵石': 12},
+                          ),
                         ),
                       ],
                     ),
@@ -1637,10 +1719,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
       decoration: BoxDecoration(
         color: Colors.black.withOpacity(0.3),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: color.withOpacity(0.4),
-          width: 1,
-        ),
+        border: Border.all(color: color.withOpacity(0.4), width: 1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1677,10 +1756,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                   height: 50,
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
-                      colors: [
-                        color.withOpacity(0.8),
-                        color.withOpacity(0.6),
-                      ],
+                      colors: [color.withOpacity(0.8), color.withOpacity(0.6)],
                     ),
                     borderRadius: BorderRadius.circular(25),
                   ),
@@ -1702,10 +1778,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                     const SizedBox(height: 4),
                     Text(
                       description,
-                      style: TextStyle(
-                        color: Colors.white70,
-                        fontSize: 12,
-                      ),
+                      style: TextStyle(color: Colors.white70, fontSize: 12),
                     ),
                   ],
                 ),
@@ -1733,17 +1806,11 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                 decoration: BoxDecoration(
                   color: color.withOpacity(0.2),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: color.withOpacity(0.4),
-                    width: 1,
-                  ),
+                  border: Border.all(color: color.withOpacity(0.4), width: 1),
                 ),
                 child: Text(
                   '${_getLocalizedMaterialName(entry.key)} x${entry.value}',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 12,
-                  ),
+                  style: TextStyle(color: Colors.white, fontSize: 12),
                 ),
               );
             }).toList(),
@@ -1792,7 +1859,11 @@ class _YinianGameScreenState extends State<YinianGameScreen>
   }
 
   // 制作丹药
-  void _craftPill(String pillName, String displayName, Map<String, int> materials) {
+  void _craftPill(
+    String pillName,
+    String displayName,
+    Map<String, int> materials,
+  ) {
     final l10n = AppLocalizations.of(context)!;
     final gameProvider = context.read<GameProvider>();
 
@@ -1816,7 +1887,11 @@ class _YinianGameScreenState extends State<YinianGameScreen>
         if (currentAmount < neededAmount) {
           FloatingNotification.showError(
             context,
-            l10n.main_craft_insufficient_material(_getLocalizedMaterialName(materialName), neededAmount, currentAmount),
+            l10n.main_craft_insufficient_material(
+              _getLocalizedMaterialName(materialName),
+              neededAmount,
+              currentAmount,
+            ),
           );
           return;
         }
@@ -1923,10 +1998,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                   // 标签内容
                   Expanded(
                     child: TabBarView(
-                      children: [
-                        _buildCraftingTab(),
-                        _buildEnhancementTab(),
-                      ],
+                      children: [_buildCraftingTab(), _buildEnhancementTab()],
                     ),
                   ),
 
@@ -1934,12 +2006,21 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                   Container(
                     width: double.infinity,
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(colors: [Colors.orange, Colors.red]),
+                      gradient: LinearGradient(
+                        colors: [Colors.orange, Colors.red],
+                      ),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: TextButton(
                       onPressed: () => Navigator.of(context).pop(),
-                      child: Text(l10n.common_close, style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
+                      child: Text(
+                        l10n.common_close,
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
                     ),
                   ),
                 ],
@@ -1964,7 +2045,10 @@ class _YinianGameScreenState extends State<YinianGameScreen>
             Colors.grey,
             l10n.main_blacksmith_iron_sword_desc,
             {'铁矿': 3, '灵石': 20},
-            () => _craftWeapon('铁剑', l10n.main_blacksmith_iron_sword, {'铁矿': 3, '灵石': 20}),
+            () => _craftWeapon('铁剑', l10n.main_blacksmith_iron_sword, {
+              '铁矿': 3,
+              '灵石': 20,
+            }),
           ),
           const SizedBox(height: 12),
           _buildWeaponCraftItem(
@@ -1974,7 +2058,10 @@ class _YinianGameScreenState extends State<YinianGameScreen>
             Colors.blueGrey,
             l10n.main_blacksmith_steel_blade_desc,
             {'钢材': 2, '灵石': 35},
-            () => _craftWeapon('钢刀', l10n.main_blacksmith_steel_blade, {'钢材': 2, '灵石': 35}),
+            () => _craftWeapon('钢刀', l10n.main_blacksmith_steel_blade, {
+              '钢材': 2,
+              '灵石': 35,
+            }),
           ),
           const SizedBox(height: 12),
           _buildWeaponCraftItem(
@@ -1984,7 +2071,10 @@ class _YinianGameScreenState extends State<YinianGameScreen>
             Colors.purple,
             l10n.main_blacksmith_magic_staff_desc,
             {'魔晶': 1, '灵石': 40},
-            () => _craftWeapon('法杖', l10n.main_blacksmith_magic_staff, {'魔晶': 1, '灵石': 40}),
+            () => _craftWeapon('法杖', l10n.main_blacksmith_magic_staff, {
+              '魔晶': 1,
+              '灵石': 40,
+            }),
           ),
         ],
       ),
@@ -2001,11 +2091,19 @@ class _YinianGameScreenState extends State<YinianGameScreen>
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.inventory_2_outlined, size: 80, color: Colors.white30),
+                Icon(
+                  Icons.inventory_2_outlined,
+                  size: 80,
+                  color: Colors.white30,
+                ),
                 const SizedBox(height: 16),
                 Text(
                   l10n.main_enhance_empty_title,
-                  style: TextStyle(color: Colors.white70, fontSize: 16, fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                    color: Colors.white70,
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 const SizedBox(height: 8),
                 Text(
@@ -2037,7 +2135,10 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                   ],
                 ),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Colors.orange.withOpacity(0.3), width: 1),
+                border: Border.all(
+                  color: Colors.orange.withOpacity(0.3),
+                  width: 1,
+                ),
               ),
               child: Row(
                 children: [
@@ -2049,7 +2150,11 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                       children: [
                         Text(
                           l10n.main_enhance_select_title,
-                          style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.bold),
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                         Text(
                           l10n.main_enhance_requirements,
@@ -2080,7 +2185,12 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                   final count = entry.value.length;
                   final canUpgrade = count >= 3;
 
-                  return _buildEquipmentCard(equipment, count, canUpgrade, gameProvider);
+                  return _buildEquipmentCard(
+                    equipment,
+                    count,
+                    canUpgrade,
+                    gameProvider,
+                  );
                 },
               ),
             ),
@@ -2091,22 +2201,26 @@ class _YinianGameScreenState extends State<YinianGameScreen>
   }
 
   // 装备卡片
-  Widget _buildEquipmentCard(EquipmentItem equipment, int count, bool canUpgrade, GameProvider gameProvider) {
+  Widget _buildEquipmentCard(
+    EquipmentItem equipment,
+    int count,
+    bool canUpgrade,
+    GameProvider gameProvider,
+  ) {
     final l10n = AppLocalizations.of(context)!;
     final iconPath = GameIcons.getIconPath(equipment.name);
 
     return GestureDetector(
-      onTap: canUpgrade ? () => _showUpgradeConfirmDialog(equipment, gameProvider) : null,
+      onTap: canUpgrade
+          ? () => _showUpgradeConfirmDialog(equipment, gameProvider)
+          : null,
       child: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: canUpgrade
-                ? [
-                    Colors.orange.withOpacity(0.3),
-                    Colors.red.withOpacity(0.2),
-                  ]
+                ? [Colors.orange.withOpacity(0.3), Colors.red.withOpacity(0.2)]
                 : [
                     Colors.black.withOpacity(0.5),
                     Colors.black.withOpacity(0.3),
@@ -2140,8 +2254,17 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                     width: 60,
                     height: 60,
                     child: iconPath != null
-                        ? Image.asset(iconPath, width: 60, height: 60, fit: BoxFit.contain)
-                        : Icon(Icons.shield, color: equipment.qualityColor, size: 60),
+                        ? Image.asset(
+                            iconPath,
+                            width: 60,
+                            height: 60,
+                            fit: BoxFit.contain,
+                          )
+                        : Icon(
+                            Icons.shield,
+                            color: equipment.qualityColor,
+                            size: 60,
+                          ),
                   ),
                   const SizedBox(height: 8),
 
@@ -2232,7 +2355,10 @@ class _YinianGameScreenState extends State<YinianGameScreen>
   }
 
   // 显示合成确认对话框
-  void _showUpgradeConfirmDialog(EquipmentItem equipment, GameProvider gameProvider) {
+  void _showUpgradeConfirmDialog(
+    EquipmentItem equipment,
+    GameProvider gameProvider,
+  ) {
     final l10n = AppLocalizations.of(context)!;
     final upgradeCost = 100;
 
@@ -2241,7 +2367,10 @@ class _YinianGameScreenState extends State<YinianGameScreen>
       builder: (BuildContext context) {
         return AlertDialog(
           backgroundColor: Colors.black.withOpacity(0.9),
-          title: Text(l10n.main_enhance_dialog_title, style: TextStyle(color: Colors.orange)),
+          title: Text(
+            l10n.main_enhance_dialog_title,
+            style: TextStyle(color: Colors.orange),
+          ),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -2259,7 +2388,11 @@ class _YinianGameScreenState extends State<YinianGameScreen>
               const SizedBox(height: 8),
               Text(
                 l10n.main_enhance_dialog_output(equipment.name),
-                style: TextStyle(color: Colors.orange, fontSize: 14, fontWeight: FontWeight.bold),
+                style: TextStyle(
+                  color: Colors.orange,
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               const SizedBox(height: 16),
               Text(
@@ -2275,7 +2408,10 @@ class _YinianGameScreenState extends State<YinianGameScreen>
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: Text(l10n.common_cancel, style: TextStyle(color: Colors.grey)),
+              child: Text(
+                l10n.common_cancel,
+                style: TextStyle(color: Colors.grey),
+              ),
             ),
             ElevatedButton(
               onPressed: () {
@@ -2292,10 +2428,17 @@ class _YinianGameScreenState extends State<YinianGameScreen>
   }
 
   // 合成装备（3个合1个，属性提升）
-  void _upgradeEquipment(EquipmentItem equipment, int cost, GameProvider gameProvider) {
+  void _upgradeEquipment(
+    EquipmentItem equipment,
+    int cost,
+    GameProvider gameProvider,
+  ) {
     final l10n = AppLocalizations.of(context)!;
     if (gameProvider.player!.spiritStones < cost) {
-      FloatingNotification.showWarning(context, l10n.main_enhance_insufficient_stones);
+      FloatingNotification.showWarning(
+        context,
+        l10n.main_enhance_insufficient_stones,
+      );
       return;
     }
 
@@ -2306,7 +2449,10 @@ class _YinianGameScreenState extends State<YinianGameScreen>
         .toList();
 
     if (sameEquipment.length < 3) {
-      FloatingNotification.showWarning(context, l10n.main_enhance_insufficient_equipment);
+      FloatingNotification.showWarning(
+        context,
+        l10n.main_enhance_insufficient_equipment,
+      );
       return;
     }
 
@@ -2336,7 +2482,10 @@ class _YinianGameScreenState extends State<YinianGameScreen>
     gameProvider.globalInventory.add(newEquipment);
     gameProvider.notifyListeners();
 
-    FloatingNotification.showSuccess(context, l10n.main_enhance_success(newEquipment.displayName));
+    FloatingNotification.showSuccess(
+      context,
+      l10n.main_enhance_success(newEquipment.displayName),
+    );
   }
 
   // 构建武器制作项目
@@ -2357,10 +2506,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
       decoration: BoxDecoration(
         color: Colors.black.withOpacity(0.3),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: color.withOpacity(0.4),
-          width: 1,
-        ),
+        border: Border.all(color: color.withOpacity(0.4), width: 1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -2397,10 +2543,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                   height: 50,
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
-                      colors: [
-                        color.withOpacity(0.8),
-                        color.withOpacity(0.6),
-                      ],
+                      colors: [color.withOpacity(0.8), color.withOpacity(0.6)],
                     ),
                     borderRadius: BorderRadius.circular(25),
                   ),
@@ -2422,10 +2565,7 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                     const SizedBox(height: 4),
                     Text(
                       description,
-                      style: TextStyle(
-                        color: Colors.white70,
-                        fontSize: 12,
-                      ),
+                      style: TextStyle(color: Colors.white70, fontSize: 12),
                     ),
                   ],
                 ),
@@ -2453,17 +2593,11 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                 decoration: BoxDecoration(
                   color: color.withOpacity(0.2),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: color.withOpacity(0.4),
-                    width: 1,
-                  ),
+                  border: Border.all(color: color.withOpacity(0.4), width: 1),
                 ),
                 child: Text(
                   '${_getLocalizedMaterialName(entry.key)} x${entry.value}',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 12,
-                  ),
+                  style: TextStyle(color: Colors.white, fontSize: 12),
                 ),
               );
             }).toList(),
@@ -2512,7 +2646,11 @@ class _YinianGameScreenState extends State<YinianGameScreen>
   }
 
   // 制作武器
-  void _craftWeapon(String weaponName, String displayName, Map<String, int> materials) {
+  void _craftWeapon(
+    String weaponName,
+    String displayName,
+    Map<String, int> materials,
+  ) {
     final l10n = AppLocalizations.of(context)!;
     final gameProvider = context.read<GameProvider>();
 
@@ -2536,7 +2674,11 @@ class _YinianGameScreenState extends State<YinianGameScreen>
         if (currentAmount < neededAmount) {
           FloatingNotification.showError(
             context,
-            l10n.main_forge_insufficient_material(_getLocalizedMaterialName(materialName), neededAmount, currentAmount),
+            l10n.main_forge_insufficient_material(
+              _getLocalizedMaterialName(materialName),
+              neededAmount,
+              currentAmount,
+            ),
           );
           return;
         }
@@ -2573,7 +2715,11 @@ class _YinianGameScreenState extends State<YinianGameScreen>
   }
 
   // 将制作的武器添加到装备背包
-  void _addWeaponToEquipmentInventory(GameProvider gameProvider, String weaponName, String displayName) {
+  void _addWeaponToEquipmentInventory(
+    GameProvider gameProvider,
+    String weaponName,
+    String displayName,
+  ) {
     // 根据武器名称创建对应的装备项
     EquipmentItem weapon;
 
@@ -2633,14 +2779,13 @@ class _YinianGameScreenState extends State<YinianGameScreen>
     // 添加到装备背包
     gameProvider.addEquipmentToInventory(weapon);
   }
-
 }
 
 class _BreakthroughTimeDialog extends StatefulWidget {
   final double initialSecondsNeeded;
-  
+
   const _BreakthroughTimeDialog({required this.initialSecondsNeeded});
-  
+
   @override
   _BreakthroughTimeDialogState createState() => _BreakthroughTimeDialogState();
 }
@@ -2648,12 +2793,12 @@ class _BreakthroughTimeDialog extends StatefulWidget {
 class _BreakthroughTimeDialogState extends State<_BreakthroughTimeDialog> {
   late double remainingSeconds;
   Timer? countdownTimer;
-  
+
   @override
   void initState() {
     super.initState();
     remainingSeconds = widget.initialSecondsNeeded;
-    
+
     // 启动每秒更新的定时器
     countdownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (mounted) {
@@ -2667,13 +2812,13 @@ class _BreakthroughTimeDialogState extends State<_BreakthroughTimeDialog> {
       }
     });
   }
-  
+
   @override
   void dispose() {
     countdownTimer?.cancel();
     super.dispose();
   }
-  
+
   String _formatTime(double seconds) {
     final l10n = AppLocalizations.of(context)!;
     if (seconds <= 0) return l10n.main_breakthrough_time_completed;
