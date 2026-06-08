@@ -11,7 +11,9 @@ import '../widgets/common/app_progress_bar.dart';
 import '../utils/model_localizations.dart';
 
 class BossRoomScreen extends StatefulWidget {
-  const BossRoomScreen({super.key});
+  final bool embedded;
+
+  const BossRoomScreen({super.key, this.embedded = false});
 
   @override
   State<BossRoomScreen> createState() => _BossRoomScreenState();
@@ -63,58 +65,66 @@ class _BossRoomScreenState extends State<BossRoomScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
+    final body = _buildBody();
+    if (widget.embedded) {
+      return body;
+    }
+
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.boss_room_title, style: AppTextStyles.h2),
         backgroundColor: AppColors.primaryMid,
       ),
-      body: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              AppColors.primaryMid.withValues(alpha: 0.3),
-              AppColors.primaryDark,
-            ],
-          ),
-        ),
-        child: Consumer2<BossService, GameProvider>(
-          builder: (context, bossService, gameProvider, child) {
-            final player = gameProvider.player;
-            if (player == null) {
-              return Center(
-                child: Text(
-                  l10n.boss_room_no_character,
-                  style: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
-                ),
-              );
-            }
+      body: body,
+    );
+  }
 
-            return Padding(
-              padding: EdgeInsets.all(AppSpacing.md),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _buildBossInfo(bossService),
-                  SizedBox(height: AppSpacing.md),
-                  _buildPlayerInfo(player, gameProvider),
-                  SizedBox(height: AppSpacing.md),
-                  _buildControls(bossService),
-                  SizedBox(height: AppSpacing.md),
-                  Text(
-                    l10n.boss_room_damage_ranking,
-                    style: AppTextStyles.h3,
-                  ),
-                  SizedBox(height: AppSpacing.xs),
-                  Expanded(
-                    child: _buildRankingList(bossService),
-                  ),
-                ],
+  Widget _buildBody() {
+    final l10n = AppLocalizations.of(context)!;
+
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            AppColors.primaryMid.withValues(alpha: 0.3),
+            AppColors.primaryDark,
+          ],
+        ),
+      ),
+      child: Consumer2<BossService, GameProvider>(
+        builder: (context, bossService, gameProvider, child) {
+          final player = gameProvider.player;
+          if (player == null) {
+            return Center(
+              child: Text(
+                l10n.boss_room_no_character,
+                style: AppTextStyles.body.copyWith(
+                  color: AppColors.textSecondary,
+                ),
               ),
             );
-          },
-        ),
+          }
+
+          return Padding(
+            padding: EdgeInsets.all(AppSpacing.md),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _buildBossInfo(bossService),
+                SizedBox(height: AppSpacing.md),
+                _buildPlayerInfo(player, gameProvider),
+                SizedBox(height: AppSpacing.md),
+                _buildControls(bossService),
+                SizedBox(height: AppSpacing.md),
+                Text(l10n.boss_room_damage_ranking, style: AppTextStyles.h3),
+                SizedBox(height: AppSpacing.xs),
+                Expanded(child: _buildRankingList(bossService)),
+              ],
+            ),
+          );
+        },
       ),
     );
   }
@@ -149,7 +159,10 @@ class _BossRoomScreenState extends State<BossRoomScreen> {
           ],
         ),
         borderRadius: AppRadius.card,
-        border: Border.all(color: AppColors.flameRed.withValues(alpha: 0.3), width: 2),
+        border: Border.all(
+          color: AppColors.flameRed.withValues(alpha: 0.3),
+          width: 2,
+        ),
         boxShadow: [
           BoxShadow(
             color: AppColors.flameRed.withValues(alpha: 0.2),
@@ -170,7 +183,9 @@ class _BossRoomScreenState extends State<BossRoomScreen> {
               ),
               Text(
                 'Lv.${bossService.bossLevel}',
-                style: AppTextStyles.body.copyWith(color: AppColors.goldPrimary),
+                style: AppTextStyles.body.copyWith(
+                  color: AppColors.goldPrimary,
+                ),
               ),
             ],
           ),
@@ -193,7 +208,9 @@ class _BossRoomScreenState extends State<BossRoomScreen> {
           SizedBox(height: AppSpacing.xs),
           Text(
             '${bossService.bossHp.toStringAsFixed(0)} / ${bossService.bossMaxHp.toStringAsFixed(0)}',
-            style: AppTextStyles.caption.copyWith(color: AppColors.textSecondary),
+            style: AppTextStyles.caption.copyWith(
+              color: AppColors.textSecondary,
+            ),
           ),
           SizedBox(height: AppSpacing.xs),
           Text(
@@ -218,7 +235,8 @@ class _BossRoomScreenState extends State<BossRoomScreen> {
 
   Widget _buildPlayerInfo(Player player, GameProvider gameProvider) {
     final l10n = AppLocalizations.of(context)!;
-    final maxHealth = player.actualMaxHealth + gameProvider.equipmentHealthBonus;
+    final maxHealth =
+        player.actualMaxHealth + gameProvider.equipmentHealthBonus;
     return Container(
       padding: EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
@@ -237,10 +255,7 @@ class _BossRoomScreenState extends State<BossRoomScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            l10n.boss_room_my_status,
-            style: AppTextStyles.h3,
-          ),
+          Text(l10n.boss_room_my_status, style: AppTextStyles.h3),
           SizedBox(height: AppSpacing.xs),
           Text(
             l10n.boss_room_health(
@@ -300,7 +315,9 @@ class _BossRoomScreenState extends State<BossRoomScreen> {
                 Text(l10n.boss_room_auto_attack, style: AppTextStyles.body),
                 Switch(
                   value: bossService.isAutoAttacking,
-                  activeTrackColor: AppColors.goldPrimary.withValues(alpha: 0.5),
+                  activeTrackColor: AppColors.goldPrimary.withValues(
+                    alpha: 0.5,
+                  ),
                   activeThumbColor: AppColors.goldPrimary,
                   onChanged: bossService.isBossAlive
                       ? (_) {
@@ -356,13 +373,15 @@ class _BossRoomScreenState extends State<BossRoomScreen> {
             ),
             borderRadius: AppRadius.card,
             border: Border.all(color: AppColors.border),
-            boxShadow: rank <= 3 ? [
-              BoxShadow(
-                color: rankColor.withValues(alpha: 0.3),
-                blurRadius: 8,
-                spreadRadius: 1,
-              ),
-            ] : null,
+            boxShadow: rank <= 3
+                ? [
+                    BoxShadow(
+                      color: rankColor.withValues(alpha: 0.3),
+                      blurRadius: 8,
+                      spreadRadius: 1,
+                    ),
+                  ]
+                : null,
           ),
           child: ListTile(
             leading: Container(

@@ -1170,6 +1170,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guild_detail_action_kick => '踢出工会';
 
   @override
+  String get guild_detail_action_transfer_leader => '转让会长';
+
+  @override
   String get guild_detail_treasury_title => '工会仓库';
 
   @override

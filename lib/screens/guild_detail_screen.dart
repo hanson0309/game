@@ -18,10 +18,11 @@ class GuildDetailScreen extends StatefulWidget {
   State<GuildDetailScreen> createState() => _GuildDetailScreenState();
 }
 
-class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTickerProviderStateMixin {
+class _GuildDetailScreenState extends State<GuildDetailScreen>
+    with SingleTickerProviderStateMixin {
   late TabController _tabController;
   final ApiService _apiService = ApiService();
-  
+
   Guild? _guild;
   List<Map<String, dynamic>> _contributionRanking = [];
   Map<String, dynamic>? _treasury;
@@ -43,11 +44,11 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
 
   Future<void> _loadData() async {
     _myPlayerId = await _apiService.getCloudPlayerId();
-    
+
     // 先同步玩家数据到云端，确保战力是最新的
     final gameProvider = Provider.of<GameProvider>(context, listen: false);
     await gameProvider.syncPlayerDataToCloud();
-    
+
     await Future.wait([
       _refreshGuildInfo(),
       _loadContributionRanking(),
@@ -84,9 +85,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     if (_guild == null) {
-      return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      );
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
     return Scaffold(
@@ -127,11 +126,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
       ),
       body: TabBarView(
         controller: _tabController,
-        children: [
-          _buildMembersTab(),
-          _buildTreasuryTab(),
-          _buildRankingTab(),
-        ],
+        children: [_buildMembersTab(), _buildTreasuryTab(), _buildRankingTab()],
       ),
     );
   }
@@ -189,13 +184,27 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
                   ],
                 ),
                 Divider(height: AppSpacing.lg * 1.5, color: AppColors.border),
-                _buildInfoRow(l10n.guild_detail_info_leader, _guild!.leader?.name ?? l10n.guild_detail_unknown),
-                _buildInfoRow(l10n.guild_detail_info_members, '${_guild!.memberCount}/${_guild!.maxMembers}'),
-                _buildInfoRow(l10n.guild_detail_info_total_power, _guild!.stats.totalPower.toString()),
+                _buildInfoRow(
+                  l10n.guild_detail_info_leader,
+                  _guild!.leader?.name ?? l10n.guild_detail_unknown,
+                ),
+                _buildInfoRow(
+                  l10n.guild_detail_info_members,
+                  '${_guild!.memberCount}/${_guild!.maxMembers}',
+                ),
+                _buildInfoRow(
+                  l10n.guild_detail_info_total_power,
+                  _guild!.stats.totalPower.toString(),
+                ),
                 SizedBox(height: AppSpacing.xs),
                 Row(
                   children: [
-                    Text(l10n.guild_detail_info_announcement, style: AppTextStyles.caption.copyWith(color: AppColors.textSecondary)),
+                    Text(
+                      l10n.guild_detail_info_announcement,
+                      style: AppTextStyles.caption.copyWith(
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
                     SizedBox(width: AppSpacing.xs),
                     Expanded(
                       child: Text(
@@ -208,7 +217,11 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
                     ),
                     if (_hasAdminPermission)
                       IconButton(
-                        icon: Icon(Icons.edit, size: 20, color: AppColors.goldPrimary),
+                        icon: Icon(
+                          Icons.edit,
+                          size: 20,
+                          color: AppColors.goldPrimary,
+                        ),
                         onPressed: _editAnnouncement,
                       ),
                   ],
@@ -219,92 +232,104 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
           SizedBox(height: AppSpacing.md),
 
           // 成员列表
-          Text(
-            l10n.guild_detail_members_list,
-            style: AppTextStyles.h3,
-          ),
+          Text(l10n.guild_detail_members_list, style: AppTextStyles.h3),
           SizedBox(height: AppSpacing.xs),
-          ..._guild!.members.map((member) => Container(
-            margin: EdgeInsets.only(bottom: AppSpacing.xs),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  AppColors.primaryMid.withValues(alpha: 0.4),
-                  AppColors.primaryDark.withValues(alpha: 0.6),
-                ],
+          ..._guild!.members.map(
+            (member) => Container(
+              margin: EdgeInsets.only(bottom: AppSpacing.xs),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    AppColors.primaryMid.withValues(alpha: 0.4),
+                    AppColors.primaryDark.withValues(alpha: 0.6),
+                  ],
+                ),
+                borderRadius: AppRadius.card,
+                border: Border.all(color: AppColors.border),
               ),
-              borderRadius: AppRadius.card,
-              border: Border.all(color: AppColors.border),
-            ),
-            child: ListTile(
-              leading: CircleAvatar(
-                backgroundColor: member.role == 'leader'
-                    ? AppColors.goldPrimary
-                    : member.role == 'elder'
-                        ? AppColors.realmNascent
-                        : AppColors.spiritBlue,
-                child: Text(
-                  member.name[0],
-                  style: AppTextStyles.body.copyWith(
-                    color: AppColors.textPrimary,
-                    fontWeight: FontWeight.bold,
+              child: ListTile(
+                leading: CircleAvatar(
+                  backgroundColor: member.role == 'leader'
+                      ? AppColors.goldPrimary
+                      : member.role == 'elder'
+                      ? AppColors.realmNascent
+                      : AppColors.spiritBlue,
+                  child: Text(
+                    member.name[0],
+                    style: AppTextStyles.body.copyWith(
+                      color: AppColors.textPrimary,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
-              ),
-              title: Text(member.name, style: AppTextStyles.body),
-              subtitle: Text(
-                l10n.guild_detail_contribution(member.contribution),
-                style: AppTextStyles.caption.copyWith(color: AppColors.textSecondary),
-              ),
-              trailing: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: AppSpacing.sm,
-                      vertical: AppSpacing.xs,
-                    ),
-                    decoration: BoxDecoration(
-                      color: (member.role == 'leader'
-                          ? AppColors.goldPrimary
-                          : member.role == 'elder'
-                              ? AppColors.realmNascent
-                              : AppColors.spiritBlue).withValues(alpha: 0.3),
-                      borderRadius: AppRadius.label,
-                    ),
-                    child: Text(
-                      member.roleDisplay,
-                      style: AppTextStyles.caption,
-                    ),
+                title: Text(member.name, style: AppTextStyles.body),
+                subtitle: Text(
+                  l10n.guild_detail_contribution(member.contribution),
+                  style: AppTextStyles.caption.copyWith(
+                    color: AppColors.textSecondary,
                   ),
-                  if (_hasAdminPermission && member.playerId != _myPlayerId)
-                    PopupMenuButton<String>(
-                      onSelected: (value) => _handleMemberAction(value, member),
-                      itemBuilder: (context) => [
-                        if (_isLeader && member.role == 'member')
-                          PopupMenuItem(
-                            value: 'promote',
-                            child: Text(l10n.guild_detail_action_promote),
-                          ),
-                        if (_isLeader && member.role == 'elder')
-                          PopupMenuItem(
-                            value: 'demote',
-                            child: Text(l10n.guild_detail_action_demote),
-                          ),
-                        if (member.role != 'leader')
-                          PopupMenuItem(
-                            value: 'kick',
-                            child: Text(
-                              l10n.guild_detail_action_kick,
-                              style: TextStyle(color: AppColors.flameRed),
-                            ),
-                          ),
-                      ],
+                ),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: AppSpacing.sm,
+                        vertical: AppSpacing.xs,
+                      ),
+                      decoration: BoxDecoration(
+                        color:
+                            (member.role == 'leader'
+                                    ? AppColors.goldPrimary
+                                    : member.role == 'elder'
+                                    ? AppColors.realmNascent
+                                    : AppColors.spiritBlue)
+                                .withValues(alpha: 0.3),
+                        borderRadius: AppRadius.label,
+                      ),
+                      child: Text(
+                        member.roleDisplay,
+                        style: AppTextStyles.caption,
+                      ),
                     ),
-                ],
+                    if (_hasAdminPermission && member.playerId != _myPlayerId)
+                      PopupMenuButton<String>(
+                        onSelected: (value) =>
+                            _handleMemberAction(value, member),
+                        itemBuilder: (context) => [
+                          if (_isLeader)
+                            PopupMenuItem(
+                              value: 'transfer_leader',
+                              child: Text(
+                                l10n.guild_detail_action_transfer_leader,
+                                style: TextStyle(color: AppColors.goldPrimary),
+                              ),
+                            ),
+                          if (_isLeader && member.role == 'member')
+                            PopupMenuItem(
+                              value: 'promote',
+                              child: Text(l10n.guild_detail_action_promote),
+                            ),
+                          if (_isLeader && member.role == 'elder')
+                            PopupMenuItem(
+                              value: 'demote',
+                              child: Text(l10n.guild_detail_action_demote),
+                            ),
+                          if (member.role != 'leader')
+                            PopupMenuItem(
+                              value: 'kick',
+                              child: Text(
+                                l10n.guild_detail_action_kick,
+                                style: TextStyle(color: AppColors.flameRed),
+                              ),
+                            ),
+                        ],
+                      ),
+                  ],
+                ),
               ),
             ),
-          )),
+          ),
         ],
       ),
     );
@@ -336,10 +361,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  l10n.guild_detail_treasury_title,
-                  style: AppTextStyles.h3,
-                ),
+                Text(l10n.guild_detail_treasury_title, style: AppTextStyles.h3),
                 Divider(color: AppColors.border),
                 _buildInfoRow(
                   l10n.guild_detail_treasury_spirit_stones,
@@ -371,7 +393,9 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
           ? Center(
               child: Text(
                 l10n.guild_detail_ranking_empty,
-                style: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
+                style: AppTextStyles.body.copyWith(
+                  color: AppColors.textSecondary,
+                ),
               ),
             )
           : ListView.builder(
@@ -401,13 +425,15 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
                     ),
                     borderRadius: AppRadius.card,
                     border: Border.all(color: AppColors.border),
-                    boxShadow: rank <= 3 ? [
-                      BoxShadow(
-                        color: rankColor.withValues(alpha: 0.3),
-                        blurRadius: 8,
-                        spreadRadius: 1,
-                      ),
-                    ] : null,
+                    boxShadow: rank <= 3
+                        ? [
+                            BoxShadow(
+                              color: rankColor.withValues(alpha: 0.3),
+                              blurRadius: 8,
+                              spreadRadius: 1,
+                            ),
+                          ]
+                        : null,
                   ),
                   child: ListTile(
                     leading: CircleAvatar(
@@ -425,12 +451,16 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
                       member['role'] == 'leader'
                           ? l10n.guild_detail_role_leader
                           : member['role'] == 'elder'
-                              ? l10n.guild_detail_role_elder
-                              : l10n.guild_detail_role_member,
-                      style: AppTextStyles.caption.copyWith(color: AppColors.textSecondary),
+                          ? l10n.guild_detail_role_elder
+                          : l10n.guild_detail_role_member,
+                      style: AppTextStyles.caption.copyWith(
+                        color: AppColors.textSecondary,
+                      ),
                     ),
                     trailing: Text(
-                      l10n.guild_detail_contribution_amount(member['contribution']),
+                      l10n.guild_detail_contribution_amount(
+                        member['contribution'],
+                      ),
                       style: AppTextStyles.body.copyWith(
                         fontWeight: FontWeight.bold,
                         color: AppColors.goldLight,
@@ -449,8 +479,14 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: AppTextStyles.body.copyWith(color: AppColors.textSecondary)),
-          Text(value, style: AppTextStyles.body.copyWith(fontWeight: FontWeight.bold)),
+          Text(
+            label,
+            style: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
+          ),
+          Text(
+            value,
+            style: AppTextStyles.body.copyWith(fontWeight: FontWeight.bold),
+          ),
         ],
       ),
     );
@@ -476,7 +512,10 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
               ),
             ListTile(
               leading: const Icon(Icons.exit_to_app, color: Colors.red),
-              title: Text(l10n.guild_detail_menu_leave_guild, style: const TextStyle(color: Colors.red)),
+              title: Text(
+                l10n.guild_detail_menu_leave_guild,
+                style: const TextStyle(color: Colors.red),
+              ),
               onTap: () {
                 Navigator.pop(context);
                 _leaveGuild();
@@ -497,7 +536,10 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: AppColors.primaryDark,
-        title: Text(l10n.guild_detail_dialog_edit_announcement, style: AppTextStyles.h3),
+        title: Text(
+          l10n.guild_detail_dialog_edit_announcement,
+          style: AppTextStyles.h3,
+        ),
         content: TextField(
           controller: controller,
           maxLines: 3,
@@ -505,7 +547,9 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
           style: AppTextStyles.body,
           decoration: InputDecoration(
             hintText: l10n.guild_detail_dialog_edit_announcement,
-            hintStyle: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
+            hintStyle: AppTextStyles.body.copyWith(
+              color: AppColors.textSecondary,
+            ),
             border: OutlineInputBorder(
               borderRadius: AppRadius.input,
               borderSide: BorderSide(color: AppColors.border),
@@ -523,7 +567,12 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: Text(l10n.common_cancel, style: AppTextStyles.body.copyWith(color: AppColors.textSecondary)),
+            child: Text(
+              l10n.common_cancel,
+              style: AppTextStyles.body.copyWith(
+                color: AppColors.textSecondary,
+              ),
+            ),
           ),
           AppButton(
             onPressed: () => Navigator.pop(context, true),
@@ -543,7 +592,10 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
       if (success && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(l10n.guild_detail_announcement_updated, style: AppTextStyles.body),
+            content: Text(
+              l10n.guild_detail_announcement_updated,
+              style: AppTextStyles.body,
+            ),
             backgroundColor: AppColors.primaryMid,
           ),
         );
@@ -551,7 +603,10 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
       } else if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(l10n.guild_detail_update_failed, style: AppTextStyles.body),
+            content: Text(
+              l10n.guild_detail_update_failed,
+              style: AppTextStyles.body,
+            ),
             backgroundColor: AppColors.flameRed,
           ),
         );
@@ -575,50 +630,83 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
       case 'demote':
         actionText = l10n.guild_detail_action_demote;
         break;
+      case 'transfer_leader':
+        actionText = l10n.guild_detail_action_transfer_leader;
+        break;
     }
 
-    confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: AppColors.primaryDark,
-        title: Text(l10n.guild_detail_confirm_action(actionText), style: AppTextStyles.h3),
-        content: Text(
-          '${l10n.common_confirm} $actionText ${member.name}?',
-          style: AppTextStyles.body,
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(l10n.common_cancel, style: AppTextStyles.body.copyWith(color: AppColors.textSecondary)),
+    confirmed =
+        await showDialog<bool>(
+          context: context,
+          builder: (context) => AlertDialog(
+            backgroundColor: AppColors.primaryDark,
+            title: Text(
+              l10n.guild_detail_confirm_action(actionText),
+              style: AppTextStyles.h3,
+            ),
+            content: Text(
+              '${l10n.common_confirm} $actionText ${member.name}?',
+              style: AppTextStyles.body,
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: Text(
+                  l10n.common_cancel,
+                  style: AppTextStyles.body.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+              ),
+              AppButton(
+                onPressed: () => Navigator.pop(context, true),
+                type: action == 'kick'
+                    ? AppButtonType.danger
+                    : AppButtonType.primary,
+                text: l10n.common_confirm,
+              ),
+            ],
           ),
-          AppButton(
-            onPressed: () => Navigator.pop(context, true),
-            type: action == 'kick' ? AppButtonType.danger : AppButtonType.primary,
-            text: l10n.common_confirm,
-          ),
-        ],
-      ),
-    ) ?? false;
+        ) ??
+        false;
 
     if (!confirmed) return;
 
     bool success = false;
     switch (action) {
       case 'kick':
-        success = await _apiService.kickMember(_guild!.guildId, member.playerId);
+        success = await _apiService.kickMember(
+          _guild!.guildId,
+          member.playerId,
+        );
         break;
       case 'promote':
-        success = await _apiService.promoteMember(_guild!.guildId, member.playerId);
+        success = await _apiService.promoteMember(
+          _guild!.guildId,
+          member.playerId,
+        );
         break;
       case 'demote':
-        success = await _apiService.demoteMember(_guild!.guildId, member.playerId);
+        success = await _apiService.demoteMember(
+          _guild!.guildId,
+          member.playerId,
+        );
+        break;
+      case 'transfer_leader':
+        success = await _apiService.transferLeader(
+          _guild!.guildId,
+          member.playerId,
+        );
         break;
     }
 
     if (success && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(l10n.guild_detail_action_success(actionText), style: AppTextStyles.body),
+          content: Text(
+            l10n.guild_detail_action_success(actionText),
+            style: AppTextStyles.body,
+          ),
           backgroundColor: AppColors.primaryMid,
         ),
       );
@@ -627,7 +715,10 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
     } else if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(l10n.guild_detail_action_failed(actionText), style: AppTextStyles.body),
+          content: Text(
+            l10n.guild_detail_action_failed(actionText),
+            style: AppTextStyles.body,
+          ),
           backgroundColor: AppColors.flameRed,
         ),
       );
@@ -649,7 +740,10 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
       builder: (context) => StatefulBuilder(
         builder: (context, setState) => AlertDialog(
           backgroundColor: AppColors.primaryDark,
-          title: Text(l10n.guild_detail_donate_dialog_title, style: AppTextStyles.h3),
+          title: Text(
+            l10n.guild_detail_donate_dialog_title,
+            style: AppTextStyles.h3,
+          ),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -686,7 +780,12 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: Text(l10n.common_cancel, style: AppTextStyles.body.copyWith(color: AppColors.textSecondary)),
+              child: Text(
+                l10n.common_cancel,
+                style: AppTextStyles.body.copyWith(
+                  color: AppColors.textSecondary,
+                ),
+              ),
             ),
             AppButton(
               onPressed: () => Navigator.pop(context, true),
@@ -702,7 +801,10 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
       if (player.spiritStones < donateAmount) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(l10n.guild_detail_insufficient_stones, style: AppTextStyles.body),
+            content: Text(
+              l10n.guild_detail_insufficient_stones,
+              style: AppTextStyles.body,
+            ),
             backgroundColor: AppColors.flameRed,
           ),
         );
@@ -735,7 +837,10 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
       } else if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(l10n.guild_detail_donate_failed, style: AppTextStyles.body),
+            content: Text(
+              l10n.guild_detail_donate_failed,
+              style: AppTextStyles.body,
+            ),
             backgroundColor: AppColors.flameRed,
           ),
         );
@@ -763,7 +868,10 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: AppColors.primaryDark,
-        title: Text(l10n.guild_detail_leave_dialog_title, style: AppTextStyles.h3),
+        title: Text(
+          l10n.guild_detail_leave_dialog_title,
+          style: AppTextStyles.h3,
+        ),
         content: Text(
           l10n.guild_dialog_leave_confirm(_guild!.name),
           style: AppTextStyles.body,
@@ -771,7 +879,12 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: Text(l10n.common_cancel, style: AppTextStyles.body.copyWith(color: AppColors.textSecondary)),
+            child: Text(
+              l10n.common_cancel,
+              style: AppTextStyles.body.copyWith(
+                color: AppColors.textSecondary,
+              ),
+            ),
           ),
           AppButton(
             onPressed: () => Navigator.pop(context, true),
@@ -788,7 +901,10 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
       if (success && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(l10n.guild_detail_leave_success, style: AppTextStyles.body),
+            content: Text(
+              l10n.guild_detail_leave_success,
+              style: AppTextStyles.body,
+            ),
             backgroundColor: AppColors.primaryMid,
           ),
         );
@@ -796,7 +912,10 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> with SingleTicker
       } else if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(l10n.guild_detail_leave_failed, style: AppTextStyles.body),
+            content: Text(
+              l10n.guild_detail_leave_failed,
+              style: AppTextStyles.body,
+            ),
             backgroundColor: AppColors.flameRed,
           ),
         );

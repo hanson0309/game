@@ -1197,6 +1197,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guild_detail_action_kick => 'Kick from Guild';
 
   @override
+  String get guild_detail_action_transfer_leader => 'Transfer Leader';
+
+  @override
   String get guild_detail_treasury_title => 'Guild Treasury';
 
   @override

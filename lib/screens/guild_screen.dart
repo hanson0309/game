@@ -6,6 +6,7 @@ import '../services/api_service.dart';
 import '../providers/game_provider.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common/app_button.dart';
+import 'boss_room_screen.dart';
 import 'guild_detail_screen.dart';
 
 /// 工会界面
@@ -16,25 +17,50 @@ class GuildScreen extends StatefulWidget {
   State<GuildScreen> createState() => _GuildScreenState();
 }
 
-class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStateMixin {
+class _GuildScreenState extends State<GuildScreen>
+    with SingleTickerProviderStateMixin {
+  static const int _guildTabCount = 4;
+
   late TabController _tabController;
   final ApiService _apiService = ApiService();
-  
+
   Guild? _myGuild;
   List<Guild> _searchResults = [];
   List<Map<String, dynamic>> _guildRanking = [];
   bool _isLoading = false;
   bool _isSearching = false;
   String? _errorMessage;
-  
+
   final TextEditingController _searchController = TextEditingController();
 
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 3, vsync: this);
+    _createTabController();
     _loadMyGuild();
     _loadGuildRanking();
+  }
+
+  void _createTabController({int initialIndex = 0}) {
+    _tabController = TabController(
+      length: _guildTabCount,
+      initialIndex: initialIndex.clamp(0, _guildTabCount - 1),
+      vsync: this,
+    );
+  }
+
+  void _ensureTabControllerLength() {
+    if (_tabController.length == _guildTabCount) return;
+
+    final previousIndex = _tabController.index.clamp(0, _guildTabCount - 1);
+    _tabController.dispose();
+    _createTabController(initialIndex: previousIndex);
+  }
+
+  @override
+  void reassemble() {
+    super.reassemble();
+    _ensureTabControllerLength();
   }
 
   @override
@@ -62,7 +88,8 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
     } catch (e) {
       if (mounted) {
         setState(() {
-          _errorMessage = '${AppLocalizations.of(context)!.guild_notif_sync_failed}: $e';
+          _errorMessage =
+              '${AppLocalizations.of(context)!.guild_notif_sync_failed}: $e';
           _isLoading = false;
         });
       }
@@ -97,7 +124,8 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
     } catch (e) {
       if (mounted) {
         setState(() {
-          _errorMessage = '${AppLocalizations.of(context)!.guild_notif_sync_failed}: $e';
+          _errorMessage =
+              '${AppLocalizations.of(context)!.guild_notif_sync_failed}: $e';
           _isSearching = false;
         });
       }
@@ -132,7 +160,9 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
           children: [
             Text(
               l10n.guild_dialog_create_cost(createCost),
-              style: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
+              style: AppTextStyles.body.copyWith(
+                color: AppColors.textSecondary,
+              ),
             ),
             SizedBox(height: AppSpacing.md),
             TextField(
@@ -140,9 +170,13 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
               style: AppTextStyles.body,
               decoration: InputDecoration(
                 labelText: l10n.guild_dialog_name_label,
-                labelStyle: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
+                labelStyle: AppTextStyles.body.copyWith(
+                  color: AppColors.textSecondary,
+                ),
                 hintText: l10n.guild_dialog_name_hint,
-                hintStyle: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
+                hintStyle: AppTextStyles.body.copyWith(
+                  color: AppColors.textSecondary,
+                ),
                 border: OutlineInputBorder(
                   borderRadius: AppRadius.button,
                   borderSide: BorderSide(color: AppColors.border),
@@ -184,7 +218,11 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
       final syncSuccess = await _apiService.syncPlayerToCloud(
         playerName: player.name,
         level: player.level,
-        power: (player.actualAttack + player.actualDefense + player.actualMaxHealth / 10).toInt(),
+        power:
+            (player.actualAttack +
+                    player.actualDefense +
+                    player.actualMaxHealth / 10)
+                .toInt(),
       );
 
       if (!syncSuccess) {
@@ -294,9 +332,13 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
               style: AppTextStyles.body,
               decoration: InputDecoration(
                 labelText: l10n.guild_dialog_apply_message_label,
-                labelStyle: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
+                labelStyle: AppTextStyles.body.copyWith(
+                  color: AppColors.textSecondary,
+                ),
                 hintText: l10n.guild_dialog_apply_message_hint,
-                hintStyle: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
+                hintStyle: AppTextStyles.body.copyWith(
+                  color: AppColors.textSecondary,
+                ),
                 border: OutlineInputBorder(
                   borderRadius: AppRadius.button,
                   borderSide: BorderSide(color: AppColors.border),
@@ -415,26 +457,26 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
   }
 
   void _showMessage(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override
   Widget build(BuildContext context) {
+    _ensureTabControllerLength();
+
     final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: AppColors.inkDark,
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        title: Text(
-          l10n.guild_title,
-          style: AppTextStyles.h2,
-        ),
+        title: Text(l10n.guild_title, style: AppTextStyles.h2),
         backgroundColor: AppColors.inkMid,
         elevation: 0,
         bottom: TabBar(
           controller: _tabController,
+          isScrollable: true,
           labelColor: AppColors.goldPrimary,
           unselectedLabelColor: AppColors.textSecondary,
           indicatorColor: AppColors.goldPrimary,
@@ -442,6 +484,7 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
           labelStyle: AppTextStyles.body.copyWith(fontWeight: FontWeight.bold),
           tabs: [
             Tab(text: l10n.guild_tab_my_guild),
+            Tab(text: l10n.main_menu_world_boss),
             Tab(text: l10n.guild_tab_search),
             Tab(text: l10n.guild_tab_ranking),
           ],
@@ -449,8 +492,10 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
       ),
       body: TabBarView(
         controller: _tabController,
+        physics: const NeverScrollableScrollPhysics(),
         children: [
           _buildMyGuildTab(),
+          const BossRoomScreen(embedded: true),
           _buildSearchTab(),
           _buildRankingTab(),
         ],
@@ -490,7 +535,11 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.groups_outlined, size: 80, color: AppColors.textSecondary),
+            Icon(
+              Icons.groups_outlined,
+              size: 80,
+              color: AppColors.textSecondary,
+            ),
             SizedBox(height: AppSpacing.md),
             Text(
               l10n.guild_empty_not_joined,
@@ -509,10 +558,15 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
               icon: Icon(Icons.search, color: AppColors.goldPrimary),
               label: Text(
                 l10n.guild_button_search,
-                style: AppTextStyles.body.copyWith(color: AppColors.goldPrimary),
+                style: AppTextStyles.body.copyWith(
+                  color: AppColors.goldPrimary,
+                ),
               ),
               style: OutlinedButton.styleFrom(
-                padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.md),
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppSpacing.lg,
+                  vertical: AppSpacing.md,
+                ),
                 side: BorderSide(color: AppColors.goldPrimary, width: 2),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(AppRadius.md),
@@ -536,7 +590,11 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
           ),
           SizedBox(height: AppSpacing.sm),
           Text(
-            l10n.guild_info_level_members(_myGuild!.level, _myGuild!.memberCount, _myGuild!.maxMembers),
+            l10n.guild_info_level_members(
+              _myGuild!.level,
+              _myGuild!.memberCount,
+              _myGuild!.maxMembers,
+            ),
             style: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
           ),
           SizedBox(height: AppSpacing.lg),
@@ -562,11 +620,9 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
   Future<void> _openGuildDetail(Guild guild) async {
     final result = await Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (context) => GuildDetailScreen(guild: guild),
-      ),
+      MaterialPageRoute(builder: (context) => GuildDetailScreen(guild: guild)),
     );
-    
+
     if (result == true) {
       await _loadMyGuild();
     }
@@ -587,10 +643,17 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
                   style: AppTextStyles.body,
                   decoration: InputDecoration(
                     labelText: l10n.guild_search_label,
-                    labelStyle: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
+                    labelStyle: AppTextStyles.body.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
                     hintText: l10n.guild_search_hint,
-                    hintStyle: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
-                    prefixIcon: Icon(Icons.search, color: AppColors.goldPrimary),
+                    hintStyle: AppTextStyles.body.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
+                    prefixIcon: Icon(
+                      Icons.search,
+                      color: AppColors.goldPrimary,
+                    ),
                     border: OutlineInputBorder(
                       borderRadius: AppRadius.button,
                       borderSide: BorderSide(color: AppColors.border),
@@ -621,130 +684,154 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
           child: _isSearching
               ? const Center(child: CircularProgressIndicator())
               : _searchResults.isEmpty
-                  ? Center(
-                      child: Text(
-                        l10n.guild_search_empty,
-                        style: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
+              ? Center(
+                  child: Text(
+                    l10n.guild_search_empty,
+                    style: AppTextStyles.body.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                )
+              : ListView.builder(
+                  padding: AppSpacing.paddingMd,
+                  itemCount: _searchResults.length,
+                  itemBuilder: (context, index) {
+                    final guild = _searchResults[index];
+                    return Container(
+                      margin: EdgeInsets.only(bottom: AppSpacing.md),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [
+                            AppColors.primaryMid.withValues(alpha: 0.6),
+                            AppColors.primaryDark.withValues(alpha: 0.8),
+                          ],
+                        ),
+                        borderRadius: AppRadius.card,
+                        border: Border.all(color: AppColors.border),
+                        boxShadow: AppShadows.small,
                       ),
-                    )
-                  : ListView.builder(
-                      padding: AppSpacing.paddingMd,
-                      itemCount: _searchResults.length,
-                      itemBuilder: (context, index) {
-                        final guild = _searchResults[index];
-                        return Container(
-                          margin: EdgeInsets.only(bottom: AppSpacing.md),
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
-                              colors: [
-                                AppColors.primaryMid.withValues(alpha: 0.6),
-                                AppColors.primaryDark.withValues(alpha: 0.8),
-                              ],
+                      child: Padding(
+                        padding: AppSpacing.paddingMd,
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.shield,
+                              size: 40,
+                              color: AppColors.goldPrimary,
                             ),
-                            borderRadius: AppRadius.card,
-                            border: Border.all(color: AppColors.border),
-                            boxShadow: AppShadows.small,
-                          ),
-                          child: Padding(
-                            padding: AppSpacing.paddingMd,
-                            child: Row(
-                              children: [
-                                Icon(Icons.shield, size: 40, color: AppColors.goldPrimary),
-                                SizedBox(width: AppSpacing.sm),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                            SizedBox(width: AppSpacing.sm),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    guild.name,
+                                    style: AppTextStyles.body.copyWith(
+                                      fontWeight: FontWeight.bold,
+                                      color: AppColors.textPrimary,
+                                    ),
+                                  ),
+                                  SizedBox(height: AppSpacing.xs),
+                                  Text(
+                                    l10n.guild_search_level_members(
+                                      guild.level,
+                                      guild.memberCount,
+                                      guild.maxMembers,
+                                    ),
+                                    style: AppTextStyles.bodySmall.copyWith(
+                                      color: AppColors.textSecondary,
+                                    ),
+                                  ),
+                                  Text(
+                                    l10n.guild_search_total_power(
+                                      guild.stats.totalPower,
+                                    ),
+                                    style: AppTextStyles.bodySmall.copyWith(
+                                      color: AppColors.goldPrimary,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            SizedBox(width: AppSpacing.sm),
+                            // 如果玩家已经加入工会，显示"已加入"标签
+                            _myGuild != null
+                                ? Container(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: AppSpacing.sm,
+                                      vertical: AppSpacing.xs,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.jadeGreen.withValues(
+                                        alpha: 0.2,
+                                      ),
+                                      borderRadius: BorderRadius.circular(
+                                        AppRadius.full,
+                                      ),
+                                      border: Border.all(
+                                        color: AppColors.jadeGreen,
+                                      ),
+                                    ),
+                                    child: Text(
+                                      l10n.guild_search_status_joined,
+                                      style: AppTextStyles.caption.copyWith(
+                                        color: AppColors.jadeGreen,
+                                      ),
+                                    ),
+                                  )
+                                // 如果工会已满，显示"已满"标签
+                                : guild.isFull
+                                ? Container(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: AppSpacing.sm,
+                                      vertical: AppSpacing.xs,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.textSecondary.withValues(
+                                        alpha: 0.2,
+                                      ),
+                                      borderRadius: BorderRadius.circular(
+                                        AppRadius.full,
+                                      ),
+                                      border: Border.all(
+                                        color: AppColors.textSecondary,
+                                      ),
+                                    ),
+                                    child: Text(
+                                      l10n.guild_search_status_full,
+                                      style: AppTextStyles.caption.copyWith(
+                                        color: AppColors.textSecondary,
+                                      ),
+                                    ),
+                                  )
+                                // 否则显示"加入"和"申请"按钮
+                                : Column(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      Text(
-                                        guild.name,
-                                        style: AppTextStyles.body.copyWith(
-                                          fontWeight: FontWeight.bold,
-                                          color: AppColors.textPrimary,
-                                        ),
+                                      AppButton(
+                                        onPressed: () => _joinGuild(guild),
+                                        type: AppButtonType.primary,
+                                        text: l10n.guild_search_button_join,
+                                        size: AppButtonSize.small,
                                       ),
                                       SizedBox(height: AppSpacing.xs),
-                                      Text(
-                                        l10n.guild_search_level_members(guild.level, guild.memberCount, guild.maxMembers),
-                                        style: AppTextStyles.bodySmall.copyWith(
-                                          color: AppColors.textSecondary,
-                                        ),
-                                      ),
-                                      Text(
-                                        l10n.guild_search_total_power(guild.stats.totalPower),
-                                        style: AppTextStyles.bodySmall.copyWith(
-                                          color: AppColors.goldPrimary,
-                                        ),
+                                      AppButton(
+                                        onPressed: () => _applyToGuild(guild),
+                                        type: AppButtonType.secondary,
+                                        text: l10n.guild_search_button_apply,
+                                        size: AppButtonSize.small,
                                       ),
                                     ],
                                   ),
-                                ),
-                                SizedBox(width: AppSpacing.sm),
-                                // 如果玩家已经加入工会，显示"已加入"标签
-                                _myGuild != null
-                                    ? Container(
-                                        padding: EdgeInsets.symmetric(
-                                          horizontal: AppSpacing.sm,
-                                          vertical: AppSpacing.xs,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color: AppColors.jadeGreen.withValues(alpha: 0.2),
-                                          borderRadius: BorderRadius.circular(AppRadius.full),
-                                          border: Border.all(color: AppColors.jadeGreen),
-                                        ),
-                                        child: Text(
-                                          l10n.guild_search_status_joined,
-                                          style: AppTextStyles.caption.copyWith(
-                                            color: AppColors.jadeGreen,
-                                          ),
-                                        ),
-                                      )
-                                    // 如果工会已满，显示"已满"标签
-                                    : guild.isFull
-                                        ? Container(
-                                            padding: EdgeInsets.symmetric(
-                                              horizontal: AppSpacing.sm,
-                                              vertical: AppSpacing.xs,
-                                            ),
-                                            decoration: BoxDecoration(
-                                              color: AppColors.textSecondary.withValues(alpha: 0.2),
-                                              borderRadius: BorderRadius.circular(AppRadius.full),
-                                              border: Border.all(color: AppColors.textSecondary),
-                                            ),
-                                            child: Text(
-                                              l10n.guild_search_status_full,
-                                              style: AppTextStyles.caption.copyWith(
-                                                color: AppColors.textSecondary,
-                                              ),
-                                            ),
-                                          )
-                                        // 否则显示"加入"和"申请"按钮
-                                        : Column(
-                                            mainAxisSize: MainAxisSize.min,
-                                            children: [
-                                              AppButton(
-                                                onPressed: () => _joinGuild(guild),
-                                                type: AppButtonType.primary,
-                                                text: l10n.guild_search_button_join,
-                                                size: AppButtonSize.small,
-                                              ),
-                                              SizedBox(height: AppSpacing.xs),
-                                              AppButton(
-                                                onPressed: () => _applyToGuild(guild),
-                                                type: AppButtonType.secondary,
-                                                text: l10n.guild_search_button_apply,
-                                                size: AppButtonSize.small,
-                                              ),
-                                            ],
-                                          ),
-                              ],
-                            ),
-                          ),
-                        );
-                      },
-                    ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                ),
         ),
       ],
     );
@@ -759,7 +846,9 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
           ? Center(
               child: Text(
                 l10n.guild_ranking_empty,
-                style: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
+                style: AppTextStyles.body.copyWith(
+                  color: AppColors.textSecondary,
+                ),
               ),
             )
           : ListView.builder(
@@ -794,13 +883,15 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
                       color: rank <= 3 ? rankColor : AppColors.border,
                       width: rank <= 3 ? 2 : 1,
                     ),
-                    boxShadow: rank <= 3 ? [
-                      BoxShadow(
-                        color: rankColor.withValues(alpha: 0.3),
-                        blurRadius: 8,
-                        spreadRadius: 1,
-                      ),
-                    ] : AppShadows.small,
+                    boxShadow: rank <= 3
+                        ? [
+                            BoxShadow(
+                              color: rankColor.withValues(alpha: 0.3),
+                              blurRadius: 8,
+                              spreadRadius: 1,
+                            ),
+                          ]
+                        : AppShadows.small,
                   ),
                   child: Padding(
                     padding: AppSpacing.paddingMd,
@@ -835,7 +926,8 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                guild['name'] ?? l10n.guild_ranking_unknown_guild,
+                                guild['name'] ??
+                                    l10n.guild_ranking_unknown_guild,
                                 style: AppTextStyles.body.copyWith(
                                   fontWeight: FontWeight.bold,
                                   color: AppColors.textPrimary,
@@ -843,13 +935,26 @@ class _GuildScreenState extends State<GuildScreen> with SingleTickerProviderStat
                               ),
                               SizedBox(height: AppSpacing.xs),
                               Text(
-                                l10n.guild_ranking_leader(guild['leaderName'] ?? (guild['members'] as List?)?.cast<Map<String, dynamic>>().firstWhere((m) => m['role'] == 'leader', orElse: () => const {})['name'] ?? guild['leaderId'] ?? l10n.guild_ranking_unknown_leader),
+                                l10n.guild_ranking_leader(
+                                  guild['leaderName'] ??
+                                      (guild['members'] as List?)
+                                          ?.cast<Map<String, dynamic>>()
+                                          .firstWhere(
+                                            (m) => m['role'] == 'leader',
+                                            orElse: () => const {},
+                                          )['name'] ??
+                                      guild['leaderId'] ??
+                                      l10n.guild_ranking_unknown_leader,
+                                ),
                                 style: AppTextStyles.bodySmall.copyWith(
                                   color: AppColors.textSecondary,
                                 ),
                               ),
                               Text(
-                                l10n.guild_ranking_level_members(guild['level'] ?? 1, guild['stats']?['memberCount'] ?? 0),
+                                l10n.guild_ranking_level_members(
+                                  guild['level'] ?? 1,
+                                  guild['stats']?['memberCount'] ?? 0,
+                                ),
                                 style: AppTextStyles.bodySmall.copyWith(
                                   color: AppColors.textSecondary,
                                 ),

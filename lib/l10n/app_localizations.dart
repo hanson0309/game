@@ -2168,6 +2168,12 @@ abstract class AppLocalizations {
   /// **'踢出工会'**
   String get guild_detail_action_kick;
 
+  /// Transfer guild leader action
+  ///
+  /// In zh, this message translates to:
+  /// **'转让会长'**
+  String get guild_detail_action_transfer_leader;
+
   /// Guild treasury title
   ///
   /// In zh, this message translates to:

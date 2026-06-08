@@ -570,6 +570,84 @@ async function demoteMember(req, res) {
 /**
  * 修改公告
  */
+async function transferLeader(req, res) {
+  try {
+    const { guildId } = req.params;
+    const { leaderId, targetPlayerId } = req.body;
+
+    if (!leaderId || !targetPlayerId) {
+      return res.status(400).json({
+        success: false,
+        error: 'Missing required parameters',
+      });
+    }
+
+    if (leaderId === targetPlayerId) {
+      return res.status(400).json({
+        success: false,
+        error: 'Cannot transfer to self',
+      });
+    }
+
+    const guildsCollection = getCollection('guilds');
+
+    const guild = await guildsCollection.findOne({ guildId });
+    if (!guild) {
+      return res.status(404).json({
+        success: false,
+        error: 'Guild not found',
+      });
+    }
+
+    if (guild.leaderId !== leaderId) {
+      return res.status(403).json({
+        success: false,
+        error: 'Only leader can transfer leadership',
+      });
+    }
+
+    const targetMember = guild.members.find(m => m.playerId === targetPlayerId);
+    if (!targetMember) {
+      return res.status(404).json({
+        success: false,
+        error: 'Target member not found',
+      });
+    }
+
+    await guildsCollection.updateOne(
+      { guildId },
+      {
+        $set: {
+          leaderId: targetPlayerId,
+          'members.$[oldLeader].role': 'elder',
+          'members.$[newLeader].role': 'leader',
+          updatedAt: new Date(),
+        },
+      },
+      {
+        arrayFilters: [
+          { 'oldLeader.playerId': leaderId },
+          { 'newLeader.playerId': targetPlayerId },
+        ],
+      }
+    );
+
+    console.log(`Guild leader transferred: ${leaderId} -> ${targetPlayerId}`);
+
+    res.json({
+      success: true,
+      message: 'Transfer success',
+    });
+  } catch (error) {
+    console.error('Transfer leader failed:', error);
+    res.status(500).json({
+      success: false,
+      error: 'Transfer failed',
+      message: error.message,
+    });
+  }
+}
+
 async function updateAnnouncement(req, res) {
   try {
     const { guildId } = req.params;
@@ -896,6 +974,7 @@ module.exports = {
   kickMember,
   promoteMember,
   demoteMember,
+  transferLeader,
   updateAnnouncement,
   donateToGuild,
   getGuildTreasury,

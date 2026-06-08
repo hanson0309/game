@@ -1726,6 +1726,10 @@
   "@guild_detail_action_kick": {
     "description": "Kick member action"
   },
+  "guild_detail_action_transfer_leader": "\u8f6c\u8ba9\u4f1a\u957f",
+  "@guild_detail_action_transfer_leader": {
+    "description": "Transfer guild leader action"
+  },
   "guild_detail_treasury_title": "工会仓库",
   "@guild_detail_treasury_title": {
     "description": "Guild treasury title"

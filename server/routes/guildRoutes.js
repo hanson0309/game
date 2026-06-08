@@ -14,6 +14,7 @@ router.post('/:guildId/leave', guildController.leaveGuild);
 router.post('/:guildId/kick', guildController.kickMember);
 router.post('/:guildId/promote', guildController.promoteMember);
 router.post('/:guildId/demote', guildController.demoteMember);
+router.post('/:guildId/transfer-leader', guildController.transferLeader);
 
 // 工会设置
 router.put('/:guildId/announcement', guildController.updateAnnouncement);

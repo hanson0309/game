@@ -1726,6 +1726,10 @@
   "@guild_detail_action_kick": {
     "description": "Kick member action"
   },
+  "guild_detail_action_transfer_leader": "Transfer Leader",
+  "@guild_detail_action_transfer_leader": {
+    "description": "Transfer guild leader action"
+  },
   "guild_detail_treasury_title": "Guild Treasury",
   "@guild_detail_treasury_title": {
     "description": "Guild treasury title"

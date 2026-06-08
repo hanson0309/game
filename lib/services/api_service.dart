@@ -14,15 +14,17 @@ class ApiService {
 
   // 生产环境：HTTP API 已迁移到 Vercel
   // 使用 git-main 分支的部署 URL（最新代码）
-  static const String baseUrl = 'https://xiuxian-git-main-hanson0309s-projects.vercel.app';
+  static const String baseUrl =
+      'https://xiuxian-git-main-hanson0309s-projects.vercel.app';
 
   // Socket.IO 仍使用 Render（免费服务可能会休眠）
-  static const String socketUrl = 'https://immortal-cultivation-game-zjwa.onrender.com';
+  static const String socketUrl =
+      'https://immortal-cultivation-game-zjwa.onrender.com';
   static const String chatBaseUrl = socketUrl;
-  
+
   // 超时时间（秒）- Vercel 通常不需要等待唤醒
   static const int timeoutSeconds = 20;
-  
+
   // 单例模式
   static final ApiService _instance = ApiService._internal();
   factory ApiService() => _instance;
@@ -86,17 +88,17 @@ class ApiService {
     try {
       print('🏥 检查服务器健康状态...');
       print('🌐 服务器地址: $baseUrl');
-      
-      final response = await http.get(
-        Uri.parse(baseUrl),
-      ).timeout(
-        Duration(seconds: timeoutSeconds),
-        onTimeout: () {
-          print('❌ 服务器健康检查超时');
-          print('💡 提示：服务器可能正在唤醒（首次连接需要 30-50 秒）');
-          throw Exception('服务器连接超时');
-        },
-      );
+
+      final response = await http
+          .get(Uri.parse(baseUrl))
+          .timeout(
+            Duration(seconds: timeoutSeconds),
+            onTimeout: () {
+              print('❌ 服务器健康检查超时');
+              print('💡 提示：服务器可能正在唤醒（首次连接需要 30-50 秒）');
+              throw Exception('服务器连接超时');
+            },
+          );
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
@@ -107,7 +109,7 @@ class ApiService {
           return true;
         }
       }
-      
+
       print('⚠️ 服务器响应异常: ${response.statusCode}');
       return false;
     } catch (e) {
@@ -129,23 +131,25 @@ class ApiService {
       print('👤 用户名: $username');
       print('🎮 角色名: $playerName');
       print('🌐 API地址: $baseUrl/api/account/register');
-      
-      final response = await http.post(
-        Uri.parse('$baseUrl/api/account/register'),
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          'username': username,
-          'password': password,
-          'playerName': playerName,
-        }),
-      ).timeout(
-        Duration(seconds: timeoutSeconds),
-        onTimeout: () {
-          print('❌ 请求超时：无法连接到服务器');
-          print('💡 提示：如果是首次连接，服务器可能正在唤醒，请稍后重试');
-          throw Exception('连接超时，服务器可能正在唤醒，请稍后重试');
-        },
-      );
+
+      final response = await http
+          .post(
+            Uri.parse('$baseUrl/api/account/register'),
+            headers: {'Content-Type': 'application/json'},
+            body: jsonEncode({
+              'username': username,
+              'password': password,
+              'playerName': playerName,
+            }),
+          )
+          .timeout(
+            Duration(seconds: timeoutSeconds),
+            onTimeout: () {
+              print('❌ 请求超时：无法连接到服务器');
+              print('💡 提示：如果是首次连接，服务器可能正在唤醒，请稍后重试');
+              throw Exception('连接超时，服务器可能正在唤醒，请稍后重试');
+            },
+          );
 
       print('📡 响应状态码: ${response.statusCode}');
       print('📄 响应内容: ${response.body}');
@@ -176,30 +180,26 @@ class ApiService {
   }
 
   /// 账号登录
-  Future<Map<String, dynamic>?> login(
-    String username,
-    String password,
-  ) async {
+  Future<Map<String, dynamic>?> login(String username, String password) async {
     try {
       print('🔐 开始账号登录...');
       print('👤 用户名: $username');
       print('🌐 API地址: $baseUrl/api/account/login');
-      
-      final response = await http.post(
-        Uri.parse('$baseUrl/api/account/login'),
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          'username': username,
-          'password': password,
-        }),
-      ).timeout(
-        Duration(seconds: timeoutSeconds),
-        onTimeout: () {
-          print('❌ 请求超时：无法连接到服务器');
-          print('💡 提示：如果是首次连接，服务器可能正在唤醒，请稍后重试');
-          throw Exception('连接超时，服务器可能正在唤醒，请稍后重试');
-        },
-      );
+
+      final response = await http
+          .post(
+            Uri.parse('$baseUrl/api/account/login'),
+            headers: {'Content-Type': 'application/json'},
+            body: jsonEncode({'username': username, 'password': password}),
+          )
+          .timeout(
+            Duration(seconds: timeoutSeconds),
+            onTimeout: () {
+              print('❌ 请求超时：无法连接到服务器');
+              print('💡 提示：如果是首次连接，服务器可能正在唤醒，请稍后重试');
+              throw Exception('连接超时，服务器可能正在唤醒，请稍后重试');
+            },
+          );
 
       print('📡 响应状态码: ${response.statusCode}');
       print('📄 响应内容: ${response.body}');
@@ -239,22 +239,21 @@ class ApiService {
       print('📱 设备ID: $deviceId');
       print('👤 玩家名: $playerName');
       print('🌐 API地址: $baseUrl/api/player/register');
-      
-      final response = await http.post(
-        Uri.parse('$baseUrl/api/player/register'),
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          'name': playerName,
-          'deviceId': deviceId,
-        }),
-      ).timeout(
-        Duration(seconds: timeoutSeconds),
-        onTimeout: () {
-          print('❌ 请求超时：无法连接到服务器');
-          print('💡 提示：如果是首次连接，服务器可能正在唤醒，请稍后重试');
-          throw Exception('连接超时，服务器可能正在唤醒，请稍后重试');
-        },
-      );
+
+      final response = await http
+          .post(
+            Uri.parse('$baseUrl/api/player/register'),
+            headers: {'Content-Type': 'application/json'},
+            body: jsonEncode({'name': playerName, 'deviceId': deviceId}),
+          )
+          .timeout(
+            Duration(seconds: timeoutSeconds),
+            onTimeout: () {
+              print('❌ 请求超时：无法连接到服务器');
+              print('💡 提示：如果是首次连接，服务器可能正在唤醒，请稍后重试');
+              throw Exception('连接超时，服务器可能正在唤醒，请稍后重试');
+            },
+          );
 
       print('📡 响应状态码: ${response.statusCode}');
       print('📄 响应内容: ${response.body}');
@@ -286,10 +285,8 @@ class ApiService {
       print('📥 开始获取玩家完整信息: $playerId');
       final url = '$baseUrl/api/player/$playerId';
       print('🌐 请求URL: $url');
-      
-      final response = await http.get(
-        Uri.parse(url),
-      );
+
+      final response = await http.get(Uri.parse(url));
 
       print('📡 响应状态码: ${response.statusCode}');
       print('📄 响应内容: ${response.body}');
@@ -315,7 +312,10 @@ class ApiService {
   }
 
   /// 更新玩家信息
-  Future<bool> updatePlayerInfo(String playerId, Map<String, dynamic> updateData) async {
+  Future<bool> updatePlayerInfo(
+    String playerId,
+    Map<String, dynamic> updateData,
+  ) async {
     try {
       final response = await http.put(
         Uri.parse('$baseUrl/api/player/$playerId'),
@@ -334,7 +334,6 @@ class ApiService {
     }
   }
 
-
   /// 同步本地玩家数据到云端
   Future<bool> syncPlayerToCloud({
     required String playerName,
@@ -343,7 +342,7 @@ class ApiService {
   }) async {
     try {
       String? playerId = await getCloudPlayerId();
-      
+
       // 如果没有云端ID，先注册
       if (playerId == null) {
         final registerResult = await registerPlayer(playerName);
@@ -378,10 +377,7 @@ class ApiService {
       final response = await http.post(
         Uri.parse('$baseUrl/api/guild/create'),
         headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          'name': guildName,
-          'leaderId': playerId,
-        }),
+        body: jsonEncode({'name': guildName, 'leaderId': playerId}),
       );
 
       if (response.statusCode == 200) {
@@ -400,19 +396,20 @@ class ApiService {
   }
 
   /// 搜索工会
-  Future<List<Guild>> searchGuilds({String? keyword, int page = 1, int limit = 10}) async {
+  Future<List<Guild>> searchGuilds({
+    String? keyword,
+    int page = 1,
+    int limit = 10,
+  }) async {
     try {
-      final queryParams = {
-        'page': page.toString(),
-        'limit': limit.toString(),
-      };
+      final queryParams = {'page': page.toString(), 'limit': limit.toString()};
       if (keyword != null && keyword.isNotEmpty) {
         queryParams['keyword'] = keyword;
       }
 
-      final uri = Uri.parse('$baseUrl/api/guild/search').replace(
-        queryParameters: queryParams,
-      );
+      final uri = Uri.parse(
+        '$baseUrl/api/guild/search',
+      ).replace(queryParameters: queryParams);
 
       final response = await http.get(uri);
 
@@ -435,9 +432,7 @@ class ApiService {
   /// 获取工会详情
   Future<Guild?> getGuildInfo(String guildId) async {
     try {
-      final response = await http.get(
-        Uri.parse('$baseUrl/api/guild/$guildId'),
-      );
+      final response = await http.get(Uri.parse('$baseUrl/api/guild/$guildId'));
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
@@ -464,9 +459,7 @@ class ApiService {
       final response = await http.post(
         Uri.parse('$baseUrl/api/guild/$guildId/join'),
         headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          'playerId': playerId,
-        }),
+        body: jsonEncode({'playerId': playerId}),
       );
 
       if (response.statusCode == 200) {
@@ -517,22 +510,27 @@ class ApiService {
   // ==================== 工会聊天 API ====================
 
   /// 发送聊天消息
-  Future<Map<String, dynamic>?> sendChatMessage(String guildId, String message) async {
+  Future<Map<String, dynamic>?> sendChatMessage(
+    String guildId,
+    String message,
+  ) async {
     try {
       final playerId = await getCloudPlayerId();
       final playerName = await getPlayerName();
-      
+
       if (playerId == null || playerName == null) return null;
 
-      final response = await http.post(
-        Uri.parse('$chatBaseUrl/api/guild/$guildId/chat/send'),
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          'playerId': playerId,
-          'playerName': playerName,
-          'message': message,
-        }),
-      ).timeout(const Duration(seconds: 6));
+      final response = await http
+          .post(
+            Uri.parse('$chatBaseUrl/api/guild/$guildId/chat/send'),
+            headers: {'Content-Type': 'application/json'},
+            body: jsonEncode({
+              'playerId': playerId,
+              'playerName': playerName,
+              'message': message,
+            }),
+          )
+          .timeout(const Duration(seconds: 6));
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
@@ -552,13 +550,18 @@ class ApiService {
   }
 
   /// 获取聊天记录
-  Future<List<Map<String, dynamic>>> getChatMessages(String guildId, {int limit = 50}) async {
+  Future<List<Map<String, dynamic>>> getChatMessages(
+    String guildId, {
+    int limit = 50,
+  }) async {
     try {
-      final uri = Uri.parse('$chatBaseUrl/api/guild/$guildId/chat/messages').replace(
-        queryParameters: {'limit': limit.toString()},
-      );
+      final uri = Uri.parse(
+        '$chatBaseUrl/api/guild/$guildId/chat/messages',
+      ).replace(queryParameters: {'limit': limit.toString()});
 
-      final response = await http.get(uri).timeout(Duration(seconds: timeoutSeconds));
+      final response = await http
+          .get(uri)
+          .timeout(Duration(seconds: timeoutSeconds));
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
@@ -664,7 +667,40 @@ class ApiService {
     }
   }
 
-  /// 修改公告
+  /// 转让会长
+  Future<bool> transferLeader(String guildId, String targetPlayerId) async {
+    try {
+      final playerId = await getCloudPlayerId();
+      if (playerId == null) return false;
+
+      final response = await http
+          .post(
+            Uri.parse('$baseUrl/api/guild/$guildId/transfer-leader'),
+            headers: {'Content-Type': 'application/json'},
+            body: jsonEncode({
+              'leaderId': playerId,
+              'targetPlayerId': targetPlayerId,
+            }),
+          )
+          .timeout(
+            Duration(seconds: timeoutSeconds),
+            onTimeout: () {
+              print('Transfer leader request timed out');
+              throw Exception('Transfer leader timeout');
+            },
+          );
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        return data['success'] ?? false;
+      }
+      return false;
+    } catch (e) {
+      print('Transfer leader failed: $e');
+      return false;
+    }
+  }
+
   Future<bool> updateAnnouncement(String guildId, String announcement) async {
     try {
       final playerId = await getCloudPlayerId();
@@ -673,10 +709,7 @@ class ApiService {
       final response = await http.put(
         Uri.parse('$baseUrl/api/guild/$guildId/announcement'),
         headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          'playerId': playerId,
-          'announcement': announcement,
-        }),
+        body: jsonEncode({'playerId': playerId, 'announcement': announcement}),
       );
 
       if (response.statusCode == 200) {
@@ -699,9 +732,7 @@ class ApiService {
       final response = await http.post(
         Uri.parse('$baseUrl/api/guild/$guildId/leave'),
         headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          'playerId': playerId,
-        }),
+        body: jsonEncode({'playerId': playerId}),
       );
 
       if (response.statusCode == 200) {
@@ -718,7 +749,10 @@ class ApiService {
   // ==================== 工会仓库 API ====================
 
   /// 捐献灵石
-  Future<Map<String, dynamic>?> donateToGuild(String guildId, int amount) async {
+  Future<Map<String, dynamic>?> donateToGuild(
+    String guildId,
+    int amount,
+  ) async {
     try {
       final playerId = await getCloudPlayerId();
       if (playerId == null) return null;
@@ -726,10 +760,7 @@ class ApiService {
       final response = await http.post(
         Uri.parse('$baseUrl/api/guild/$guildId/donate'),
         headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          'playerId': playerId,
-          'amount': amount,
-        }),
+        body: jsonEncode({'playerId': playerId, 'amount': amount}),
       );
 
       print('捐献响应: ${response.statusCode} - ${response.body}');
@@ -778,12 +809,9 @@ class ApiService {
     int limit = 50,
   }) async {
     try {
-      final uri = Uri.parse('$baseUrl/api/guild/ranking').replace(
-        queryParameters: {
-          'type': type,
-          'limit': limit.toString(),
-        },
-      );
+      final uri = Uri.parse(
+        '$baseUrl/api/guild/ranking',
+      ).replace(queryParameters: {'type': type, 'limit': limit.toString()});
 
       final response = await http.get(uri);
 
@@ -801,7 +829,9 @@ class ApiService {
   }
 
   /// 获取工会成员贡献度排行
-  Future<List<Map<String, dynamic>>> getContributionRanking(String guildId) async {
+  Future<List<Map<String, dynamic>>> getContributionRanking(
+    String guildId,
+  ) async {
     try {
       final response = await http.get(
         Uri.parse('$baseUrl/api/guild/$guildId/contribution-ranking'),
@@ -846,14 +876,15 @@ class ApiService {
   }
 
   /// 更新任务进度
-  Future<bool> updateTaskProgress(String playerId, List<Map<String, dynamic>> tasks) async {
+  Future<bool> updateTaskProgress(
+    String playerId,
+    List<Map<String, dynamic>> tasks,
+  ) async {
     try {
       final response = await http.post(
         Uri.parse('$baseUrl/api/tasks/$playerId/progress'),
         headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          'tasks': tasks,
-        }),
+        body: jsonEncode({'tasks': tasks}),
       );
 
       if (response.statusCode == 200) {
@@ -873,9 +904,7 @@ class ApiService {
       final response = await http.post(
         Uri.parse('$baseUrl/api/tasks/$playerId/claim'),
         headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          'taskId': taskId,
-        }),
+        body: jsonEncode({'taskId': taskId}),
       );
 
       if (response.statusCode == 200) {
@@ -915,14 +944,15 @@ class ApiService {
   }
 
   /// 更新成就进度
-  Future<bool> updateAchievementProgress(String playerId, List<Map<String, dynamic>> achievements) async {
+  Future<bool> updateAchievementProgress(
+    String playerId,
+    List<Map<String, dynamic>> achievements,
+  ) async {
     try {
       final response = await http.post(
         Uri.parse('$baseUrl/api/achievements/$playerId/progress'),
         headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          'achievements': achievements,
-        }),
+        body: jsonEncode({'achievements': achievements}),
       );
 
       if (response.statusCode == 200) {
@@ -937,14 +967,15 @@ class ApiService {
   }
 
   /// 领取成就奖励
-  Future<bool> claimAchievementReward(String playerId, String achievementId) async {
+  Future<bool> claimAchievementReward(
+    String playerId,
+    String achievementId,
+  ) async {
     try {
       final response = await http.post(
         Uri.parse('$baseUrl/api/achievements/$playerId/claim'),
         headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          'achievementId': achievementId,
-        }),
+        body: jsonEncode({'achievementId': achievementId}),
       );
 
       if (response.statusCode == 200) {
@@ -961,11 +992,14 @@ class ApiService {
   // ==================== 批量更新 API ====================
 
   /// 批量更新玩家数据
-  Future<bool> batchUpdatePlayer(String playerId, Map<String, dynamic> updates) async {
+  Future<bool> batchUpdatePlayer(
+    String playerId,
+    Map<String, dynamic> updates,
+  ) async {
     try {
       print('📦 批量更新玩家数据: $playerId');
       print('   更新字段: ${updates.keys.join(", ")}');
-      
+
       // 详细显示装备和道具数据
       if (updates.containsKey('equipment')) {
         final equipment = updates['equipment'] as List;
@@ -999,7 +1033,7 @@ class ApiService {
           }
         }
       }
-      
+
       final response = await http.post(
         Uri.parse('$baseUrl/api/player/$playerId/batch-update'),
         headers: {'Content-Type': 'application/json'},

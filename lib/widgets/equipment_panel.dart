@@ -24,15 +24,55 @@ class EquipmentSlotConfig {
 // 8个装备槽位的配置
 const List<EquipmentSlotConfig> equipmentSlots = [
   // 左侧 4 个槽位
-  EquipmentSlotConfig(slotIndex: 0, type: EquipmentType.shoes, placeholderIcon: Icons.directions_run, labelKey: 'character_equipment_shoes'),
-  EquipmentSlotConfig(slotIndex: 1, type: EquipmentType.armor, placeholderIcon: Icons.shield, labelKey: 'character_equipment_armor'),
-  EquipmentSlotConfig(slotIndex: 2, type: EquipmentType.accessory, placeholderIcon: Icons.circle, labelKey: 'character_equipment_accessory1'),
-  EquipmentSlotConfig(slotIndex: 3, type: EquipmentType.accessory, placeholderIcon: Icons.circle, labelKey: 'character_equipment_accessory2'),
+  EquipmentSlotConfig(
+    slotIndex: 0,
+    type: EquipmentType.shoes,
+    placeholderIcon: Icons.directions_run,
+    labelKey: 'character_equipment_shoes',
+  ),
+  EquipmentSlotConfig(
+    slotIndex: 1,
+    type: EquipmentType.armor,
+    placeholderIcon: Icons.shield,
+    labelKey: 'character_equipment_armor',
+  ),
+  EquipmentSlotConfig(
+    slotIndex: 2,
+    type: EquipmentType.accessory,
+    placeholderIcon: Icons.circle,
+    labelKey: 'character_equipment_accessory1',
+  ),
+  EquipmentSlotConfig(
+    slotIndex: 3,
+    type: EquipmentType.accessory,
+    placeholderIcon: Icons.circle,
+    labelKey: 'character_equipment_accessory2',
+  ),
   // 右侧 4 个槽位
-  EquipmentSlotConfig(slotIndex: 4, type: EquipmentType.weapon, placeholderIcon: Icons.flash_on, labelKey: 'character_equipment_weapon'),
-  EquipmentSlotConfig(slotIndex: 5, type: EquipmentType.gloves, placeholderIcon: Icons.back_hand, labelKey: 'character_equipment_gloves'),
-  EquipmentSlotConfig(slotIndex: 6, type: EquipmentType.hat, placeholderIcon: Icons.auto_awesome, labelKey: 'character_equipment_hat'),
-  EquipmentSlotConfig(slotIndex: 7, type: EquipmentType.accessory, placeholderIcon: Icons.circle, labelKey: 'character_equipment_accessory3'),
+  EquipmentSlotConfig(
+    slotIndex: 4,
+    type: EquipmentType.weapon,
+    placeholderIcon: Icons.flash_on,
+    labelKey: 'character_equipment_weapon',
+  ),
+  EquipmentSlotConfig(
+    slotIndex: 5,
+    type: EquipmentType.gloves,
+    placeholderIcon: Icons.back_hand,
+    labelKey: 'character_equipment_gloves',
+  ),
+  EquipmentSlotConfig(
+    slotIndex: 6,
+    type: EquipmentType.hat,
+    placeholderIcon: Icons.auto_awesome,
+    labelKey: 'character_equipment_hat',
+  ),
+  EquipmentSlotConfig(
+    slotIndex: 7,
+    type: EquipmentType.accessory,
+    placeholderIcon: Icons.circle,
+    labelKey: 'character_equipment_accessory3',
+  ),
 ];
 
 class EquipmentPanel extends StatelessWidget {
@@ -72,7 +112,6 @@ class EquipmentPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10),
       child: Stack(
@@ -105,28 +144,22 @@ class EquipmentPanel extends StatelessWidget {
             left: 0,
             top: 0,
             bottom: 0,
-            child: SizedBox(
-              width: 80,
-              child: _buildSideSlots(context, true),
-            ),
+            child: SizedBox(width: 80, child: _buildSideSlots(context, true)),
           ),
           // Right equipment slots
           Positioned(
             right: 0,
             top: 0,
             bottom: 0,
-            child: SizedBox(
-              width: 80,
-              child: _buildSideSlots(context, false),
-            ),
+            child: SizedBox(width: 80, child: _buildSideSlots(context, false)),
           ),
           // Auto-equip button
           Positioned(
-            right: 7,
-            bottom: 20,
+            right: 0,
+            bottom: 12,
             child: SizedBox(
-              width: 65,
-              height: 30,
+              width: 96,
+              height: 40,
               child: Consumer<GameProvider>(
                 builder: (context, gameProvider, child) {
                   final l10n = AppLocalizations.of(context)!;
@@ -135,18 +168,25 @@ class EquipmentPanel extends StatelessWidget {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.amber.withValues(alpha: 0.8),
                       foregroundColor: Colors.black,
-                      padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 1),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 4,
+                      ),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(4),
+                        borderRadius: BorderRadius.circular(6),
                       ),
                     ),
-                    child: Text(
-                      l10n.character_auto_equip_button,
-                      style: const TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.bold,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        l10n.character_auto_equip_button,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
                       ),
-                      textAlign: TextAlign.center,
                     ),
                   );
                 },
@@ -174,10 +214,7 @@ class EquipmentPanel extends StatelessWidget {
             return Container(
               margin: const EdgeInsets.symmetric(vertical: 8),
               width: 70,
-              constraints: const BoxConstraints(
-                minHeight: 60,
-                maxHeight: 80,
-              ),
+              constraints: const BoxConstraints(minHeight: 60, maxHeight: 80),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(
@@ -293,7 +330,11 @@ class EquipmentPanel extends StatelessWidget {
     }
   }
 
-  void _showEquippedItemDialog(BuildContext context, int slotIndex, EquipmentItem item) {
+  void _showEquippedItemDialog(
+    BuildContext context,
+    int slotIndex,
+    EquipmentItem item,
+  ) {
     final l10n = AppLocalizations.of(context)!;
 
     showDialog(
@@ -337,10 +378,7 @@ class EquipmentPanel extends StatelessWidget {
               const SizedBox(height: 16),
               Text(
                 item.description,
-                style: const TextStyle(
-                  color: Colors.white70,
-                  fontSize: 14,
-                ),
+                style: const TextStyle(color: Colors.white70, fontSize: 14),
                 textAlign: TextAlign.center,
               ),
             ],
@@ -349,7 +387,10 @@ class EquipmentPanel extends StatelessWidget {
             TextButton(
               onPressed: () {
                 Navigator.of(context).pop();
-                final gameProvider = Provider.of<GameProvider>(context, listen: false);
+                final gameProvider = Provider.of<GameProvider>(
+                  context,
+                  listen: false,
+                );
                 gameProvider.unequipItem(slotIndex);
                 FloatingNotification.showInfo(
                   context,
@@ -386,9 +427,13 @@ class EquipmentPanel extends StatelessWidget {
           builder: (context, gameProvider, child) {
             // 过滤：只显示匹配槽位类型且未装备的装备
             final availableItems = gameProvider.globalInventory
-                .where((item) =>
-                    item.type == slotConfig.type &&
-                    !gameProvider.equippedItems.any((equipped) => equipped?.id == item.id))
+                .where(
+                  (item) =>
+                      item.type == slotConfig.type &&
+                      !gameProvider.equippedItems.any(
+                        (equipped) => equipped?.id == item.id,
+                      ),
+                )
                 .toList();
 
             // 调试信息
@@ -417,10 +462,7 @@ class EquipmentPanel extends StatelessWidget {
                   children: [
                     Text(
                       l10n.character_dialog_select_to_equip(slotLabel),
-                      style: const TextStyle(
-                        color: Colors.cyan,
-                        fontSize: 14,
-                      ),
+                      style: const TextStyle(color: Colors.cyan, fontSize: 14),
                     ),
                     const SizedBox(height: 16),
                     Expanded(
@@ -436,7 +478,13 @@ class EquipmentPanel extends StatelessWidget {
                             )
                           : ListView(
                               children: availableItems
-                                  .map((item) => _buildSelectableEquipmentItem(context, item, slotIndex))
+                                  .map(
+                                    (item) => _buildSelectableEquipmentItem(
+                                      context,
+                                      item,
+                                      slotIndex,
+                                    ),
+                                  )
                                   .toList(),
                             ),
                     ),
@@ -459,7 +507,11 @@ class EquipmentPanel extends StatelessWidget {
     );
   }
 
-  Widget _buildSelectableEquipmentItem(BuildContext context, EquipmentItem item, int slotIndex) {
+  Widget _buildSelectableEquipmentItem(
+    BuildContext context,
+    EquipmentItem item,
+    int slotIndex,
+  ) {
     final l10n = AppLocalizations.of(context)!;
 
     return Container(
@@ -468,10 +520,7 @@ class EquipmentPanel extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8),
         color: Colors.white.withValues(alpha: 0.05),
-        border: Border.all(
-          color: item.color.withValues(alpha: 0.3),
-          width: 1,
-        ),
+        border: Border.all(color: item.color.withValues(alpha: 0.3), width: 1),
       ),
       child: Row(
         children: [
@@ -491,19 +540,11 @@ class EquipmentPanel extends StatelessWidget {
                       height: 40,
                       fit: BoxFit.contain,
                       errorBuilder: (context, error, stackTrace) {
-                        return Icon(
-                          item.icon,
-                          color: item.color,
-                          size: 20,
-                        );
+                        return Icon(item.icon, color: item.color, size: 20);
                       },
                     ),
                   )
-                : Icon(
-                    item.icon,
-                    color: item.color,
-                    size: 20,
-                  ),
+                : Icon(item.icon, color: item.color, size: 20),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -520,10 +561,7 @@ class EquipmentPanel extends StatelessWidget {
                 ),
                 Text(
                   item.description,
-                  style: const TextStyle(
-                    color: Colors.white70,
-                    fontSize: 12,
-                  ),
+                  style: const TextStyle(color: Colors.white70, fontSize: 12),
                 ),
               ],
             ),
@@ -531,17 +569,17 @@ class EquipmentPanel extends StatelessWidget {
           IconButton(
             onPressed: () {
               Navigator.of(context).pop();
-              final gameProvider = Provider.of<GameProvider>(context, listen: false);
+              final gameProvider = Provider.of<GameProvider>(
+                context,
+                listen: false,
+              );
               gameProvider.equipItem(item, slotIndex);
               FloatingNotification.showSuccess(
                 context,
                 l10n.character_equip_success(item.name),
               );
             },
-            icon: const Icon(
-              Icons.add_circle,
-              color: Colors.green,
-            ),
+            icon: const Icon(Icons.add_circle, color: Colors.green),
           ),
         ],
       ),
@@ -566,9 +604,13 @@ class EquipmentPanel extends StatelessWidget {
 
       // 找到该类型的所有未装备的装备
       final availableItems = gameProvider.globalInventory
-          .where((item) =>
-              item.type == slotType &&
-              !gameProvider.equippedItems.any((equipped) => equipped?.id == item.id))
+          .where(
+            (item) =>
+                item.type == slotType &&
+                !gameProvider.equippedItems.any(
+                  (equipped) => equipped?.id == item.id,
+                ),
+          )
           .toList();
 
       if (availableItems.isEmpty) continue;
@@ -585,19 +627,31 @@ class EquipmentPanel extends StatelessWidget {
         // 槽位为空，直接装备
         gameProvider.equipItem(bestItem, slotIndex);
         equippedCount++;
-        messages.add(l10n.character_synthesis_equip_slot(slotLabel, bestItem.name));
+        messages.add(
+          l10n.character_synthesis_equip_slot(slotLabel, bestItem.name),
+        );
       } else if (bestItem.totalPower > currentEquipped.totalPower) {
         // 背包里有更好的装备，替换
         gameProvider.equipItem(bestItem, slotIndex);
         replacedCount++;
-        messages.add(l10n.character_synthesis_replace_slot(slotLabel, currentEquipped.name, bestItem.name));
+        messages.add(
+          l10n.character_synthesis_replace_slot(
+            slotLabel,
+            currentEquipped.name,
+            bestItem.name,
+          ),
+        );
       }
     }
 
     if (equippedCount > 0 || replacedCount > 0) {
       String message = l10n.character_auto_equip_complete;
-      if (equippedCount > 0) message += '\n${l10n.character_auto_equip_equipped_count(equippedCount)}';
-      if (replacedCount > 0) message += '\n${l10n.character_auto_equip_replaced_count(replacedCount)}';
+      if (equippedCount > 0)
+        message +=
+            '\n${l10n.character_auto_equip_equipped_count(equippedCount)}';
+      if (replacedCount > 0)
+        message +=
+            '\n${l10n.character_auto_equip_replaced_count(replacedCount)}';
 
       FloatingNotification.showSuccess(context, message);
 

@@ -394,6 +394,112 @@ async function guildLeave(req, res, guildId) {
   return sendJson(res, 200, { success: true, message: '退出工会成功' });
 }
 
+async function guildKick(req, res, guildId) {
+  const { leaderId, targetPlayerId } = req.body || {};
+  if (!leaderId || !targetPlayerId) return sendJson(res, 400, { success: false, error: 'Missing required parameters' });
+
+  const guildsCollection = await getCollection('guilds');
+  const playersCollection = await getCollection('players');
+
+  const guild = await guildsCollection.findOne({ guildId });
+  if (!guild) return sendJson(res, 404, { success: false, error: 'Guild not found' });
+
+  const operator = (guild.members || []).find(m => m.playerId === leaderId);
+  if (!operator || (operator.role !== 'leader' && operator.role !== 'elder')) {
+    return sendJson(res, 403, { success: false, error: 'No permission' });
+  }
+
+  const targetMember = (guild.members || []).find(m => m.playerId === targetPlayerId);
+  if (!targetMember) return sendJson(res, 404, { success: false, error: 'Target member not found' });
+  if (targetMember.role === 'leader') return sendJson(res, 400, { success: false, error: 'Cannot kick leader' });
+
+  const targetPlayer = await playersCollection.findOne({ playerId: targetPlayerId });
+  await guildsCollection.updateOne({ guildId }, {
+    $pull: { members: { playerId: targetPlayerId } },
+    $set: { updatedAt: new Date() },
+    $inc: { 'stats.memberCount': -1, 'stats.totalPower': -(targetPlayer?.power || 0) },
+  });
+  await playersCollection.updateOne({ playerId: targetPlayerId }, { $set: { guildId: null } });
+
+  return sendJson(res, 200, { success: true, message: 'Kick success' });
+}
+
+async function guildPromote(req, res, guildId) {
+  const { leaderId, targetPlayerId } = req.body || {};
+  if (!leaderId || !targetPlayerId) return sendJson(res, 400, { success: false, error: 'Missing required parameters' });
+
+  const guildsCollection = await getCollection('guilds');
+  const guild = await guildsCollection.findOne({ guildId });
+  if (!guild) return sendJson(res, 404, { success: false, error: 'Guild not found' });
+  if (guild.leaderId !== leaderId) return sendJson(res, 403, { success: false, error: 'Only leader can promote elders' });
+
+  const targetMember = (guild.members || []).find(m => m.playerId === targetPlayerId);
+  if (!targetMember) return sendJson(res, 404, { success: false, error: 'Target member not found' });
+  if (targetMember.role === 'leader') return sendJson(res, 400, { success: false, error: 'Leader cannot be promoted' });
+
+  await guildsCollection.updateOne(
+    { guildId, 'members.playerId': targetPlayerId },
+    { $set: { 'members.$.role': 'elder', updatedAt: new Date() } }
+  );
+
+  return sendJson(res, 200, { success: true, message: 'Promote success' });
+}
+
+async function guildDemote(req, res, guildId) {
+  const { leaderId, targetPlayerId } = req.body || {};
+  if (!leaderId || !targetPlayerId) return sendJson(res, 400, { success: false, error: 'Missing required parameters' });
+
+  const guildsCollection = await getCollection('guilds');
+  const guild = await guildsCollection.findOne({ guildId });
+  if (!guild) return sendJson(res, 404, { success: false, error: 'Guild not found' });
+  if (guild.leaderId !== leaderId) return sendJson(res, 403, { success: false, error: 'Only leader can demote elders' });
+
+  const targetMember = (guild.members || []).find(m => m.playerId === targetPlayerId);
+  if (!targetMember) return sendJson(res, 404, { success: false, error: 'Target member not found' });
+  if (targetMember.role === 'leader') return sendJson(res, 400, { success: false, error: 'Cannot demote leader' });
+
+  await guildsCollection.updateOne(
+    { guildId, 'members.playerId': targetPlayerId },
+    { $set: { 'members.$.role': 'member', updatedAt: new Date() } }
+  );
+
+  return sendJson(res, 200, { success: true, message: 'Demote success' });
+}
+
+async function guildTransferLeader(req, res, guildId) {
+  const { leaderId, targetPlayerId } = req.body || {};
+  if (!leaderId || !targetPlayerId) return sendJson(res, 400, { success: false, error: 'Missing required parameters' });
+  if (leaderId === targetPlayerId) return sendJson(res, 400, { success: false, error: 'Cannot transfer to self' });
+
+  const guildsCollection = await getCollection('guilds');
+  const guild = await guildsCollection.findOne({ guildId });
+  if (!guild) return sendJson(res, 404, { success: false, error: 'Guild not found' });
+  if (guild.leaderId !== leaderId) return sendJson(res, 403, { success: false, error: 'Only leader can transfer leadership' });
+
+  const targetMember = (guild.members || []).find(m => m.playerId === targetPlayerId);
+  if (!targetMember) return sendJson(res, 404, { success: false, error: 'Target member not found' });
+
+  await guildsCollection.updateOne(
+    { guildId },
+    {
+      $set: {
+        leaderId: targetPlayerId,
+        'members.$[oldLeader].role': 'elder',
+        'members.$[newLeader].role': 'leader',
+        updatedAt: new Date(),
+      },
+    },
+    {
+      arrayFilters: [
+        { 'oldLeader.playerId': leaderId },
+        { 'newLeader.playerId': targetPlayerId },
+      ],
+    }
+  );
+
+  return sendJson(res, 200, { success: true, message: 'Transfer success' });
+}
+
 async function guildDonate(req, res, guildId) {
   const { playerId, amount } = req.body || {};
   if (!playerId || !amount || amount <= 0) return sendJson(res, 400, { success: false, error: '参数错误' });
@@ -545,6 +651,10 @@ const routes = {
   'GET /api/guild/:guildId': guildGetInfo,
   'POST /api/guild/:guildId/join': guildJoin,
   'POST /api/guild/:guildId/leave': guildLeave,
+  'POST /api/guild/:guildId/kick': guildKick,
+  'POST /api/guild/:guildId/promote': guildPromote,
+  'POST /api/guild/:guildId/demote': guildDemote,
+  'POST /api/guild/:guildId/transfer-leader': guildTransferLeader,
   'POST /api/guild/:guildId/donate': guildDonate,
   'GET /api/guild/:guildId/treasury': guildGetTreasury,
   'GET /api/guild/:guildId/contribution-ranking': guildContributionRanking,

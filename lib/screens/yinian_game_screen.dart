@@ -15,7 +15,6 @@ import 'shop_screen.dart';
 import 'settings_screen.dart';
 import 'character_info_screen.dart';
 import '../screens/guild_screen.dart';
-import 'boss_room_screen.dart';
 import 'map_screen.dart';
 import '../services/audio_service.dart';
 import '../services/task_service.dart';
@@ -984,42 +983,6 @@ class _YinianGameScreenState extends State<YinianGameScreen>
                             ),
                           );
                         },
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              Divider(color: Colors.grey.withOpacity(0.3), height: 1),
-              // 世界Boss按钮
-              InkWell(
-                onTap: () {
-                  setState(() {
-                    _isMoreMenuExpanded = false;
-                  });
-                  _navigateToScreen(const BossRoomScreen());
-                },
-                child: Container(
-                  width: 140,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 20,
-                    vertical: 12,
-                  ),
-                  child: Row(
-                    children: [
-                      SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: Image.asset(
-                          'assets/menu/world_boss.png',
-                          fit: BoxFit.contain,
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(
-                          l10n.main_menu_world_boss,
-                          style: TextStyle(color: Colors.white, fontSize: 16),
-                        ),
                       ),
                     ],
                   ),
